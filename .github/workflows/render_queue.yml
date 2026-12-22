@@ -103,18 +103,30 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
+
+          def tail(val: str) -> str:
+              v = val.strip()
+              if not v:
+                  return "missing"
+              return "****" if len(v) <= 4 else f"...{v[-4:]}"
+
+          raw_legacy = os.getenv("GEMINI_API_KEY", "").strip()
+          raw_k1 = os.getenv("GEMINI_API_KEY_1", "").strip()
+          raw_k2 = os.getenv("GEMINI_API_KEY_2", "").strip()
+          eff_k1 = raw_k1 or raw_legacy
+          eff_k2 = raw_k2 or (raw_legacy if raw_legacy and raw_legacy != eff_k1 else "")
+
           names = [
-              ("GEMINI_API_KEY", bool(os.getenv("GEMINI_API_KEY", "").strip())),
-              ("GEMINI_API_KEY_1", bool(os.getenv("GEMINI_API_KEY_1", "").strip())),
-              ("GEMINI_API_KEY_2", bool(os.getenv("GEMINI_API_KEY_2", "").strip())),
+              ("GEMINI_API_KEY", bool(raw_legacy)),
+              ("GEMINI_API_KEY_1", bool(raw_k1)),
+              ("GEMINI_API_KEY_2", bool(raw_k2)),
           ]
-          distinct = {
-              os.getenv(k, "").strip()
-              for k, present in names
-              if present
-          }
+          distinct = {v for v in (raw_legacy, raw_k1, raw_k2) if v}
           flags = ", ".join(f"{k}={'set' if present else 'missing'}" for k, present in names)
           print(f"[WORKFLOW] Loaded {len(distinct)} API key(s) ({flags})", flush=True)
+          print(f"[WORKFLOW] Key 1: {tail(eff_k1)} | Key 2: {tail(eff_k2)}", flush=True)
+          if raw_k1 and raw_k2 and raw_k1 == raw_k2:
+              print("[WARNING] GEMINI_API_KEY_1 and GEMINI_API_KEY_2 are identical!", flush=True)
           PY
           python batch_cli.py \
             --unit-dir "${{ matrix.unit_dir }}" \

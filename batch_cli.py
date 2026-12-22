@@ -152,6 +152,26 @@ def build_arg_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _mask_key_tail(key: str) -> str:
+    k = (key or "").strip()
+    if not k:
+        return "missing"
+    if len(k) <= 4:
+        return "****"
+    return f"...{k[-4:]}"
+
+
+def _log_api_key_check() -> None:
+    raw_legacy = (os.getenv("GEMINI_API_KEY") or "").strip()
+    raw_k1 = (os.getenv("GEMINI_API_KEY_1") or "").strip()
+    raw_k2 = (os.getenv("GEMINI_API_KEY_2") or "").strip()
+    eff_k1 = raw_k1 or raw_legacy
+    eff_k2 = raw_k2 or (raw_legacy if raw_legacy and raw_legacy != eff_k1 else "")
+    _log(f"Key check — Key 1: {_mask_key_tail(eff_k1)} | Key 2: {_mask_key_tail(eff_k2)}")
+    if raw_k1 and raw_k2 and raw_k1 == raw_k2:
+        print("[WARNING] GEMINI_API_KEY_1 and GEMINI_API_KEY_2 are identical!", flush=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
 
@@ -172,6 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     if not syllabus_text:
         raise ValueError(f"syllabus.txt is empty in {unit_dir}")
 
+    _log_api_key_check()
     api_key, key_label = _resolve_slot_key(args.key_slot)
     available_keys = get_available_api_keys(preferred_key=api_key, preferred_label=key_label)
     _log(
