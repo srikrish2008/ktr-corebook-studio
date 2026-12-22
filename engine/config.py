@@ -56,10 +56,50 @@ def get_api_keys_map() -> Dict[str, str]:
     legacy = _clean_key(os.getenv("GEMINI_API_KEY"))
     k1 = _clean_key(os.getenv("GEMINI_API_KEY_1")) or legacy
     k2 = _clean_key(os.getenv("GEMINI_API_KEY_2"))
+    if not k2 and legacy and legacy != k1:
+        k2 = legacy
     return {
         "Key 1 (Account A)": k1,
         "Key 2 (Account B)": k2,
     }
+
+
+def _short_key_label(label: str) -> str:
+    m = re.search(r"Key\s*(\d+)", label or "", flags=re.IGNORECASE)
+    return f"Key {m.group(1)}" if m else ((label or "Key 1").strip() or "Key 1")
+
+
+def get_available_api_keys(
+    preferred_key: str = "",
+    preferred_label: str = "Key 1",
+) -> List[Tuple[str, str]]:
+    """
+    Return deduplicated list of (short_label, api_key) pairs starting with the preferred key.
+    Checks GEMINI_API_KEY_1 / GEMINI_API_KEY (as Key 1) and GEMINI_API_KEY_2 (as Key 2).
+    """
+    ordered: List[Tuple[str, str]] = []
+    seen_keys: set[str] = set()
+
+    pref_clean = _clean_key(preferred_key)
+    pref_lbl = _short_key_label(preferred_label)
+    if pref_clean:
+        ordered.append((pref_lbl, pref_clean))
+        seen_keys.add(pref_clean)
+
+    keys_map = get_api_keys_map()
+    for full_label, val in keys_map.items():
+        if val and val not in seen_keys:
+            short_lbl = _short_key_label(full_label)
+            # Avoid duplicate label collisions if a custom preferred key used the same label
+            if any(lbl == short_lbl for lbl, _ in ordered):
+                idx = 1
+                while any(lbl == f"Key {idx}" for lbl, _ in ordered):
+                    idx += 1
+                short_lbl = f"Key {idx}"
+            ordered.append((short_lbl, val))
+            seen_keys.add(val)
+
+    return ordered
 
 
 def resolve_api_key(account_label: str = "Key 1 (Account A)") -> str:
@@ -85,7 +125,8 @@ def get_env_model() -> str:
 def get_tier_model_chain(tier: str, locked_high_model: Optional[str] = None) -> List[str]:
     """
     Strict role-based model routing:
-    - HIGH   : locked strictly to the user's chosen unit model (NEVER silently downgrades to Flash-Lite!)
+    - HIGH   : chosen unit model first, then peer HIGH_TIER model ONLY after all keys fail
+               (NEVER silently downgrades to Flash-Lite / MEDIUM / LOW!)
     - MEDIUM : gemini-3.8-flash
     - LOW    : gemini-3.5-flash-lite -> gemini-3.1-flash-lite
     """
@@ -94,7 +135,7 @@ def get_tier_model_chain(tier: str, locked_high_model: Optional[str] = None) -> 
         chosen = (locked_high_model or get_env_model()).strip()
         if chosen not in HIGH_TIER_CHOICES:
             chosen = HIGH_TIER_CHOICES[0]
-        return [chosen]
+        return [chosen] + [m for m in HIGH_TIER_CHOICES if m != chosen]
     if t == "MEDIUM":
         return list(MEDIUM_TIER_MODELS)
     if t == "LOW":

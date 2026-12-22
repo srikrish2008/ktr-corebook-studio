@@ -93,6 +93,7 @@ jobs:
       - name: Build 9-asset unit bundle
         id: build
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
@@ -100,6 +101,21 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
         run: |
+          python3 - <<'PY'
+          import os
+          names = [
+              ("GEMINI_API_KEY", bool(os.getenv("GEMINI_API_KEY", "").strip())),
+              ("GEMINI_API_KEY_1", bool(os.getenv("GEMINI_API_KEY_1", "").strip())),
+              ("GEMINI_API_KEY_2", bool(os.getenv("GEMINI_API_KEY_2", "").strip())),
+          ]
+          distinct = {
+              os.getenv(k, "").strip()
+              for k, present in names
+              if present
+          }
+          flags = ", ".join(f"{k}={'set' if present else 'missing'}" for k, present in names)
+          print(f"[WORKFLOW] Loaded {len(distinct)} API key(s) ({flags})", flush=True)
+          PY
           python batch_cli.py \
             --unit-dir "${{ matrix.unit_dir }}" \
             --key-slot "${{ matrix.key_slot }}" \

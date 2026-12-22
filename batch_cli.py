@@ -30,6 +30,8 @@ from engine.config import (
     DEFAULT_VOICE,
     HIGH_TIER_CHOICES,
     check_ffmpeg,
+    get_api_keys_map,
+    get_available_api_keys,
     get_bundle_dirs,
     normalize_unit,
     sanitize_code,
@@ -78,15 +80,25 @@ def _r2_env_ready() -> bool:
 
 
 def _resolve_slot_key(key_slot: str) -> Tuple[str, str]:
-    """Return (api_key, key_label) strictly for --key-slot 1 or 2."""
-    env_var = "GEMINI_API_KEY_1" if key_slot == "1" else "GEMINI_API_KEY_2"
-    key = (os.getenv(env_var) or "").strip()
-    if not key:
-        raise RuntimeError(
-            f"Missing {env_var} for --key-slot {key_slot}. "
-            f"Add {env_var} as a GitHub Actions secret or in your .env file."
-        )
-    return key, f"Key {key_slot}"
+    """Return (api_key, key_label) preferring --key-slot 1 or 2, with GEMINI_API_KEY fallback."""
+    keys_map = get_api_keys_map()
+    preferred_full = "Key 1 (Account A)" if key_slot == "1" else "Key 2 (Account B)"
+    fallback_full = "Key 2 (Account B)" if key_slot == "1" else "Key 1 (Account A)"
+
+    pref_val = keys_map.get(preferred_full, "")
+    if pref_val:
+        return pref_val, f"Key {key_slot}"
+
+    fb_val = keys_map.get(fallback_full, "")
+    if fb_val:
+        fb_slot = "2" if key_slot == "1" else "1"
+        _log(f"Key {key_slot} is not configured — starting with Key {fb_slot} instead.")
+        return fb_val, f"Key {fb_slot}"
+
+    raise RuntimeError(
+        "No Gemini API keys configured. Set GEMINI_API_KEY_1 / GEMINI_API_KEY_2 "
+        "(or GEMINI_API_KEY) in GitHub Actions secrets or your .env file."
+    )
 
 
 def parse_unit_dir_meta(unit_dir: Path) -> Tuple[str, str, str]:
@@ -161,6 +173,11 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError(f"syllabus.txt is empty in {unit_dir}")
 
     api_key, key_label = _resolve_slot_key(args.key_slot)
+    available_keys = get_available_api_keys(preferred_key=api_key, preferred_label=key_label)
+    _log(
+        f"Loaded {len(available_keys)} API key(s) "
+        f"[{', '.join(lbl for lbl, _ in available_keys)}] — starting with {key_label}"
+    )
     ff_ok, _, _, ff_msg = check_ffmpeg()
     if not ff_ok:
         raise RuntimeError(ff_msg)

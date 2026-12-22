@@ -34,6 +34,7 @@ from .config import (
     TARGET_WORDS_MIN,
     build_model_chain,
     fix_math_spelling,
+    get_available_api_keys,
     get_tier_model_chain,
 )
 from .pdf_extractor import slice_pdf_pages
@@ -412,6 +413,9 @@ def _is_truncated_reason(finish_reason: str) -> bool:
     return any(tok in fr for tok in ("MAX_TOKENS", "LENGTH"))
 
 
+TRANSIENT_BACKOFF_DELAYS_SEC = (15.0, 30.0, 60.0)
+
+
 def call_tier_structured_json(
     api_key: str,
     tier: str,
@@ -423,49 +427,103 @@ def call_tier_structured_json(
     max_output_tokens: int = 16384,
     json_retries_per_model: int = 2,
     status_cb: StatusCallback = None,
+    extra_api_keys: Optional[List[Tuple[str, str]]] = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ):
     """
-    Strict role-based 3-tier Gemini router:
-    - HIGH   : locked strictly to user's chosen unit model (NEVER silently downgrades to Flash-Lite!)
-    - MEDIUM : gemini-3.8-flash
-    - LOW    : gemini-3.5-flash-lite -> gemini-3.1-flash-lite
+    Strict role-based 3-tier Gemini router with multi-key rotation & transient backoff:
+    - HIGH   : chosen unit model first, failing over to peer HIGH model ONLY after ALL keys fail
+               (NEVER silently downgrades to Flash-Lite!)
+    - MEDIUM : gemini-3.8-flash (rotates across all configured keys)
+    - LOW    : gemini-3.5-flash-lite -> gemini-3.1-flash-lite (rotates across all configured keys)
+    On HTTP 429 / quota exhaustion: immediately rotates to the next API key on the SAME model;
+      only when ALL keys are exhausted does it fail over to the next model in the tier.
+    On HTTP 503 / UNAVAILABLE / 500 / transient connection errors: retries up to 3 times with
+      exponential backoff (15s, 30s, 60s + jitter) while rotating across available API keys.
     NEVER passes temperature, top_p, or top_k.
     """
     from google.genai import types
 
-    client = _build_client(api_key)
     tier_u = (tier or "HIGH").strip().upper()
     chain = get_tier_model_chain(tier_u, locked_high_model=locked_high_model)
-    key_tag = (key_label or "Key 1").strip()
 
-    # For LOW tier, skip models already exhausted on this key
-    if tier_u == "LOW":
-        active_chain = [m for m in chain if not _is_model_exhausted(key_tag, m)] or list(chain)
+    if extra_api_keys is None:
+        key_pool = get_available_api_keys(preferred_key=api_key, preferred_label=key_label)
     else:
-        active_chain = list(chain)
+        key_pool = []
+        seen_vals: Set[str] = set()
+        if (api_key or "").strip():
+            key_pool.append(((key_label or "Key 1").strip(), api_key.strip()))
+            seen_vals.add(api_key.strip())
+        for lbl, val in extra_api_keys:
+            cleaned = (val or "").strip()
+            if cleaned and cleaned not in seen_vals:
+                key_pool.append(((lbl or f"Key {len(key_pool) + 1}").strip(), cleaned))
+                seen_vals.add(cleaned)
+
+    if not key_pool:
+        raise ValueError(
+            "No GEMINI_API_KEY configured. Add GEMINI_API_KEY_1 / GEMINI_API_KEY_2 "
+            "(or GEMINI_API_KEY) to your .env or GitHub Actions secrets."
+        )
+
+    clients_by_key = {}
+
+    def _get_client(lbl: str, key_val: str):
+        if lbl not in clients_by_key:
+            clients_by_key[lbl] = _build_client(key_val)
+        return clients_by_key[lbl]
 
     last_exc: Optional[Exception] = None
     attempts_per_model = max(1, json_retries_per_model)
+    max_transient_retries = len(TRANSIENT_BACKOFF_DELAYS_SEC)
 
-    for m_idx, cur_model in enumerate(active_chain):
-        next_model = active_chain[m_idx + 1] if m_idx + 1 < len(active_chain) else None
-        if _is_model_exhausted(key_tag, cur_model) and tier_u == "HIGH":
+    for m_idx, cur_model in enumerate(chain):
+        next_model = chain[m_idx + 1] if m_idx + 1 < len(chain) else None
+
+        active_keys = [(lbl, val) for lbl, val in key_pool if not _is_model_exhausted(lbl, cur_model)]
+        if not active_keys:
+            if next_model:
+                msg = f"All keys ({', '.join(lbl for lbl, _ in key_pool)}) exhausted on {cur_model} -> failing over to {next_model}"
+                print(f"[LLM FAILOVER] {msg}", flush=True)
+                if status_cb:
+                    status_cb(msg)
+                continue
             msg = (
-                f"HIGH_TIER ({cur_model}) is already quota-exhausted on {key_tag}. "
-                f"Unit is strictly locked to {cur_model} — NOT downgrading to Flash-Lite. "
-                "Switch to the other API key in the sidebar or retry later."
+                f"{tier_u}_TIER ({cur_model}) is quota-exhausted on all {len(key_pool)} API key(s) "
+                f"({', '.join(lbl for lbl, _ in key_pool)}). "
+                "Refusing to silently downgrade to Flash-Lite — retry after quota reset or add a fresh key."
             )
             print(f"[TIER PAUSED] {msg}", flush=True)
             if status_cb:
                 status_cb(msg)
             raise TierPausedError(msg)
 
+        cur_key_idx = 0
+        transient_retries = 0
+        json_attempt = 1
         cur_max_tokens = int(max_output_tokens)
         cur_prompt = user_prompt
+        model_exhausted = False
 
-        for json_attempt in range(1, attempts_per_model + 1):
+        while True:
+            # Refresh active keys in case one was just marked exhausted
+            active_keys = [(lbl, val) for lbl, val in key_pool if not _is_model_exhausted(lbl, cur_model)]
+            if not active_keys:
+                model_exhausted = True
+                break
+            cur_key_idx %= len(active_keys)
+            cur_key_label, cur_api_key = active_keys[cur_key_idx]
+            client = _get_client(cur_key_label, cur_api_key)
+
             finish_reason = ""
+            raw_text = ""
             try:
+                print(
+                    f"[LLM CALL] {schema_cls.__name__} [{tier_u}:{cur_model}] using {cur_key_label} "
+                    f"(json_attempt={json_attempt}/{attempts_per_model}, transient_retry={transient_retries}/{max_transient_retries})",
+                    flush=True,
+                )
                 resp = client.models.generate_content(
                     model=cur_model,
                     contents=cur_prompt,
@@ -481,28 +539,69 @@ def call_tier_structured_json(
                 if _is_truncated_reason(finish_reason):
                     print(
                         f"[LLM TRUNCATED] {schema_cls.__name__} [{tier_u}:{cur_model}] "
-                        f"(attempt {json_attempt}/{attempts_per_model}) | chars={len(raw_text)} | "
-                        f"finish_reason={finish_reason} | max_output_tokens={cur_max_tokens}",
+                        f"via {cur_key_label} (attempt {json_attempt}/{attempts_per_model}) | "
+                        f"chars={len(raw_text)} | finish_reason={finish_reason} | max_output_tokens={cur_max_tokens}",
                         flush=True,
                     )
                     if status_cb:
                         status_cb(
-                            f"[{tier_u}] Output hit {finish_reason} on {cur_model} "
-                            f"({len(raw_text):,} chars) — retrying with concise prompt & higher token cap..."
+                            f"[{tier_u}] Output hit {finish_reason} on {cur_model} ({cur_key_label}, "
+                            f"{len(raw_text):,} chars) — retrying with concise prompt & higher token cap..."
                         )
                 if not raw_text:
-                    raise RuntimeError(f"Model {cur_model} returned an empty response (finish_reason={finish_reason or 'unknown'}).")
+                    raise RuntimeError(
+                        f"Model {cur_model} returned an empty response (finish_reason={finish_reason or 'unknown'})."
+                    )
             except Exception as exc:
                 last_exc = exc
                 is_429 = _is_quota_429_error(exc)
                 if is_429:
-                    _mark_model_exhausted(key_tag, cur_model)
-                should_switch, reason = _is_immediate_fallback_error(exc)
+                    _mark_model_exhausted(cur_key_label, cur_model)
+                    remaining = [(lbl, val) for lbl, val in key_pool if not _is_model_exhausted(lbl, cur_model)]
+                    if remaining:
+                        next_lbl = remaining[0][0]
+                        msg = f"{cur_key_label} exhausted (HTTP 429 / quota) on {cur_model} -> switching to {next_lbl}"
+                        print(f"[LLM ROTATE] {msg}", flush=True)
+                        if status_cb:
+                            status_cb(msg)
+                        cur_key_idx = 0
+                        continue
+                    model_exhausted = True
+                    break
+
+                is_transient, reason = _is_immediate_fallback_error(exc)
                 reason_label = reason or type(exc).__name__
+                if is_transient and transient_retries < max_transient_retries:
+                    base_wait = TRANSIENT_BACKOFF_DELAYS_SEC[transient_retries]
+                    wait_sec = base_wait + random.uniform(1.0, 5.0)
+                    transient_retries += 1
+                    if len(active_keys) > 1:
+                        cur_key_idx = (cur_key_idx + 1) % len(active_keys)
+                        next_lbl = active_keys[cur_key_idx][0]
+                        msg = (
+                            f"{cur_key_label} hit {reason_label} on {cur_model} "
+                            f"(retry {transient_retries}/{max_transient_retries}) — "
+                            f"waiting {wait_sec:.1f}s -> switching to {next_lbl}"
+                        )
+                    else:
+                        msg = (
+                            f"{cur_key_label} hit {reason_label} on {cur_model} "
+                            f"(retry {transient_retries}/{max_transient_retries}) — "
+                            f"waiting {wait_sec:.1f}s"
+                        )
+                    print(f"[LLM RETRY] {msg}", flush=True)
+                    if status_cb:
+                        status_cb(msg)
+                    sleep_fn(wait_sec)
+                    continue
 
                 if next_model:
-                    msg = f"[{tier_u}] {cur_model} failed ({reason_label}) on {key_tag} — falling back to {next_model}..."
-                    print(f"[TIER FALLBACK] {msg}", flush=True)
+                    msg = (
+                        f"[{tier_u}] {cur_model} failed ({reason_label}) after "
+                        f"{transient_retries} transient retry(s) across {len(active_keys)} key(s) — "
+                        f"failing over to {next_model}..."
+                    )
+                    print(f"[LLM FAILOVER] {msg}", flush=True)
                     if status_cb:
                         status_cb(msg)
                     break
@@ -510,9 +609,10 @@ def call_tier_structured_json(
                 # No fallback left in this tier — NEVER downgrade HIGH/MEDIUM silently to LOW!
                 if tier_u in ("HIGH", "MEDIUM"):
                     msg = (
-                        f"{tier_u}_TIER ({cur_model}) returned {reason_label} on {key_tag}. "
+                        f"{tier_u}_TIER ({cur_model}) returned {reason_label} across "
+                        f"{len(active_keys)} key(s) ({', '.join(lbl for lbl, _ in active_keys)}). "
                         f"Refusing to silently downgrade to Flash-Lite so unit quality stays consistent. "
-                        f"Switch Account/API Key in the sidebar or retry shortly."
+                        f"Retry shortly or add another API key."
                     )
                     print(f"[TIER PAUSED] {msg}", flush=True)
                     if status_cb:
@@ -531,7 +631,7 @@ def call_tier_structured_json(
                 except (json.JSONDecodeError, ValidationError) as sanitize_exc:
                     last_exc = sanitize_exc
                     _log_json_failure(
-                        f"{schema_cls.__name__} [{tier_u}:{cur_model}] finish_reason={finish_reason or 'unknown'}",
+                        f"{schema_cls.__name__} [{tier_u}:{cur_model}:{cur_key_label}] finish_reason={finish_reason or 'unknown'}",
                         raw_text,
                         sanitize_exc,
                         json_attempt,
@@ -551,18 +651,39 @@ def call_tier_structured_json(
                         )
                         if status_cb:
                             status_cb(
-                                f"[{tier_u}] Malformed/truncated JSON from {cur_model} "
-                                f"({len(raw_text):,} chars, finish={finish_reason or 'unknown'}) — "
+                                f"[{tier_u}] Malformed/truncated JSON from {cur_model} ({cur_key_label}, "
+                                f"{len(raw_text):,} chars, finish={finish_reason or 'unknown'}) — "
                                 f"retrying ({json_attempt + 1}/{attempts_per_model}, max_output_tokens={cur_max_tokens})..."
                             )
+                        json_attempt += 1
                         continue
                     if next_model:
-                        msg = f"[{tier_u}] {cur_model} failed JSON parsing {attempts_per_model}x — falling back to {next_model}..."
-                        print(f"[TIER FALLBACK] {msg}", flush=True)
+                        msg = f"[{tier_u}] {cur_model} failed JSON parsing {attempts_per_model}x — failing over to {next_model}..."
+                        print(f"[LLM FAILOVER] {msg}", flush=True)
                         if status_cb:
                             status_cb(msg)
                         break
                     raise last_exc
+
+        if model_exhausted:
+            if next_model:
+                msg = (
+                    f"All keys ({', '.join(lbl for lbl, _ in key_pool)}) exhausted on {cur_model} "
+                    f"-> failing over to {next_model}"
+                )
+                print(f"[LLM FAILOVER] {msg}", flush=True)
+                if status_cb:
+                    status_cb(msg)
+                continue
+            msg = (
+                f"{tier_u}_TIER exhausted across all models ({chain}) and all {len(key_pool)} API key(s) "
+                f"({', '.join(lbl for lbl, _ in key_pool)}). "
+                "Refusing to silently downgrade to Flash-Lite — retry after quota reset or add a fresh key."
+            )
+            print(f"[TIER PAUSED] {msg}", flush=True)
+            if status_cb:
+                status_cb(msg)
+            raise TierPausedError(msg) from last_exc
 
     raise last_exc if last_exc else RuntimeError(f"All models in {tier_u}_TIER ({chain}) failed.")
 
@@ -577,7 +698,7 @@ def _is_quota_429_error(exc: Exception) -> bool:
 def _is_immediate_fallback_error(exc: Exception) -> tuple[bool, str]:
     """
     Detect HTTP 429, 503 / UNAVAILABLE / 'high demand', 504 / deadline / timeout,
-    and Google GenAI ServerError/APIError via status_code/code/status/str(exc).
+    500/502 ServerError, and transient network/connection errors via status_code/code/status/str(exc).
     """
     code, msg = _extract_error_info(exc)
     if _is_quota_429_error(exc):
@@ -586,8 +707,24 @@ def _is_immediate_fallback_error(exc: Exception) -> tuple[bool, str]:
         return True, "HTTP 503 / UNAVAILABLE"
     if code == 504 or any(tok in msg for tok in ("504", "deadline", "timeout", "timed out")):
         return True, "HTTP 504 / timeout"
-    if code in (500, 502) or "servererror" in msg:
-        return True, f"ServerError ({code or '5xx'})"
+    if code in (500, 502) or any(tok in msg for tok in ("500", "502", "internal error", "bad gateway", "servererror")):
+        return True, f"HTTP {code or '500'} / ServerError"
+    if isinstance(exc, (ConnectionError, TimeoutError)) or any(
+        tok in msg
+        for tok in (
+            "connection reset",
+            "connection aborted",
+            "connection refused",
+            "broken pipe",
+            "remote disconnected",
+            "connecterror",
+            "readerror",
+            "eof occurred",
+            "network is unreachable",
+            "temporarily unavailable",
+        )
+    ):
+        return True, f"transient connection error ({type(exc).__name__})"
 
     try:
         from google.genai import errors as genai_errors
