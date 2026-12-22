@@ -51,6 +51,19 @@ from engine.manifest_r2 import (
 from engine.pdf_builder import check_weasyprint
 from engine.pdf_extractor import ExtractedPDF, extract_pdf_bytes
 from engine.pipeline import run_episode_pipeline
+from engine.subject_workspace import (
+    SubjectMap,
+    analyze_subject_and_build_map,
+    ensure_subject_dirs,
+    evaluate_unit_readiness,
+    export_units_to_cloud_queue,
+    find_full_syllabus_file,
+    find_libreoffice,
+    list_existing_workspaces,
+    list_joint_pyq_files,
+    list_unit_files,
+    make_workspace_id,
+)
 from engine.syllabus_gate import (
     UnitSpine,
     build_unit_spine,
@@ -159,7 +172,10 @@ with st.sidebar:
     )
 
     ff_ok, _, _, ff_msg = check_ffmpeg()
-    st.success("FFmpeg & FFprobe ready") if ff_ok else st.error(ff_msg)
+    if ff_ok:
+        st.success("FFmpeg & FFprobe ready")
+    else:
+        st.error(ff_msg)
 
     wp_ok, wp_msg = check_weasyprint()
     if wp_ok:
@@ -239,7 +255,226 @@ st.markdown(
 )
 
 
-tab_local, tab_cloud = st.tabs(["Local 9-Asset Studio", "Send to Cloud Queue"])
+# Extra light badges for Mentor's View traffic-light cards
+st.markdown(
+    """
+    <style>
+      .tl-green { display:inline-block; padding:2px 9px; border-radius:99px; background:#0D281E; border:1px solid #22C55E; color:#4ADE80; font-size:0.74rem; font-weight:700; }
+      .tl-amber { display:inline-block; padding:2px 9px; border-radius:99px; background:#2E2109; border:1px solid #F59E0B; color:#FCD34D; font-size:0.74rem; font-weight:700; }
+      .tl-red   { display:inline-block; padding:2px 9px; border-radius:99px; background:#2D1111; border:1px solid #EF4444; color:#FCA5A5; font-size:0.74rem; font-weight:700; }
+      .mv-card-title { font-size:1.0rem; font-weight:700; color:#F1F5F9; margin-bottom:2px; }
+      .mv-meta { font-size:0.79rem; color:#94A3B8; line-height:1.45; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+tab_mentor, tab_local, tab_cloud = st.tabs([
+    "Mentor's View (Subject Dashboard)",
+    "Local 9-Asset Studio",
+    "Manual Cloud Queue",
+])
+
+with tab_mentor:
+    st.subheader("Subject-Wide Mentor's View")
+    st.caption(
+        "Upload a **combined 5-unit syllabus** and **joint PYQ papers (CA1, CA2, Sem)** once per subject, "
+        "drop PPT/PPTX/PDF material into Units 1–5, auto-map everything, and hit **Do it** to push up to 4 ready units to GitHub Actions."
+    )
+
+    if find_libreoffice() is None:
+        st.info(
+            "LibreOffice not detected on PATH — `.pptx` uploads will convert via clean `python-pptx` text fallback "
+            "(install LibreOffice if you want original slide graphics preserved in `material.pdf`)."
+        )
+
+    # Workspace Selector (Semester 1–8 -> Subject)
+    existing_ws = list_existing_workspaces()
+    ws_c1, ws_c2, ws_c3 = st.columns([1.1, 1.3, 1.6])
+    with ws_c1:
+        mv_sem = st.selectbox("Semester", options=[f"Sem {i}" for i in range(1, 9)], index=1, key="mv_sem")
+    with ws_c2:
+        mv_subj = st.text_input("Subject Code", value="bio", key="mv_subj", help="e.g., bio, CS101, MATH2")
+    with ws_c3:
+        ws_pick = st.selectbox(
+            "Or switch saved workspace",
+            options=["(use Semester + Subject above)"] + existing_ws,
+            index=0,
+            key="mv_ws_pick",
+        )
+
+    ws_id = ws_pick if ws_pick != "(use Semester + Subject above)" else make_workspace_id(mv_sem, mv_subj)
+    ws_dirs = ensure_subject_dirs(ws_id)
+    st.caption(f"Local workspace (gitignored): `workspace/{ws_id}/`")
+
+    # Subject-Level Inputs (uploaded once per subject)
+    s_c1, s_c2 = st.columns(2)
+    with s_c1:
+        st.markdown("**a) Official 5-Unit Syllabus** *(single combined PDF or TXT)*")
+        mv_syl_up = st.file_uploader("Upload 5-Unit Syllabus", type=["pdf", "txt"], key=f"mv_syl_{ws_id}")
+        if mv_syl_up is not None:
+            ext = ".txt" if mv_syl_up.name.lower().endswith(".txt") else ".pdf"
+            # Remove stale alternate extension if switching PDF <-> TXT
+            for alt in ("syllabus_full.pdf", "syllabus_full.txt"):
+                ap = ws_dirs["root"] / alt
+                if ap.exists() and ap.name != f"syllabus_full{ext}":
+                    ap.unlink(missing_ok=True)
+            (ws_dirs["root"] / f"syllabus_full{ext}").write_bytes(mv_syl_up.getvalue())
+        cur_syl = find_full_syllabus_file(ws_dirs)
+        if cur_syl:
+            st.caption(f"Saved: `{cur_syl.name}` ({cur_syl.stat().st_size / 1024:.1f} KB)")
+        else:
+            st.caption("No syllabus saved yet.")
+
+    with s_c2:
+        st.markdown("**b) Joint PYQ Vault** *(CA1, CA2, Sem/Model PDFs — multi-upload)*")
+        mv_pyq_ups = st.file_uploader(
+            "Upload Joint PYQs",
+            type=["pdf", "txt"],
+            accept_multiple_files=True,
+            key=f"mv_pyq_{ws_id}",
+        )
+        if mv_pyq_ups:
+            for pf in mv_pyq_ups:
+                (ws_dirs["pyqs_joint"] / pf.name).write_bytes(pf.getvalue())
+        cur_pyqs = list_joint_pyq_files(ws_dirs)
+        if cur_pyqs:
+            st.caption("Saved: " + ", ".join(f"`{pf.name}`" for pf in cur_pyqs))
+        else:
+            st.caption("No joint PYQs uploaded yet *(optional)*.")
+
+    # Unit Material Slots (Units 1–5)
+    st.markdown("**c) Unit Material Slots** *(.pdf, .ppt, .pptx — multiple files per unit allowed)*")
+    u_cols = st.columns(5)
+    for u_num, col in zip(range(1, 6), u_cols):
+        with col:
+            st.caption(f"**Unit {u_num}**")
+            u_ups = st.file_uploader(
+                f"U{u_num} files",
+                type=["pdf", "ppt", "pptx"],
+                accept_multiple_files=True,
+                key=f"mv_u{u_num}_{ws_id}",
+                label_visibility="collapsed",
+            )
+            if u_ups:
+                for uf in u_ups:
+                    (ws_dirs[f"u{u_num}"] / uf.name).write_bytes(uf.getvalue())
+            u_files = list_unit_files(ws_dirs, u_num)
+            if u_files:
+                st.caption(f"{len(u_files)} file(s): " + ", ".join(f.name for f in u_files[:2]) + (" ..." if len(u_files) > 2 else ""))
+            else:
+                st.caption("Empty")
+
+    # AI Syllabus Analyzer & Auto-Structure
+    analyze_btn = st.button(
+        f"Analyze Subject & Build Unit Structure (HIGH: {locked_high_model})",
+        type="secondary",
+        use_container_width=True,
+        disabled=(cur_syl is None),
+        key="mv_analyze_btn",
+    )
+    if analyze_btn:
+        if not effective_key:
+            st.error("API key missing. Add `GEMINI_API_KEY_1` / `GEMINI_API_KEY_2` to `.env` or paste in the sidebar.")
+        else:
+            ab = st.empty()
+            with st.spinner("Splitting 5-unit syllabus & mapping joint PYQs..."):
+                try:
+                    built_map = analyze_subject_and_build_map(
+                        workspace_id=ws_id,
+                        semester=mv_sem,
+                        subject_code=mv_subj,
+                        api_key=effective_key,
+                        locked_high_model=locked_high_model,
+                        key_label=account_choice,
+                        status_cb=lambda m: ab.info(m),
+                    )
+                    ab.success(
+                        f"Analyzed `{ws_id}` via **`{built_map.used_model}`** — saved `subject_map.json`!"
+                    )
+                    st.rerun()
+                except Exception as exc:
+                    ab.error(f"Analysis failed: {exc}")
+
+    # Load saved subject_map.json if available
+    smap = SubjectMap.load(ws_dirs["map"]) if ws_dirs["map"].exists() else None
+    if smap:
+        st.caption(f"Subject map loaded: **{smap.subject_title}** (model: `{smap.used_model}`)")
+
+    # 5-Unit Mentor's View Readiness Cards
+    st.markdown("### Readiness Overview (Units 1–5)")
+    card_cols = st.columns(5)
+    selected_green: List[int] = []
+    for u_num, col in zip(range(1, 6), card_cols):
+        rd = evaluate_unit_readiness(ws_dirs, smap, u_num)
+        light = rd["light"]
+        if light == "green":
+            badge_html = '<span class="tl-green">GREEN · READY</span>'
+        elif light == "amber":
+            badge_html = '<span class="tl-amber">AMBER · PARTIAL</span>'
+        else:
+            badge_html = '<span class="tl-red">RED · MISSING</span>'
+
+        u_entry = smap.get_unit(u_num) if smap else None
+        u_title = (u_entry.unit_title if u_entry and u_entry.unit_title else f"Unit {u_num}")[:38]
+        syl_line = f"✓ {rd['topic_count']} topics" if rd["has_syllabus"] else "✗ Syllabus not split"
+        mat_line = f"✓ {len(rd['material_files'])} file(s)" if rd["has_material"] else "✗ No material"
+        pyq_line = (
+            f"✓ {rd['pyq_count']} items ({', '.join(rd['pyq_tags'])})"
+            if rd["pyq_count"]
+            else "— 0 PYQs matched"
+        )
+
+        with col:
+            with st.container(border=True):
+                st.markdown(
+                    f"{badge_html}"
+                    f'<div class="mv-card-title" style="margin-top:6px">U{u_num}: {u_title}</div>'
+                    f'<div class="mv-meta">'
+                    f'<strong>Syllabus:</strong> {syl_line}<br>'
+                    f'<strong>Material:</strong> {mat_line}<br>'
+                    f'<strong>PYQs:</strong> {pyq_line}'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+                if light == "green":
+                    if st.checkbox("Do it ready", value=True, key=f"mv_chk_{ws_id}_u{u_num}"):
+                        selected_green.append(u_num)
+                else:
+                    for miss in rd["missing"]:
+                        st.caption(f"• {miss}")
+
+    # Single Action Button: "Do it — Queue Selected Green Units to Cloud (max 4)"
+    if len(selected_green) > 4:
+        st.warning(f"{len(selected_green)} units checked — GitHub Actions runs **max 4** per push; only the first 4 (`{selected_green[:4]}`) will be queued.")
+
+    if st.button(
+        "Do it — Queue Selected Green Units to Cloud (max 4)",
+        type="primary",
+        use_container_width=True,
+        disabled=(smap is None or len(selected_green) == 0),
+        key="mv_doit_btn",
+    ):
+        db = st.empty()
+        with st.spinner("Exporting syllabus.txt, material.pdf, pyqs.pdf to queue/ & pushing to GitHub..."):
+            try:
+                res = export_units_to_cloud_queue(
+                    workspace_id=ws_id,
+                    smap=smap,
+                    selected_units=selected_green[:4],
+                    push_git=True,
+                    status_cb=lambda m: db.info(m),
+                )
+                for w in res["warnings"]:
+                    st.warning(w)
+                actions_url = "https://github.com/srikrish2008/ktr-corebook-studio/actions"
+                db.success(
+                    f"Queued and pushed **{', '.join(res['exported'])}** to `origin main`!  \n"
+                    f"Track parallel cloud renders live: [{actions_url}]({actions_url})"
+                )
+            except Exception as exc:
+                db.error(f"Cloud queue export failed: {exc}")
+
 
 with tab_cloud:
     st.subheader("Send Unit to GitHub Actions Cloud Queue")

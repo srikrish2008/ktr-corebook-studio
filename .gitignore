@@ -3,8 +3,9 @@
 *.env
 !.env.example
 
-# Generated bundles & temp media outside queue/
+# Generated bundles, raw subject workspaces & temp media outside queue/
 output/
+workspace/
 dry_run_output/
 ffmpeg2pass-0.log*
 *.mp4
