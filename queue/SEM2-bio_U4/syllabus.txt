@@ -1,0 +1,3 @@
+AI/ML Foundations in Biology
+
+Overview of AI for biological big data. Supervised and unsupervised learning basics. Feature representations for sequences and omics. AI data pipeline: preprocess, train, evaluate. Applications in genomics and systems biology. Benefits and limitations of AI in biology.

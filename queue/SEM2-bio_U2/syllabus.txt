@@ -1,0 +1,3 @@
+Biomolecules as Data Structures
+
+Carbohydrates/lipids as energy/membrane storage. Proteins/nucleic acids as functional data structures. Enzymes as biological catalysts. Nucleic acid structure-function relationships. BLAST tool for sequence database queries. Human Genome Project as big data genomics.

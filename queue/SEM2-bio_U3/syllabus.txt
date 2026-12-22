@@ -1,0 +1,3 @@
+Protein Structures and Prediction Algorithms
+
+Protein synthesis and primary structure. Secondary/tertiary/quaternary organisation. PyMOL for 3D protein visualisation. Secondary structure prediction methods. Python programming for structure analysis. Basics for drug design.
