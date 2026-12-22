@@ -1,0 +1,22 @@
+# Secrets & environment
+.env
+*.env
+!.env.example
+
+# Generated bundles & temp media outside queue/
+output/
+dry_run_output/
+ffmpeg2pass-0.log*
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.pdf
+!queue/**/*.pdf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,570 @@
+"""KTR CORΞBOOK — 9-Asset Syllabus-Locked Unit Bundle Studio (Streamlit @ localhost)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Dict, List, Optional
+
+import streamlit as st
+
+from engine.bundle_assets import (
+    generate_flashcards_plus,
+    generate_formulas_plus,
+    generate_mastery_notes,
+    generate_model_sweep,
+    generate_pyq_vault,
+    generate_question_bank,
+    generate_quick_notes_3p,
+    generate_short_notes_plus,
+)
+from engine.config import (
+    ACCOUNT_KEY_OPTIONS,
+    DEFAULT_OUTPUT_DIR,
+    DEFAULT_RATE_PCT,
+    ENV_PATH,
+    HIGH_TIER_CHOICES,
+    LOW_TIER_MODELS,
+    MAX_EPISODES,
+    MEDIUM_TIER_MODELS,
+    UNIT_OPTIONS,
+    VOICE_OPTIONS,
+    check_ffmpeg,
+    format_rate_str,
+    get_api_keys_map,
+    get_bundle_dirs,
+    get_env_model,
+    is_r2_configured,
+    normalize_unit,
+    resolve_api_key,
+    sanitize_code,
+    sanitize_semester,
+)
+from engine.manifest_r2 import (
+    load_or_init_manifest,
+    update_manifest_asset,
+    update_manifest_video,
+    upload_bundle_to_r2,
+)
+from engine.pdf_builder import check_weasyprint
+from engine.pdf_extractor import ExtractedPDF, extract_pdf_bytes
+from engine.pipeline import run_episode_pipeline
+from engine.syllabus_gate import (
+    UnitSpine,
+    build_unit_spine,
+    get_episode_sliced_text,
+    spine_to_plan_items,
+)
+
+# ---------------------------------------------------------------------------
+# Page Setup & Unclamped Scroll CSS
+# ---------------------------------------------------------------------------
+
+st.set_page_config(
+    page_title="KTR CORΞBOOK — 9-Asset Unit Bundle Studio",
+    page_icon="🎬",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+st.markdown(
+    """
+    <style>
+      html, body, .stApp, [data-testid="stAppViewContainer"], .main, [data-testid="stMain"] {
+        height: auto !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        overflow-x: hidden;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      [data-testid="stSidebar"] {
+        height: auto !important;
+        max-height: 100vh !important;
+        overflow-x: hidden;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      [data-testid="stSidebar"] > div:first-child, [data-testid="stSidebarContent"] {
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+      }
+      .brand-title { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.04em; color: #F1F5F9; margin-bottom: 0.1rem; }
+      .brand-xi { color: #22D3EE; }
+      .brand-sub { color: #94A3B8; font-size: 0.88rem; margin-bottom: 0.9rem; }
+      .badge-pro { display:inline-block; padding:1px 8px; border-radius:4px; background:#0E2230; border:1px solid #22D3EE; color:#22D3EE; font-size:0.72rem; font-weight:700; font-family:Consolas,monospace; }
+      .badge-plus { display:inline-block; padding:1px 8px; border-radius:4px; background:#1E293B; border:1px solid #94A3B8; color:#E2E8F0; font-size:0.72rem; font-weight:700; font-family:Consolas,monospace; }
+      .badge-tier { display:inline-block; padding:1px 7px; border-radius:4px; background:#2A220F; border:1px solid #FBBF24; color:#FBBF24; font-size:0.70rem; font-weight:700; font-family:Consolas,monospace; margin-left:5px; }
+      .badge-done { display:inline-block; padding:1px 8px; border-radius:99px; background:#10261F; border:1px solid #4ADE80; color:#4ADE80; font-size:0.72rem; font-weight:700; margin-left:6px; }
+      .badge-gap { display:inline-block; padding:1px 7px; border-radius:99px; background:#3B290E; border:1px solid #F59E0B; color:#FCD34D; font-size:0.70rem; font-weight:700; margin-left:6px; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _read_uploaded_text(files) -> str:
+    """Extract concatenated text from one or more uploaded PDF/TXT files."""
+    if not files:
+        return ""
+    if not isinstance(files, list):
+        files = [files]
+    chunks: List[str] = []
+    for f in files:
+        raw = f.getvalue()
+        if f.name.lower().endswith(".txt"):
+            chunks.append(f"=== FILE: {f.name} ===\n{raw.decode('utf-8', errors='replace')}")
+        else:
+            parsed = extract_pdf_bytes(raw, filename=f.name)
+            chunks.append(f"=== FILE: {f.name} ===\n{parsed.full_text}")
+    return "\n\n".join(chunks).strip()
+
+
+def _load_disk_manifest(bundle_root: Path) -> Dict:
+    mp = bundle_root / "manifest.json"
+    if mp.exists():
+        try:
+            return json.loads(mp.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+# ---------------------------------------------------------------------------
+# Session State Defaults
+# ---------------------------------------------------------------------------
+
+st.session_state.setdefault("base_pdf", None)
+st.session_state.setdefault("base_pdf_sha", "")
+st.session_state.setdefault("unit_spine", None)
+st.session_state.setdefault("last_status", "")
+
+
+# ---------------------------------------------------------------------------
+# Sidebar — 2-API-Key Switcher, Locked High Model, R2 & Audio Settings
+# ---------------------------------------------------------------------------
+
+with st.sidebar:
+    st.markdown(
+        '<div class="brand-title">KTR COR<span class="brand-xi">Ξ</span>BOOK</div>'
+        '<div class="brand-sub">9-Asset Syllabus-Locked Unit Studio</div>',
+        unsafe_allow_html=True,
+    )
+
+    ff_ok, _, _, ff_msg = check_ffmpeg()
+    st.success("FFmpeg & FFprobe ready") if ff_ok else st.error(ff_msg)
+
+    wp_ok, wp_msg = check_weasyprint()
+    if wp_ok:
+        st.success(wp_msg)
+    else:
+        st.warning("WeasyPrint GTK/Pango runtime missing — PDFs save as HTML until GTK is added.")
+        with st.expander("WeasyPrint Windows Setup"):
+            st.code(wp_msg, language="text")
+
+    st.divider()
+    st.subheader("2-API-Key & 3-Tier Router")
+    keys_map = get_api_keys_map()
+    k1_tag = "loaded" if keys_map["Key 1 (Account A)"] else "empty"
+    k2_tag = "loaded" if keys_map["Key 2 (Account B)"] else "empty"
+    st.caption(f"`.env`: Key 1 ({k1_tag}) · Key 2 ({k2_tag})")
+
+    account_choice = st.selectbox("Account / API Key", options=ACCOUNT_KEY_OPTIONS, index=0)
+    active_key = resolve_api_key(account_choice)
+    key_override = st.text_input(
+        "Active Key Override (optional)",
+        value=active_key,
+        type="password",
+        help="Loaded from GEMINI_API_KEY_1 / GEMINI_API_KEY_2 (fallback: GEMINI_API_KEY).",
+    )
+    effective_key = key_override.strip()
+
+    default_high = get_env_model()
+    high_idx = HIGH_TIER_CHOICES.index(default_high) if default_high in HIGH_TIER_CHOICES else 0
+    locked_high_model = st.selectbox(
+        "Locked High Model (this Unit)",
+        options=HIGH_TIER_CHOICES,
+        index=high_idx,
+        help="Strictly locked for unit_spine, Lectures, Mastery Notes & PYQ Vault (never silently downgrades to Flash-Lite).",
+    )
+    st.caption(
+        f"**HIGH:** `{locked_high_model}`  \n"
+        f"**MEDIUM:** `{MEDIUM_TIER_MODELS[0]}`  \n"
+        f"**LOW:** `{' → '.join(LOW_TIER_MODELS)}`"
+    )
+
+    st.divider()
+    st.subheader("Unit & Voice Settings")
+    semester = st.text_input("Semester", value="R2027 Sem 2")
+    subject_code = st.text_input("Subject Code", value="SEM2-bio")
+    unit_tag = st.selectbox("Unit Number", options=UNIT_OPTIONS, index=2)
+    voice_label = st.selectbox("Voice (Indian English)", options=list(VOICE_OPTIONS.keys()), index=0)
+    selected_voice = VOICE_OPTIONS[voice_label]
+    rate_pct = st.slider(
+        "Speech Rate",
+        min_value=-10,
+        max_value=40,
+        value=DEFAULT_RATE_PCT,
+        step=1,
+        format="%+d%%",
+        help="Default +15% note-taking pace (~5.5–10 min depending on topic density).",
+    )
+    output_dir = st.text_input("Output Base Folder", value=DEFAULT_OUTPUT_DIR)
+
+    sem_slug = sanitize_semester(semester)
+    subj_slug = sanitize_code(subject_code)
+    _, clean_unit = normalize_unit(unit_tag)
+    dirs = get_bundle_dirs(output_dir, sem_slug, subj_slug, clean_unit)
+    st.caption(f"Bundle root:\n`{dirs['root']}\\`  \n`{format_rate_str(rate_pct)}` · AAC mono 64k")
+
+
+# ---------------------------------------------------------------------------
+# Main Header & 3 Inputs (Syllabus, Base Material, PYQs)
+# ---------------------------------------------------------------------------
+
+st.markdown(
+    '<div class="brand-title">9-Asset Syllabus-Locked Unit Bundle Builder</div>'
+    '<div class="brand-sub">'
+    'Strict Gatekeeper (<code>unit_spine.json</code>) · Unit-Locked 3-Tier Routing · '
+    '6 PRO Assets + 3 PLUS Assets · <code>manifest.json</code> + Cloudflare R2 Ready'
+    '</div>',
+    unsafe_allow_html=True,
+)
+
+# Load saved spine if present on disk
+if st.session_state["unit_spine"] is None and dirs["spine"].exists():
+    try:
+        st.session_state["unit_spine"] = UnitSpine.load(dirs["spine"])
+    except Exception:
+        pass
+
+in_c1, in_c2, in_c3 = st.columns(3)
+with in_c1:
+    st.markdown("**1. Official Syllabus Text** *(required)*")
+    syllabus_file = st.file_uploader("Upload Syllabus (PDF/TXT)", type=["pdf", "txt"], key="syl_up")
+    syllabus_paste = st.text_area(
+        "Or paste official syllabus lines",
+        height=130,
+        placeholder="Paste exact syllabus topics for this unit...",
+    )
+    official_syllabus_text = (
+        (_read_uploaded_text(syllabus_file) + "\n\n" if syllabus_file else "") + (syllabus_paste or "")
+    ).strip()
+
+with in_c2:
+    st.markdown("**2. Base Learning Material** *(PPT/PDF)*")
+    base_upload = st.file_uploader("Upload Base Notes (PDF)", type=["pdf"], key="base_up")
+    if base_upload is not None:
+        raw_b = base_upload.getvalue()
+        try:
+            parsed_b = extract_pdf_bytes(raw_b, filename=base_upload.name)
+            if parsed_b.sha256 != st.session_state["base_pdf_sha"]:
+                st.session_state["base_pdf"] = parsed_b
+                st.session_state["base_pdf_sha"] = parsed_b.sha256
+            st.caption(f"Loaded `{parsed_b.filename}` — {parsed_b.page_count} pgs · {parsed_b.word_count:,} words")
+        except Exception as exc:
+            st.error(f"Base PDF error: {exc}")
+
+with in_c3:
+    st.markdown("**3. Past Year Question Papers** *(optional)*")
+    pyq_uploads = st.file_uploader(
+        "Upload PYQs (PDF/TXT, multiple allowed)",
+        type=["pdf", "txt"],
+        accept_multiple_files=True,
+        key="pyq_up",
+    )
+    pyq_text = _read_uploaded_text(pyq_uploads) if pyq_uploads else ""
+    if pyq_uploads:
+        st.caption(f"Loaded {len(pyq_uploads)} PYQ file(s) · {len(pyq_text.split()):,} words")
+
+base_pdf: Optional[ExtractedPDF] = st.session_state["base_pdf"]
+spine: Optional[UnitSpine] = st.session_state["unit_spine"]
+
+st.divider()
+
+# ---------------------------------------------------------------------------
+# Step 0: Build unit_spine.json (Syllabus Gatekeeper — HIGH_TIER)
+# ---------------------------------------------------------------------------
+
+gate_c1, gate_c2 = st.columns([1.4, 1.4])
+build_spine_btn = gate_c1.button(
+    f"Build unit_spine.json (Gatekeeper · HIGH: {locked_high_model})",
+    type="secondary",
+    use_container_width=True,
+    disabled=(not official_syllabus_text or base_pdf is None),
+)
+run_all_btn = gate_c2.button(
+    "Run Full 9-Asset Unit Bundle",
+    type="primary",
+    use_container_width=True,
+    disabled=(spine is None or base_pdf is None),
+)
+
+if build_spine_btn:
+    if not effective_key:
+        st.error("API key missing. Add `GEMINI_API_KEY_1` / `GEMINI_API_KEY_2` to `.env` or paste override.")
+    else:
+        sb = st.empty()
+        with st.spinner("Running Syllabus Gatekeeper (HIGH_TIER)..."):
+            try:
+                new_spine = build_unit_spine(
+                    official_syllabus_text=official_syllabus_text,
+                    base_pdf_text=base_pdf.full_text,
+                    semester=sem_slug,
+                    subject_code=subj_slug,
+                    unit_tag=clean_unit,
+                    api_key=effective_key,
+                    locked_high_model=locked_high_model,
+                    key_label=account_choice,
+                    base_material_name=base_pdf.filename,
+                    status_cb=lambda m: sb.info(m),
+                )
+                new_spine.save(dirs["spine"])
+                load_or_init_manifest(
+                    bundle_root=dirs["root"],
+                    semester=sem_slug,
+                    subject_code=subj_slug,
+                    unit_value=clean_unit,
+                    unit_title=new_spine.unit_title,
+                    locked_high_model=new_spine.locked_high_model,
+                    total_episodes=new_spine.total_episodes,
+                    ai_synthesized_gaps=[g.model_dump() for g in new_spine.syllabus_gaps],
+                )
+                update_manifest_asset(
+                    bundle_root=dirs["root"],
+                    asset_key="unit_spine",
+                    files=[dirs["spine"]],
+                    model_used=new_spine.used_model,
+                    tier="CORE",
+                    model_tier="HIGH",
+                )
+                st.session_state["unit_spine"] = new_spine
+                spine = new_spine
+                sb.success(
+                    f"`unit_spine.json` locked via **`{new_spine.used_model}`**: "
+                    f"**{len(new_spine.episodes)} eps** · {len(new_spine.in_syllabus_pages)} IN_SYLLABUS pgs · "
+                    f"{len(new_spine.out_of_syllabus_pages)} OUT_OF_SYLLABUS dropped · "
+                    f"{len(new_spine.syllabus_gaps)} SYLLABUS_GAP flagged."
+                )
+                st.rerun()
+            except Exception as exc:
+                sb.error(f"Gatekeeper error: {exc}")
+
+if spine is not None:
+    mc1, mc2, mc3, mc4 = st.columns(4)
+    mc1.metric("Episodes", f"{len(spine.episodes)} (dynamic)")
+    mc2.metric("IN_SYLLABUS Pgs", len(spine.in_syllabus_pages))
+    mc3.metric("Dropped Pgs", len(spine.out_of_syllabus_pages))
+    mc4.metric("Gaps (ai_synth)", len(spine.syllabus_gaps))
+    with st.expander(f"Inspect unit_spine.json — {spine.unit_title} (locked: {spine.locked_high_model})"):
+        for ep in spine.episodes:
+            badge = f' <span class="badge-gap">{ep.source}</span>' if ep.source != "pdf" else ""
+            st.markdown(
+                f"**EP {ep.ep_num:02d}:** {ep.title} (`{ep.pdf_pages}`){badge} — {ep.scope_summary}",
+                unsafe_allow_html=True,
+            )
+
+
+# ---------------------------------------------------------------------------
+# Asset Runners
+# ---------------------------------------------------------------------------
+
+def _ensure_manifest() -> None:
+    assert spine is not None
+    load_or_init_manifest(
+        bundle_root=dirs["root"],
+        semester=sem_slug,
+        subject_code=subj_slug,
+        unit_value=clean_unit,
+        unit_title=spine.unit_title,
+        locked_high_model=spine.locked_high_model,
+        total_episodes=spine.total_episodes,
+        ai_synthesized_gaps=[g.model_dump() for g in spine.syllabus_gaps],
+    )
+
+
+def _run_asset(asset_key: str, box) -> bool:
+    assert spine is not None
+    if not effective_key:
+        box.error("API key missing in sidebar / `.env`.")
+        return False
+    _ensure_manifest()
+    try:
+        if asset_key == "lectures":
+            if base_pdf is None:
+                box.error("Upload Base Learning Material PDF first.")
+                return False
+            if not ff_ok:
+                box.error("FFmpeg missing on PATH.")
+                return False
+            plan_items = spine_to_plan_items(spine)
+            for s_ep, p_ep in zip(spine.episodes, plan_items):
+                sliced = get_episode_sliced_text(base_pdf.full_text, s_ep, spine)
+                pb = box.progress(0.0, text=f"EP {s_ep.ep_num:02d}/{spine.total_episodes}...")
+                summary = run_episode_pipeline(
+                    pdf_text=base_pdf.full_text,
+                    semester=sem_slug,
+                    subject_code=subj_slug,
+                    unit_value=clean_unit,
+                    episode_plan=p_ep,
+                    all_episodes=plan_items,
+                    output_base_dir=output_dir,
+                    voice=selected_voice,
+                    rate_pct=rate_pct,
+                    api_key=effective_key,
+                    model=spine.locked_high_model,
+                    unit_title=spine.unit_title,
+                    bundle_mode=True,
+                    key_label=account_choice,
+                    use_strict_tier=True,
+                    gap_topics=s_ep.gap_topics,
+                    sliced_text_override=sliced,
+                    progress_cb=lambda pct, stg, dtl, bar=pb, epn=s_ep.ep_num: bar.progress(
+                        pct, text=f"EP {epn:02d} — {stg}: {dtl}"
+                    ),
+                )
+                update_manifest_video(
+                    bundle_root=dirs["root"],
+                    ep_num=summary.ep_num,
+                    total_episodes=summary.total_episodes,
+                    title=summary.title,
+                    duration_sec=summary.duration_sec,
+                    size_mb=summary.size_mb,
+                    model_used=summary.used_model,
+                    video_path=summary.output_path,
+                    source=s_ep.source,
+                    isolation_warnings=summary.isolation_warnings,
+                )
+            box.success(f"All {len(spine.episodes)} lecture videos saved to `{dirs['videos']}`!")
+            return True
+
+        if asset_key == "mastery_notes":
+            files, used = generate_mastery_notes(spine, base_pdf.full_text, dirs["pro"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "mastery_notes", files, used, tier="PRO", model_tier="HIGH")
+        elif asset_key == "quick_notes_3p":
+            files, used = generate_quick_notes_3p(spine, base_pdf.full_text, dirs["pro"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "quick_notes_3p", files, used, tier="PRO", model_tier="MEDIUM")
+        elif asset_key == "question_bank":
+            files, used = generate_question_bank(spine, base_pdf.full_text, dirs["pro"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "question_bank", files, used, tier="PRO", model_tier="MEDIUM")
+        elif asset_key == "pyq_vault":
+            files, used = generate_pyq_vault(spine, pyq_text, dirs["pro"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "pyq_vault", files, used, tier="PRO", model_tier="HIGH")
+        elif asset_key == "model_sweep":
+            files, used = generate_model_sweep(spine, dirs["pro"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "model_sweep", files, used, tier="PRO", model_tier="LOW")
+        elif asset_key == "short_notes":
+            files, used = generate_short_notes_plus(spine, base_pdf.full_text, dirs["plus"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "short_notes", files, used, tier="PLUS", model_tier="LOW")
+        elif asset_key == "formulas":
+            files, used = generate_formulas_plus(spine, base_pdf.full_text, dirs["plus"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "formulas", files, used, tier="PLUS", model_tier="LOW")
+        elif asset_key == "flashcards":
+            files, used = generate_flashcards_plus(spine, base_pdf.full_text, dirs["plus"], effective_key, account_choice, status_cb=lambda m: box.info(m))
+            update_manifest_asset(dirs["root"], "flashcards", files, used, tier="PLUS", model_tier="LOW")
+        else:
+            return False
+
+        names = ", ".join(f.name for f in files)
+        box.success(f"Done via `{used}` → `{names}`")
+        return True
+    except Exception as exc:
+        box.error(f"Failed: {exc}")
+        return False
+
+
+# ---------------------------------------------------------------------------
+# 9-Asset Generation Checklist UI
+# ---------------------------------------------------------------------------
+
+st.divider()
+st.subheader("9-Asset Generation Checklist")
+
+manifest = _load_disk_manifest(dirs["root"])
+assets_state = manifest.get("assets", {})
+
+ASSET_ROWS = [
+    ("lectures", "#1 Lectures (5–7 MP4s, <8 MB each)", "PRO", "HIGH", "videos/EP01.mp4 ..."),
+    ("mastery_notes", "#2 Mastery Notes (15–20 pgs, SVG + traps)", "PRO", "HIGH", "pro/mastery_notes.pdf"),
+    ("quick_notes_3p", "#3 3-Page Quick Notes (Formulas/Playbook/Traps)", "PRO", "MEDIUM", "pro/quick_notes_3p.pdf"),
+    ("question_bank", "#4 Solved Question Bank (2M/4M/12M)", "PRO", "MEDIUM", "pro/question_bank.json + .pdf"),
+    ("pyq_vault", "#5 PYQ Vault (tagged + solved)", "PRO", "HIGH", "pro/pyq_vault.json + .pdf"),
+    ("model_sweep", "#6 Model Sweep (M01, M02... from #5+#4)", "PRO", "LOW", "pro/model_sweep.json + .pdf"),
+    ("short_notes", "#7 Short Notes (~9 pgs, plain #FFFFFF)", "PLUS", "LOW", "plus/short_notes.pdf"),
+    ("formulas", "#8 Formulas (plain #FFFFFF table only)", "PLUS", "LOW", "plus/formulas.pdf"),
+    ("flashcards", "#9 Flashcards ({front, back, topic})", "PLUS", "LOW", "plus/flashcards.json"),
+]
+
+clicked_key: Optional[str] = None
+status_boxes: Dict[str, object] = {}
+
+for key, title, tier_lbl, model_tier, out_hint in ASSET_ROWS:
+    st_info = assets_state.get(key, {})
+    cur_status = st_info.get("status", "pending")
+    cur_model = st_info.get("model_used", "")
+    badge_cls = "badge-pro" if tier_lbl == "PRO" else "badge-plus"
+    done_html = f'<span class="badge-done">✓ {cur_status}</span>' if cur_status in ("done", "partial") else ""
+
+    with st.container(border=True):
+        cl, cm, cr = st.columns([4.8, 2.2, 1.8])
+        with cl:
+            st.markdown(
+                f'<span class="{badge_cls}">{tier_lbl}</span>'
+                f'<span class="badge-tier">{model_tier}</span>'
+                f' &nbsp;<strong>{title}</strong>{done_html}<br>'
+                f'<span style="color:#94A3B8;font-size:0.8rem"><code>{out_hint}</code>'
+                + (f' · via <code>{cur_model}</code>' if cur_model else "")
+                + '</span>',
+                unsafe_allow_html=True,
+            )
+        with cm:
+            status_boxes[key] = st.empty()
+        with cr:
+            btn_lbl = "Regenerate" if cur_status == "done" else "Generate"
+            disabled = spine is None or (key != "pyq_vault" and key != "model_sweep" and base_pdf is None)
+            if key == "pyq_vault" and not pyq_text:
+                disabled = True
+            if st.button(btn_lbl, key=f"gen_{key}", use_container_width=True, disabled=disabled):
+                clicked_key = key
+
+if clicked_key:
+    _run_asset(clicked_key, status_boxes[clicked_key])
+
+if run_all_btn and spine is not None:
+    overall = st.empty()
+    order = [k for k, *_ in ASSET_ROWS if not (k == "pyq_vault" and not pyq_text)]
+    ok_ct = 0
+    for idx, key in enumerate(order, start=1):
+        overall.info(f"Running bundle ({idx}/{len(order)}): `{key}`...")
+        if _run_asset(key, status_boxes[key]):
+            ok_ct += 1
+    if ok_ct == len(order):
+        overall.success(f"Full unit bundle complete ({ok_ct}/{len(order)}) in `{dirs['root']}`!")
+    else:
+        overall.warning(f"Bundle finished with {ok_ct}/{len(order)} assets complete. Retry any paused/failed row above.")
+
+
+# ---------------------------------------------------------------------------
+# Cloudflare R2 Upload (Optional)
+# ---------------------------------------------------------------------------
+
+st.divider()
+r2_ready = is_r2_configured()
+r2_c1, r2_c2 = st.columns([3.0, 1.5])
+with r2_c1:
+    st.markdown(f"**Cloudflare R2 Packaging** — Bundle path: `{dirs['root']}\\manifest.json`")
+    if not r2_ready:
+        st.caption("Configure `R2_ENDPOINT_URL`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` in `.env` to enable upload.")
+with r2_c2:
+    if st.button("Upload Bundle to Cloudflare R2", use_container_width=True, disabled=(not r2_ready or not dirs["manifest"].exists())):
+        r2_box = st.empty()
+        try:
+            res = upload_bundle_to_r2(dirs["root"], status_cb=lambda m: r2_box.info(m))
+            r2_box.success(f"Uploaded {res['uploaded_count']} files to `{res['bucket']}/{res['prefix']}`!")
+        except Exception as exc:
+            r2_box.error(f"R2 upload failed: {exc}")

@@ -1,0 +1,115 @@
+name: Render Queued Unit Bundles
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "queue/**"
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.scan.outputs.matrix }}
+      has_units: ${{ steps.scan.outputs.has_units }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Discover up to 4 queued unit folders and assign key/model slots
+        id: scan
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          queue_dir = Path("queue")
+          slots = [
+              ("1", "gemini-helium"),
+              ("1", "gemini-4-hydrogen"),
+              ("2", "gemini-helium"),
+              ("2", "gemini-4-hydrogen"),
+          ]
+
+          dirs = []
+          if queue_dir.is_dir():
+              dirs = sorted(
+                  p for p in queue_dir.iterdir()
+                  if p.is_dir() and not p.name.startswith(".")
+              )[:4]
+
+          include = []
+          for idx, d in enumerate(dirs):
+              key_slot, high_model = slots[idx]
+              include.append({
+                  "unit_dir": d.as_posix(),
+                  "unit_name": d.name,
+                  "key_slot": key_slot,
+                  "high_model": high_model,
+              })
+
+          matrix_json = json.dumps({"include": include})
+          has_units = "true" if include else "false"
+          print(f"Discovered {len(include)} unit(s): {matrix_json}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"matrix={matrix_json}\n")
+              fh.write(f"has_units={has_units}\n")
+          PY
+
+  render:
+    needs: discover
+    if: needs.discover.outputs.has_units == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJson(needs.discover.outputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg and WeasyPrint system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libpango-1.0-0 \
+            libpangoft2-1.0-0 \
+            libcairo2 \
+            libgdk-pixbuf-2.0-0
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build 9-asset unit bundle
+        id: build
+        env:
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          python batch_cli.py \
+            --unit-dir "${{ matrix.unit_dir }}" \
+            --key-slot "${{ matrix.key_slot }}" \
+            --high-model "${{ matrix.high_model }}" \
+            --upload-r2
+
+      - name: Upload finished bundle as GitHub Artifact (fallback when R2 is not configured)
+        if: ${{ success() && steps.build.outputs.r2_configured == 'false' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: bundle-${{ matrix.unit_name }}
+          path: ${{ steps.build.outputs.bundle_dir }}
+          retention-days: 3
