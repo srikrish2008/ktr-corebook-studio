@@ -93,13 +93,20 @@ SPINE_SYSTEM_PROMPT = f"""You are a strict university Syllabus Gatekeeper buildi
 STRICT RULES (ZERO EXCEPTIONS):
 1. Compare EVERY page/topic of the Base Learning Material against the Official Syllabus Text.
 2. Classify each page in `page_classifications`:
-   - `IN_SYLLABUS`: Page teaches a topic explicitly required by the Official Syllabus.
-   - `OUT_OF_SYLLABUS`: Page is extra/unrelated/another unit/filler not in the Official Syllabus (will be HARD-DROPPED from all downstream assets!).
-   - `SYLLABUS_GAP`: Topic listed in the Official Syllabus that is MISSING from the Base Material — also list it inside `syllabus_gaps` with `source: "ai_synthesized"`.
-3. Split all `IN_SYLLABUS` content + any `SYLLABUS_GAP` topics naturally into **{MIN_EPISODES} to {MAX_EPISODES} cohesive, non-overlapping episodes** (merge thin sub-topics instead of padding to 10!).
-4. Each episode's `in_syllabus_pages` MUST contain ONLY `IN_SYLLABUS` page numbers (never `OUT_OF_SYLLABUS` pages!). Set `pdf_pages` cleanly (e.g., "Pages 4-11").
-5. If an episode has `gap_topics`: set `source` to `"ai_synthesized"` (if purely missing from base PDF) or `"mixed"` (if partly in PDF + gap). Otherwise `"pdf"`.
-6. Return valid JSON matching `_SpineLLMOutput` only."""
+   - `IN_SYLLABUS`: Page teaches a topic required by the Official Syllabus.
+   - `OUT_OF_SYLLABUS`: Extra/unrelated/filler page (hard-dropped from all downstream assets!).
+   - `SYLLABUS_GAP`: Syllabus topic missing from Base Material (also add to `syllabus_gaps` with `source: "ai_synthesized"`).
+3. Split all `IN_SYLLABUS` content + `SYLLABUS_GAP` topics naturally into **{MIN_EPISODES} to {MAX_EPISODES} cohesive, non-overlapping episodes** (merge thin sub-topics).
+4. Each episode's `in_syllabus_pages` MUST contain ONLY `IN_SYLLABUS` page numbers. Set `pdf_pages` cleanly (e.g., "Pages 4-11").
+5. Keep ALL JSON string fields ultra-concise so output stays well under the token limit:
+   - `topic_label`: 2–5 words max.
+   - `reason`: leave empty `""` unless `OUT_OF_SYLLABUS` (then <= 6 words).
+   - `scope_summary`: <= 16 words.
+   - `syllabus_line`: <= 12 words.
+   - `key_terms`: <= 8 short terms per episode.
+   - `forbidden_topics`: leave empty `[]` (auto-populated in Python).
+6. If an episode has `gap_topics`: set `source` to `"ai_synthesized"` or `"mixed"`; otherwise `"pdf"`.
+7. Return complete, valid JSON matching `_SpineLLMOutput` only."""
 
 
 def _populate_forbidden_and_sanitize(
@@ -226,7 +233,7 @@ def build_unit_spine(
         system_prompt=SPINE_SYSTEM_PROMPT,
         user_prompt=user_prompt,
         schema_cls=_SpineLLMOutput,
-        max_output_tokens=8192,
+        max_output_tokens=16384,
         status_cb=status_cb,
     )
 

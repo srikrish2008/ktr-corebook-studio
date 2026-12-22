@@ -393,6 +393,25 @@ def _mark_model_exhausted(key_tag: str, model_name: str) -> None:
     _EXHAUSTED_MODELS.add((key_tag, model_name))
 
 
+def _extract_finish_reason(resp) -> str:
+    """Safely extract finish_reason string from a google-genai GenerateContentResponse."""
+    try:
+        candidates = getattr(resp, "candidates", None) or []
+        if candidates:
+            fr = getattr(candidates[0], "finish_reason", None)
+            if fr is not None:
+                name = getattr(fr, "name", None)
+                return str(name if name else fr).upper()
+    except Exception:
+        pass
+    return ""
+
+
+def _is_truncated_reason(finish_reason: str) -> bool:
+    fr = (finish_reason or "").upper()
+    return any(tok in fr for tok in ("MAX_TOKENS", "LENGTH"))
+
+
 def call_tier_structured_json(
     api_key: str,
     tier: str,
@@ -401,7 +420,7 @@ def call_tier_structured_json(
     schema_cls,
     locked_high_model: Optional[str] = None,
     key_label: str = "Key 1",
-    max_output_tokens: int = 8192,
+    max_output_tokens: int = 16384,
     json_retries_per_model: int = 2,
     status_cb: StatusCallback = None,
 ):
@@ -441,21 +460,38 @@ def call_tier_structured_json(
                 status_cb(msg)
             raise TierPausedError(msg)
 
+        cur_max_tokens = int(max_output_tokens)
+        cur_prompt = user_prompt
+
         for json_attempt in range(1, attempts_per_model + 1):
+            finish_reason = ""
             try:
                 resp = client.models.generate_content(
                     model=cur_model,
-                    contents=user_prompt,
+                    contents=cur_prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=system_prompt,
-                        max_output_tokens=max_output_tokens,
+                        max_output_tokens=cur_max_tokens,
                         response_mime_type="application/json",
                         response_schema=schema_cls,
                     ),
                 )
-                raw_text = getattr(resp, "text", None)
+                finish_reason = _extract_finish_reason(resp)
+                raw_text = getattr(resp, "text", None) or ""
+                if _is_truncated_reason(finish_reason):
+                    print(
+                        f"[LLM TRUNCATED] {schema_cls.__name__} [{tier_u}:{cur_model}] "
+                        f"(attempt {json_attempt}/{attempts_per_model}) | chars={len(raw_text)} | "
+                        f"finish_reason={finish_reason} | max_output_tokens={cur_max_tokens}",
+                        flush=True,
+                    )
+                    if status_cb:
+                        status_cb(
+                            f"[{tier_u}] Output hit {finish_reason} on {cur_model} "
+                            f"({len(raw_text):,} chars) — retrying with concise prompt & higher token cap..."
+                        )
                 if not raw_text:
-                    raise RuntimeError(f"Model {cur_model} returned an empty response.")
+                    raise RuntimeError(f"Model {cur_model} returned an empty response (finish_reason={finish_reason or 'unknown'}).")
             except Exception as exc:
                 last_exc = exc
                 is_429 = _is_quota_429_error(exc)
@@ -494,12 +530,30 @@ def call_tier_structured_json(
                     return schema_cls.model_validate(data), cur_model
                 except (json.JSONDecodeError, ValidationError) as sanitize_exc:
                     last_exc = sanitize_exc
-                    _log_json_failure(f"{schema_cls.__name__} [{tier_u}:{cur_model}]", raw_text, sanitize_exc, json_attempt, attempts_per_model)
+                    _log_json_failure(
+                        f"{schema_cls.__name__} [{tier_u}:{cur_model}] finish_reason={finish_reason or 'unknown'}",
+                        raw_text,
+                        sanitize_exc,
+                        json_attempt,
+                        attempts_per_model,
+                    )
                     if json_attempt < attempts_per_model:
+                        is_trunc = _is_truncated_reason(finish_reason) or (
+                            isinstance(sanitize_exc, json.JSONDecodeError)
+                            and "unterminated" in str(sanitize_exc).lower()
+                        )
+                        if is_trunc:
+                            cur_max_tokens = min(65536, cur_max_tokens * 2)
+                        cur_prompt = (
+                            user_prompt
+                            + "\n\nCRITICAL RETRY INSTRUCTION: Keep every string concise and short "
+                            "(max 8-12 words per description/reason field) and return complete, valid JSON only."
+                        )
                         if status_cb:
                             status_cb(
-                                f"[{tier_u}] Malformed JSON from {cur_model} ({len(raw_text):,} chars) — "
-                                f"retrying ({json_attempt + 1}/{attempts_per_model})..."
+                                f"[{tier_u}] Malformed/truncated JSON from {cur_model} "
+                                f"({len(raw_text):,} chars, finish={finish_reason or 'unknown'}) — "
+                                f"retrying ({json_attempt + 1}/{attempts_per_model}, max_output_tokens={cur_max_tokens})..."
                             )
                         continue
                     if next_model:
@@ -674,21 +728,38 @@ def _generate_structured_json(
         next_model = active_chain[m_idx + 1] if m_idx + 1 < len(active_chain) else None
         switch_model = False
 
+        cur_max_tokens = int(max_output_tokens)
+        cur_prompt = user_prompt
+
         for json_attempt in range(1, attempts_per_model + 1):
+            finish_reason = ""
             try:
                 resp = client.models.generate_content(
                     model=cur_model,
-                    contents=user_prompt,
+                    contents=cur_prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=system_prompt,
-                        max_output_tokens=max_output_tokens,
+                        max_output_tokens=cur_max_tokens,
                         response_mime_type="application/json",
                         response_schema=schema_cls,
                     ),
                 )
-                raw_text = getattr(resp, "text", None)
+                finish_reason = _extract_finish_reason(resp)
+                raw_text = getattr(resp, "text", None) or ""
+                if _is_truncated_reason(finish_reason):
+                    print(
+                        f"[LLM TRUNCATED] {schema_cls.__name__} [{tier_u}:{cur_model}] "
+                        f"(attempt {json_attempt}/{attempts_per_model}) | chars={len(raw_text)} | "
+                        f"finish_reason={finish_reason} | max_output_tokens={cur_max_tokens}",
+                        flush=True,
+                    )
+                    if status_cb:
+                        status_cb(
+                            f"[{tier_u}] Output hit {finish_reason} on {cur_model} "
+                            f"({len(raw_text):,} chars) — retrying with concise prompt & higher token cap..."
+                        )
                 if not raw_text:
-                    raise RuntimeError(f"Model {cur_model} returned an empty response.")
+                    raise RuntimeError(f"Model {cur_model} returned an empty response (finish_reason={finish_reason or 'unknown'}).")
             except Exception as exc:
                 last_exc = exc
                 if _is_quota_429_error(exc):
