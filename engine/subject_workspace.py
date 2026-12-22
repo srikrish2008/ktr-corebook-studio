@@ -24,8 +24,14 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
-from .config import APP_ROOT, sanitize_code, sanitize_semester
-from .llm_planner import call_tier_structured_json
+from .config import (
+    APP_ROOT,
+    LOW_TIER_MODELS,
+    MEDIUM_TIER_MODELS,
+    sanitize_code,
+    sanitize_semester,
+)
+from .llm_planner import _is_immediate_fallback_error, call_tier_structured_json
 from .pdf_extractor import extract_pdf_bytes
 
 WORKSPACE_ROOT = APP_ROOT / "workspace"
@@ -325,11 +331,139 @@ def build_unit_pyqs_pdf(
 # AI Syllabus Analyzer & Joint PYQ Mapper (HIGH_TIER)
 # ---------------------------------------------------------------------------
 
-def _read_text_from_file(path: Path) -> str:
+MIN_LOCAL_TEXT_CHARS = 100
+_OCR_INLINE_LIMIT_BYTES = 18 * 1024 * 1024
+
+_OCR_PROMPT = (
+    "Transcribe ALL text from this scanned/photo-only academic PDF verbatim and accurately. "
+    "Preserve every page boundary using '--- PDF PAGE N ---', every exam header (e.g., CT1, CT2, CA1, CA2, End-Sem, Slot/Set), "
+    "every Part heading (Part A / Part B / Part C), every question number (1, 2(a), etc.), marks in brackets, "
+    "formulas, and options exactly as shown. Do NOT solve or summarize anything — transcribe ONLY what appears on the pages."
+)
+
+
+def _ocr_cache_path(pdf_path: Path) -> Path:
+    """Return local OCR cache path right beside the PDF: <dir>/.ocr_cache/<filename>.txt."""
+    return pdf_path.parent / ".ocr_cache" / f"{pdf_path.name}.txt"
+
+
+def _gemini_ocr_pdf(
+    pdf_path: Path,
+    api_key: str,
+    locked_high_model: str = "gemini-helium",
+    status_cb: StatusCallback = None,
+) -> str:
+    """Transcribe a photo-only/scanned PDF using Gemini Vision/Files API (zero sampling params)."""
+    if not (api_key or "").strip():
+        raise RuntimeError(f"OCR needed for `{pdf_path.name}`, but GEMINI_API_KEY is missing.")
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key.strip())
+    raw_bytes = pdf_path.read_bytes()
+
+    # Fast OCR model order (cheaper quota first, escalates cleanly to locked_high_model)
+    ocr_chain: List[str] = []
+    for m in (*LOW_TIER_MODELS, *MEDIUM_TIER_MODELS, locked_high_model):
+        if m and m not in ocr_chain:
+            ocr_chain.append(m)
+
+    uploaded_ref = None
+    try:
+        if len(raw_bytes) <= _OCR_INLINE_LIMIT_BYTES:
+            pdf_part = types.Part.from_bytes(data=raw_bytes, mime_type="application/pdf")
+        else:
+            if status_cb:
+                status_cb(f"Uploading large PDF for OCR: {pdf_path.name}...")
+            uploaded_ref = client.files.upload(file=str(pdf_path))
+            pdf_part = uploaded_ref
+
+        last_exc: Optional[Exception] = None
+        for idx, cur_model in enumerate(ocr_chain):
+            if status_cb:
+                status_cb(f"OCR via Gemini ({cur_model}): {pdf_path.name}")
+            try:
+                resp = client.models.generate_content(
+                    model=cur_model,
+                    contents=[pdf_part, _OCR_PROMPT],
+                    config=types.GenerateContentConfig(max_output_tokens=8192),
+                )
+                text = (getattr(resp, "text", None) or "").strip()
+                if len(text) < 20:
+                    raise RuntimeError(f"Gemini ({cur_model}) returned empty/too-short OCR text.")
+                return text
+            except Exception as exc:
+                last_exc = exc
+                should_switch, reason = _is_immediate_fallback_error(exc)
+                if idx + 1 < len(ocr_chain):
+                    nxt = ocr_chain[idx + 1]
+                    print(
+                        f"[OCR FALLBACK] {pdf_path.name}: {cur_model} failed ({reason or type(exc).__name__}) -> {nxt}",
+                        flush=True,
+                    )
+                    continue
+                raise last_exc
+        raise last_exc if last_exc else RuntimeError(f"OCR failed for {pdf_path.name}.")
+    finally:
+        if uploaded_ref is not None:
+            try:
+                client.files.delete(name=uploaded_ref.name)
+            except Exception:
+                pass
+
+
+def _read_text_from_file(
+    path: Path,
+    api_key: str = "",
+    locked_high_model: str = "gemini-helium",
+    status_cb: StatusCallback = None,
+) -> str:
+    """
+    Extract text from TXT or PDF:
+    1) Fast local extraction (pymupdf / pypdf).
+    2) If PDF has <100 chars extracted text (photo/scanned PDF), check .ocr_cache/{filename}.txt.
+    3) On cache miss, transcribe via Gemini Vision/Files API and save to .ocr_cache/.
+    """
     if path.suffix.lower() == ".txt":
         return path.read_text(encoding="utf-8", errors="replace").strip()
-    parsed = extract_pdf_bytes(path.read_bytes(), filename=path.name)
-    return parsed.full_text
+
+    raw_bytes = path.read_bytes()
+    local_text = ""
+    try:
+        parsed = extract_pdf_bytes(raw_bytes, filename=path.name)
+        local_text = (parsed.full_text or "").strip()
+    except Exception:
+        local_text = ""
+
+    if len(local_text) >= MIN_LOCAL_TEXT_CHARS:
+        return local_text
+
+    # Photo-only / scanned PDF -> check local OCR cache first
+    cache_file = _ocr_cache_path(path)
+    if cache_file.exists():
+        cached = cache_file.read_text(encoding="utf-8", errors="replace").strip()
+        if len(cached) >= 40:
+            if status_cb:
+                status_cb(f"OCR cache hit: {path.name}")
+            return cached
+
+    # Cache miss -> transcribe via Gemini Vision/Files API
+    if status_cb:
+        status_cb(f"OCR via Gemini: {path.name}")
+    try:
+        ocr_text = _gemini_ocr_pdf(
+            pdf_path=path,
+            api_key=api_key,
+            locked_high_model=locked_high_model,
+            status_cb=status_cb,
+        )
+    except Exception as exc:
+        raise RuntimeError(f"OCR failed for `{path.name}`: {exc}") from exc
+
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(ocr_text, encoding="utf-8")
+    return ocr_text
 
 
 def _guess_exam_tag(filename: str) -> str:
@@ -368,7 +502,12 @@ def analyze_subject_and_build_map(
 
     if status_cb:
         status_cb(f"Reading combined syllabus `{syl_file.name}`...")
-    syl_text = _read_text_from_file(syl_file)
+    syl_text = _read_text_from_file(
+        syl_file,
+        api_key=api_key,
+        locked_high_model=locked_high_model,
+        status_cb=status_cb,
+    )
 
     if status_cb:
         status_cb(f"Splitting 5-unit syllabus via HIGH_TIER ({locked_high_model}) on {key_label}...")
@@ -393,36 +532,55 @@ def analyze_subject_and_build_map(
         entry.pyq_matches = []
         ordered_units.append(entry)
 
-    # Scan joint PYQ papers (CA1, CA2, Sem, Model) and map to Units 1–5
+    # Scan joint PYQ papers (CA1/CT1, CA2/CT2, Sem, Model) and map to Units 1–5
     pyq_files = list_joint_pyq_files(dirs)
+    ocr_failures: List[str] = []
     if pyq_files:
         pyq_chunks = []
         for pf in pyq_files:
             tag = _guess_exam_tag(pf.name)
-            txt = _read_text_from_file(pf)
-            pyq_chunks.append(f"=== PAPER: {pf.name} (tag={tag}) ===\n{txt[:9000]}")
-        unit_brief = "\n".join(
-            f"Unit {u.unit_num}: {u.unit_title} — Topics: {', '.join(u.topics[:12])}" for u in ordered_units
-        )
-        if status_cb:
-            status_cb(f"Mapping {len(pyq_files)} joint PYQ paper(s) across Units 1–5...")
-        pyq_res, _ = call_tier_structured_json(
-            api_key=api_key,
-            tier="HIGH",
-            locked_high_model=locked_high_model,
-            key_label=key_label,
-            system_prompt=(
-                "Map EVERY question (with its exact `paper_name`, `exam_tag`, 1-based `page_num`, short `question_snippet`, "
-                "and matching `unit_num` 1-5) from the joint PYQ papers to the correct unit syllabus below. "
-                "CA1 typically covers Units 1-2; CA2 covers Units 3-4; End-Sem/Model cover Units 1-5."
-            ),
-            user_prompt=f"=== UNIT TOPICS ===\n{unit_brief}\n\n=== JOINT PYQ PAPERS ===\n" + "\n\n".join(pyq_chunks),
-            schema_cls=_PYQMapLLM,
-            status_cb=status_cb,
-        )
-        for m in pyq_res.matches:
-            if 1 <= m.unit_num <= 5:
-                ordered_units[m.unit_num - 1].pyq_matches.append(m)
+            try:
+                txt = _read_text_from_file(
+                    pf,
+                    api_key=api_key,
+                    locked_high_model=locked_high_model,
+                    status_cb=status_cb,
+                )
+                pyq_chunks.append(f"=== PAPER: {pf.name} (tag={tag}) ===\n{txt[:9000]}")
+            except Exception as exc:
+                err_line = f"{pf.name}: {exc}"
+                ocr_failures.append(err_line)
+                print(f"[PYQ OCR ERROR] {err_line}", flush=True)
+                if status_cb:
+                    status_cb(f"Skipped `{pf.name}` — OCR failed: {exc}")
+
+        if pyq_chunks:
+            unit_brief = "\n".join(
+                f"Unit {u.unit_num}: {u.unit_title} — Topics: {', '.join(u.topics[:12])}" for u in ordered_units
+            )
+            if status_cb:
+                status_cb(f"Mapping {len(pyq_chunks)} joint PYQ paper(s) across Units 1–5...")
+            pyq_res, _ = call_tier_structured_json(
+                api_key=api_key,
+                tier="HIGH",
+                locked_high_model=locked_high_model,
+                key_label=key_label,
+                system_prompt=(
+                    "Map EVERY question (with its exact `paper_name`, `exam_tag`, 1-based `page_num`, short `question_snippet`, "
+                    "and matching `unit_num` 1-5) from the joint PYQ papers to the correct unit syllabus below. "
+                    "CA1/CT1 typically covers Units 1-2; CA2/CT2 covers Units 3-4; End-Sem/Model cover Units 1-5."
+                ),
+                user_prompt=f"=== UNIT TOPICS ===\n{unit_brief}\n\n=== JOINT PYQ PAPERS ===\n" + "\n\n".join(pyq_chunks),
+                schema_cls=_PYQMapLLM,
+                status_cb=status_cb,
+            )
+            for m in pyq_res.matches:
+                if 1 <= m.unit_num <= 5:
+                    ordered_units[m.unit_num - 1].pyq_matches.append(m)
+        elif ocr_failures:
+            raise RuntimeError(
+                "All joint PYQ PDFs failed OCR: " + " | ".join(ocr_failures)
+            )
 
     smap = SubjectMap(
         workspace_id=workspace_id,
@@ -435,7 +593,8 @@ def analyze_subject_and_build_map(
     smap.save(dirs["map"])
     if status_cb:
         total_pyq = sum(len(u.pyq_matches) for u in smap.units)
-        status_cb(f"Saved subject_map.json via {used_model} — 5 units parsed, {total_pyq} PYQ item(s) mapped!")
+        fail_note = f" | {len(ocr_failures)} PYQ OCR error(s): {', '.join(ocr_failures)}" if ocr_failures else ""
+        status_cb(f"Saved subject_map.json via {used_model} — 5 units parsed, {total_pyq} PYQ item(s) mapped!{fail_note}")
     return smap
 
 
