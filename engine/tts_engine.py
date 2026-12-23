@@ -11,7 +11,10 @@ import time
 from pathlib import Path
 from typing import Callable, List, Optional
 
-import edge_tts
+try:
+    import edge_tts  # type: ignore
+except ImportError:
+    edge_tts = None  # optional when Kokoro-ONNX is used (e.g., Kaggle)
 
 from .config import check_ffmpeg, fix_tts_pronunciation, format_rate_str
 
@@ -110,6 +113,10 @@ def probe_media_duration(file_path: Path, ffprobe_path: Optional[str] = None) ->
 
 
 async def _save_edge_tts_async(text: str, out_path: Path, voice: str, rate_str: str) -> None:
+    if edge_tts is None:
+        raise RuntimeError(
+            "edge-tts is not installed. Install it (`pip install edge-tts`) or use Kokoro-ONNX via kaggle_batch.py."
+        )
     communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate_str)
     await communicate.save(str(out_path))
 
