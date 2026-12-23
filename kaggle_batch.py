@@ -1,22 +1,27 @@
-"""Self-contained Kaggle GPU T4 x2 sequential batch runner for KTR CORΞBOOK.
+"""Groq-only, Video-only Kaggle GPU T4 x2 batch runner for KTR CORΞBOOK.
 
-Reuses the existing ktr-corebook-studio codebase (watermarks, slide renderer,
-two-pass <8 MB FFmpeg compressor, syllabus_gate, bundle_assets, manifest_r2)
-while swapping in:
-  1. TTS: kokoro-onnx + soundfile + onnxruntime-gpu (NO edge-tts!)
-  2. LLM routing (2 providers, 3 roles, strict 7s pause between calls):
-     - HIGH     : gemini-helium / gemini-4-hydrogen -> gemini-3.5-flash-lite on 429/503
-     - QUANTITY : gemini-3.5-flash-lite primary (fallback: gemini-3.1-flash-lite)
-     - BACKUP   : Groq (https://api.groq.com/openai/v1) openai/gpt-oss-120b
-                  ONLY after Gemini fails twice, with chunked text slices (<=3500 input tokens).
-  3. Checkpointing: Immediate upload of every finished asset to Cloudinary under
-     ktr-corebook/<unit_id>/ + local backup under /kaggle/working/output/<unit_id>/.
-     Skips any episode or asset already present locally or in Cloudinary.
+Expected 3-file input folder per unit inside queue/<unit_id>/:
+  1. unit_ppt.pdf     (lecture deck PDF; falls back to material.pdf)
+  2. unit_spine.json  (pre-built syllabus spine; falls back to existing output copy)
+  3. pyq_bank.json    (optional-but-preferred real PYQ bank tagged by year/session & marks)
+
+Design guarantees:
+  - Groq-only (`openai/gpt-oss-120b` via https://api.groq.com/openai/v1) — ZERO Gemini calls/keys.
+  - Video-only by default (`VIDEO_ONLY = True`) — skips all PDF/notes/Q-bank generators.
+  - Kokoro-ONNX GPU TTS (`bm_george`, 1.15x default, Roman numeral & phonetic normalization).
+  - Stays cleanly under 8K TPM / 10 RPM (rolling 60s token budget + >=7s spacing).
+  - Pre-validation Pydantic coercion + exact error-feedback retry (up to 4 retries) for
+    EpisodeScript and ExpansionPatch.
+  - Per-episode checkpoint resume (`videos/EPxx.mp4` + `_scripts/EPxx_script.json`).
+  - SRM 2M / 4M / 12M walkthroughs wired to real matched PYQs (no fake years ever).
+  - Clean local storage under /kaggle/working/output/<unit_id>/ + pluggable R2 upload hook.
+  - Completion Gate summary + clean process teardown (zero Kaggle idle hangs).
 """
 
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
 import random
@@ -29,16 +34,16 @@ import threading
 import time
 import traceback
 import urllib.request
+from collections import deque
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Deque, Dict, List, Optional, Set, Tuple
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from batch_cli import parse_unit_dir_meta
-from engine import bundle_assets, llm_planner, pipeline, syllabus_gate, tts_engine
+from engine import llm_planner, pipeline, tts_engine
 from engine.config import (
     DEFAULT_RATE_PCT,
-    HIGH_TIER_CHOICES,
     check_ffmpeg,
     fix_tts_pronunciation,
     get_bundle_dirs,
@@ -46,29 +51,22 @@ from engine.config import (
     sanitize_code,
     sanitize_semester,
 )
-from engine.manifest_r2 import (
-    load_or_init_manifest,
-    update_manifest_asset,
-    update_manifest_video,
-)
-from engine.pdf_builder import check_weasyprint
+from engine.manifest_r2 import load_or_init_manifest, update_manifest_video
 from engine.pdf_extractor import extract_pdf_bytes
-from engine.syllabus_gate import (
-    UnitSpine,
-    build_unit_spine,
-    get_episode_sliced_text,
-    spine_to_plan_items,
-)
+from engine.syllabus_gate import UnitSpine, get_episode_sliced_text, spine_to_plan_items
 
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
 
+VIDEO_ONLY = True
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-GROQ_MODEL = "openai/gpt-oss-120b"
-GROQ_MAX_INPUT_TOKENS = 3500
-# Conservative token approximation (~3.6 chars/token) so chunked prompts stay <=3500 tokens
-GROQ_MAX_INPUT_CHARS = int(GROQ_MAX_INPUT_TOKENS * 3.6)
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_MAX_TPM = 7200           # conservative cap under 8K TPM
+GROQ_MIN_INTERVAL_SEC = 7.0   # <= 8.5 RPM (safely under 10 RPM)
+GROQ_MAX_INPUT_CHARS = 12000  # ~3,300 input tokens at ~3.6 chars/token
+GROQ_MAX_RETRIES = 4
+GROQ_429_BACKOFF_SEC = (10.0, 20.0, 35.0, 50.0)
 
 DEFAULT_MODELS_DIR = Path("/kaggle/working/models")
 DEFAULT_KAGGLE_OUTPUT_DIR = Path("/kaggle/working/output")
@@ -80,10 +78,9 @@ KOKORO_VOICES_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/download/"
     "model-files-v1.0/voices-v1.0.bin"
 )
-CLOUDINARY_ROOT_FOLDER = "ktr-corebook"
-DEFAULT_LLM_PAUSE_SEC = 7.0
+DEFAULT_KOKORO_VOICE = "bm_george"
+MIN_VALID_MP4_BYTES = 50_000
 
-# Mapping legacy edge-tts voice names -> natural Kokoro voices
 _KOKORO_VOICE_MAP = {
     "en-IN-PrabhatNeural": "bm_george",
     "en-IN-NeerjaNeural": "bf_emma",
@@ -104,21 +101,11 @@ def _mask_tail(val: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 1. Secrets Loading (kaggle_secrets first, os.environ fallback)
+# 1. Secrets Loading (Groq-only required; optional R2 hook env vars)
 # ---------------------------------------------------------------------------
 
-SECRET_NAMES = (
-    "GEMINI_API_KEY",
-    "GROQ_API_KEY",
-    "CLOUDINARY_CLOUD_NAME",
-    "CLOUDINARY_API_KEY",
-    "CLOUDINARY_API_SECRET",
-)
-
-
 def load_secrets() -> Dict[str, str]:
-    """Read required secrets strictly via UserSecretsClient with os.environ fallback."""
-    secrets: Dict[str, str] = {}
+    """Read GROQ_API_KEY via Kaggle UserSecretsClient with os.environ fallback."""
     client = None
     try:
         from kaggle_secrets import UserSecretsClient  # type: ignore
@@ -126,40 +113,39 @@ def load_secrets() -> Dict[str, str]:
         client = UserSecretsClient()
         _log("Using kaggle_secrets.UserSecretsClient() for secret lookup.")
     except Exception:
-        _log("kaggle_secrets not available — falling back to os.environ.")
+        _log("kaggle_secrets unavailable — falling back to os.environ.")
 
-    for name in SECRET_NAMES:
+    names = (
+        "GROQ_API_KEY",
+        "GROQ_MODEL",
+        "R2_ENDPOINT_URL",
+        "R2_ACCESS_KEY_ID",
+        "R2_SECRET_ACCESS_KEY",
+        "R2_BUCKET_NAME",
+    )
+    out: Dict[str, str] = {}
+    for name in names:
         val = ""
         if client is not None:
             try:
-                raw = client.get_secret(name)
-                val = (raw or "").strip()
+                val = (client.get_secret(name) or "").strip()
             except Exception:
                 val = ""
         if not val:
             val = (os.getenv(name) or "").strip()
-        secrets[name] = val
+        out[name] = val
         if val:
             os.environ[name] = val
 
-    # Populate GEMINI_API_KEY_1 mirror if unset so engine helpers see it cleanly
-    if secrets["GEMINI_API_KEY"] and not os.getenv("GEMINI_API_KEY_1"):
-        os.environ["GEMINI_API_KEY_1"] = secrets["GEMINI_API_KEY"]
-
-    # Safe diagnostic line (never prints full values)
     _log(
-        "Secrets check — "
-        f"GEMINI_API_KEY={_mask_tail(secrets['GEMINI_API_KEY'])} | "
-        f"GROQ_API_KEY={_mask_tail(secrets['GROQ_API_KEY'])} | "
-        f"CLOUDINARY_CLOUD_NAME={'set' if secrets['CLOUDINARY_CLOUD_NAME'] else 'missing'} | "
-        f"CLOUDINARY_API_KEY={_mask_tail(secrets['CLOUDINARY_API_KEY'])} | "
-        f"CLOUDINARY_API_SECRET={_mask_tail(secrets['CLOUDINARY_API_SECRET'])}"
+        f"Secrets check — GROQ_API_KEY={_mask_tail(out['GROQ_API_KEY'])} | "
+        f"R2={'configured' if all(out[k] for k in names[2:]) else 'disabled (local output only)'}"
     )
-    return secrets
+    return out
 
 
 # ---------------------------------------------------------------------------
-# 2. Kokoro-ONNX GPU TTS Engine (replaces edge-tts completely)
+# 2. Kokoro-ONNX GPU TTS Engine (NO edge-tts)
 # ---------------------------------------------------------------------------
 
 _kokoro_instance = None
@@ -167,20 +153,18 @@ _kokoro_lock = threading.Lock()
 
 
 def ensure_kokoro_models(models_dir: Path = DEFAULT_MODELS_DIR) -> Tuple[Path, Path]:
-    """Download kokoro-v1.0.int8.onnx and voices-v1.0.bin once if missing."""
     models_dir = Path(models_dir)
     models_dir.mkdir(parents=True, exist_ok=True)
     onnx_path = models_dir / "kokoro-v1.0.int8.onnx"
     voices_path = models_dir / "voices-v1.0.bin"
-
     for url, dest in ((KOKORO_MODEL_URL, onnx_path), (KOKORO_VOICES_URL, voices_path)):
         if dest.exists() and dest.stat().st_size > 1_000_000:
             _log(f"Kokoro asset cached: {dest} ({dest.stat().st_size / 1e6:.1f} MB)")
             continue
-        _log(f"Downloading {dest.name} -> {dest} ...")
-        tmp_dest = dest.with_suffix(dest.suffix + ".part")
-        urllib.request.urlretrieve(url, tmp_dest)
-        tmp_dest.replace(dest)
+        _log(f"Downloading {dest.name} -> {dest}...")
+        tmp = dest.with_suffix(dest.suffix + ".part")
+        urllib.request.urlretrieve(url, tmp)
+        tmp.replace(dest)
         _log(f"Downloaded {dest.name} ({dest.stat().st_size / 1e6:.1f} MB)")
     return onnx_path, voices_path
 
@@ -197,19 +181,17 @@ def _load_kokoro(models_dir: Path):
             import onnxruntime as ort  # type: ignore
 
             providers = ort.get_available_providers()
-            _log(f"ONNX Runtime available providers: {providers}")
+            _log(f"ONNX Runtime providers: {providers}")
             if "CUDAExecutionProvider" in providers:
                 os.environ.setdefault("ONNX_PROVIDER", "CUDAExecutionProvider")
         except Exception as exc:
-            _log(f"ONNX Runtime provider probe skipped ({exc}); using Kokoro default.")
+            _log(f"ONNX provider check skipped: {exc}")
 
         _kokoro_instance = Kokoro(str(onnx_path), str(voices_path))
-        _log(f"Kokoro-ONNX initialized from {models_dir}")
         return _kokoro_instance
 
 
-def _resolve_kokoro_voice(requested_voice: str, default_voice: str = "bm_george") -> Tuple[str, str]:
-    """Return (kokoro_voice_name, lang_code)."""
+def _resolve_kokoro_voice(requested_voice: str, default_voice: str = DEFAULT_KOKORO_VOICE) -> Tuple[str, str]:
     v = (requested_voice or "").strip()
     if v in _KOKORO_VOICE_MAP:
         v = _KOKORO_VOICE_MAP[v]
@@ -220,7 +202,6 @@ def _resolve_kokoro_voice(requested_voice: str, default_voice: str = "bm_george"
 
 
 def _split_for_kokoro(text: str, max_chars: int = 380) -> List[str]:
-    """Split narration cleanly at sentence/clause boundaries for Kokoro's token window."""
     s = re.sub(r"\s+", " ", (text or "").strip())
     if not s:
         return ["Let us review this step carefully."]
@@ -232,9 +213,7 @@ def _split_for_kokoro(text: str, max_chars: int = 380) -> List[str]:
         if not sent:
             continue
         if len(sent) > max_chars:
-            # Break very long sentence on commas/semicolons or word limits
-            subparts = re.split(r"(?<=[,;:\u2014])\s+", sent)
-            for sp in subparts:
+            for sp in re.split(r"(?<=[,;:\u2014])\s+", sent):
                 sp = sp.strip()
                 if not sp:
                     continue
@@ -246,9 +225,8 @@ def _split_for_kokoro(text: str, max_chars: int = 380) -> List[str]:
                     if len(sp) <= max_chars:
                         cur = sp
                     else:
-                        words = sp.split()
                         buf = ""
-                        for w in words:
+                        for w in sp.split():
                             if len(buf) + len(w) + 1 <= max_chars:
                                 buf = f"{buf} {w}".strip()
                             else:
@@ -268,14 +246,13 @@ def _split_for_kokoro(text: str, max_chars: int = 380) -> List[str]:
     return chunks or ["Let us review this step carefully."]
 
 
-def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = "bm_george") -> None:
-    """Monkey-patch engine.pipeline & engine.tts_engine to synthesize strictly via Kokoro-ONNX."""
+def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = DEFAULT_KOKORO_VOICE) -> None:
     kokoro = _load_kokoro(models_dir)
     ok_ff, ffmpeg_path, ffprobe_path, ff_msg = check_ffmpeg()
     if not ok_ff or not ffmpeg_path or not ffprobe_path:
         raise RuntimeError(ff_msg)
 
-    def _kokoro_synthesize_slide_audio(
+    def _kokoro_synthesize(
         raw_narration: str,
         out_mp3_path: Path,
         voice: str = default_kokoro_voice,
@@ -289,6 +266,7 @@ def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = "bm_george"
 
         out_mp3_path = Path(out_mp3_path)
         out_mp3_path.parent.mkdir(parents=True, exist_ok=True)
+        # Applies Roman-numeral expansion (Meiosis II -> Meiosis two) + phonetic overrides
         clean_text = fix_tts_pronunciation(raw_narration)
         if not clean_text or not re.search(r"[A-Za-z0-9]", clean_text):
             clean_text = "Let us review this step carefully."
@@ -301,19 +279,17 @@ def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = "bm_george"
         for attempt in range(max_retries):
             wav_tmp = Path(tempfile.mktemp(suffix=".wav", dir=str(out_mp3_path.parent)))
             try:
-                sample_parts: List[Any] = []
-                sample_rate = 24000
-                for c_idx, chunk in enumerate(chunks):
-                    audio, sr = kokoro.create(chunk, voice=k_voice, speed=speed, lang=lang)
-                    sample_rate = int(sr)
-                    sample_parts.append(np.asarray(audio, dtype=np.float32))
-                    if c_idx + 1 < len(chunks):
-                        sample_parts.append(np.zeros(int(sample_rate * 0.06), dtype=np.float32))
+                parts: List[Any] = []
+                sr = 24000
+                for idx, chunk in enumerate(chunks):
+                    audio, cur_sr = kokoro.create(chunk, voice=k_voice, speed=speed, lang=lang)
+                    sr = int(cur_sr)
+                    parts.append(np.asarray(audio, dtype=np.float32))
+                    if idx + 1 < len(chunks):
+                        parts.append(np.zeros(int(sr * 0.06), dtype=np.float32))
+                full = np.concatenate(parts) if len(parts) > 1 else parts[0]
+                sf.write(str(wav_tmp), full, sr)
 
-                full_audio = np.concatenate(sample_parts) if len(sample_parts) > 1 else sample_parts[0]
-                sf.write(str(wav_tmp), full_audio, sample_rate)
-
-                # Encode to genuine MP3 matching expected extension (fallback to WAV copy if needed)
                 proc = subprocess.run(
                     [
                         ffmpeg_path, "-y", "-i", str(wav_tmp),
@@ -333,571 +309,832 @@ def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = "bm_george"
             except Exception as exc:
                 last_exc = exc
                 if attempt + 1 < max_retries:
-                    wait = 1.5 * (attempt + 1)
-                    _log(f"Kokoro TTS retry {attempt + 1}/{max_retries} in {wait:.1f}s: {exc}")
-                    sleep_fn(wait)
+                    sleep_fn(1.5 * (attempt + 1))
             finally:
                 wav_tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"Kokoro-ONNX failed after {max_retries} attempts: {last_exc}")
 
-        raise RuntimeError(f"Kokoro-ONNX TTS failed after {max_retries} attempts: {last_exc}")
-
-    tts_engine.synthesize_slide_audio = _kokoro_synthesize_slide_audio
-    pipeline.synthesize_slide_audio = _kokoro_synthesize_slide_audio
-    _log(f"Patched pipeline TTS -> Kokoro-ONNX (default voice={default_kokoro_voice}; edge-tts disabled).")
+    tts_engine.synthesize_slide_audio = _kokoro_synthesize
+    pipeline.synthesize_slide_audio = _kokoro_synthesize
+    _log(f"Patched TTS -> Kokoro-ONNX (voice={default_kokoro_voice}; edge-tts disabled).")
 
 
 # ---------------------------------------------------------------------------
-# 3. 2-Provider, 3-Role LLM Router (Gemini + Groq Backup, Strict 7s Pause)
+# 3. Pre-Validation Pydantic Coercion (Fixes EpisodeScript & ExpansionPatch!)
 # ---------------------------------------------------------------------------
 
-_llm_pace_lock = threading.Lock()
-_last_llm_call_ts: float = 0.0
-_HIGH_QUALITY_SCHEMAS = {
-    "_SpineLLMOutput",
-    "PYQVaultData",
-    "_MasteryPassOverview",
-    "_MasteryPassModules",
-    "_MasteryPassRevision",
-    "EpisodeScript",
-    "ExpansionPatch",
-}
+_VALID_COLORS = {"white", "cyan", "amber", "green", "red"}
+_VALID_KINDS = {"line", "formula", "arrow_note", "result", "trap", "question", "diagram_step"}
+_VALID_DIAG_TYPES = {"sequence_bar", "flowchart", "comparison", "number_line", "graph", "matrix"}
 
 
-def _pace_llm(pause_sec: float) -> None:
-    """Enforce strict sequential pause (default 7s) between consecutive LLM calls."""
-    global _last_llm_call_ts
-    with _llm_pace_lock:
-        now = time.monotonic()
-        if _last_llm_call_ts > 0.0 and pause_sec > 0.0:
-            elapsed = now - _last_llm_call_ts
-            if elapsed < pause_sec:
-                wait = pause_sec - elapsed
-                _log(f"Sequential LLM pacing: waiting {wait:.1f}s...")
-                time.sleep(wait)
-        _last_llm_call_ts = time.monotonic()
+def _to_int(val: Any, default: int = 1, min_val: Optional[int] = None, max_val: Optional[int] = None) -> int:
+    try:
+        if isinstance(val, bool):
+            out = int(val)
+        elif isinstance(val, (int, float)):
+            out = int(round(val))
+        else:
+            m = re.search(r"-?\d+", str(val))
+            out = int(m.group(0)) if m else default
+    except Exception:
+        out = default
+    if min_val is not None:
+        out = max(min_val, out)
+    if max_val is not None:
+        out = min(max_val, out)
+    return out
+
+
+def _to_float(val: Any, default: float = 0.0, min_val: Optional[float] = None, max_val: Optional[float] = None) -> float:
+    try:
+        if isinstance(val, bool):
+            out = float(default)
+        elif isinstance(val, (int, float)):
+            out = float(val)
+        else:
+            m = re.search(r"-?\d+(?:\.\d+)?", str(val))
+            out = float(m.group(0)) if m else default
+    except Exception:
+        out = default
+    if min_val is not None:
+        out = max(min_val, out)
+    if max_val is not None:
+        out = min(max_val, out)
+    return out
+
+
+def _to_bool(val: Any, default: bool = False) -> bool:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return bool(val)
+    s = str(val or "").strip().lower()
+    if s in ("true", "yes", "1", "y", "on"):
+        return True
+    if s in ("false", "no", "0", "n", "off", ""):
+        return False
+    return default
+
+
+def _norm_color(val: Any, default: str = "cyan") -> str:
+    s = str(val or "").strip().lower()
+    if s in _VALID_COLORS:
+        return s
+    if "yellow" in s or "orange" in s or "gold" in s:
+        return "amber"
+    if "blue" in s or "teal" in s or "aqua" in s:
+        return "cyan"
+    if "emerald" in s or "lime" in s:
+        return "green"
+    if "pink" in s or "crimson" in s or "warn" in s:
+        return "red"
+    return default
+
+
+def _norm_kind(val: Any) -> str:
+    s = str(val or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if s in _VALID_KINDS:
+        return s
+    alias = {
+        "bullet": "line", "point": "line", "text": "line", "note": "line", "def": "line",
+        "equation": "formula", "eq": "formula", "math": "formula",
+        "arrow": "arrow_note", "sub": "arrow_note",
+        "key": "result", "summary": "result", "takeaway": "result", "answer": "result",
+        "warning": "trap", "mistake": "trap", "exam_trap": "trap",
+        "quiz": "question", "pyq": "question", "exam": "question", "q": "question",
+        "diagram": "diagram_step", "step": "diagram_step",
+    }
+    return alias.get(s, "line")
+
+
+def _extract_json_object(raw_text: str) -> Any:
+    """Strip markdown fences, fix smart quotes / trailing commas, and extract outermost JSON."""
+    cleaned = llm_planner._sanitize_raw_json(raw_text or "")
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        # Grab outermost {...} or [...] if stray prose surrounds JSON
+        first_brace = cleaned.find("{")
+        last_brace = cleaned.rfind("}")
+        if first_brace != -1 and last_brace > first_brace:
+            return json.loads(llm_planner._sanitize_raw_json(cleaned[first_brace : last_brace + 1]))
+        first_br = cleaned.find("[")
+        last_br = cleaned.rfind("]")
+        if first_br != -1 and last_br > first_br:
+            return json.loads(llm_planner._sanitize_raw_json(cleaned[first_br : last_br + 1]))
+        raise
+
+
+def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
+    if not isinstance(raw, dict):
+        return None
+    dt = str(raw.get("diagram_type") or raw.get("type") or raw.get("kind") or "").strip().lower()
+    dt_alias = {
+        "table": "comparison", "tchart": "comparison", "t_chart": "comparison", "t-chart": "comparison",
+        "compare": "comparison", "flow": "flowchart", "pipeline": "flowchart", "diagram": "flowchart",
+        "bar": "sequence_bar", "sequence": "sequence_bar", "dna_bar": "sequence_bar",
+        "line": "number_line", "plot": "graph", "chart": "graph", "grid": "matrix",
+    }
+    dt = dt_alias.get(dt, dt)
+    if dt not in _VALID_DIAG_TYPES:
+        if raw.get("rows"):
+            dt = "comparison"
+        elif raw.get("segments"):
+            dt = "sequence_bar"
+        elif raw.get("nodes"):
+            dt = "flowchart"
+        elif raw.get("matrix_rows"):
+            dt = "matrix"
+        else:
+            return None
+
+    # Segments
+    segs: List[Dict[str, Any]] = []
+    for s in (raw.get("segments") or []):
+        if isinstance(s, str):
+            segs.append({"label": s.strip(), "sublabel": "", "color": "cyan", "is_cutout": False, "is_end_mod": False})
+        elif isinstance(s, dict):
+            segs.append({
+                "label": str(s.get("label") or s.get("name") or s.get("text") or "Segment").strip(),
+                "sublabel": str(s.get("sublabel") or "").strip(),
+                "color": _norm_color(s.get("color"), "cyan"),
+                "is_cutout": _to_bool(s.get("is_cutout"), False),
+                "is_end_mod": _to_bool(s.get("is_end_mod"), False),
+            })
+
+    # Nodes
+    nodes: List[Dict[str, Any]] = []
+    for nd in (raw.get("nodes") or []):
+        if isinstance(nd, str):
+            nodes.append({"label": nd.strip(), "sublabel": "", "color": "cyan"})
+        elif isinstance(nd, dict):
+            nodes.append({
+                "label": str(nd.get("label") or nd.get("title") or nd.get("name") or nd.get("text") or "Step").strip(),
+                "sublabel": str(nd.get("sublabel") or "").strip(),
+                "color": _norm_color(nd.get("color"), "cyan"),
+            })
+
+    # Edges
+    edges: List[Dict[str, Any]] = []
+    for ed in (raw.get("edges") or []):
+        if isinstance(ed, dict):
+            f_idx = _to_int(ed.get("from_idx", ed.get("from", ed.get("source", 0))), 0, min_val=0)
+            t_idx = _to_int(ed.get("to_idx", ed.get("to", ed.get("target", f_idx + 1))), f_idx + 1, min_val=0)
+            edges.append({
+                "from_idx": f_idx,
+                "to_idx": t_idx,
+                "label": str(ed.get("label") or "").strip(),
+                "color": _norm_color(ed.get("color"), "amber"),
+            })
+
+    # Comparison rows
+    rows: List[Dict[str, Any]] = []
+    for r in (raw.get("rows") or []):
+        if isinstance(r, (list, tuple)) and len(r) >= 2:
+            rows.append({"left": str(r[0]).strip(), "right": str(r[1]).strip()})
+        elif isinstance(r, dict):
+            rows.append({
+                "left": str(r.get("left") or r.get("col1") or r.get("a") or r.get("feature") or "").strip(),
+                "right": str(r.get("right") or r.get("col2") or r.get("b") or r.get("value") or "").strip(),
+            })
+
+    # Graph points
+    pts: List[List[float]] = []
+    for p in (raw.get("points") or []):
+        if isinstance(p, (list, tuple)) and len(p) >= 2:
+            pts.append([_to_float(p[0], 0.0), _to_float(p[1], 0.0)])
+
+    direction = str(raw.get("direction") or "horizontal").strip().lower()
+    if direction not in ("horizontal", "vertical"):
+        direction = "horizontal"
+
+    matrix_rows = [
+        [str(c) for c in row] if isinstance(row, list) else [str(row)]
+        for row in (raw.get("matrix_rows") or [])
+    ]
+
+    return {
+        "diagram_type": dt,
+        "title": str(raw.get("title") or "").strip(),
+        "segments": segs,
+        "cutout_note": str(raw.get("cutout_note") or "").strip(),
+        "result_label": str(raw.get("result_label") or "").strip(),
+        "nodes": nodes,
+        "edges": edges,
+        "direction": direction,
+        "left_title": str(raw.get("left_title") or raw.get("col1_title") or "").strip(),
+        "right_title": str(raw.get("right_title") or raw.get("col2_title") or "").strip(),
+        "rows": rows,
+        "axis_min": _to_float(raw.get("axis_min"), 0.0),
+        "axis_max": _to_float(raw.get("axis_max"), 10.0),
+        "tick_labels": [str(t) for t in (raw.get("tick_labels") or [])],
+        "highlight_points": [str(t) for t in (raw.get("highlight_points") or [])],
+        "x_label": str(raw.get("x_label") or "x"),
+        "y_label": str(raw.get("y_label") or "y"),
+        "points": pts,
+        "curve_label": str(raw.get("curve_label") or ""),
+        "matrix_rows": matrix_rows,
+    }
+
+
+def _coerce_cheat_sheet(raw: Any, fallback_title: str = "Quick Recap") -> Optional[Dict[str, Any]]:
+    if not isinstance(raw, dict):
+        return None
+    flow_raw = raw.get("mini_flow") or raw.get("flow") or []
+    if isinstance(flow_raw, str):
+        flow_list = [p.strip() for p in re.split(r"→|->|,", flow_raw) if p.strip()]
+    else:
+        flow_list = [str(x).strip() for x in flow_raw if str(x).strip()]
+    return {
+        "core_definition": str(raw.get("core_definition") or raw.get("definition") or fallback_title).strip(),
+        "core_formula": str(raw.get("core_formula") or raw.get("formula") or "").strip(),
+        "mini_flow": flow_list[:5],
+        "top_exam_trap": str(raw.get("top_exam_trap") or raw.get("exam_trap") or raw.get("trap") or "Verify key distinctions carefully.").strip(),
+    }
+
+
+def _coerce_beat(raw: Any, beat_idx: int) -> Dict[str, Any]:
+    if isinstance(raw, str):
+        return {
+            "beat_num": beat_idx,
+            "kind": "line",
+            "tag": "",
+            "text": raw.strip()[:80],
+            "sub_points": [],
+            "equation": "",
+            "accent": "white",
+            "diagram_stage": 0,
+            "pause_after_sec": 0.0,
+            "narration": raw.strip(),
+        }
+    if not isinstance(raw, dict):
+        raw = {}
+    sub_raw = raw.get("sub_points") or raw.get("bullets") or raw.get("checkpoints") or []
+    if isinstance(sub_raw, str):
+        sub_list = [sub_raw.strip()] if sub_raw.strip() else []
+    else:
+        sub_list = [str(s).strip() for s in sub_raw if str(s).strip()]
+
+    text_val = str(raw.get("text") or raw.get("line") or raw.get("content") or raw.get("heading") or "").strip()
+    narr_val = str(raw.get("narration") or raw.get("spoken_text") or raw.get("voiceover") or raw.get("script") or text_val or "Let us examine this point carefully.").strip()
+    tag_val = re.sub(r"[^A-Z0-9\s\-+/'&:.]", "", str(raw.get("tag") or raw.get("badge") or raw.get("label") or "").upper()).strip()
+    return {
+        "beat_num": _to_int(raw.get("beat_num", raw.get("beat_number", beat_idx)), beat_idx, min_val=1),
+        "kind": _norm_kind(raw.get("kind") or raw.get("type")),
+        "tag": tag_val,
+        "text": text_val,
+        "sub_points": sub_list[:4],
+        "equation": str(raw.get("equation") or raw.get("formula") or "").strip(),
+        "accent": _norm_color(raw.get("accent") or raw.get("color"), "white"),
+        "diagram_stage": _to_int(raw.get("diagram_stage", raw.get("stage", 0)), 0, min_val=0),
+        "pause_after_sec": _to_float(raw.get("pause_after_sec", raw.get("pause", 0.0)), 0.0, min_val=0.0, max_val=5.0),
+        "narration": narr_val,
+    }
+
+
+def _coerce_board(raw: Any, board_idx: int) -> Dict[str, Any]:
+    if not isinstance(raw, dict):
+        raw = {"title": f"Board {board_idx}", "beats": [raw] if raw else []}
+    beats_raw = raw.get("beats") or raw.get("items") or raw.get("lines") or []
+    if isinstance(beats_raw, dict):
+        beats_raw = [beats_raw]
+    beats = [_coerce_beat(bt, i + 1) for i, bt in enumerate(beats_raw)]
+    if not beats:
+        beats = [_coerce_beat("Key concept summary.", 1)]
+
+    title = str(raw.get("title") or raw.get("headline") or raw.get("heading") or f"Board {board_idx}").strip()
+    cs = _coerce_cheat_sheet(raw.get("cheat_sheet"), fallback_title=title)
+    is_cs = _to_bool(raw.get("is_cheat_sheet"), False) or (cs is not None)
+    return {
+        "board_num": _to_int(raw.get("board_num", raw.get("board_number", board_idx)), board_idx, min_val=1),
+        "section_tag": str(raw.get("section_tag") or raw.get("section") or "").strip(),
+        "title": title,
+        "diagram": _coerce_diagram(raw.get("diagram")),
+        "is_cheat_sheet": is_cs,
+        "cheat_sheet": cs,
+        "beats": beats,
+    }
+
+
+def coerce_payload_for_schema(data: Any, schema_cls) -> Any:
+    """Normalize common LLM JSON quirks before strict Pydantic validation."""
+    name = schema_cls.__name__
+    if name == "EpisodeScript":
+        if not isinstance(data, dict):
+            return data
+        boards_raw = data.get("boards") or data.get("boards_list") or data.get("slides") or []
+        if isinstance(boards_raw, dict):
+            boards_raw = [boards_raw]
+        ep_num = _to_int(data.get("ep_num", data.get("episode_number", 1)), 1, min_val=1, max_val=10)
+        tot = _to_int(data.get("total_episodes", data.get("total", 6)), 6, min_val=1, max_val=10)
+        return {
+            "ep_num": ep_num,
+            "total_episodes": tot,
+            "episode_label": str(data.get("episode_label") or f"VIDEO {ep_num} OF {tot}").strip(),
+            "title": str(data.get("title") or data.get("episode_title") or f"Episode {ep_num}").strip(),
+            "subtitle": str(data.get("subtitle") or "").strip(),
+            "used_model": str(data.get("used_model") or "").strip(),
+            "models_used": list(data.get("models_used") or []),
+            "isolation_warnings": list(data.get("isolation_warnings") or []),
+            "boards": [_coerce_board(b, i + 1) for i, b in enumerate(boards_raw)],
+        }
+
+    if name == "ExpansionPatch":
+        if isinstance(data, list):
+            boards_raw = data
+        elif isinstance(data, dict):
+            boards_raw = (
+                data.get("extra_boards")
+                or data.get("boards")
+                or data.get("new_boards")
+                or data.get("extra")
+                or ([data["board"]] if isinstance(data.get("board"), dict) else [])
+            )
+            if isinstance(boards_raw, dict):
+                boards_raw = [boards_raw]
+        else:
+            boards_raw = []
+        return {"extra_boards": [_coerce_board(b, i + 1) for i, b in enumerate(boards_raw)]}
+
+    if name == "TightenPatch" and isinstance(data, dict):
+        items_raw = data.get("items") or data.get("narrations") or []
+        fixed = []
+        for it in items_raw:
+            if isinstance(it, dict):
+                fixed.append({
+                    "board_num": _to_int(it.get("board_num", it.get("board", 1)), 1, min_val=1),
+                    "beat_num": _to_int(it.get("beat_num", it.get("beat", 1)), 1, min_val=1),
+                    "narration": str(it.get("narration") or it.get("text") or "").strip(),
+                })
+        return {"items": fixed}
+
+    return data
+
+
+def _format_validation_errors(exc: ValidationError, max_errors: int = 8) -> str:
+    errs = exc.errors()[:max_errors]
+    lines = []
+    for e in errs:
+        loc = ".".join(str(p) for p in e.get("loc", ()))
+        lines.append(f"- {loc}: {e.get('msg')} (got {str(e.get('input'))[:60]!r})")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# 4. Groq-Only Rate-Limited Caller (<= 8K TPM / <= 10 RPM + Error Feedback)
+# ---------------------------------------------------------------------------
+
+class GroqRateLimiter:
+    """Rolling 60s token bucket + minimum inter-request interval (keeps <= 8K TPM, <= 10 RPM)."""
+
+    def __init__(self, max_tpm: int = GROQ_MAX_TPM, min_interval_sec: float = GROQ_MIN_INTERVAL_SEC) -> None:
+        self.max_tpm = max_tpm
+        self.min_interval_sec = min_interval_sec
+        self._lock = threading.Lock()
+        self._last_ts: float = 0.0
+        self._window: Deque[Tuple[float, int]] = deque()
+
+    def wait_for_budget(self, est_tokens: int, sleep_fn: Callable[[float], None] = time.sleep) -> None:
+        with self._lock:
+            now = time.monotonic()
+            # Drop entries older than 60s
+            while self._window and (now - self._window[0][0]) >= 60.0:
+                self._window.popleft()
+
+            wait_interval = max(0.0, self.min_interval_sec - (now - self._last_ts)) if self._last_ts > 0 else 0.0
+            used_tokens = sum(t for _, t in self._window)
+            wait_tpm = 0.0
+            if self._window and (used_tokens + est_tokens) > self.max_tpm:
+                oldest_ts = self._window[0][0]
+                wait_tpm = max(1.0, 60.5 - (now - oldest_ts))
+
+            wait = max(wait_interval, wait_tpm)
+            if wait > 0.0:
+                reason = "TPM window" if wait_tpm > wait_interval else "RPM spacing"
+                _log(f"[GROQ PACE] Waiting {wait:.1f}s ({reason}: {used_tokens}+{est_tokens}/{self.max_tpm} tok/min)...")
+                sleep_fn(wait)
+                now = time.monotonic()
+                while self._window and (now - self._window[0][0]) >= 60.0:
+                    self._window.popleft()
+
+            self._last_ts = now
+            self._window.append((now, max(100, est_tokens)))
 
 
 def _chunk_prompt_for_groq(user_prompt: str, max_chars: int = GROQ_MAX_INPUT_CHARS) -> str:
-    """Keep Groq backup input strictly <= ~3500 input tokens while preserving instructions & boundaries."""
     txt = (user_prompt or "").strip()
     if len(txt) <= max_chars:
         return txt
-
-    # Split into header/instructions and trailing source text block if present
-    marker_match = re.search(r"(===\s*(?:IN_SYLLABUS|BASE LEARNING|ASSIGNED PDF|UPLOADED PYQ|QUESTION BANK).*?===)", txt)
-    if marker_match and marker_match.start() < max_chars // 2:
-        prefix = txt[: marker_match.end()].strip()
-        source = txt[marker_match.end() :].strip()
-        budget = max(1200, max_chars - len(prefix) - 220)
-        head_len = int(budget * 0.65)
-        tail_len = budget - head_len
-        trimmed = (
-            source[:head_len].rstrip()
-            + "\n\n[...middle section trimmed to stay <=3500 tokens for Groq backup...]\n\n"
-            + source[-tail_len:].lstrip()
-        )
-        return f"{prefix}\n{trimmed}"
-
-    head_len = int(max_chars * 0.72)
-    tail_len = max_chars - head_len - 90
-    return (
-        txt[:head_len].rstrip()
-        + "\n\n[...trimmed to stay <=3500 tokens for Groq backup...]\n\n"
-        + txt[-tail_len:].lstrip()
-    )
+    marker = re.search(r"(===\s*(?:ASSIGNED PDF|BASE LEARNING|IN_SYLLABUS|UPLOADED PYQ).*?===)", txt)
+    if marker and marker.start() < max_chars // 2:
+        prefix = txt[: marker.end()].strip()
+        source = txt[marker.end() :].strip()
+        budget = max(1200, max_chars - len(prefix) - 180)
+        head = int(budget * 0.65)
+        tail = budget - head
+        return f"{prefix}\n{source[:head].rstrip()}\n\n[...middle trimmed for 8K TPM budget...]\n\n{source[-tail:].lstrip()}"
+    head = int(max_chars * 0.72)
+    tail = max_chars - head - 80
+    return f"{txt[:head].rstrip()}\n\n[...trimmed for 8K TPM budget...]\n\n{txt[-tail:].lstrip()}"
 
 
-def _call_groq_structured_json(
+def call_groq_with_retry(
     groq_api_key: str,
+    groq_model: str,
     system_prompt: str,
     user_prompt: str,
     schema_cls,
-    pause_sec: float = DEFAULT_LLM_PAUSE_SEC,
-    max_tokens: int = 8192,
+    rate_limiter: GroqRateLimiter,
+    max_retries: int = GROQ_MAX_RETRIES,
+    max_tokens: int = 4096,
     status_cb: StatusCallback = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ):
-    """Surety backup via Groq OpenAI-compatible endpoint (openai/gpt-oss-120b, <=3500 input tokens)."""
+    """Groq-only structured JSON caller with pre-validation coercion & Pydantic error-feedback retries."""
     from openai import OpenAI  # type: ignore
 
     if not groq_api_key:
-        raise RuntimeError("GROQ_API_KEY is missing — cannot run Groq surety backup.")
+        raise RuntimeError("GROQ_API_KEY is missing. Set it in Kaggle Secrets or os.environ.")
 
-    chunked_user = _chunk_prompt_for_groq(user_prompt, max_chars=GROQ_MAX_INPUT_CHARS)
-    est_tokens = int(len(chunked_user) / 3.6)
-    schema_hint = json.dumps(schema_cls.model_json_schema(), ensure_ascii=False)
-    # Keep system schema hint compact
-    if len(schema_hint) > 4500:
-        schema_hint = schema_hint[:4500]
+    compact_schema = json.dumps(schema_cls.model_json_schema(), ensure_ascii=False)
+    if len(compact_schema) > 4200:
+        compact_schema = compact_schema[:4200]
     full_system = (
         f"{system_prompt}\n\n"
-        "Return ONLY a single valid JSON object matching this JSON schema (no markdown fences, no commentary):\n"
-        f"{schema_hint}"
+        "Return ONLY one valid JSON object matching this schema (no markdown fences, no commentary):\n"
+        f"{compact_schema}"
     )
-
-    client = OpenAI(api_key=groq_api_key, base_url=GROQ_BASE_URL)
+    base_user = _chunk_prompt_for_groq(user_prompt, max_chars=GROQ_MAX_INPUT_CHARS)
+    cur_user = base_user
+    last_raw = ""
     last_exc: Optional[Exception] = None
 
-    for attempt in range(1, 3):
-        _pace_llm(pause_sec)
-        msg = (
-            f"[GROQ BACKUP] Calling {GROQ_MODEL} for {schema_cls.__name__} "
-            f"(~{est_tokens} input tok, attempt {attempt}/2)..."
-        )
-        _log(msg)
-        if status_cb:
-            status_cb(msg)
-        try:
-            resp = client.chat.completions.create(
-                model=GROQ_MODEL,
-                messages=[
-                    {"role": "system", "content": full_system},
-                    {"role": "user", "content": chunked_user},
-                ],
-                response_format={"type": "json_object"},
-                max_tokens=max_tokens,
-            )
-            raw_text = (resp.choices[0].message.content or "").strip()
-            if not raw_text:
-                raise RuntimeError("Groq returned empty content.")
+    with OpenAI(api_key=groq_api_key, base_url=GROQ_BASE_URL) as client:
+        for attempt in range(1, max_retries + 2):  # 1 initial + up to max_retries retries
+            est_in = int((len(full_system) + len(cur_user)) / 3.6)
+            rate_limiter.wait_for_budget(est_tokens=est_in + 1200, sleep_fn=sleep_fn)
+            msg = f"[GROQ] {schema_cls.__name__} via {groq_model} (attempt {attempt}/{max_retries + 1}, ~{est_in} in-tok)"
+            _log(msg)
+            if status_cb:
+                status_cb(msg)
             try:
-                data = json.loads(llm_planner._strip_json_fences(raw_text))
-                return schema_cls.model_validate(data), GROQ_MODEL
-            except (json.JSONDecodeError, ValidationError):
-                data = json.loads(llm_planner._sanitize_raw_json(raw_text))
-                return schema_cls.model_validate(data), GROQ_MODEL
-        except Exception as exc:
-            last_exc = exc
-            _log(f"[GROQ BACKUP] Attempt {attempt}/2 failed: {type(exc).__name__}: {str(exc)[:180]}")
-            if attempt < 2:
-                chunked_user = _chunk_prompt_for_groq(user_prompt, max_chars=int(GROQ_MAX_INPUT_CHARS * 0.75))
+                resp = client.chat.completions.create(
+                    model=groq_model,
+                    messages=[
+                        {"role": "system", "content": full_system},
+                        {"role": "user", "content": cur_user},
+                    ],
+                    response_format={"type": "json_object"},
+                    max_tokens=max_tokens,
+                )
+                last_raw = (resp.choices[0].message.content or "").strip()
+                if not last_raw:
+                    raise RuntimeError("Groq returned empty content.")
+            except Exception as exc:
+                last_exc = exc
+                err_low = str(exc).lower()
+                is_429 = "429" in err_low or "rate_limit" in err_low or "rate limit" in err_low or "tpm" in err_low
+                if attempt <= max_retries:
+                    hint = llm_planner._extract_retry_after_seconds(exc)
+                    base_wait = GROQ_429_BACKOFF_SEC[min(attempt - 1, len(GROQ_429_BACKOFF_SEC) - 1)]
+                    wait = (hint + 2.0) if (hint and is_429) else (base_wait + random.uniform(1.0, 3.0))
+                    _log(f"[GROQ RETRY] {type(exc).__name__}: {str(exc)[:140]} — waiting {wait:.1f}s")
+                    sleep_fn(wait)
+                    if is_429:
+                        cur_user = _chunk_prompt_for_groq(base_user, max_chars=int(GROQ_MAX_INPUT_CHARS * 0.78))
+                    continue
+                raise
 
-    raise last_exc if last_exc else RuntimeError("Groq backup failed.")
+            # Parse JSON -> Coerce quirks -> Validate Pydantic
+            try:
+                parsed = _extract_json_object(last_raw)
+                coerced = coerce_payload_for_schema(parsed, schema_cls)
+                return schema_cls.model_validate(coerced), groq_model
+            except ValidationError as ve:
+                last_exc = ve
+                concise_err = _format_validation_errors(ve)
+                _log(f"[PYDANTIC ERROR] {schema_cls.__name__} attempt {attempt}:\n{concise_err}")
+                if attempt <= max_retries:
+                    # Exact error-feedback retry: send ONLY concise failing fields back to Groq
+                    cur_user = (
+                        f"Your previous JSON for `{schema_cls.__name__}` failed validation on these exact fields:\n"
+                        f"{concise_err}\n\n"
+                        "FIX ONLY the failing fields above and return the COMPLETE, valid JSON object.\n"
+                        f"PREVIOUS JSON (truncated safely):\n{last_raw[:9000]}"
+                    )
+                    continue
+                raise
+            except json.JSONDecodeError as je:
+                last_exc = je
+                _log(f"[JSON ERROR] {schema_cls.__name__} attempt {attempt}: {je} (chars={len(last_raw)})")
+                if attempt <= max_retries:
+                    cur_user = (
+                        f"{base_user}\n\n"
+                        f"CRITICAL RETRY: Your previous reply was invalid JSON ({je}). "
+                        "Keep strings concise and return ONE complete, strictly valid JSON object only."
+                    )
+                    continue
+                raise
+
+    raise last_exc if last_exc else RuntimeError(f"Groq failed for {schema_cls.__name__}.")
 
 
-def _build_kaggle_gemini_chain(tier: str, schema_name: str, locked_high_model: Optional[str]) -> List[str]:
-    """
-    2-Provider / 3-Role routing:
-    - High quality (unit_spine, PYQ Vault, Mastery Notes, Video Scripts):
-        gemini-helium / gemini-4-hydrogen -> gemini-3.5-flash-lite fallback on 429/503
-    - Quantity & structured docs (Quick Notes, Q-Bank, Model Sweep, Short Notes, Formulas, Flashcards):
-        gemini-3.5-flash-lite primary (-> gemini-3.1-flash-lite fallback)
-    """
-    tier_u = (tier or "HIGH").strip().upper()
-    is_high = (tier_u == "HIGH") or (schema_name in _HIGH_QUALITY_SCHEMAS)
-    if is_high:
-        primary = (locked_high_model or HIGH_TIER_CHOICES[0]).strip()
-        if primary not in HIGH_TIER_CHOICES:
-            primary = HIGH_TIER_CHOICES[0]
-        peer = [m for m in HIGH_TIER_CHOICES if m != primary]
-        return [primary, *peer, "gemini-3.5-flash-lite"]
-    return ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
-
-
-def install_kaggle_llm_router(
-    gemini_api_key: str,
+def install_groq_only_router(
     groq_api_key: str,
-    locked_high_model: str = "gemini-helium",
-    pause_sec: float = DEFAULT_LLM_PAUSE_SEC,
-) -> None:
-    """Patch call_tier_structured_json across engine modules with Kaggle 2-provider router + 7s pause."""
-    from google.genai import types
+    groq_model: str = DEFAULT_GROQ_MODEL,
+    min_interval_sec: float = GROQ_MIN_INTERVAL_SEC,
+    max_tpm: int = GROQ_MAX_TPM,
+) -> GroqRateLimiter:
+    """Patch engine.llm_planner.call_tier_structured_json strictly to Groq-only."""
+    limiter = GroqRateLimiter(max_tpm=max_tpm, min_interval_sec=min_interval_sec)
 
-    def _kaggle_call_tier_structured_json(
+    def _groq_call(
         api_key: str,
         tier: str,
         system_prompt: str,
         user_prompt: str,
         schema_cls,
         locked_high_model: Optional[str] = None,
-        key_label: str = "Key 1",
-        max_output_tokens: int = 16384,
+        key_label: str = "Groq",
+        max_output_tokens: int = 4096,
         json_retries_per_model: int = 2,
         status_cb: StatusCallback = None,
         **kwargs,
     ):
-        eff_gemini_key = (api_key or gemini_api_key or "").strip()
-        eff_high = locked_high_model or "gemini-helium"
-        chain = _build_kaggle_gemini_chain(tier, schema_cls.__name__, eff_high)
-        client = llm_planner._build_client(eff_gemini_key) if eff_gemini_key else None
+        return call_groq_with_retry(
+            groq_api_key=groq_api_key or api_key,
+            groq_model=groq_model,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            schema_cls=schema_cls,
+            rate_limiter=limiter,
+            max_retries=GROQ_MAX_RETRIES,
+            max_tokens=min(6000, max(2048, int(max_output_tokens))),
+            status_cb=status_cb,
+        )
 
-        gemini_failures = 0
-        last_exc: Optional[Exception] = None
-        if client is not None:
-            for cur_model in chain:
-                if llm_planner._is_model_exhausted("KAGGLE", cur_model):
-                    _log(f"[GEMINI] Skipping quota-exhausted {cur_model}")
-                    gemini_failures += 1
-                    continue
-
-                cur_max_tokens = int(max_output_tokens)
-                cur_prompt = user_prompt
-                for attempt in range(1, max(1, json_retries_per_model) + 1):
-                    _pace_llm(pause_sec)
-                    try:
-                        _log(
-                            f"[GEMINI] {schema_cls.__name__} [{tier}:{cur_model}] "
-                            f"(attempt {attempt}/{max(1, json_retries_per_model)})"
-                        )
-                        resp = client.models.generate_content(
-                            model=cur_model,
-                            contents=cur_prompt,
-                            config=types.GenerateContentConfig(
-                                system_instruction=system_prompt,
-                                max_output_tokens=cur_max_tokens,
-                                response_mime_type="application/json",
-                                response_schema=schema_cls,
-                            ),
-                        )
-                        finish_reason = llm_planner._extract_finish_reason(resp)
-                        raw_text = getattr(resp, "text", None) or ""
-                        if llm_planner._is_truncated_reason(finish_reason):
-                            _log(
-                                f"[GEMINI TRUNCATED] {schema_cls.__name__} [{cur_model}] "
-                                f"chars={len(raw_text)} finish={finish_reason}"
-                            )
-                        if not raw_text:
-                            raise RuntimeError(f"{cur_model} returned empty response.")
-                        try:
-                            data = json.loads(llm_planner._strip_json_fences(raw_text))
-                            return schema_cls.model_validate(data), cur_model
-                        except (json.JSONDecodeError, ValidationError):
-                            try:
-                                data = json.loads(llm_planner._sanitize_raw_json(raw_text))
-                                return schema_cls.model_validate(data), cur_model
-                            except (json.JSONDecodeError, ValidationError) as je:
-                                last_exc = je
-                                gemini_failures += 1
-                                llm_planner._log_json_failure(
-                                    f"{schema_cls.__name__} [{cur_model}] finish={finish_reason}",
-                                    raw_text, je, attempt, json_retries_per_model,
-                                )
-                                if attempt < json_retries_per_model:
-                                    if llm_planner._is_truncated_reason(finish_reason) or "unterminated" in str(je).lower():
-                                        cur_max_tokens = min(65536, cur_max_tokens * 2)
-                                    cur_prompt = (
-                                        user_prompt
-                                        + "\n\nCRITICAL RETRY: Keep every string concise and return complete valid JSON only."
-                                    )
-                                    continue
-                                break
-                    except Exception as exc:
-                        last_exc = exc
-                        gemini_failures += 1
-                        if llm_planner._is_quota_429_error(exc):
-                            llm_planner._mark_model_exhausted("KAGGLE", cur_model)
-                            _log(f"[GEMINI 429] {cur_model} exhausted — falling back...")
-                            break
-                        is_trans, reason = llm_planner._is_immediate_fallback_error(exc)
-                        _log(f"[GEMINI ERROR] {cur_model}: {reason or type(exc).__name__} — advancing fallback...")
-                        if is_trans:
-                            time.sleep(random.uniform(3.0, 6.0))
-                        break
-
-                # If Gemini has already failed twice AND Groq backup key is configured, continue or trigger backup
-                if gemini_failures >= 2 and cur_model == "gemini-3.5-flash-lite":
-                    break
-        else:
-            gemini_failures = 2
-            last_exc = RuntimeError("GEMINI_API_KEY not configured.")
-
-        # Surety backup: ONLY if Gemini failed at least twice
-        if gemini_failures >= 2 and groq_api_key:
-            _log(f"[FAILOVER] Gemini failed {gemini_failures}x on {schema_cls.__name__} — invoking Groq ({GROQ_MODEL}) backup...")
-            return _call_groq_structured_json(
-                groq_api_key=groq_api_key,
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                schema_cls=schema_cls,
-                pause_sec=pause_sec,
-                status_cb=status_cb,
-            )
-
-        raise last_exc if last_exc else RuntimeError(f"All providers failed for {schema_cls.__name__}.")
-
-    llm_planner.call_tier_structured_json = _kaggle_call_tier_structured_json
-    syllabus_gate.call_tier_structured_json = _kaggle_call_tier_structured_json
-    bundle_assets.call_tier_structured_json = _kaggle_call_tier_structured_json
-    _log(
-        f"Patched LLM router -> HIGH={locked_high_model} (->3.5-flash-lite), "
-        f"QUANTITY=3.5-flash-lite, BACKUP=Groq/{GROQ_MODEL}, pause={pause_sec:.1f}s"
-    )
+    llm_planner.call_tier_structured_json = _groq_call
+    _log(f"Patched LLM router -> GROQ-ONLY ({groq_model}, <= {max_tpm} TPM, >= {min_interval_sec:.1f}s gap).")
+    return limiter
 
 
 # ---------------------------------------------------------------------------
-# 4. Cloudinary Checkpointing & Resume
+# 5. Real PYQ Matcher (SRM 2M / 4M / 12M — ZERO Fake Years!)
 # ---------------------------------------------------------------------------
 
-class CloudinaryCheckpointer:
-    """Uploads finished unit files immediately under ktr-corebook/<unit_id>/ and checks remote cache."""
+_PYQ_STOP = {
+    "the", "and", "for", "with", "from", "into", "that", "this", "what", "when", "where",
+    "unit", "part", "explain", "define", "write", "notes", "compare", "differentiate",
+    "describe", "briefly", "detail", "diagram", "example", "short", "long", "questions",
+    "basics", "introduction", "overview", "structure", "function", "process", "types",
+}
 
-    def __init__(self, cloud_name: str, api_key: str, api_secret: str) -> None:
-        self.enabled = bool(cloud_name and api_key and api_secret)
-        self._cloudinary = None
-        self._uploader = None
-        self._api = None
-        if self.enabled:
-            import cloudinary  # type: ignore
-            import cloudinary.api  # type: ignore
-            import cloudinary.uploader  # type: ignore
 
-            cloudinary.config(
-                cloud_name=cloud_name,
-                api_key=api_key,
-                api_secret=api_secret,
-                secure=True,
-            )
-            self._cloudinary = cloudinary
-            self._uploader = cloudinary.uploader
-            self._api = cloudinary.api
-            _log(f"Cloudinary checkpointing enabled (cloud={cloud_name}, folder={CLOUDINARY_ROOT_FOLDER}/<unit_id>/).")
-        else:
-            _log("Cloudinary credentials incomplete — running with local backup checkpointing only.")
+def _pyq_tokens(text: str) -> Set[str]:
+    return {w for w in re.findall(r"[A-Za-z][A-Za-z0-9\-]{2,}", (text or "").lower()) if w not in _PYQ_STOP and len(w) >= 4}
 
-    def _public_id_and_type(self, unit_id: str, rel_path: str) -> Tuple[str, str]:
-        clean_rel = rel_path.replace("\\", "/").lstrip("/")
-        is_video = clean_rel.lower().endswith((".mp4", ".mov", ".webm", ".mkv"))
-        if is_video:
-            stem = re.sub(r"\.[^.]+$", "", clean_rel)
-            return f"{CLOUDINARY_ROOT_FOLDER}/{unit_id}/{stem}", "video"
-        return f"{CLOUDINARY_ROOT_FOLDER}/{unit_id}/{clean_rel}", "raw"
 
-    def remote_url_if_exists(self, unit_id: str, rel_path: str) -> Optional[str]:
-        if not self.enabled:
+def _load_pyq_entries(pyq_path: Path) -> List[Dict[str, str]]:
+    """Load real PYQ records from common JSON layouts into normalized dicts."""
+    raw = json.loads(pyq_path.read_text(encoding="utf-8", errors="replace"))
+    entries: List[Dict[str, str]] = []
+
+    def _norm_item(it: Dict[str, Any], default_marks: str = "") -> Optional[Dict[str, str]]:
+        q = str(it.get("question") or it.get("q") or it.get("text") or "").strip()
+        if not q:
             return None
-        public_id, rtype = self._public_id_and_type(unit_id, rel_path)
-        try:
-            info = self._api.resource(public_id, resource_type=rtype)
-            return info.get("secure_url") or info.get("url")
-        except Exception:
-            return None
+        marks = str(it.get("marks") or it.get("mark_tier") or default_marks or "").strip().upper()
+        if marks and marks.isdigit():
+            marks = f"{marks}M"
+        session = str(it.get("session") or it.get("year") or it.get("exam") or "PYQ").strip()
+        topic = str(it.get("topic") or it.get("tag") or "").strip()
+        tags = it.get("tags") or []
+        tag_str = " ".join(str(t) for t in tags) if isinstance(tags, list) else str(tags)
+        return {"question": q, "marks": marks, "session": session, "topic": topic, "tags": tag_str}
 
-    def download_if_exists(self, unit_id: str, rel_path: str, dest: Path) -> bool:
-        url = self.remote_url_if_exists(unit_id, rel_path)
-        if not url:
-            return False
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            urllib.request.urlretrieve(url, dest)
-            if dest.exists() and dest.stat().st_size > 0:
-                _log(f"  [RESUME] Pulled {rel_path} from Cloudinary -> {dest}")
-                return True
-        except Exception as exc:
-            _log(f"  [WARN] Could not pull {rel_path} from Cloudinary: {exc}")
+    if isinstance(raw, list):
+        for it in raw:
+            if isinstance(it, dict):
+                n = _norm_item(it)
+                if n:
+                    entries.append(n)
+    elif isinstance(raw, dict):
+        for tier_key, tier_lbl in (("tier_2m", "2M"), ("tier_4m", "4M"), ("tier_12m", "12M")):
+            if isinstance(raw.get(tier_key), list):
+                for it in raw[tier_key]:
+                    if isinstance(it, dict):
+                        n = _norm_item(it, default_marks=tier_lbl)
+                        if n:
+                            entries.append(n)
+        for list_key in ("questions", "pyqs", "items"):
+            if isinstance(raw.get(list_key), list):
+                for it in raw[list_key]:
+                    if isinstance(it, dict):
+                        n = _norm_item(it)
+                        if n:
+                            entries.append(n)
+    return entries
+
+
+def build_pyq_context_for_episode(pyq_entries: List[Dict[str, str]], ep_title: str, ep_scope: str, key_terms: List[str]) -> Tuple[str, List[Dict[str, str]]]:
+    """
+    Match up to 1x2M + 1x4M + 1x12M REAL PYQs strictly by topic/tag overlap.
+    Never invents fake PYQs or years!
+    """
+    if not pyq_entries:
+        _log(f"[PYQ] Warning: no pyq_bank.json entries available for '{ep_title}' — using Practice Pattern notice.")
+        return (
+            "EXAM WALKTHROUGH PYQ RULE (2M / 4M / 12M SRM PATTERN):\n"
+            "- No `pyq_bank.json` was provided for this unit.\n"
+            "- Label every exam walkthrough question as `Practice pattern — no direct PYQ tagged for this topic`.\n"
+            "- STRICTLY FORBIDDEN: do NOT invent or fabricate any exam year or fake 'PYQ' tag!",
+            [],
+        )
+
+    ep_toks = _pyq_tokens(f"{ep_title} {ep_scope} {' '.join(key_terms)}")
+    scored: List[Tuple[int, Dict[str, str]]] = []
+    for item in pyq_entries:
+        q_toks = _pyq_tokens(f"{item.get('topic', '')} {item.get('tags', '')} {item.get('question', '')}")
+        overlap = len(ep_toks & q_toks)
+        if overlap > 0:
+            scored.append((overlap, item))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+
+    selected: List[Dict[str, str]] = []
+    picked_tiers: Set[str] = set()
+    for _, item in scored:
+        raw_m = str(item.get("marks", "")).strip().upper()
+        m = raw_m if raw_m in ("2M", "4M", "12M") else "4M"
+        if m not in picked_tiers:
+            selected.append(item)
+            picked_tiers.add(m)
+        if len(picked_tiers) >= 3:
+            break
+
+    if not selected:
+        _log(f"[PYQ] Warning: zero matching PYQs tagged for '{ep_title}'.")
+        return (
+            "EXAM WALKTHROUGH PYQ RULE (2M / 4M / 12M SRM PATTERN):\n"
+            f"- Zero entries in `pyq_bank.json` matched topic '{ep_title}'.\n"
+            "- Display the clean note: `Practice pattern — no direct PYQ tagged for this topic`.\n"
+            "- STRICTLY FORBIDDEN: do NOT fabricate any year, session, or fake PYQ!",
+            [],
+        )
+
+    lines = [
+        "REAL MATCHED PYQs (USE EXACT YEAR/SESSION & MARKS — DO NOT INVENT FAKE PYQs):"
+    ]
+    for it in selected:
+        lines.append(f"- [{it['session']} | {it['marks']}] {it['question']}")
+    lines.append("Cover these exact questions in the penultimate 2M / 4M / 12M SRM Exam Walkthrough board.")
+    return "\n".join(lines), selected
+
+
+# ---------------------------------------------------------------------------
+# 6. Storage Hook (Local Clean Output + Optional Cloudflare R2 Stub)
+# ---------------------------------------------------------------------------
+
+def upload_to_r2_if_configured(unit_backup_dir: Path, unit_id: str) -> bool:
+    """Clean pluggable hook for future Cloudflare R2 upload (no-op unless R2 creds exist)."""
+    req = ("R2_ENDPOINT_URL", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME")
+    if not all((os.getenv(k) or "").strip() for k in req):
+        return False
+    try:
+        from engine.manifest_r2 import upload_bundle_to_r2
+
+        res = upload_bundle_to_r2(unit_backup_dir, status_cb=_log)
+        _log(f"[R2] Uploaded {res['uploaded_count']} files for {unit_id}.")
+        return True
+    except Exception as exc:
+        _log(f"[R2 WARN] Upload skipped cleanly ({exc}); local output preserved.")
         return False
 
-    def upload_file(self, unit_id: str, rel_path: str, local_path: Path) -> Optional[str]:
-        if not self.enabled or not local_path.exists() or local_path.stat().st_size == 0:
-            return None
-        public_id, rtype = self._public_id_and_type(unit_id, rel_path)
-        try:
-            res = self._uploader.upload(
-                str(local_path),
-                public_id=public_id,
-                resource_type=rtype,
-                overwrite=True,
-                unique_filename=False,
-                use_filename=False,
-            )
-            url = res.get("secure_url") or res.get("url")
-            _log(f"  [CLOUD] Uploaded {rel_path} ({local_path.stat().st_size / 1e6:.2f} MB) -> {public_id}")
-            return url
-        except Exception as exc:
-            _log(f"  [WARN] Cloudinary upload failed for {rel_path}: {exc}")
-            return None
-
-
-def _ensure_local_or_remote(
-    cp: CloudinaryCheckpointer,
-    unit_id: str,
-    unit_backup_dir: Path,
-    rel_paths: List[str],
-) -> bool:
-    """
-    Return True if ALL files in rel_paths exist locally (non-empty) OR were pulled from Cloudinary.
-    If present locally, ensure they are also backed up to Cloudinary.
-    """
-    all_ready = True
-    for rel in rel_paths:
-        local_f = unit_backup_dir / rel
-        if local_f.exists() and local_f.stat().st_size > 0:
-            continue
-        if cp.download_if_exists(unit_id, rel, local_f):
-            continue
-        all_ready = False
-    if all_ready:
-        for rel in rel_paths:
-            local_f = unit_backup_dir / rel
-            if not cp.remote_url_if_exists(unit_id, rel):
-                cp.upload_file(unit_id, rel, local_f)
-    return all_ready
-
-
-def _sync_files_to_backup_and_cloud(
-    cp: CloudinaryCheckpointer,
-    unit_id: str,
-    bundle_root: Path,
-    unit_backup_dir: Path,
-    files: List[Path],
-) -> List[Path]:
-    """Copy generated files into /kaggle/working/output/<unit_id>/ and upload immediately to Cloudinary."""
-    synced: List[Path] = []
-    for f in files:
-        f = Path(f)
-        if not f.exists():
-            continue
-        try:
-            rel = f.resolve().relative_to(bundle_root.resolve()).as_posix()
-        except ValueError:
-            rel = f.name
-        backup_f = unit_backup_dir / rel
-        backup_f.parent.mkdir(parents=True, exist_ok=True)
-        if f.resolve() != backup_f.resolve():
-            shutil.copy2(f, backup_f)
-        cp.upload_file(unit_id, rel, backup_f)
-        synced.append(backup_f)
-    return synced
-
 
 # ---------------------------------------------------------------------------
-# 5. Unit Input Discovery (unit-level OR subject-level syllabus.pdf / pyqs.pdf)
+# 7. Resolve 3-File Input Folder (unit_ppt.pdf, unit_spine.json, pyq_bank.json)
 # ---------------------------------------------------------------------------
 
-def _read_text_or_pdf(path: Path) -> str:
-    if path.suffix.lower() == ".pdf":
-        parsed = extract_pdf_bytes(path.read_bytes(), filename=path.name)
-        return parsed.full_text.strip()
-    return path.read_text(encoding="utf-8", errors="replace").strip()
-
-
-def resolve_unit_inputs(unit_dir: Path) -> Tuple[str, Path, str, str]:
+def resolve_video_unit_inputs(unit_dir: Path, output_root: Path) -> Tuple[Path, UnitSpine, List[Dict[str, str]]]:
     """
-    Resolve (syllabus_text, material_pdf_path, pyq_text, pyq_source_name) from queue/<unit_id>/
-    with subject-level fallback to queue/syllabus.pdf|txt and queue/pyqs.pdf.
+    Resolve:
+      1. unit_ppt.pdf (fallback: material.pdf)
+      2. unit_spine.json (fallback: existing output/<unit_id>/unit_spine.json or staging copy)
+      3. pyq_bank.json (optional-but-preferred; fallback: queue/pyq_bank.json)
     """
-    queue_root = unit_dir.parent
+    ppt_path = unit_dir / "unit_ppt.pdf"
+    if not ppt_path.exists():
+        ppt_path = unit_dir / "material.pdf"
+    if not ppt_path.exists():
+        raise FileNotFoundError(f"Missing unit_ppt.pdf (or material.pdf) in {unit_dir}")
 
-    # Syllabus: unit syllabus.txt -> unit syllabus.pdf -> subject queue/syllabus.pdf -> queue/syllabus.txt
-    syllabus_candidates = [
-        unit_dir / "syllabus.txt",
-        unit_dir / "syllabus.pdf",
-        queue_root / "syllabus.pdf",
-        queue_root / "syllabus.txt",
+    spine_candidates = [
+        unit_dir / "unit_spine.json",
+        output_root / unit_dir.name / "unit_spine.json",
+        Path("output") / unit_dir.name / "unit_spine.json",
     ]
-    syllabus_path = next((p for p in syllabus_candidates if p.exists()), None)
-    if not syllabus_path:
+    spine_path = next((p for p in spine_candidates if p.exists()), None)
+    if not spine_path:
         raise FileNotFoundError(
-            f"Missing syllabus (checked {[str(p) for p in syllabus_candidates]})"
+            f"Missing unit_spine.json for {unit_dir.name}. Checked: {[str(p) for p in spine_candidates]}"
         )
-    syllabus_text = _read_text_or_pdf(syllabus_path)
-    if not syllabus_text:
-        raise ValueError(f"Extracted syllabus text is empty from {syllabus_path}")
+    spine = UnitSpine.load(spine_path)
 
-    material_path = unit_dir / "material.pdf"
-    if not material_path.exists():
-        raise FileNotFoundError(f"Missing required material.pdf in {unit_dir}")
-
-    # PYQs: unit pyqs.pdf -> subject-level mixed queue/pyqs.pdf (filtered by syllabus_gate/pyq_vault)
-    pyq_candidates = [unit_dir / "pyqs.pdf", queue_root / "pyqs.pdf"]
+    pyq_candidates = [unit_dir / "pyq_bank.json", unit_dir.parent / "pyq_bank.json"]
     pyq_path = next((p for p in pyq_candidates if p.exists()), None)
-    pyq_text = ""
-    pyq_name = ""
+    pyq_entries: List[Dict[str, str]] = []
     if pyq_path:
-        pyq_text = _read_text_or_pdf(pyq_path)
-        pyq_name = str(pyq_path.relative_to(queue_root)) if queue_root in pyq_path.parents else pyq_path.name
+        pyq_entries = _load_pyq_entries(pyq_path)
+        _log(f"Loaded {len(pyq_entries)} real PYQ entries from {pyq_path}")
+    else:
+        _log(f"No pyq_bank.json found for {unit_dir.name} (will use Practice Pattern notice — no fake years).")
 
-    _log(f"Inputs — syllabus={syllabus_path.name} ({len(syllabus_text)} chars) | material={material_path.name} | pyqs={pyq_name or 'none'}")
-    return syllabus_text, material_path, pyq_text, pyq_name
+    return ppt_path, spine, pyq_entries
 
 
 # ---------------------------------------------------------------------------
-# 6. Sequential Per-Unit Runner (1 unit at a time, 1 asset at a time)
+# 8. Sequential Video-Only Unit Runner + Completion Gate
 # ---------------------------------------------------------------------------
 
-def run_unit_kaggle(
+def run_unit_video_only(
     unit_id: str,
     queue_root: Path,
     output_root: Path,
-    secrets: Dict[str, str],
-    cp: CloudinaryCheckpointer,
-    locked_high_model: str = "gemini-helium",
-    kokoro_voice: str = "bm_george",
-    rate_pct: int = DEFAULT_RATE_PCT,
+    groq_model: str,
+    kokoro_voice: str,
+    rate_pct: int,
 ) -> Dict[str, Any]:
     unit_dir = queue_root / unit_id
     if not unit_dir.is_dir():
-        raise FileNotFoundError(f"Queued unit directory not found: {unit_dir}")
+        raise FileNotFoundError(f"Queued unit folder not found: {unit_dir}")
 
+    ppt_path, spine, pyq_entries = resolve_video_unit_inputs(unit_dir, output_root)
     sem_def, subj_def, unit_def = parse_unit_dir_meta(unit_dir)
-    semester = sanitize_semester(sem_def)
-    subject_code = sanitize_code(subj_def)
-    _, unit_tag = normalize_unit(unit_def)
+    semester = sanitize_semester(spine.semester or sem_def)
+    subject_code = sanitize_code(spine.subject_code or subj_def)
+    _, unit_tag = normalize_unit(spine.unit_tag or unit_def)
 
     unit_backup_dir = output_root / unit_id
-    unit_backup_dir.mkdir(parents=True, exist_ok=True)
-    # Build staging root directly inside unit_backup_dir so relative paths stay clean
-    bundle_root = unit_backup_dir
-    work_base = output_root / "_staging"
-    dirs = get_bundle_dirs(work_base, semester, subject_code, unit_tag)
-    dirs["root"].mkdir(parents=True, exist_ok=True)
-    # Sync helper targets unit_backup_dir
-    for sub in ("videos", "pro", "plus", "_scripts"):
-        (unit_backup_dir / sub).mkdir(parents=True, exist_ok=True)
+    (unit_backup_dir / "videos").mkdir(parents=True, exist_ok=True)
+    (unit_backup_dir / "_scripts").mkdir(parents=True, exist_ok=True)
 
-    _log(f"================ UNIT: {unit_id} ({semester}/{subject_code}/{unit_tag}) ================")
-    syllabus_text, material_path, pyq_text, pyq_name = resolve_unit_inputs(unit_dir)
-    base_pdf = extract_pdf_bytes(material_path.read_bytes(), filename=material_path.name)
-    _log(f"Loaded {material_path.name}: {base_pdf.page_count} pages, {base_pdf.word_count:,} words")
-
-    gemini_key = secrets["GEMINI_API_KEY"]
-    stats: Dict[str, Any] = {"unit_id": unit_id, "skipped": [], "built": [], "failed": []}
-
-    # --- Step 0: unit_spine.json (HIGH quality) ---
-    spine_backup = unit_backup_dir / "unit_spine.json"
-    if _ensure_local_or_remote(cp, unit_id, unit_backup_dir, ["unit_spine.json"]):
-        spine = UnitSpine.load(spine_backup)
-        _log(f"[SKIP] unit_spine.json already exists ({spine.total_episodes} episodes).")
-        stats["skipped"].append("unit_spine.json")
-    else:
-        spine = build_unit_spine(
-            official_syllabus_text=syllabus_text,
-            base_pdf_text=base_pdf.full_text,
-            semester=semester,
-            subject_code=subject_code,
-            unit_tag=unit_tag,
-            api_key=gemini_key,
-            locked_high_model=locked_high_model,
-            key_label="Kaggle",
-            base_material_name=material_path.name,
-            status_cb=_log,
-        )
-        spine.save(dirs["spine"])
-        _sync_files_to_backup_and_cloud(cp, unit_id, dirs["root"], unit_backup_dir, [dirs["spine"]])
-        stats["built"].append("unit_spine.json")
+    # Copy unit_spine.json into unit output for self-contained bundles
+    spine_out = unit_backup_dir / "unit_spine.json"
+    if not spine_out.exists():
+        spine.save(spine_out)
 
     load_or_init_manifest(
-        bundle_root=dirs["root"],
+        bundle_root=unit_backup_dir,
         semester=semester,
         subject_code=subject_code,
         unit_value=unit_tag,
         unit_title=spine.unit_title,
-        locked_high_model=spine.locked_high_model,
+        locked_high_model=groq_model,
         total_episodes=spine.total_episodes,
         ai_synthesized_gaps=[g.model_dump() for g in spine.syllabus_gaps],
     )
-    update_manifest_asset(dirs["root"], "unit_spine", [dirs["spine"]], spine.used_model, tier="CORE", model_tier="HIGH")
 
-    # --- Asset #1: Progressive Blackboard Lecture Videos (1 episode at a time, Kokoro-ONNX) ---
+    work_base = output_root / "_staging"
+    dirs = get_bundle_dirs(work_base, semester, subject_code, unit_tag)
+    dirs["root"].mkdir(parents=True, exist_ok=True)
+
+    base_pdf = extract_pdf_bytes(ppt_path.read_bytes(), filename=ppt_path.name)
+    _log(f"UNIT {unit_id}: {ppt_path.name} ({base_pdf.page_count} pgs) | {spine.total_episodes} episodes | VIDEO_ONLY=True")
+
     plan_items = spine_to_plan_items(spine)
+    built: List[str] = []
+    skipped: List[str] = []
+    failed: List[Dict[str, str]] = []
+
     for s_ep, p_ep in zip(spine.episodes, plan_items):
-        ep_rel = f"videos/EP{s_ep.ep_num:02d}.mp4"
-        script_rel = f"_scripts/EP{s_ep.ep_num:02d}_script.json"
-        if _ensure_local_or_remote(cp, unit_id, unit_backup_dir, [ep_rel]):
-            _log(f"[SKIP] {ep_rel} already exists.")
-            stats["skipped"].append(ep_rel)
+        ep_name = f"EP{s_ep.ep_num:02d}"
+        final_mp4 = unit_backup_dir / "videos" / f"{ep_name}.mp4"
+        final_script = unit_backup_dir / "_scripts" / f"{ep_name}_script.json"
+
+        # Checkpoint 1: skip completed MP4
+        if final_mp4.exists() and final_mp4.stat().st_size >= MIN_VALID_MP4_BYTES:
+            _log(f"[SKIP] {unit_id}/{ep_name}.mp4 already rendered ({final_mp4.stat().st_size / 1e6:.2f} MB).")
+            skipped.append(f"{ep_name}.mp4")
             continue
+
+        # Checkpoint 2: reuse already-validated script if rendering failed previously
+        pre_script = None
+        if final_script.exists() and final_script.stat().st_size > 100:
+            try:
+                raw_s = json.loads(final_script.read_text(encoding="utf-8"))
+                coerced_s = coerce_payload_for_schema(raw_s, llm_planner.EpisodeScript)
+                pre_script = llm_planner.EpisodeScript.model_validate(coerced_s)
+                _log(f"[RESUME] Reusing saved {ep_name}_script.json ({pre_script.total_words} words).")
+            except Exception:
+                pre_script = None
+
         try:
             sliced = get_episode_sliced_text(base_pdf.full_text, s_ep, spine)
-            _log(f"[#1 Lectures] Building {ep_rel} ({s_ep.ep_num}/{spine.total_episodes}): {s_ep.title}")
+            pyq_ctx, matched_pyqs = build_pyq_context_for_episode(pyq_entries, s_ep.title, s_ep.scope_summary, s_ep.key_terms)
+            _log(
+                f"[BUILD] {unit_id}/{ep_name} ({s_ep.ep_num}/{spine.total_episodes}): {s_ep.title} "
+                f"| matched_pyqs={len(matched_pyqs)}"
+            )
             summary = pipeline.run_episode_pipeline(
                 pdf_text=base_pdf.full_text,
                 semester=semester,
@@ -908,186 +1145,155 @@ def run_unit_kaggle(
                 output_base_dir=work_base,
                 voice=kokoro_voice,
                 rate_pct=rate_pct,
-                api_key=gemini_key,
-                model=spine.locked_high_model,
+                api_key="",
+                model=groq_model,
                 unit_title=spine.unit_title,
                 bundle_mode=True,
-                key_label="Kaggle",
+                key_label="Groq",
                 use_strict_tier=True,
                 gap_topics=s_ep.gap_topics,
                 sliced_text_override=sliced,
-                progress_cb=lambda pct, stg, dtl, epn=s_ep.ep_num: _log(f"  EP{epn:02d} [{int(pct*100):3d}%] {stg}: {dtl}"),
+                pyq_context_text=pyq_ctx,
+                pre_script=pre_script,
+                progress_cb=lambda pct, stg, dtl, en=ep_name: _log(f"  {en} [{int(pct*100):3d}%] {stg}: {dtl}"),
             )
-            script_file = dirs["scripts"] / f"EP{s_ep.ep_num:02d}_script.json"
-            to_sync = [summary.output_path] + ([script_file] if script_file.exists() else [])
-            _sync_files_to_backup_and_cloud(cp, unit_id, dirs["root"], unit_backup_dir, to_sync)
+            # Move finished outputs into clean backup folder
+            if summary.output_path.exists():
+                shutil.copy2(summary.output_path, final_mp4)
+            stage_script = dirs["scripts"] / f"{ep_name}_script.json"
+            if stage_script.exists():
+                shutil.copy2(stage_script, final_script)
+
             update_manifest_video(
-                bundle_root=dirs["root"],
+                bundle_root=unit_backup_dir,
                 ep_num=summary.ep_num,
                 total_episodes=summary.total_episodes,
                 title=summary.title,
                 duration_sec=summary.duration_sec,
                 size_mb=summary.size_mb,
                 model_used=summary.used_model,
-                video_path=summary.output_path,
+                video_path=final_mp4,
                 source=s_ep.source,
                 isolation_warnings=summary.isolation_warnings,
             )
-            stats["built"].append(ep_rel)
+            built.append(f"{ep_name}.mp4 ({summary.size_mb:.2f} MB)")
         except Exception as exc:
-            _log(f"[ERROR] {ep_rel} failed: {exc}")
+            err_msg = f"{type(exc).__name__}: {str(exc)[:220]}"
+            _log(f"[ERROR] {unit_id}/{ep_name} failed: {err_msg}")
             traceback.print_exc()
-            stats["failed"].append(f"{ep_rel}: {exc}")
+            failed.append({"episode": ep_name, "error": err_msg})
 
-    # Copy any previously resumed JSONs into dirs["root"] so dependent assets (#6 Model Sweep) find them
-    for rel in ("pro/question_bank.json", "pro/pyq_vault.json"):
-        src = unit_backup_dir / rel
-        dst = dirs["root"] / rel
-        if src.exists() and not dst.exists():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+    # Cleanup temporary staging folder cleanly
+    shutil.rmtree(work_base, ignore_errors=True)
+    # Optional future R2 upload hook (no-op unless R2 credentials are set)
+    upload_to_r2_if_configured(unit_backup_dir, unit_id)
 
-    # --- Assets #2–#9 (strictly 1 asset at a time with immediate checkpointing) ---
-    asset_specs = [
-        ("mastery_notes", ["pro/mastery_notes.pdf"], "PRO", "HIGH",
-         lambda: bundle_assets.generate_mastery_notes(spine, base_pdf.full_text, dirs["pro"], gemini_key, "Kaggle", status_cb=_log)),
-        ("quick_notes_3p", ["pro/quick_notes_3p.pdf"], "PRO", "MEDIUM",
-         lambda: bundle_assets.generate_quick_notes_3p(spine, base_pdf.full_text, dirs["pro"], gemini_key, "Kaggle", status_cb=_log)),
-        ("question_bank", ["pro/question_bank.json", "pro/question_bank.pdf"], "PRO", "MEDIUM",
-         lambda: bundle_assets.generate_question_bank(spine, base_pdf.full_text, dirs["pro"], gemini_key, "Kaggle", status_cb=_log)),
-        ("pyq_vault", ["pro/pyq_vault.json", "pro/pyq_vault.pdf"], "PRO", "HIGH",
-         None if not pyq_text else (lambda: bundle_assets.generate_pyq_vault(spine, pyq_text, dirs["pro"], gemini_key, "Kaggle", status_cb=_log))),
-        ("model_sweep", ["pro/model_sweep.json", "pro/model_sweep.pdf"], "PRO", "LOW",
-         lambda: bundle_assets.generate_model_sweep(spine, dirs["pro"], gemini_key, "Kaggle", status_cb=_log)),
-        ("short_notes", ["plus/short_notes.pdf"], "PLUS", "LOW",
-         lambda: bundle_assets.generate_short_notes_plus(spine, base_pdf.full_text, dirs["plus"], gemini_key, "Kaggle", status_cb=_log)),
-        ("formulas", ["plus/formulas.pdf"], "PLUS", "LOW",
-         lambda: bundle_assets.generate_formulas_plus(spine, base_pdf.full_text, dirs["plus"], gemini_key, "Kaggle", status_cb=_log)),
-        ("flashcards", ["plus/flashcards.json"], "PLUS", "LOW",
-         lambda: bundle_assets.generate_flashcards_plus(spine, base_pdf.full_text, dirs["plus"], gemini_key, "Kaggle", status_cb=_log)),
-    ]
-
-    for key, rels, tier_badge, model_tier, fn in asset_specs:
-        if fn is None:
-            _log(f"[SKIP] {key}: no PYQ PDF found ({pyq_name or 'none'}).")
-            update_manifest_asset(dirs["root"], key, [], "skipped (no pyqs.pdf)", status="skipped", tier=tier_badge, model_tier=model_tier)
-            stats["skipped"].append(f"{key} (no pyqs)")
-            continue
-        if _ensure_local_or_remote(cp, unit_id, unit_backup_dir, rels):
-            _log(f"[SKIP] {key} ({', '.join(rels)}) already exists.")
-            # Ensure staging copy exists for downstream asset deps
-            for r in rels:
-                src, dst = unit_backup_dir / r, dirs["root"] / r
-                if src.exists() and not dst.exists():
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(src, dst)
-            stats["skipped"].append(key)
-            continue
-        try:
-            _log(f"[ASSET] Generating {key} ({tier_badge} / {model_tier})...")
-            files, used_model = fn()
-            _sync_files_to_backup_and_cloud(cp, unit_id, dirs["root"], unit_backup_dir, files)
-            update_manifest_asset(dirs["root"], key, files, used_model, tier=tier_badge, model_tier=model_tier)
-            stats["built"].append(f"{key} ({used_model})")
-        except Exception as exc:
-            _log(f"[ERROR] Asset {key} failed: {exc}")
-            traceback.print_exc()
-            stats["failed"].append(f"{key}: {exc}")
-
-    # Sync final manifest.json
-    if dirs["manifest"].exists():
-        _sync_files_to_backup_and_cloud(cp, unit_id, dirs["root"], unit_backup_dir, [dirs["manifest"]])
-        stats["built"].append("manifest.json")
-
-    _log(
-        f"UNIT SUMMARY [{unit_id}] — built={len(stats['built'])}, "
-        f"skipped={len(stats['skipped'])}, failed={len(stats['failed'])}"
-    )
-    return stats
+    total_eps = spine.total_episodes
+    rendered_eps = len(built) + len(skipped)
+    return {
+        "unit_id": unit_id,
+        "total_episodes": total_eps,
+        "rendered_episodes": rendered_eps,
+        "built": built,
+        "skipped": skipped,
+        "failed": failed,
+    }
 
 
-# ---------------------------------------------------------------------------
-# 7. CLI Entry Point
-# ---------------------------------------------------------------------------
+def _clean_teardown() -> None:
+    try:
+        import matplotlib.pyplot as plt  # type: ignore
+
+        plt.close("all")
+    except Exception:
+        pass
+    gc.collect()
+    sys.stdout.flush()
+    sys.stderr.flush()
+
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="KTR CORΞBOOK Kaggle GPU Sequential Batch Runner")
-    p.add_argument(
-        "--units",
-        nargs="+",
-        required=True,
-        help="Target unit folder names inside queue/, e.g. --units SEM2-bio_U1 SEM2-bio_U2",
-    )
-    p.add_argument("--queue-dir", default="queue", help="Path to queue/ directory (default: queue)")
-    p.add_argument("--output-dir", default=str(DEFAULT_KAGGLE_OUTPUT_DIR), help="Backup output root (default: /kaggle/working/output)")
-    p.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR), help="Kokoro model dir (default: /kaggle/working/models)")
-    p.add_argument("--high-model", default="gemini-helium", choices=HIGH_TIER_CHOICES, help="Primary high-quality Gemini model")
-    p.add_argument("--kokoro-voice", default="bm_george", help="Kokoro-ONNX voice (e.g., bm_george, am_michael, af_heart, bf_emma)")
+    p = argparse.ArgumentParser(description="KTR CORΞBOOK Groq-Only Video-Only Kaggle Runner")
+    p.add_argument("--units", nargs="+", required=True, help="Target unit folder names inside queue/")
+    p.add_argument("--queue-dir", default="queue", help="Path to queue/ directory")
+    p.add_argument("--output-dir", default=str(DEFAULT_KAGGLE_OUTPUT_DIR), help="Output directory")
+    p.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR), help="Kokoro model directory")
+    p.add_argument("--groq-model", default=os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL), help="Groq model ID")
+    p.add_argument("--kokoro-voice", default=DEFAULT_KOKORO_VOICE, help="Kokoro voice (default: bm_george)")
     p.add_argument("--rate", type=int, default=DEFAULT_RATE_PCT, help="Speech rate percent (default: +15)")
-    p.add_argument("--llm-pause", type=float, default=DEFAULT_LLM_PAUSE_SEC, help="Strict pause in seconds between LLM calls (default: 7.0)")
+    p.add_argument("--llm-pause", type=float, default=GROQ_MIN_INTERVAL_SEC, help="Min seconds between Groq calls")
+    p.add_argument("--video-only", action="store_true", default=VIDEO_ONLY, help="Video-only mode (default: True)")
     return p
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = build_arg_parser().parse_args(argv)
-    secrets = load_secrets()
-
-    ff_ok, _, _, ff_msg = check_ffmpeg()
-    if not ff_ok:
-        raise RuntimeError(ff_msg)
-    wp_ok, wp_msg = check_weasyprint()
-    _log(f"WeasyPrint check: {'OK' if wp_ok else 'WARNING'} — {wp_msg.splitlines()[0]}")
-
-    install_kokoro_tts(Path(args.models_dir), default_kokoro_voice=args.kokoro_voice)
-    install_kaggle_llm_router(
-        gemini_api_key=secrets["GEMINI_API_KEY"],
-        groq_api_key=secrets["GROQ_API_KEY"],
-        locked_high_model=args.high_model,
-        pause_sec=args.llm_pause,
-    )
-    cp = CloudinaryCheckpointer(
-        cloud_name=secrets["CLOUDINARY_CLOUD_NAME"],
-        api_key=secrets["CLOUDINARY_API_KEY"],
-        api_secret=secrets["CLOUDINARY_API_SECRET"],
-    )
-
-    queue_root = Path(args.queue_dir).resolve()
+    exit_code = 0
+    summary: List[Dict[str, Any]] = []
     output_root = Path(args.output_dir).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
 
-    all_stats: List[Dict[str, Any]] = []
-    any_fatal = False
-    for unit_id in args.units:
-        try:
-            st = run_unit_kaggle(
-                unit_id=unit_id.strip(),
-                queue_root=queue_root,
-                output_root=output_root,
-                secrets=secrets,
-                cp=cp,
-                locked_high_model=args.high_model,
-                kokoro_voice=args.kokoro_voice,
-                rate_pct=args.rate,
-            )
-            all_stats.append(st)
-            if st["failed"]:
-                any_fatal = True
-        except Exception as exc:
-            _log(f"[FATAL UNIT ERROR] {unit_id}: {exc}")
-            traceback.print_exc()
-            all_stats.append({"unit_id": unit_id, "built": [], "skipped": [], "failed": [str(exc)]})
-            any_fatal = True
+    try:
+        secrets = load_secrets()
+        groq_key = secrets["GROQ_API_KEY"]
+        if not groq_key:
+            raise RuntimeError("GROQ_API_KEY is missing. Add it to Kaggle Secrets before running.")
 
-    _log("==================== FINAL BATCH SUMMARY ====================")
-    for st in all_stats:
-        _log(
-            f"  {st['unit_id']}: built={len(st['built'])}, "
-            f"skipped={len(st['skipped'])}, failed={len(st['failed'])}"
+        ff_ok, _, _, ff_msg = check_ffmpeg()
+        if not ff_ok:
+            raise RuntimeError(ff_msg)
+
+        install_kokoro_tts(Path(args.models_dir), default_kokoro_voice=args.kokoro_voice)
+        install_groq_only_router(
+            groq_api_key=groq_key,
+            groq_model=args.groq_model,
+            min_interval_sec=args.llm_pause,
+            max_tpm=GROQ_MAX_TPM,
         )
-        for err in st["failed"]:
-            _log(f"    FAIL -> {err}")
 
-    return 1 if any_fatal else 0
+        queue_root = Path(args.queue_dir).resolve()
+        for unit_id in args.units:
+            try:
+                st = run_unit_video_only(
+                    unit_id=unit_id.strip(),
+                    queue_root=queue_root,
+                    output_root=output_root,
+                    groq_model=args.groq_model,
+                    kokoro_voice=args.kokoro_voice,
+                    rate_pct=args.rate,
+                )
+                summary.append(st)
+                if st["failed"]:
+                    exit_code = 1
+            except Exception as exc:
+                err_msg = f"{type(exc).__name__}: {exc}"
+                _log(f"[FATAL UNIT] {unit_id}: {err_msg}")
+                traceback.print_exc()
+                summary.append({
+                    "unit_id": unit_id,
+                    "total_episodes": 0,
+                    "rendered_episodes": 0,
+                    "built": [],
+                    "skipped": [],
+                    "failed": [{"episode": "UNIT", "error": err_msg}],
+                })
+                exit_code = 1
+
+        # Save single clean batch summary manifest
+        summary_path = output_root / "batch_summary.json"
+        summary_path.write_text(json.dumps({"video_only": True, "units": summary}, indent=2), encoding="utf-8")
+
+        _log("==================== COMPLETION GATE ====================")
+        for st in summary:
+            _log(f"  {st['unit_id']}: {st['rendered_episodes']} / {st['total_episodes']} episodes rendered")
+            for f_item in st["failed"]:
+                _log(f"    FAILED -> {f_item['episode']}: {f_item['error']}")
+        _log(f"Summary saved: {summary_path}")
+        _log(f"EXIT CODE: {exit_code}")
+    finally:
+        _clean_teardown()
+
+    return exit_code
 
 
 if __name__ == "__main__":

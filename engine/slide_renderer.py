@@ -680,37 +680,71 @@ def _draw_flowchart(
     edge_font = _load_font(12, kind="mono_bold")
 
     if diag.direction == "vertical" or n > 5:
-        avail_h = h - (cur_y - y) - 10
-        row_h = min(48, max(34, (avail_h - (n - 1) * 26) // n))
-        box_w = min(460, w - 160)
+        avail_h = h - (cur_y - y) - 8
+        row_h = min(50, max(32, (avail_h - (n - 1) * 18) // n))
+        box_w = min(680, w - 80)
         bx = x + (w - box_w) // 2
+        v_font = _load_font(15 if n <= 5 else 13, kind="bold")
         centers = []
         for i, nd in enumerate(nodes):
-            by = cur_y + i * (row_h + 26)
+            by = cur_y + i * (row_h + 18)
             centers.append((bx + box_w / 2, by, by + row_h))
             if i >= visible_n:
                 continue
             col = COLOR_MAP.get(nd.color, COLOR_CYAN)
             draw.rounded_rectangle([bx, by, bx + box_w, by + row_h], radius=8, fill=_tint_fill(col, 38), outline=col, width=2)
-            txt = nd.label + (f"  ({nd.sublabel})" if nd.sublabel else "")
-            tw = lbl_font.getlength(txt)
-            draw.text((bx + (box_w - tw) / 2, by + (row_h - 18) / 2), txt, font=lbl_font, fill=CHALK_WHITE)
+            txt = nd.label + (f" ({nd.sublabel})" if nd.sublabel else "")
+            use_f = v_font
+            lines = _wrap_plain(txt, use_f, int(box_w - 24))
+            if len(lines) > 2:
+                use_f = _load_font(12, kind="bold")
+                lines = _wrap_plain(txt, use_f, int(box_w - 20))[:2]
+            step = max(13, int(use_f.size * 1.2))
+            ty = by + max(3, (row_h - len(lines) * step) / 2)
+            for ln in lines:
+                tw = use_f.getlength(ln)
+                draw.text((bx + (box_w - tw) / 2, ty), ln, font=use_f, fill=CHALK_WHITE)
+                ty += step
         for ed in diag.edges:
-            if ed.from_idx < visible_n and ed.to_idx < visible_n and ed.to_idx < len(centers):
+            if ed.from_idx < visible_n and ed.to_idx < visible_n and max(ed.from_idx, ed.to_idx) < len(centers):
                 cx = bx + box_w / 2
-                _draw_arrow(draw, (cx, centers[ed.from_idx][2] + 2), (cx, centers[ed.to_idx][1] - 2), COLOR_MAP.get(ed.color, COLOR_AMBER), width=2, head_len=9)
+                _draw_arrow(draw, (cx, centers[ed.from_idx][2] + 2), (cx, centers[ed.to_idx][1] - 2), COLOR_MAP.get(ed.color, COLOR_AMBER), width=2, head_len=8)
                 if ed.label:
-                    draw.text((cx + 14, (centers[ed.from_idx][2] + centers[ed.to_idx][1]) / 2 - 8), ed.label, font=edge_font, fill=COLOR_AMBER)
+                    el_f = _load_font(11, kind="mono_bold")
+                    draw.text((cx + 14, (centers[ed.from_idx][2] + centers[ed.to_idx][1]) / 2 - 7), ed.label, font=el_f, fill=COLOR_AMBER)
         return
 
-    # Horizontal flowchart (2 to 5 nodes) — auto-fit safely inside [x, x + w] with zero right-edge clipping
-    gap = max(24, min(60, int(w * 0.045))) if n > 1 else 0
+    # Horizontal flowchart (2 to 5 nodes) — auto-fit safely with clean word-wrapping & zero truncation
+    gap = max(24, min(56, int(w * 0.042))) if n > 1 else 0
     box_w = max(120.0, (w - gap * (n - 1)) / n)
-    # Double-check total span never exceeds w
     if n * box_w + (n - 1) * gap > w:
         box_w = (w - (n - 1) * gap) / n
-    box_h = 74
-    by = cur_y + max(18, (h - (cur_y - y) - box_h) // 3)
+
+    chosen_font = _load_font(15, kind="bold")
+    node_wrapped: List[List[str]] = []
+    node_sub_wrapped: List[List[str]] = []
+    for fsize in (15, 14, 13, 12, 11):
+        cand_f = _load_font(fsize, kind="bold")
+        sub_f = _load_font(max(10, fsize - 3), kind="mono")
+        cand_lines = [_wrap_plain(nd.label, cand_f, int(max(64, box_w - 18))) for nd in nodes]
+        cand_subs = [(_wrap_plain(nd.sublabel, sub_f, int(max(64, box_w - 16)))[:2] if nd.sublabel else []) for nd in nodes]
+        max_total_h = max(
+            (len(ll) * int(fsize * 1.24) + (len(sl) * int(sub_f.size * 1.2) + 4 if sl else 0) + 18)
+            for ll, sl in zip(cand_lines, cand_subs)
+        )
+        chosen_font = cand_f
+        sub_font = sub_f
+        node_wrapped = cand_lines
+        node_sub_wrapped = cand_subs
+        if max_total_h <= 104:
+            break
+
+    max_needed_h = max(
+        (len(ll) * int(chosen_font.size * 1.24) + (len(sl) * int(sub_font.size * 1.2) + 4 if sl else 0) + 20)
+        for ll, sl in zip(node_wrapped, node_sub_wrapped)
+    )
+    box_h = min(max(76, max_needed_h), max(76, h - (cur_y - y) - 24))
+    by = cur_y + max(18, (h - (cur_y - y) - box_h) // 2)
     rects = []
     for i, nd in enumerate(nodes):
         bx = x + i * (box_w + gap)
@@ -721,21 +755,23 @@ def _draw_flowchart(
             continue
         col = COLOR_MAP.get(nd.color, COLOR_CYAN)
         draw.rounded_rectangle([bx, by, bx2, by + box_h], radius=10, fill=_tint_fill(col, 42), outline=col, width=2)
-        node_lbl_font = lbl_font
         actual_w = bx2 - bx
-        lines = _wrap_plain(nd.label, node_lbl_font, int(max(60, actual_w - 16)))
-        if len(lines) > 2:
-            node_lbl_font = _load_font(13, kind="bold")
-            lines = _wrap_plain(nd.label, node_lbl_font, int(max(60, actual_w - 14)))[:2]
-        line_step = 18 if node_lbl_font.size <= 14 else 20
-        ty = by + (box_h - len(lines) * line_step - (14 if nd.sublabel else 0)) / 2
+        lines = node_wrapped[i]
+        sub_lines = node_sub_wrapped[i]
+        line_step = int(chosen_font.size * 1.24)
+        sub_step = int(sub_font.size * 1.2)
+        block_h = len(lines) * line_step + (len(sub_lines) * sub_step + 4 if sub_lines else 0)
+        ty = by + max(6, (box_h - block_h) / 2)
         for ln in lines:
-            tw = node_lbl_font.getlength(ln)
-            draw.text((bx + (actual_w - tw) / 2, ty), ln, font=node_lbl_font, fill=CHALK_WHITE)
+            tw = chosen_font.getlength(ln)
+            draw.text((bx + (actual_w - tw) / 2, ty), ln, font=chosen_font, fill=CHALK_WHITE)
             ty += line_step
-        if nd.sublabel:
-            stw = sub_font.getlength(nd.sublabel)
-            draw.text((bx + (actual_w - stw) / 2, ty + 2), nd.sublabel, font=sub_font, fill=_dim_rgba(col, 0.9))
+        if sub_lines:
+            ty += 3
+            for sln in sub_lines:
+                stw = sub_font.getlength(sln)
+                draw.text((bx + (actual_w - stw) / 2, ty), sln, font=sub_font, fill=_dim_rgba(col, 0.9))
+                ty += sub_step
 
     # Edges (auto-link sequentially if LLM omitted edges)
     edges = list(diag.edges) or [
@@ -757,6 +793,46 @@ def _draw_flowchart(
                     ely += 14
 
 
+def _measure_comparison_tchart(
+    diag: DiagramBlock,
+    w: int,
+    max_h: Optional[int] = None,
+) -> Dict:
+    """Measure exact wrapped height of a comparison T-chart and auto-shrink font/padding to fit max_h."""
+    rows = list(diag.rows)
+    col_w = max(120, w // 2 - 28)
+    title_h = 26 if diag.title else 0
+
+    best = None
+    for row_size, hdr_size, pad_y in ((18, 20, 10), (16, 18, 8), (14, 16, 6), (13, 15, 4)):
+        hdr_font = _load_font(hdr_size, kind="bold")
+        row_font = _load_font(row_size, kind="regular")
+        line_h = int(row_size * 1.28)
+        hdr_block = hdr_size + 12
+        wrapped_rows = []
+        total_rows_h = 0
+        for r in rows:
+            l_lines = _wrap_plain(r.left, row_font, col_w)
+            r_lines = _wrap_plain(r.right, row_font, col_w)
+            rh = max(len(l_lines), len(r_lines), 1) * line_h + pad_y
+            wrapped_rows.append((l_lines, r_lines, rh))
+            total_rows_h += rh
+        total_h = title_h + hdr_block + 10 + total_rows_h + 6
+        best = {
+            "hdr_font": hdr_font,
+            "row_font": row_font,
+            "line_h": line_h,
+            "pad_y": pad_y,
+            "title_h": title_h,
+            "hdr_block": hdr_block,
+            "wrapped_rows": wrapped_rows,
+            "total_h": total_h,
+        }
+        if max_h is None or total_h <= max_h:
+            break
+    return best
+
+
 def _draw_comparison_tchart(
     draw: ImageDraw.ImageDraw,
     diag: DiagramBlock,
@@ -765,46 +841,54 @@ def _draw_comparison_tchart(
     w: int,
     h: int,
     stage: int,
-) -> None:
-    """Frameless 2-column chalk T-chart (NO outer box!). Reveals rows progressively."""
+) -> int:
+    """Frameless 2-column chalk T-chart with dynamic height fitting (ZERO overlap below y + h!)."""
     rows = list(diag.rows)
     if not rows:
-        return
+        return y
+    layout = _measure_comparison_tchart(diag, w, max_h=h)
     title_font = _load_font(15, kind="mono_bold")
-    hdr_font = _load_font(20, kind="bold")
-    row_font = _load_font(18, kind="regular")
+    hdr_font = layout["hdr_font"]
+    row_font = layout["row_font"]
+    line_h = layout["line_h"]
+
     cur_y = y
     if diag.title:
         draw.text((x, cur_y), diag.title, font=title_font, fill=COLOR_CYAN)
-        cur_y += 28
+        cur_y += layout["title_h"]
 
     mid_x = x + w // 2
-    col_w = w // 2 - 28
-
     lt = diag.left_title or "Column A"
     rt = diag.right_title or "Column B"
     draw.text((x + 12, cur_y), lt, font=hdr_font, fill=COLOR_CYAN)
     draw.text((mid_x + 22, cur_y), rt, font=hdr_font, fill=COLOR_AMBER)
-    hdr_line_y = cur_y + 30
+    hdr_line_y = cur_y + layout["hdr_block"]
     draw.line([(x, hdr_line_y), (x + w, hdr_line_y)], fill=(86, 108, 134, 220), width=2)
-    draw.line([(mid_x, cur_y), (mid_x, min(y + h, hdr_line_y + len(rows) * 44 + 12))], fill=(86, 108, 134, 220), width=2)
 
     visible_rows = len(rows) if stage >= len(rows) else max(1, stage)
-    ry = hdr_line_y + 12
-    for idx, r in enumerate(rows[:visible_rows]):
+    ry = hdr_line_y + 10
+    bottom_limit = y + h - 4
+    for idx in range(visible_rows):
+        l_lines, r_lines, rh = layout["wrapped_rows"][idx]
+        if idx > 0 and (ry + rh) > bottom_limit:
+            overflow = visible_rows - idx
+            note_f = _load_font(12, kind="mono_bold")
+            draw.text((x + 12, min(ry, bottom_limit - 14)), f"(+{overflow} more rows on next board)", font=note_f, fill=COLOR_AMBER)
+            ry = min(bottom_limit, ry + 16)
+            break
         is_latest = idx == visible_rows - 1
         col_l = CHALK_WHITE if is_latest else CHALK_DIM
         col_r = CHALK_WHITE if is_latest else CHALK_DIM
-        l_lines = _wrap_plain(r.left, row_font, col_w)[:2]
-        r_lines = _wrap_plain(r.right, row_font, col_w)[:2]
-        line_ct = max(len(l_lines), len(r_lines), 1)
         for i, ll in enumerate(l_lines):
-            draw.text((x + 12, ry + i * 23), ll, font=row_font, fill=col_l)
+            draw.text((x + 12, ry + i * line_h), ll, font=row_font, fill=col_l)
         for i, rl in enumerate(r_lines):
-            draw.text((mid_x + 22, ry + i * 23), rl, font=row_font, fill=col_r)
-        ry += line_ct * 23 + 10
-        if idx < visible_rows - 1:
-            draw.line([(x + 8, ry - 5), (x + w - 8, ry - 5)], fill=(38, 52, 70, 120), width=1)
+            draw.text((mid_x + 22, ry + i * line_h), rl, font=row_font, fill=col_r)
+        ry += rh
+        if idx < visible_rows - 1 and (ry + 4) <= bottom_limit:
+            draw.line([(x + 8, ry - max(2, layout["pad_y"] // 2)), (x + w - 8, ry - max(2, layout["pad_y"] // 2))], fill=(38, 52, 70, 120), width=1)
+
+    draw.line([(mid_x, cur_y), (mid_x, min(bottom_limit, max(hdr_line_y + 20, ry)))], fill=(86, 108, 134, 220), width=2)
+    return min(bottom_limit, ry)
 
 
 def _draw_number_line(
@@ -946,22 +1030,23 @@ def _draw_diagram(
     w: int,
     h: int,
     stage: int,
-) -> None:
+) -> int:
     if stage <= 0 or not _diagram_has_data(diag):
-        return
+        return y
     dt = diag.diagram_type
     if dt == "sequence_bar":
         _draw_sequence_bar(draw, diag, x, y, w, h, stage)
     elif dt == "flowchart":
         _draw_flowchart(draw, diag, x, y, w, h, stage)
     elif dt == "comparison":
-        _draw_comparison_tchart(draw, diag, x, y, w, h, stage)
+        return _draw_comparison_tchart(draw, diag, x, y, w, h, stage)
     elif dt == "number_line":
         _draw_number_line(draw, diag, x, y, w, h, stage)
     elif dt == "graph":
         _draw_graph(overlay, diag, x, y, w, h, stage)
     elif dt == "matrix":
         _draw_matrix(draw, diag, x, y, w, h, stage)
+    return y + h
 
 
 # ---------------------------------------------------------------------------
@@ -1062,7 +1147,7 @@ def _measure_beat_block(
     plain_for_measure = re.sub(r"(\*\*|\[\[|\]\]|\{\{|\}\}|!!)", "", text_str)
     n_lines = len(_wrap_plain(plain_for_measure, body_font, text_avail)) if plain_for_measure else 0
 
-    # Measure concise answer-checkpoint sub-bullets (2M/4M/8M & summary boards)
+    # Measure concise answer-checkpoint sub-bullets (2M/4M/12M & summary boards)
     sub_points = [sp.strip() for sp in (getattr(bt, "sub_points", None) or []) if sp and sp.strip()][:4]
     sub_line_h = int((15 if compact else 17) * 1.30)
     sub_avail = max(220, max_w - indent - 28)
@@ -1287,19 +1372,22 @@ def render_board_beat_png(
         if board.diagram.diagram_type == "sequence_bar":
             diag_h = 228 if diag_stage >= 4 else 166
         elif board.diagram.diagram_type == "comparison":
-            diag_h = min(230, 74 + max(1, len(board.diagram.rows)) * 40)
+            # Measure actual wrapped table height so KEY / EX beats NEVER collide with table rows!
+            t_max = max(140, int(avail_total_h * 0.62))
+            measured_t = _measure_comparison_tchart(board.diagram, content_w, max_h=t_max)
+            diag_h = min(t_max, measured_t["total_h"])
         elif board.diagram.diagram_type == "flowchart":
-            diag_h = 195 if board.diagram.direction == "horizontal" else min(280, 70 + len(board.diagram.nodes) * 58)
+            diag_h = 195 if board.diagram.direction == "horizontal" else min(300, 70 + len(board.diagram.nodes) * 56)
         elif board.diagram.diagram_type == "graph":
             diag_h = 230
         elif board.diagram.diagram_type == "matrix":
             diag_h = min(220, 66 + len(board.diagram.matrix_rows) * 40)
         else:
             diag_h = 130
-        # Keep generous room for spoken chalk lines below diagram
-        diag_h = min(diag_h, max(130, int(avail_total_h * 0.56)))
-        _draw_diagram(overlay, draw, board.diagram, margin_x, y, content_w, diag_h, diag_stage)
-        y += diag_h + 14
+        if board.diagram.diagram_type != "comparison":
+            diag_h = min(diag_h, max(130, int(avail_total_h * 0.56)))
+        used_bottom = _draw_diagram(overlay, draw, board.diagram, margin_x, y, content_w, diag_h, diag_stage)
+        y = max(y + diag_h, used_bottom) + 18
 
     # 2. Progressive Chalk Beats (beats 0..beat_idx ONLY — note-taking reveal!)
     visible_beats = list(board.beats[: beat_idx + 1])
@@ -1338,7 +1426,7 @@ def render_board_beat_png(
             if not pulse_soft:
                 draw.ellipse([margin_x, cur_y + 9, margin_x + 8, cur_y + 17], fill=accent)
 
-        # Plain ASCII chalk margin pill (e.g., 2M Q, 4M, 8M, TRAP, KEY — zero tofu boxes!)
+        # Plain ASCII chalk margin pill (e.g., 2M Q, 4M, 12M, TRAP, KEY — zero tofu boxes!)
         tx = line_x
         if m["clean_tag"]:
             pill_bg = _tint_fill(eff_accent, 42 if is_active else 22)
@@ -1403,7 +1491,7 @@ def render_board_beat_png(
                 overlay.alpha_composite(eq_img, (tx + 12, ty))
             ty += eq_img.size[1]
 
-        # Answer-checkpoint sub-bullets (2M/4M/8M & summary/export boards)
+        # Answer-checkpoint sub-bullets (2M/4M/12M & summary/export boards)
         if m["sub_points"]:
             ty += 6
             sub_x = margin_x + m["indent"] + 26

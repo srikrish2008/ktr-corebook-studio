@@ -8,7 +8,7 @@ Guarantees:
 - Dynamic 5–7 natural lecture-sized episodes per unit (no forced 10-video padding).
 - Dynamic 'VIDEO X OF N' labeling and flexible word range (floor 750, target 1,200–1,400, trim >1,450).
 - Strict episode isolation: assigned page slice ONLY + FORBIDDEN_TOPICS + post-gen duplicate guard.
-- High-retention rhythm: Hook -> Core Concept & Diagram -> Example -> Trap -> Exam (2M/4M/8M) -> 1-Page Cheat Sheet.
+- High-retention rhythm: Hook -> Core Concept & Diagram -> Example -> Trap -> Exam (2M/4M/12M) -> 1-Page Cheat Sheet.
 - On-screen notes capped <=10–12 words; Pause & Predict (2.0s silent hold) before a Trap/2M/4M answer.
 """
 
@@ -168,7 +168,7 @@ class BoardBeat(BaseModel):
     ] = Field(default="line")
     tag: str = Field(
         default="",
-        description="Plain ASCII pill label ONLY (no Unicode/emojis), e.g., '2M', '4M', '8M', 'TRAP', 'KEY', 'HOOK'.",
+        description="Plain ASCII pill label ONLY (no Unicode/emojis), e.g., '2M', '4M', '12M', 'TRAP', 'KEY', 'HOOK'.",
     )
     text: str = Field(
         default="",
@@ -181,7 +181,7 @@ class BoardBeat(BaseModel):
         default_factory=list,
         description=(
             "2 to 3 concise answer-checkpoint bullets (<=8-10 words each). "
-            "REQUIRED on 2M/4M/8M question beats and summary/export boards."
+            "REQUIRED on 2M/4M/12M question beats and summary/export boards."
         ),
     )
     equation: str = Field(default="", description="Optional clean LaTeX/Unicode formula (no $, no \\color).")
@@ -290,12 +290,12 @@ HARD SYLLABUS-LOCK & ISOLATION RULES (ZERO EXCEPTIONS):
 4. **CONSISTENT LESSON RHYTHM** (mandatory board flow):
    - Board 1: **Hook / Visual Intuition** (~10s hook, ~20–25 words, NO table-of-contents overview!)
    - Middle Boards: **Core Concept & Diagram** (`sequence_bar`, `flowchart` with non-empty `nodes` & `edges`, `comparison` T-chart, `number_line`, `graph`, or `matrix`) → **Simple Example** (strictly from the PDF) → **Exam Trap** (`kind: "trap"`, red)
-   - Penultimate Board: **Exam Walkthrough (2M / 4M / 8M)** with **2–3 concise `sub_points`** answer checkpoints beneath each question beat!
+   - Penultimate Board: **Exam Walkthrough (2M / 4M / 12M — SRM pattern)** with **2–3 concise `sub_points`** answer checkpoints beneath each question beat! Use ONLY provided REAL MATCHED PYQs with their exact year/session and marks. If none are matched, label it `"Practice pattern — no direct PYQ tagged for this topic"` and NEVER fabricate a year or fake PYQ!
    - Final Board: **1-Page Cheat Sheet** (`is_cheat_sheet: true`, `cheat_sheet` populated with ONLY: (1) `core_definition` + optional `core_formula`, (2) `mini_flow` 3–5 short steps, (3) `top_exam_trap`). Include 1 brief wrap-up beat (~15–25 spoken words) so the final frame holds cleanly for 10 seconds!
 5. **NO REDUNDANCY (NOTES VS. VOICE):**
    - Cap EVERY on-screen `beat.text` to **≤ 10–12 words** (crisp keywords, formulas, arrows, T-chart cells — NO full conversational paragraphs!).
    - Put the full natural conversational explanation ("you / we") strictly inside `narration`.
-   - Use plain ASCII tags ONLY (`HOOK`, `DEF`, `STEP 1`, `EX`, `TRAP`, `2M`, `4M`, `8M`, `KEY`, `SHEET`) — ZERO Unicode emojis/symbols!
+   - Use plain ASCII tags ONLY (`HOOK`, `DEF`, `STEP 1`, `EX`, `TRAP`, `2M`, `4M`, `12M`, `KEY`, `SHEET`) — ZERO Unicode emojis/symbols!
    - Semantic chalk markers (inside `text` only): `**cyan**`, `[[amber]]`, `{{green}}`, `!!red!!`.
 6. **PAUSE & PREDICT CHECKPOINT (MANDATORY — AT LEAST 1 PER EPISODE):**
    - Before revealing at least one `TRAP` or `2M/4M` answer, create a prompt-only `question` beat whose narration ends with a short cue like "Pause for two seconds and think before we reveal it." and set **`pause_after_sec: 2.0`**. Reveal the answer in the very next beat!
@@ -304,7 +304,9 @@ HARD SYLLABUS-LOCK & ISOLATION RULES (ZERO EXCEPTIONS):
    - Rich/complex topics: **1,200–1,400 spoken words** (~9–10 min). Do NOT exceed 1,450 words.
    - Aim for **12 to 24 progressive beats** across **5 to 7 boards** (including Cheat Sheet).
 8. **Diagrams:**
-   - `flowchart`: MUST populate non-empty `nodes` (2–5 short labels) & `edges` (0→1, 1→2...). Final beat reaches `diagram_stage = len(nodes)`.
+   - `flowchart`: MUST populate non-empty `nodes` (2–6 short labels; include ALL steps in multi-step pipeline/mitosis diagrams!) & `edges` (0→1, 1→2...). Final beat reaches `diagram_stage = len(nodes)`.
+   - **CRITICAL DIAGRAM ACCURACY:** Arrow `label` values MUST be 100% scientifically accurate from the PDF — NEVER invent wrong causal labels (e.g., do NOT label `Golgi → Lysosomes` as `"ATP"`!). If unsure, leave `edge.label` empty `""`.
+   - NEVER put polarity notations (`5' → 3'`) or base-pairing lines (`A ↔ T | C ↔ G`) as split flowchart nodes!
    - `sequence_bar`: use `is_end_mod: true` for ends and `is_cutout: true` for removed segments (e.g., introns).
 9. `narration`: ZERO raw LaTeX backslashes, ZERO `$` signs, ZERO markdown syntax. Say "five prime end", "partial derivative of f with respect to x", etc.
 10. Double-check math/theorem spelling (e.g., `Schwarz's theorem`). Return valid JSON matching `EpisodeScript` only."""
@@ -321,7 +323,7 @@ HARD RULES:
 TIGHTEN_SYSTEM_PROMPT = """You are tightening spoken narration in a KTR CORΞBOOK blackboard script that exceeded 1,450 words.
 
 HARD RULES:
-1. Keep ALL facts, definitions, formulas, exam traps, Pause & Predict cues, and 2M/4M/8M checkpoints intact.
+1. Keep ALL facts, definitions, formulas, exam traps, Pause & Predict cues, and 2M/4M/12M checkpoints intact.
 2. Trim redundant filler phrasing ONLY so total spoken words land cleanly in **1,200–1,400 words**.
 3. Keep exact `board_num` and `beat_num` pairs. ZERO raw LaTeX backslashes, ZERO `$` signs, ZERO markdown inside `narration`.
 4. Return valid JSON matching `TightenPatch` only."""
@@ -847,12 +849,12 @@ def _generate_structured_json(
     from google.genai import types
 
     chain = build_model_chain(model)
-    active_chain = [m for m in chain if m not in _EXHAUSTED_MODELS]
+    active_chain = [m for m in chain if not _is_model_exhausted("LEGACY", m)]
     if not active_chain:
         # All models were marked exhausted earlier; keep full chain to surface final error cleanly
         active_chain = list(chain)
     elif len(active_chain) < len(chain):
-        skipped = [m for m in chain if m in _EXHAUSTED_MODELS]
+        skipped = [m for m in chain if _is_model_exhausted("LEGACY", m)]
         skip_msg = f"Skipping exhausted model(s) {skipped}; trying {active_chain[0]}..."
         print(f"[MODEL FALLBACK] {skip_msg}", flush=True)
         if status_cb:
@@ -885,14 +887,14 @@ def _generate_structured_json(
                 raw_text = getattr(resp, "text", None) or ""
                 if _is_truncated_reason(finish_reason):
                     print(
-                        f"[LLM TRUNCATED] {schema_cls.__name__} [{tier_u}:{cur_model}] "
+                        f"[LLM TRUNCATED] {schema_cls.__name__} [LEGACY:{cur_model}] "
                         f"(attempt {json_attempt}/{attempts_per_model}) | chars={len(raw_text)} | "
                         f"finish_reason={finish_reason} | max_output_tokens={cur_max_tokens}",
                         flush=True,
                     )
                     if status_cb:
                         status_cb(
-                            f"[{tier_u}] Output hit {finish_reason} on {cur_model} "
+                            f"[LEGACY] Output hit {finish_reason} on {cur_model} "
                             f"({len(raw_text):,} chars) — retrying with concise prompt & higher token cap..."
                         )
                 if not raw_text:
@@ -900,7 +902,7 @@ def _generate_structured_json(
             except Exception as exc:
                 last_exc = exc
                 if _is_quota_429_error(exc):
-                    _EXHAUSTED_MODELS.add(cur_model)
+                    _mark_model_exhausted("LEGACY", cur_model)
                 should_switch, reason = _is_immediate_fallback_error(exc)
                 if not should_switch:
                     retryable, _ = _is_retryable_error(exc)
@@ -1042,7 +1044,7 @@ def check_and_strip_forbidden_topics(
         # Also check individual beat headings for blatant duplicate/foreign drift
         kept_beats: List[BoardBeat] = []
         for bt in board.beats:
-            if bt.kind == "question" or bt.tag in ("2M", "4M", "8M"):
+            if bt.kind == "question" or bt.tag in ("2M", "4M", "12M"):
                 bt_toks = _tokenize_distinctive(bt.text)
                 hit = next(
                     (
@@ -1152,6 +1154,78 @@ def _ensure_cheat_sheet_board(script: EpisodeScript) -> None:
     )
 
 
+_BASE_PAIR_OR_BIDIR_RE = re.compile(r"(?:↔|<->|<=>|⇌|(?:\b[ATCGU]\s*(?:<->|↔|=|-)\s*[ATCGU]\b))", re.IGNORECASE)
+_POLARITY_ARROW_RE = re.compile(r"([35][′'])\s*(?:→|->)\s*([35][′'])")
+_PIPELINE_SPLIT_RE = re.compile(r"(?<!<)\s*(?:-->|==>|\u2192|->)\s*(?!>)")
+
+
+def split_flowchart_chain(raw_text: str) -> List[str]:
+    """
+    Safely split a genuine sequential pipeline string into flowchart node labels.
+    - NEVER splits base-pairing / bidirectional strings like 'A ↔ T | C ↔ G' or 'A <-> T'.
+    - NEVER splits polarity arrows inside '5' → 3'' or '3' -> 5''.
+    - Preserves full node text cleanly (no arbitrary 28-char mid-word slice!).
+    """
+    cleaned = re.sub(r"(\*\*|\[\[|\]\]|\{\{|\}\}|!!)", "", (raw_text or "")).strip()
+    if not cleaned:
+        return []
+    # Base pairing / bidirectional / pipe-paired expressions are NOT sequential flowcharts
+    if _BASE_PAIR_OR_BIDIR_RE.search(cleaned) or ("|" in cleaned and ("<" in cleaned or "↔" in cleaned)):
+        return []
+    # Shield polarity arrows like 5' → 3' so we never break them into separate nodes
+    protected = _POLARITY_ARROW_RE.sub(r"\1__POL_ARR__\2", cleaned)
+    if not _PIPELINE_SPLIT_RE.search(protected):
+        return []
+    raw_parts = _PIPELINE_SPLIT_RE.split(protected)
+    parts: List[str] = []
+    for p in raw_parts:
+        p = p.replace("__POL_ARR__", " → ").strip(" .:;()[]")
+        if p and p not in ("<", ">", "|"):
+            parts.append(p)
+    return parts if 2 <= len(parts) <= 6 else []
+
+
+def _split_overflow_comparison_boards(boards: List[BoardScreen], max_rows_per_board: int = 5) -> List[BoardScreen]:
+    """Split oversized comparison T-charts onto clean continuation boards so rows never collide with KEY/EX."""
+    out: List[BoardScreen] = []
+    for board in boards:
+        diag = board.diagram
+        if (
+            diag is not None
+            and diag.diagram_type == "comparison"
+            and len(diag.rows) > max_rows_per_board
+            and len(board.beats) >= 1
+        ):
+            chunks = [diag.rows[i : i + max_rows_per_board] for i in range(0, len(diag.rows), max_rows_per_board)]
+            for c_idx, row_chunk in enumerate(chunks):
+                is_first = c_idx == 0
+                cont_diag = diag.model_copy(update={"rows": row_chunk})
+                if is_first:
+                    b_copy = board.model_copy(update={"diagram": cont_diag, "beats": board.beats})
+                else:
+                    b_copy = BoardScreen(
+                        board_num=board.board_num,
+                        section_tag=board.section_tag,
+                        title=f"{board.title} (cont.)",
+                        diagram=cont_diag,
+                        beats=[
+                            BoardBeat(
+                                beat_num=1,
+                                kind="line",
+                                tag="CONT",
+                                text="Continued comparison rows.",
+                                accent="cyan",
+                                diagram_stage=len(row_chunk),
+                                narration=f"Let us review the remaining {len(row_chunk)} comparison rows for {board.title}.",
+                            )
+                        ],
+                    )
+                out.append(b_copy)
+        else:
+            out.append(board)
+    return out
+
+
 def sanitize_episode_script(
     script: EpisodeScript,
     ep_num: int,
@@ -1184,17 +1258,15 @@ def sanitize_episode_script(
             board.diagram.cutout_note = fix_math_spelling((board.diagram.cutout_note or "").strip())
             board.diagram.result_label = fix_math_spelling((board.diagram.result_label or "").strip())
             if board.diagram.diagram_type == "flowchart" and not board.diagram.nodes:
-                chain_src = ""
+                parts: List[str] = []
                 for candidate in [*(bt.equation for bt in board.beats), *(bt.text for bt in board.beats), board.title]:
-                    if "→" in candidate or "->" in candidate:
-                        chain_src = re.sub(r"(\*\*|\[\[|\]\]|\{\{|\}\}|!!)", "", candidate)
+                    parts = split_flowchart_chain(candidate)
+                    if parts:
                         break
-                if chain_src:
-                    parts = [p.strip(" .:;()") for p in chain_src.replace("->", "→").split("→") if p.strip(" .:;()")]
-                    if 2 <= len(parts) <= 5:
-                        palette = ["amber", "cyan", "green", "cyan", "green"]
-                        board.diagram.nodes = [DiagramNode(label=p[:28], sublabel="", color=palette[i % len(palette)]) for i, p in enumerate(parts)]
-                        board.diagram.edges = [DiagramEdge(from_idx=i, to_idx=i + 1, label="", color="amber") for i in range(len(parts) - 1)]
+                if parts:
+                    palette = ["amber", "cyan", "green", "cyan", "green", "amber"]
+                    board.diagram.nodes = [DiagramNode(label=p, sublabel="", color=palette[i % len(palette)]) for i, p in enumerate(parts)]
+                    board.diagram.edges = [DiagramEdge(from_idx=i, to_idx=i + 1, label="", color="amber") for i in range(len(parts) - 1)]
                 if not board.diagram.nodes:
                     board.diagram = None
 
@@ -1233,8 +1305,9 @@ def sanitize_episode_script(
                 bt.diagram_stage = min(n_nodes, max(1, target))
                 prev_stage = bt.diagram_stage
 
+    script.boards = _split_overflow_comparison_boards(script.boards, max_rows_per_board=5)
     _ensure_cheat_sheet_board(script)
-    # Re-index board_num cleanly after any stripping or appended cheat sheet
+    # Re-index board_num cleanly after any stripping, continuation splits, or appended cheat sheet
     for b_idx, board in enumerate(script.boards, start=1):
         board.board_num = b_idx
     return script
@@ -1304,6 +1377,7 @@ def generate_episode_script(
     use_strict_tier: bool = False,
     gap_topics: Optional[List[str]] = None,
     sliced_text_override: Optional[str] = None,
+    pyq_context_text: str = "",
     status_cb: StatusCallback = None,
 ) -> EpisodeScript:
     """
@@ -1345,15 +1419,19 @@ def generate_episode_script(
             + "\n"
         )
 
+    pyq_block = ""
+    if pyq_context_text:
+        pyq_block = f"\n{pyq_context_text.strip()}\n"
+
     user_prompt = (
         f"2-SENTENCE CONTEXT:\n{context_line}\n\n"
         f"TARGET EPISODE: VIDEO {episode.ep_num} OF {total_episodes}\n"
         f"KEY TERMS (this episode ONLY): {', '.join(episode.key_terms)}\n"
-        f"{gap_block}\n"
+        f"{gap_block}{pyq_block}\n"
         f"FORBIDDEN_TOPICS (DO NOT teach, summarize, repeat, or write exam questions for ANY of these):\n"
         f"{forbidden_block}\n\n"
         f"REQUIREMENTS:\n"
-        f"1. Follow rhythm: Hook / Visual Intuition -> Core Concept & Diagram -> Simple Example -> Exam Trap -> Exam Walkthrough (2M/4M/8M with 2-3 `sub_points`) -> Final 1-Page Cheat Sheet (`is_cheat_sheet: true`).\n"
+        f"1. Follow rhythm: Hook / Visual Intuition -> Core Concept & Diagram -> Simple Example -> Exam Trap -> Exam Walkthrough (2M/4M/12M SRM pattern with 2-3 `sub_points`) -> Final 1-Page Cheat Sheet (`is_cheat_sheet: true`).\n"
         f"2. Cap every on-screen `beat.text` to <=10–12 words. Put conversational explanations ('you/we') strictly in `narration`.\n"
         f"3. Include at least ONE Pause & Predict beat (`pause_after_sec: 2.0`, narrator says 'pause and think' before revealing the trap/2M/4M answer).\n"
         f"4. Word count: **>= {MIN_WORDS_GUARD} words** (floor ~5.5–6 min for compact topics) and **{TARGET_WORDS_MIN}–{TARGET_WORDS_MAX} words** for rich topics. Never exceed {MAX_WORDS_GUARD}.\n"
@@ -1448,7 +1526,7 @@ def generate_episode_script(
         tighten_prompt = (
             f"EPISODE: VIDEO {episode.ep_num} OF {total_episodes} — {episode.title}\n"
             f"CURRENT TOTAL: {script.total_words} words -> TARGET: {TARGET_WORDS_MIN}-{TARGET_WORDS_MAX} words.\n"
-            f"Trim redundant filler ONLY — keep all facts, Pause & Predict cues, traps, and 2M/4M/8M checkpoints.\n\n"
+            f"Trim redundant filler ONLY — keep all facts, Pause & Predict cues, traps, and 2M/4M/12M checkpoints.\n\n"
             + "\n".join(lines_payload)
         )
         try:

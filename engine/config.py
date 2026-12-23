@@ -394,6 +394,61 @@ _TTS_LATEX_REPLACEMENTS = [
 ]
 
 
+_ROMAN_SPOKEN = {
+    "I": "one",
+    "II": "two",
+    "III": "three",
+    "IV": "four",
+    "V": "five",
+    "VI": "six",
+    "VII": "seven",
+    "VIII": "eight",
+    "IX": "nine",
+    "X": "ten",
+}
+
+_ROMAN_BIO_TERM_RE = re.compile(
+    r"\b(Meiosis|Mitosis|Phase|Prophase|Metaphase|Anaphase|Telophase|"
+    r"Stage|Type|Class|Complex|Factor|Polymerase|Pol|Domain|Unit|"
+    r"Generation|Filial|Law|Group|Part|Step|Tier|Photosystem|Filtration)\s+"
+    r"(VIII|VII|VI|IV|IX|III|II|I|V|X)\b",
+    re.IGNORECASE,
+)
+
+_ROMAN_PAIR_RE = re.compile(
+    r"\b(Meiosis|Mitosis|Phase|Prophase|Metaphase|Anaphase|Telophase|"
+    r"Photosystem|Complex|Type|Stage)\s+(I|II|III|IV)\s*(and|&|/|,)\s*(II|III|IV|V)\b",
+    re.IGNORECASE,
+)
+
+_TTS_PHONETIC_OVERRIDES = [
+    (re.compile(r"\bcentromeres\b", re.IGNORECASE), "sentro-meers"),
+    (re.compile(r"\bcentromere\b", re.IGNORECASE), "sentro-meer"),
+    (re.compile(r"\bNicolson\b", re.IGNORECASE), "Nickolson"),
+    (re.compile(r"\bJanssen\b", re.IGNORECASE), "Yansen"),
+    (re.compile(r"\bkinetochores\b", re.IGNORECASE), "ky-neto-cores"),
+    (re.compile(r"\bkinetochore\b", re.IGNORECASE), "ky-neto-core"),
+    (re.compile(r"\bcytokinesis\b", re.IGNORECASE), "syto-kynesis"),
+    (re.compile(r"\bnucleolus\b", re.IGNORECASE), "noo-klee-oh-lus"),
+    (re.compile(r"\bchromatids\b", re.IGNORECASE), "kro-ma-tids"),
+    (re.compile(r"\bchromatid\b", re.IGNORECASE), "kro-ma-tid"),
+    (re.compile(r"\bkaryotype\b", re.IGNORECASE), "karry-oh-type"),
+    (re.compile(r"\beukaryotic\b", re.IGNORECASE), "yoo-karry-otic"),
+    (re.compile(r"\bprokaryotic\b", re.IGNORECASE), "pro-karry-otic"),
+]
+
+
+def _replace_roman_pair(m: re.Match) -> str:
+    term, r1, sep, r2 = m.group(1), m.group(2).upper(), m.group(3), m.group(4).upper()
+    conn = " and " if sep == "/" else f" {sep} "
+    return f"{term} {_ROMAN_SPOKEN[r1]}{conn}{_ROMAN_SPOKEN[r2]}"
+
+
+def _replace_roman_term(m: re.Match) -> str:
+    term, rom = m.group(1), m.group(2).upper()
+    return f"{term} {_ROMAN_SPOKEN[rom]}"
+
+
 def fix_tts_pronunciation(text: str) -> str:
     if not text:
         return ""
@@ -405,11 +460,17 @@ def fix_tts_pronunciation(text: str) -> str:
     out = out.replace("$$", " ").replace("$", " ")
     for pat, repl in _TTS_LATEX_REPLACEMENTS:
         out = re.sub(pat, repl, out)
+    # Spoken Roman numerals after biology/science terms (e.g. Meiosis II -> Meiosis two)
+    out = _ROMAN_PAIR_RE.sub(_replace_roman_pair, out)
+    out = _ROMAN_BIO_TERM_RE.sub(_replace_roman_term, out)
+    # Phonetic overrides for commonly mispronounced terms (audio only)
+    for pat, repl in _TTS_PHONETIC_OVERRIDES:
+        out = pat.sub(repl, out)
     out = out.replace("∂", " partial ").replace("∫", " integral ").replace("∑", " sum ")
     out = out.replace("≠", " not equal to ").replace("≤", " less than or equal to ")
     out = out.replace("≥", " greater than or equal to ").replace("∞", " infinity ")
     out = out.replace("→", " leads to ").replace("⇒", " implies ").replace("±", " plus or minus ")
-    out = out.replace("↔", " versus ").replace("↳", " ")
+    out = out.replace("↔", " pairs with ").replace("↳", " ")
     out = out.replace("`", "").replace("**", "").replace("[[", "").replace("]]", "")
     out = out.replace("{{", "").replace("}}", "").replace("!!", "")
     out = re.sub(r"\\([a-zA-Z]+)", r" \1 ", out)

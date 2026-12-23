@@ -60,6 +60,7 @@ def run_episode_pipeline(
     use_strict_tier: bool = False,
     gap_topics: Optional[List[str]] = None,
     sliced_text_override: Optional[str] = None,
+    pyq_context_text: str = "",
     pre_script: Optional[EpisodeScript] = None,
     progress_cb: ProgressCallback = None,
 ) -> EpisodeRunSummary:
@@ -104,6 +105,7 @@ def run_episode_pipeline(
                 use_strict_tier=use_strict_tier,
                 gap_topics=gap_topics,
                 sliced_text_override=sliced_text_override,
+                pyq_context_text=pyq_context_text,
                 status_cb=lambda msg: _emit(0.10, "Scripting JSON", msg),
             )
             _emit(
