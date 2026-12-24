@@ -1,21 +1,24 @@
-"""Groq-only, Video-only Kaggle GPU T4 x2 batch runner for KTR CORΞBOOK.
+"""Groq-only, Video-only Kaggle GPU T4 x2 sequential studio runner for KTR CORΞBOOK.
 
-Expected 3-file input folder per unit inside queue/<unit_id>/:
-  1. unit_ppt.pdf     (lecture deck PDF; falls back to material.pdf)
-  2. unit_spine.json  (pre-built syllabus spine; falls back to existing output copy)
-  3. pyq_bank.json    (optional-but-preferred real PYQ bank tagged by year/session & marks)
+New 4-File Input Structure per Unit inside queue/<unit_id>/:
+  1. syllabus.pdf      (or syllabus.json / syllabus.txt — official unit syllabus scope)
+  2. unit_ppt.pdf      (official lecture slides; falls back to material.pdf)
+  3. mastery_notes.pdf (finalized PRO Mastery Notes — PRIMARY ACCURACY ANCHOR)
+  4. pyq_bank.json     (verified real PYQs: year, slot/set, marks 2M/4M/12M, topic tags, question)
 
 Design guarantees:
-  - Groq-only (`openai/gpt-oss-120b` via https://api.groq.com/openai/v1) — ZERO Gemini calls/keys.
-  - Video-only by default (`VIDEO_ONLY = True`) — skips all PDF/notes/Q-bank generators.
-  - Kokoro-ONNX GPU TTS (`bm_george`, 1.15x default, Roman numeral & phonetic normalization).
-  - Stays cleanly under 8K TPM / 10 RPM (rolling 60s token budget + >=7s spacing).
-  - Pre-validation Pydantic coercion + exact error-feedback retry (up to 4 retries) for
-    EpisodeScript and ExpansionPatch.
-  - Per-episode checkpoint resume (`videos/EPxx.mp4` + `_scripts/EPxx_script.json`).
-  - SRM 2M / 4M / 12M walkthroughs wired to real matched PYQs (no fake years ever).
-  - Clean local storage under /kaggle/working/output/<unit_id>/ + pluggable R2 upload hook.
-  - Completion Gate summary + clean process teardown (zero Kaggle idle hangs).
+  - Groq-only (`openai/gpt-oss-120b` via https://api.groq.com/openai/v1) — ZERO Gemini keys/calls.
+  - Video-only (`VIDEO_ONLY = True`) — NEVER creates, deletes, or overwrites PDFs/notes assets.
+  - Kokoro-ONNX GPU TTS (`bm_george`, 1.15x) + Roman-numeral/phonetic normalizer + FFmpeg <8 MB.
+  - Strict sequential queue: up to 5 units, 1 unit at a time (never parallel).
+  - Free-tier Groq pacing: <= 7,200 TPM rolling window, >= 7.0s gap, 429 exponential backoff.
+  - Pre-validation Pydantic coercion + error-feedback retry (up to 4x) for _SpineLLMOutput,
+    EpisodeScript, ExpansionPatch, and TightenPatch.
+  - FORCE_REDO support: safely archives old videos/, _scripts/, and unit_spine.json only —
+    NEVER touches mastery_notes.pdf or any PDF/notes files in output/ or queue/.
+  - Completion Gate per unit: prints X/N rendered, size (MB) & duration (mm:ss) of every .mp4,
+    any failed episode + exact reason, saves output/<unit_id>/batch_summary.json, and tears down
+    all handles cleanly so Kaggle never hangs idle.
 """
 
 from __future__ import annotations
@@ -35,15 +38,17 @@ import time
 import traceback
 import urllib.request
 from collections import deque
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Deque, Dict, List, Optional, Set, Tuple
 
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
 
 from batch_cli import parse_unit_dir_meta
-from engine import llm_planner, pipeline, tts_engine
+from engine import llm_planner, pipeline, syllabus_gate, tts_engine
 from engine.config import (
     DEFAULT_RATE_PCT,
+    MAX_SIZE_MB,
     check_ffmpeg,
     fix_tts_pronunciation,
     get_bundle_dirs,
@@ -53,13 +58,14 @@ from engine.config import (
 )
 from engine.manifest_r2 import load_or_init_manifest, update_manifest_video
 from engine.pdf_extractor import extract_pdf_bytes
-from engine.syllabus_gate import UnitSpine, get_episode_sliced_text, spine_to_plan_items
+from engine.syllabus_gate import UnitSpine, build_unit_spine, get_episode_sliced_text, spine_to_plan_items
 
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
 
 VIDEO_ONLY = True
+MAX_QUEUE_UNITS = 5
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_MAX_TPM = 7200           # conservative cap under 8K TPM
@@ -98,6 +104,12 @@ def _mask_tail(val: str) -> str:
     if not s:
         return "missing"
     return "****" if len(s) <= 4 else f"...{s[-4:]}"
+
+
+def _fmt_duration(sec: float) -> str:
+    s = max(0, int(round(sec)))
+    m, r = divmod(s, 60)
+    return f"{m:02d}:{r:02d}"
 
 
 # ---------------------------------------------------------------------------
@@ -266,7 +278,6 @@ def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = DEFAULT_KOK
 
         out_mp3_path = Path(out_mp3_path)
         out_mp3_path.parent.mkdir(parents=True, exist_ok=True)
-        # Applies Roman-numeral expansion (Meiosis II -> Meiosis two) + phonetic overrides
         clean_text = fix_tts_pronunciation(raw_narration)
         if not clean_text or not re.search(r"[A-Za-z0-9]", clean_text):
             clean_text = "Let us review this step carefully."
@@ -320,7 +331,7 @@ def install_kokoro_tts(models_dir: Path, default_kokoro_voice: str = DEFAULT_KOK
 
 
 # ---------------------------------------------------------------------------
-# 3. Pre-Validation Pydantic Coercion (Fixes EpisodeScript & ExpansionPatch!)
+# 3. Pre-Validation Pydantic Coercion (_SpineLLMOutput, EpisodeScript, ExpansionPatch, TightenPatch)
 # ---------------------------------------------------------------------------
 
 _VALID_COLORS = {"white", "cyan", "amber", "green", "red"}
@@ -409,12 +420,10 @@ def _norm_kind(val: Any) -> str:
 
 
 def _extract_json_object(raw_text: str) -> Any:
-    """Strip markdown fences, fix smart quotes / trailing commas, and extract outermost JSON."""
     cleaned = llm_planner._sanitize_raw_json(raw_text or "")
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
-        # Grab outermost {...} or [...] if stray prose surrounds JSON
         first_brace = cleaned.find("{")
         last_brace = cleaned.rfind("}")
         if first_brace != -1 and last_brace > first_brace:
@@ -449,8 +458,7 @@ def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
         else:
             return None
 
-    # Segments
-    segs: List[Dict[str, Any]] = []
+    segs = []
     for s in (raw.get("segments") or []):
         if isinstance(s, str):
             segs.append({"label": s.strip(), "sublabel": "", "color": "cyan", "is_cutout": False, "is_end_mod": False})
@@ -463,8 +471,7 @@ def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
                 "is_end_mod": _to_bool(s.get("is_end_mod"), False),
             })
 
-    # Nodes
-    nodes: List[Dict[str, Any]] = []
+    nodes = []
     for nd in (raw.get("nodes") or []):
         if isinstance(nd, str):
             nodes.append({"label": nd.strip(), "sublabel": "", "color": "cyan"})
@@ -475,8 +482,7 @@ def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
                 "color": _norm_color(nd.get("color"), "cyan"),
             })
 
-    # Edges
-    edges: List[Dict[str, Any]] = []
+    edges = []
     for ed in (raw.get("edges") or []):
         if isinstance(ed, dict):
             f_idx = _to_int(ed.get("from_idx", ed.get("from", ed.get("source", 0))), 0, min_val=0)
@@ -488,8 +494,7 @@ def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
                 "color": _norm_color(ed.get("color"), "amber"),
             })
 
-    # Comparison rows
-    rows: List[Dict[str, Any]] = []
+    rows = []
     for r in (raw.get("rows") or []):
         if isinstance(r, (list, tuple)) and len(r) >= 2:
             rows.append({"left": str(r[0]).strip(), "right": str(r[1]).strip()})
@@ -499,20 +504,11 @@ def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
                 "right": str(r.get("right") or r.get("col2") or r.get("b") or r.get("value") or "").strip(),
             })
 
-    # Graph points
-    pts: List[List[float]] = []
-    for p in (raw.get("points") or []):
-        if isinstance(p, (list, tuple)) and len(p) >= 2:
-            pts.append([_to_float(p[0], 0.0), _to_float(p[1], 0.0)])
-
+    pts = [[_to_float(p[0], 0.0), _to_float(p[1], 0.0)] for p in (raw.get("points") or []) if isinstance(p, (list, tuple)) and len(p) >= 2]
     direction = str(raw.get("direction") or "horizontal").strip().lower()
     if direction not in ("horizontal", "vertical"):
         direction = "horizontal"
-
-    matrix_rows = [
-        [str(c) for c in row] if isinstance(row, list) else [str(row)]
-        for row in (raw.get("matrix_rows") or [])
-    ]
+    matrix_rows = [[str(c) for c in row] if isinstance(row, list) else [str(row)] for row in (raw.get("matrix_rows") or [])]
 
     return {
         "diagram_type": dt,
@@ -542,10 +538,7 @@ def _coerce_cheat_sheet(raw: Any, fallback_title: str = "Quick Recap") -> Option
     if not isinstance(raw, dict):
         return None
     flow_raw = raw.get("mini_flow") or raw.get("flow") or []
-    if isinstance(flow_raw, str):
-        flow_list = [p.strip() for p in re.split(r"→|->|,", flow_raw) if p.strip()]
-    else:
-        flow_list = [str(x).strip() for x in flow_raw if str(x).strip()]
+    flow_list = [p.strip() for p in re.split(r"→|->|,", flow_raw) if p.strip()] if isinstance(flow_raw, str) else [str(x).strip() for x in flow_raw if str(x).strip()]
     return {
         "core_definition": str(raw.get("core_definition") or raw.get("definition") or fallback_title).strip(),
         "core_formula": str(raw.get("core_formula") or raw.get("formula") or "").strip(),
@@ -557,25 +550,14 @@ def _coerce_cheat_sheet(raw: Any, fallback_title: str = "Quick Recap") -> Option
 def _coerce_beat(raw: Any, beat_idx: int) -> Dict[str, Any]:
     if isinstance(raw, str):
         return {
-            "beat_num": beat_idx,
-            "kind": "line",
-            "tag": "",
-            "text": raw.strip()[:80],
-            "sub_points": [],
-            "equation": "",
-            "accent": "white",
-            "diagram_stage": 0,
-            "pause_after_sec": 0.0,
-            "narration": raw.strip(),
+            "beat_num": beat_idx, "kind": "line", "tag": "", "text": raw.strip()[:80],
+            "sub_points": [], "equation": "", "accent": "white",
+            "diagram_stage": 0, "pause_after_sec": 0.0, "narration": raw.strip(),
         }
     if not isinstance(raw, dict):
         raw = {}
     sub_raw = raw.get("sub_points") or raw.get("bullets") or raw.get("checkpoints") or []
-    if isinstance(sub_raw, str):
-        sub_list = [sub_raw.strip()] if sub_raw.strip() else []
-    else:
-        sub_list = [str(s).strip() for s in sub_raw if str(s).strip()]
-
+    sub_list = [sub_raw.strip()] if isinstance(sub_raw, str) and sub_raw.strip() else ([str(s).strip() for s in sub_raw if str(s).strip()] if isinstance(sub_raw, list) else [])
     text_val = str(raw.get("text") or raw.get("line") or raw.get("content") or raw.get("heading") or "").strip()
     narr_val = str(raw.get("narration") or raw.get("spoken_text") or raw.get("voiceover") or raw.get("script") or text_val or "Let us examine this point carefully.").strip()
     tag_val = re.sub(r"[^A-Z0-9\s\-+/'&:.]", "", str(raw.get("tag") or raw.get("badge") or raw.get("label") or "").upper()).strip()
@@ -599,10 +581,7 @@ def _coerce_board(raw: Any, board_idx: int) -> Dict[str, Any]:
     beats_raw = raw.get("beats") or raw.get("items") or raw.get("lines") or []
     if isinstance(beats_raw, dict):
         beats_raw = [beats_raw]
-    beats = [_coerce_beat(bt, i + 1) for i, bt in enumerate(beats_raw)]
-    if not beats:
-        beats = [_coerce_beat("Key concept summary.", 1)]
-
+    beats = [_coerce_beat(bt, i + 1) for i, bt in enumerate(beats_raw)] or [_coerce_beat("Key concept summary.", 1)]
     title = str(raw.get("title") or raw.get("headline") or raw.get("heading") or f"Board {board_idx}").strip()
     cs = _coerce_cheat_sheet(raw.get("cheat_sheet"), fallback_title=title)
     is_cs = _to_bool(raw.get("is_cheat_sheet"), False) or (cs is not None)
@@ -620,9 +599,63 @@ def _coerce_board(raw: Any, board_idx: int) -> Dict[str, Any]:
 def coerce_payload_for_schema(data: Any, schema_cls) -> Any:
     """Normalize common LLM JSON quirks before strict Pydantic validation."""
     name = schema_cls.__name__
-    if name == "EpisodeScript":
-        if not isinstance(data, dict):
-            return data
+
+    if name == "_SpineLLMOutput" and isinstance(data, dict):
+        pcs = []
+        for pc in (data.get("page_classifications") or []):
+            if not isinstance(pc, dict):
+                continue
+            st = str(pc.get("status") or "IN_SYLLABUS").strip().upper()
+            if "OUT" in st:
+                st = "OUT_OF_SYLLABUS"
+            elif "GAP" in st:
+                st = "SYLLABUS_GAP"
+            else:
+                st = "IN_SYLLABUS"
+            pcs.append({
+                "page_num": _to_int(pc.get("page_num", pc.get("page", 1)), 1, min_val=1),
+                "status": st,
+                "topic_label": str(pc.get("topic_label") or pc.get("topic") or "").strip(),
+                "reason": str(pc.get("reason") or "").strip(),
+            })
+        gaps = []
+        for g in (data.get("syllabus_gaps") or []):
+            if isinstance(g, str):
+                gaps.append({"topic": g.strip(), "syllabus_line": "", "assigned_ep_num": 1, "source": "ai_synthesized"})
+            elif isinstance(g, dict):
+                gaps.append({
+                    "topic": str(g.get("topic") or "").strip(),
+                    "syllabus_line": str(g.get("syllabus_line") or "").strip(),
+                    "assigned_ep_num": _to_int(g.get("assigned_ep_num", 1), 1, min_val=1, max_val=10),
+                    "source": "ai_synthesized",
+                })
+        eps = []
+        for idx, ep in enumerate(data.get("episodes") or [], start=1):
+            if not isinstance(ep, dict):
+                continue
+            src = str(ep.get("source") or "pdf").strip().lower()
+            if src not in ("pdf", "ai_synthesized", "mixed"):
+                src = "pdf"
+            in_p = [_to_int(p, 1, min_val=1) for p in (ep.get("in_syllabus_pages") or [])]
+            eps.append({
+                "ep_num": _to_int(ep.get("ep_num", idx), idx, min_val=1, max_val=10),
+                "title": str(ep.get("title") or f"Episode {idx}").strip(),
+                "pdf_pages": str(ep.get("pdf_pages") or "").strip(),
+                "in_syllabus_pages": in_p,
+                "scope_summary": str(ep.get("scope_summary") or ep.get("summary") or "").strip(),
+                "key_terms": [str(t).strip() for t in (ep.get("key_terms") or []) if str(t).strip()],
+                "gap_topics": [str(t).strip() for t in (ep.get("gap_topics") or []) if str(t).strip()],
+                "source": src,
+                "forbidden_topics": [],
+            })
+        return {
+            "unit_title": str(data.get("unit_title") or "Unit").strip(),
+            "page_classifications": pcs,
+            "syllabus_gaps": gaps,
+            "episodes": eps,
+        }
+
+    if name == "EpisodeScript" and isinstance(data, dict):
         boards_raw = data.get("boards") or data.get("boards_list") or data.get("slides") or []
         if isinstance(boards_raw, dict):
             boards_raw = [boards_raw]
@@ -673,20 +706,19 @@ def coerce_payload_for_schema(data: Any, schema_cls) -> Any:
 
 
 def _format_validation_errors(exc: ValidationError, max_errors: int = 8) -> str:
-    errs = exc.errors()[:max_errors]
     lines = []
-    for e in errs:
+    for e in exc.errors()[:max_errors]:
         loc = ".".join(str(p) for p in e.get("loc", ()))
         lines.append(f"- {loc}: {e.get('msg')} (got {str(e.get('input'))[:60]!r})")
     return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------------
-# 4. Groq-Only Rate-Limited Caller (<= 8K TPM / <= 10 RPM + Error Feedback)
+# 4. Groq-Only Rate-Limited Caller (<= 7,200 TPM / <= 10 RPM + Error Feedback)
 # ---------------------------------------------------------------------------
 
 class GroqRateLimiter:
-    """Rolling 60s token bucket + minimum inter-request interval (keeps <= 8K TPM, <= 10 RPM)."""
+    """Rolling 60s token bucket + minimum inter-request gap (<= 7,200 TPM, >= 7.0s spacing)."""
 
     def __init__(self, max_tpm: int = GROQ_MAX_TPM, min_interval_sec: float = GROQ_MIN_INTERVAL_SEC) -> None:
         self.max_tpm = max_tpm
@@ -698,17 +730,14 @@ class GroqRateLimiter:
     def wait_for_budget(self, est_tokens: int, sleep_fn: Callable[[float], None] = time.sleep) -> None:
         with self._lock:
             now = time.monotonic()
-            # Drop entries older than 60s
             while self._window and (now - self._window[0][0]) >= 60.0:
                 self._window.popleft()
-
             wait_interval = max(0.0, self.min_interval_sec - (now - self._last_ts)) if self._last_ts > 0 else 0.0
             used_tokens = sum(t for _, t in self._window)
             wait_tpm = 0.0
             if self._window and (used_tokens + est_tokens) > self.max_tpm:
                 oldest_ts = self._window[0][0]
                 wait_tpm = max(1.0, 60.5 - (now - oldest_ts))
-
             wait = max(wait_interval, wait_tpm)
             if wait > 0.0:
                 reason = "TPM window" if wait_tpm > wait_interval else "RPM spacing"
@@ -717,7 +746,6 @@ class GroqRateLimiter:
                 now = time.monotonic()
                 while self._window and (now - self._window[0][0]) >= 60.0:
                     self._window.popleft()
-
             self._last_ts = now
             self._window.append((now, max(100, est_tokens)))
 
@@ -726,17 +754,17 @@ def _chunk_prompt_for_groq(user_prompt: str, max_chars: int = GROQ_MAX_INPUT_CHA
     txt = (user_prompt or "").strip()
     if len(txt) <= max_chars:
         return txt
-    marker = re.search(r"(===\s*(?:ASSIGNED PDF|BASE LEARNING|IN_SYLLABUS|UPLOADED PYQ).*?===)", txt)
+    marker = re.search(r"(===\s*(?:MASTERY NOTES|ASSIGNED PDF|BASE LEARNING|IN_SYLLABUS|SOURCE).*?===)", txt)
     if marker and marker.start() < max_chars // 2:
         prefix = txt[: marker.end()].strip()
         source = txt[marker.end() :].strip()
         budget = max(1200, max_chars - len(prefix) - 180)
         head = int(budget * 0.65)
         tail = budget - head
-        return f"{prefix}\n{source[:head].rstrip()}\n\n[...middle trimmed for 8K TPM budget...]\n\n{source[-tail:].lstrip()}"
+        return f"{prefix}\n{source[:head].rstrip()}\n\n[...middle trimmed for 7.2K TPM budget...]\n\n{source[-tail:].lstrip()}"
     head = int(max_chars * 0.72)
     tail = max_chars - head - 80
-    return f"{txt[:head].rstrip()}\n\n[...trimmed for 8K TPM budget...]\n\n{txt[-tail:].lstrip()}"
+    return f"{txt[:head].rstrip()}\n\n[...trimmed for 7.2K TPM budget...]\n\n{txt[-tail:].lstrip()}"
 
 
 def call_groq_with_retry(
@@ -751,7 +779,6 @@ def call_groq_with_retry(
     status_cb: StatusCallback = None,
     sleep_fn: Callable[[float], None] = time.sleep,
 ):
-    """Groq-only structured JSON caller with pre-validation coercion & Pydantic error-feedback retries."""
     from openai import OpenAI  # type: ignore
 
     if not groq_api_key:
@@ -771,7 +798,7 @@ def call_groq_with_retry(
     last_exc: Optional[Exception] = None
 
     with OpenAI(api_key=groq_api_key, base_url=GROQ_BASE_URL) as client:
-        for attempt in range(1, max_retries + 2):  # 1 initial + up to max_retries retries
+        for attempt in range(1, max_retries + 2):
             est_in = int((len(full_system) + len(cur_user)) / 3.6)
             rate_limiter.wait_for_budget(est_tokens=est_in + 1200, sleep_fn=sleep_fn)
             msg = f"[GROQ] {schema_cls.__name__} via {groq_model} (attempt {attempt}/{max_retries + 1}, ~{est_in} in-tok)"
@@ -806,7 +833,6 @@ def call_groq_with_retry(
                     continue
                 raise
 
-            # Parse JSON -> Coerce quirks -> Validate Pydantic
             try:
                 parsed = _extract_json_object(last_raw)
                 coerced = coerce_payload_for_schema(parsed, schema_cls)
@@ -816,7 +842,6 @@ def call_groq_with_retry(
                 concise_err = _format_validation_errors(ve)
                 _log(f"[PYDANTIC ERROR] {schema_cls.__name__} attempt {attempt}:\n{concise_err}")
                 if attempt <= max_retries:
-                    # Exact error-feedback retry: send ONLY concise failing fields back to Groq
                     cur_user = (
                         f"Your previous JSON for `{schema_cls.__name__}` failed validation on these exact fields:\n"
                         f"{concise_err}\n\n"
@@ -846,7 +871,7 @@ def install_groq_only_router(
     min_interval_sec: float = GROQ_MIN_INTERVAL_SEC,
     max_tpm: int = GROQ_MAX_TPM,
 ) -> GroqRateLimiter:
-    """Patch engine.llm_planner.call_tier_structured_json strictly to Groq-only."""
+    """Patch call_tier_structured_json in BOTH llm_planner & syllabus_gate to Groq-only."""
     limiter = GroqRateLimiter(max_tpm=max_tpm, min_interval_sec=min_interval_sec)
 
     def _groq_call(
@@ -875,12 +900,13 @@ def install_groq_only_router(
         )
 
     llm_planner.call_tier_structured_json = _groq_call
+    syllabus_gate.call_tier_structured_json = _groq_call
     _log(f"Patched LLM router -> GROQ-ONLY ({groq_model}, <= {max_tpm} TPM, >= {min_interval_sec:.1f}s gap).")
     return limiter
 
 
 # ---------------------------------------------------------------------------
-# 5. Real PYQ Matcher (SRM 2M / 4M / 12M — ZERO Fake Years!)
+# 5. Real PYQ Matcher (SRM 2M / 4M / 12M — Year + Slot/Set + Marks!)
 # ---------------------------------------------------------------------------
 
 _PYQ_STOP = {
@@ -896,7 +922,7 @@ def _pyq_tokens(text: str) -> Set[str]:
 
 
 def _load_pyq_entries(pyq_path: Path) -> List[Dict[str, str]]:
-    """Load real PYQ records from common JSON layouts into normalized dicts."""
+    """Load verified PYQs preserving year/session, slot/set, marks (2M/4M/12M), topic tags, question."""
     raw = json.loads(pyq_path.read_text(encoding="utf-8", errors="replace"))
     entries: List[Dict[str, str]] = []
 
@@ -907,11 +933,20 @@ def _load_pyq_entries(pyq_path: Path) -> List[Dict[str, str]]:
         marks = str(it.get("marks") or it.get("mark_tier") or default_marks or "").strip().upper()
         if marks and marks.isdigit():
             marks = f"{marks}M"
-        session = str(it.get("session") or it.get("year") or it.get("exam") or "PYQ").strip()
+        year = str(it.get("year") or "").strip()
+        session = str(it.get("session") or it.get("exam") or year or "PYQ").strip()
+        if year and year not in session:
+            session = f"{year} {session}".strip()
+        slot_set = " ".join(
+            str(it.get(k) or "").strip()
+            for k in ("slot", "set", "paper")
+            if str(it.get(k) or "").strip()
+        )
+        cite = f"{session} ({slot_set})" if slot_set else session
         topic = str(it.get("topic") or it.get("tag") or "").strip()
-        tags = it.get("tags") or []
+        tags = it.get("tags") or it.get("topic_tags") or []
         tag_str = " ".join(str(t) for t in tags) if isinstance(tags, list) else str(tags)
-        return {"question": q, "marks": marks, "session": session, "topic": topic, "tags": tag_str}
+        return {"question": q, "marks": marks, "session": cite, "topic": topic, "tags": tag_str}
 
     if isinstance(raw, list):
         for it in raw:
@@ -937,18 +972,19 @@ def _load_pyq_entries(pyq_path: Path) -> List[Dict[str, str]]:
     return entries
 
 
-def build_pyq_context_for_episode(pyq_entries: List[Dict[str, str]], ep_title: str, ep_scope: str, key_terms: List[str]) -> Tuple[str, List[Dict[str, str]]]:
-    """
-    Match up to 1x2M + 1x4M + 1x12M REAL PYQs strictly by topic/tag overlap.
-    Never invents fake PYQs or years!
-    """
+def build_pyq_context_for_episode(
+    pyq_entries: List[Dict[str, str]],
+    ep_title: str,
+    ep_scope: str,
+    key_terms: List[str],
+) -> Tuple[str, List[Dict[str, str]]]:
     if not pyq_entries:
-        _log(f"[PYQ] Warning: no pyq_bank.json entries available for '{ep_title}' — using Practice Pattern notice.")
+        _log(f"[PYQ] Warning: no pyq_bank.json entries for '{ep_title}' — using Practice Pattern notice.")
         return (
-            "EXAM WALKTHROUGH PYQ RULE (2M / 4M / 12M SRM PATTERN):\n"
-            "- No `pyq_bank.json` was provided for this unit.\n"
-            "- Label every exam walkthrough question as `Practice pattern — no direct PYQ tagged for this topic`.\n"
-            "- STRICTLY FORBIDDEN: do NOT invent or fabricate any exam year or fake 'PYQ' tag!",
+            "EXAM WALKTHROUGH PYQ RULE (SRM 2M / 4M / 12M PATTERN):\n"
+            "- No `pyq_bank.json` entries available for this unit.\n"
+            "- Label every question: `Practice pattern — no direct PYQ tagged for this topic`.\n"
+            "- STRICTLY FORBIDDEN: do NOT fabricate any year, slot, set, or fake PYQ!",
             [],
         )
 
@@ -975,28 +1011,163 @@ def build_pyq_context_for_episode(pyq_entries: List[Dict[str, str]], ep_title: s
     if not selected:
         _log(f"[PYQ] Warning: zero matching PYQs tagged for '{ep_title}'.")
         return (
-            "EXAM WALKTHROUGH PYQ RULE (2M / 4M / 12M SRM PATTERN):\n"
-            f"- Zero entries in `pyq_bank.json` matched topic '{ep_title}'.\n"
-            "- Display the clean note: `Practice pattern — no direct PYQ tagged for this topic`.\n"
-            "- STRICTLY FORBIDDEN: do NOT fabricate any year, session, or fake PYQ!",
+            "EXAM WALKTHROUGH PYQ RULE (SRM 2M / 4M / 12M PATTERN):\n"
+            f"- Zero entries in `pyq_bank.json` matched '{ep_title}'.\n"
+            "- Display clean note: `Practice pattern — no direct PYQ tagged for this topic`.\n"
+            "- STRICTLY FORBIDDEN: do NOT fabricate any year, slot, set, or fake PYQ!",
             [],
         )
 
-    lines = [
-        "REAL MATCHED PYQs (USE EXACT YEAR/SESSION & MARKS — DO NOT INVENT FAKE PYQs):"
-    ]
+    lines = ["REAL MATCHED PYQs (CITE EXACT YEAR/SLOT & MARKS — DO NOT INVENT FAKE PYQs):"]
     for it in selected:
-        lines.append(f"- [{it['session']} | {it['marks']}] {it['question']}")
-    lines.append("Cover these exact questions in the penultimate 2M / 4M / 12M SRM Exam Walkthrough board.")
+        lines.append(f"- [{it.get('session', 'PYQ')} | {it.get('marks', '4M')}] {it.get('question', '')}")
+    lines.append("Cover these exact questions on the penultimate 2M / 4M / 12M SRM Exam Walkthrough board.")
     return "\n".join(lines), selected
 
 
 # ---------------------------------------------------------------------------
-# 6. Storage Hook (Local Clean Output + Optional Cloudflare R2 Stub)
+# 6. 4-File Input Loader (syllabus + unit_ppt.pdf + mastery_notes.pdf + pyq_bank.json)
+# ---------------------------------------------------------------------------
+
+def _read_text_auto(path: Path) -> str:
+    suf = path.suffix.lower()
+    if suf == ".pdf":
+        return extract_pdf_bytes(path.read_bytes(), filename=path.name).full_text.strip()
+    if suf == ".json":
+        obj = json.loads(path.read_text(encoding="utf-8", errors="replace"))
+        return json.dumps(obj, indent=2, ensure_ascii=False)
+    return path.read_text(encoding="utf-8", errors="replace").strip()
+
+
+def resolve_four_file_unit_inputs(unit_dir: Path, output_root: Path) -> Dict[str, Any]:
+    """
+    Load the exact 4-file source bundle from queue/<unit_id>/:
+      1. syllabus.pdf (or .json / .txt; falls back to queue/syllabus.*)
+      2. unit_ppt.pdf (falls back to material.pdf)
+      3. mastery_notes.pdf (PRIMARY ACCURACY ANCHOR; checks queue/<unit_id>/ then existing output pro/)
+      4. pyq_bank.json (optional-but-preferred; falls back to queue/pyq_bank.json)
+    """
+    queue_root = unit_dir.parent
+    unit_id = unit_dir.name
+
+    syl_candidates = [
+        unit_dir / "syllabus.pdf",
+        unit_dir / "syllabus.json",
+        unit_dir / "syllabus.txt",
+        queue_root / "syllabus.pdf",
+        queue_root / "syllabus.json",
+        queue_root / "syllabus.txt",
+    ]
+    syl_path = next((p for p in syl_candidates if p.exists()), None)
+    if not syl_path:
+        raise FileNotFoundError(f"Missing syllabus.pdf/.json/.txt for {unit_id} in {unit_dir}")
+    syllabus_text = _read_text_auto(syl_path)
+    if not syllabus_text:
+        raise ValueError(f"Syllabus file is empty: {syl_path}")
+
+    ppt_path = unit_dir / "unit_ppt.pdf"
+    if not ppt_path.exists():
+        ppt_path = unit_dir / "material.pdf"
+    if not ppt_path.exists():
+        raise FileNotFoundError(f"Missing unit_ppt.pdf (or material.pdf) in {unit_dir}")
+    ppt_parsed = extract_pdf_bytes(ppt_path.read_bytes(), filename=ppt_path.name)
+
+    sem_def, subj_def, unit_def = parse_unit_dir_meta(unit_dir)
+    mn_candidates = [
+        unit_dir / "mastery_notes.pdf",
+        output_root / unit_id / "pro" / "mastery_notes.pdf",
+        Path("output") / sanitize_semester(sem_def) / sanitize_code(subj_def) / normalize_unit(unit_def)[1] / "pro" / "mastery_notes.pdf",
+    ]
+    mn_path = next((p for p in mn_candidates if p.exists()), None)
+    mastery_text = ""
+    if mn_path:
+        mastery_text = extract_pdf_bytes(mn_path.read_bytes(), filename=mn_path.name).full_text.strip()
+        _log(f"Mastery anchor loaded: {mn_path.name} ({len(mastery_text):,} chars)")
+    else:
+        _log(
+            f"[WARN] mastery_notes.pdf not found for {unit_id} — "
+            f"place it in {unit_dir / 'mastery_notes.pdf'} for 100% PDF-video alignment."
+        )
+
+    pyq_candidates = [unit_dir / "pyq_bank.json", queue_root / "pyq_bank.json"]
+    pyq_path = next((p for p in pyq_candidates if p.exists()), None)
+    pyq_entries: List[Dict[str, str]] = []
+    if pyq_path:
+        pyq_entries = _load_pyq_entries(pyq_path)
+        _log(f"PYQ bank loaded: {pyq_path.name} ({len(pyq_entries)} verified entries)")
+    else:
+        _log(f"[WARN] pyq_bank.json not found for {unit_id} (will use Practice Pattern notice — no fake years).")
+
+    spine_candidates = [
+        unit_dir / "unit_spine.json",
+        output_root / unit_id / "unit_spine.json",
+    ]
+    spine_path = next((p for p in spine_candidates if p.exists()), None)
+
+    return {
+        "unit_id": unit_id,
+        "syllabus_path": syl_path,
+        "syllabus_text": syllabus_text,
+        "ppt_path": ppt_path,
+        "ppt_text": ppt_parsed.full_text,
+        "ppt_pages": ppt_parsed.page_count,
+        "mastery_path": mn_path,
+        "mastery_text": mastery_text,
+        "pyq_path": pyq_path,
+        "pyq_entries": pyq_entries,
+        "existing_spine_path": spine_path,
+    }
+
+
+def _archive_video_checkpoints(unit_backup_dir: Path, unit_id: str) -> Optional[Path]:
+    """
+    Safely archive ONLY old video checkpoints (videos/, _scripts/, unit_spine.json) for FORCE_REDO.
+    NEVER touches pro/, plus/, mastery_notes.pdf, or any PDF/notes files!
+    """
+    targets = [unit_backup_dir / "videos", unit_backup_dir / "_scripts", unit_backup_dir / "unit_spine.json"]
+    existing = [t for t in targets if t.exists() and (t.is_file() or any(t.iterdir()))]
+    if not existing:
+        return None
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    archive_dir = unit_backup_dir / f"_archive_{ts}"
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    for t in existing:
+        dest = archive_dir / t.name
+        shutil.move(str(t), str(dest))
+    _log(f"[FORCE_REDO] Archived old video checkpoints for {unit_id} -> {archive_dir.name} (PDFs untouched).")
+    return archive_dir
+
+
+def _build_grounded_episode_slice(mastery_text: str, ppt_slice: str, ep_title: str) -> str:
+    chunks: List[str] = [
+        "MASTER GROUNDING RULE: Ground 100% of definitions, laws, formulas, comparisons, and examples "
+        "strictly in OFFICIAL SYLLABUS + MASTERY NOTES + UNIT PPT below. "
+        "Do NOT invent outside formulas, laws, analogies, or topics."
+    ]
+    if mastery_text:
+        cap_mn = 5200
+        if len(mastery_text) > cap_mn:
+            toks = _pyq_tokens(ep_title)
+            paras = [p.strip() for p in re.split(r"\n{2,}", mastery_text) if p.strip()]
+            scored = [(len(toks & _pyq_tokens(p)), i, p) for i, p in enumerate(paras)]
+            chosen = [p for sc, _, p in sorted(scored, key=lambda x: (-x[0], x[1])) if sc > 0]
+            joined = "\n\n".join(chosen) if chosen else mastery_text
+            mn_excerpt = joined[:cap_mn]
+        else:
+            mn_excerpt = mastery_text
+        chunks.append(f"=== MASTERY NOTES (PRIMARY ACCURACY ANCHOR) ===\n{mn_excerpt}\n=== END MASTERY NOTES ===")
+
+    if ppt_slice:
+        chunks.append(f"=== ASSIGNED UNIT PPT SLICE ===\n{ppt_slice[:5200]}\n=== END UNIT PPT SLICE ===")
+
+    return "\n\n".join(chunks)
+
+
+# ---------------------------------------------------------------------------
+# 7. Storage Hook (Local Clean Output + Optional Future R2 Hook)
 # ---------------------------------------------------------------------------
 
 def upload_to_r2_if_configured(unit_backup_dir: Path, unit_id: str) -> bool:
-    """Clean pluggable hook for future Cloudflare R2 upload (no-op unless R2 creds exist)."""
     req = ("R2_ENDPOINT_URL", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME")
     if not all((os.getenv(k) or "").strip() for k in req):
         return False
@@ -1012,48 +1183,7 @@ def upload_to_r2_if_configured(unit_backup_dir: Path, unit_id: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# 7. Resolve 3-File Input Folder (unit_ppt.pdf, unit_spine.json, pyq_bank.json)
-# ---------------------------------------------------------------------------
-
-def resolve_video_unit_inputs(unit_dir: Path, output_root: Path) -> Tuple[Path, UnitSpine, List[Dict[str, str]]]:
-    """
-    Resolve:
-      1. unit_ppt.pdf (fallback: material.pdf)
-      2. unit_spine.json (fallback: existing output/<unit_id>/unit_spine.json or staging copy)
-      3. pyq_bank.json (optional-but-preferred; fallback: queue/pyq_bank.json)
-    """
-    ppt_path = unit_dir / "unit_ppt.pdf"
-    if not ppt_path.exists():
-        ppt_path = unit_dir / "material.pdf"
-    if not ppt_path.exists():
-        raise FileNotFoundError(f"Missing unit_ppt.pdf (or material.pdf) in {unit_dir}")
-
-    spine_candidates = [
-        unit_dir / "unit_spine.json",
-        output_root / unit_dir.name / "unit_spine.json",
-        Path("output") / unit_dir.name / "unit_spine.json",
-    ]
-    spine_path = next((p for p in spine_candidates if p.exists()), None)
-    if not spine_path:
-        raise FileNotFoundError(
-            f"Missing unit_spine.json for {unit_dir.name}. Checked: {[str(p) for p in spine_candidates]}"
-        )
-    spine = UnitSpine.load(spine_path)
-
-    pyq_candidates = [unit_dir / "pyq_bank.json", unit_dir.parent / "pyq_bank.json"]
-    pyq_path = next((p for p in pyq_candidates if p.exists()), None)
-    pyq_entries: List[Dict[str, str]] = []
-    if pyq_path:
-        pyq_entries = _load_pyq_entries(pyq_path)
-        _log(f"Loaded {len(pyq_entries)} real PYQ entries from {pyq_path}")
-    else:
-        _log(f"No pyq_bank.json found for {unit_dir.name} (will use Practice Pattern notice — no fake years).")
-
-    return ppt_path, spine, pyq_entries
-
-
-# ---------------------------------------------------------------------------
-# 8. Sequential Video-Only Unit Runner + Completion Gate
+# 8. Sequential Video-Only Unit Runner + Per-Unit Completion Gate
 # ---------------------------------------------------------------------------
 
 def run_unit_video_only(
@@ -1063,24 +1193,55 @@ def run_unit_video_only(
     groq_model: str,
     kokoro_voice: str,
     rate_pct: int,
+    force_redo: bool = False,
 ) -> Dict[str, Any]:
     unit_dir = queue_root / unit_id
     if not unit_dir.is_dir():
         raise FileNotFoundError(f"Queued unit folder not found: {unit_dir}")
 
-    ppt_path, spine, pyq_entries = resolve_video_unit_inputs(unit_dir, output_root)
+    inputs = resolve_four_file_unit_inputs(unit_dir, output_root)
     sem_def, subj_def, unit_def = parse_unit_dir_meta(unit_dir)
-    semester = sanitize_semester(spine.semester or sem_def)
-    subject_code = sanitize_code(spine.subject_code or subj_def)
-    _, unit_tag = normalize_unit(spine.unit_tag or unit_def)
+    semester = sanitize_semester(sem_def)
+    subject_code = sanitize_code(subj_def)
+    _, unit_tag = normalize_unit(unit_def)
 
     unit_backup_dir = output_root / unit_id
+    unit_backup_dir.mkdir(parents=True, exist_ok=True)
+
+    if force_redo:
+        _archive_video_checkpoints(unit_backup_dir, unit_id)
+
     (unit_backup_dir / "videos").mkdir(parents=True, exist_ok=True)
     (unit_backup_dir / "_scripts").mkdir(parents=True, exist_ok=True)
 
-    # Copy unit_spine.json into unit output for self-contained bundles
     spine_out = unit_backup_dir / "unit_spine.json"
-    if not spine_out.exists():
+    if not force_redo and spine_out.exists():
+        spine = UnitSpine.load(spine_out)
+        _log(f"[RESUME] Loaded existing unit_spine.json ({spine.total_episodes} episodes).")
+    elif not force_redo and inputs["existing_spine_path"] is not None:
+        spine = UnitSpine.load(inputs["existing_spine_path"])
+        spine.save(spine_out)
+        _log(f"[RESUME] Loaded {inputs['existing_spine_path']} ({spine.total_episodes} episodes).")
+    else:
+        combined_base = inputs["ppt_text"]
+        if inputs["mastery_text"]:
+            combined_base = (
+                f"=== MASTERY NOTES SUMMARY (PRIMARY ANCHOR) ===\n{inputs['mastery_text'][:4500]}\n"
+                f"=== END MASTERY NOTES ===\n\n{inputs['ppt_text']}"
+            )
+        _log(f"[SPINE] Building locked unit_spine.json for {unit_id} via Groq ({groq_model})...")
+        spine = build_unit_spine(
+            official_syllabus_text=inputs["syllabus_text"],
+            base_pdf_text=combined_base,
+            semester=semester,
+            subject_code=subject_code,
+            unit_tag=unit_tag,
+            api_key="",
+            locked_high_model=groq_model,
+            key_label="Groq",
+            base_material_name=inputs["ppt_path"].name,
+            status_cb=_log,
+        )
         spine.save(spine_out)
 
     load_or_init_manifest(
@@ -1098,28 +1259,44 @@ def run_unit_video_only(
     dirs = get_bundle_dirs(work_base, semester, subject_code, unit_tag)
     dirs["root"].mkdir(parents=True, exist_ok=True)
 
-    base_pdf = extract_pdf_bytes(ppt_path.read_bytes(), filename=ppt_path.name)
-    _log(f"UNIT {unit_id}: {ppt_path.name} ({base_pdf.page_count} pgs) | {spine.total_episodes} episodes | VIDEO_ONLY=True")
+    _log(
+        f"================ UNIT {unit_id}: {inputs['ppt_path'].name} ({inputs['ppt_pages']} pgs) | "
+        f"mastery={'YES' if inputs['mastery_path'] else 'NO'} | pyqs={len(inputs['pyq_entries'])} | "
+        f"{spine.total_episodes} episodes | FORCE_REDO={force_redo} ================"
+    )
 
     plan_items = spine_to_plan_items(spine)
-    built: List[str] = []
-    skipped: List[str] = []
+    episode_reports: List[Dict[str, Any]] = []
     failed: List[Dict[str, str]] = []
+    built_count = 0
+    skipped_count = 0
 
     for s_ep, p_ep in zip(spine.episodes, plan_items):
         ep_name = f"EP{s_ep.ep_num:02d}"
         final_mp4 = unit_backup_dir / "videos" / f"{ep_name}.mp4"
         final_script = unit_backup_dir / "_scripts" / f"{ep_name}_script.json"
 
-        # Checkpoint 1: skip completed MP4
-        if final_mp4.exists() and final_mp4.stat().st_size >= MIN_VALID_MP4_BYTES:
-            _log(f"[SKIP] {unit_id}/{ep_name}.mp4 already rendered ({final_mp4.stat().st_size / 1e6:.2f} MB).")
-            skipped.append(f"{ep_name}.mp4")
+        if not force_redo and final_mp4.exists() and final_mp4.stat().st_size >= MIN_VALID_MP4_BYTES:
+            size_mb = round(final_mp4.stat().st_size / (1024 * 1024), 3)
+            try:
+                dur_sec = tts_engine.probe_media_duration(final_mp4)
+            except Exception:
+                dur_sec = 0.0
+            _log(f"[SKIP] {unit_id}/{ep_name}.mp4 already rendered ({size_mb:.2f} MB, {_fmt_duration(dur_sec)}).")
+            episode_reports.append({
+                "episode": ep_name,
+                "status": "skipped",
+                "file": f"videos/{ep_name}.mp4",
+                "size_mb": size_mb,
+                "duration_sec": round(dur_sec, 2),
+                "duration_mmss": _fmt_duration(dur_sec),
+                "under_8mb": size_mb < MAX_SIZE_MB,
+            })
+            skipped_count += 1
             continue
 
-        # Checkpoint 2: reuse already-validated script if rendering failed previously
         pre_script = None
-        if final_script.exists() and final_script.stat().st_size > 100:
+        if not force_redo and final_script.exists() and final_script.stat().st_size > 100:
             try:
                 raw_s = json.loads(final_script.read_text(encoding="utf-8"))
                 coerced_s = coerce_payload_for_schema(raw_s, llm_planner.EpisodeScript)
@@ -1129,14 +1306,17 @@ def run_unit_video_only(
                 pre_script = None
 
         try:
-            sliced = get_episode_sliced_text(base_pdf.full_text, s_ep, spine)
-            pyq_ctx, matched_pyqs = build_pyq_context_for_episode(pyq_entries, s_ep.title, s_ep.scope_summary, s_ep.key_terms)
+            ppt_slice = get_episode_sliced_text(inputs["ppt_text"], s_ep, spine)
+            grounded_slice = _build_grounded_episode_slice(inputs["mastery_text"], ppt_slice, s_ep.title)
+            pyq_ctx, matched_pyqs = build_pyq_context_for_episode(
+                inputs["pyq_entries"], s_ep.title, s_ep.scope_summary, s_ep.key_terms
+            )
             _log(
                 f"[BUILD] {unit_id}/{ep_name} ({s_ep.ep_num}/{spine.total_episodes}): {s_ep.title} "
                 f"| matched_pyqs={len(matched_pyqs)}"
             )
             summary = pipeline.run_episode_pipeline(
-                pdf_text=base_pdf.full_text,
+                pdf_text=inputs["ppt_text"],
                 semester=semester,
                 subject_code=subject_code,
                 unit_value=unit_tag,
@@ -1152,12 +1332,11 @@ def run_unit_video_only(
                 key_label="Groq",
                 use_strict_tier=True,
                 gap_topics=s_ep.gap_topics,
-                sliced_text_override=sliced,
+                sliced_text_override=grounded_slice,
                 pyq_context_text=pyq_ctx,
                 pre_script=pre_script,
                 progress_cb=lambda pct, stg, dtl, en=ep_name: _log(f"  {en} [{int(pct*100):3d}%] {stg}: {dtl}"),
             )
-            # Move finished outputs into clean backup folder
             if summary.output_path.exists():
                 shutil.copy2(summary.output_path, final_mp4)
             stage_script = dirs["scripts"] / f"{ep_name}_script.json"
@@ -1176,28 +1355,77 @@ def run_unit_video_only(
                 source=s_ep.source,
                 isolation_warnings=summary.isolation_warnings,
             )
-            built.append(f"{ep_name}.mp4 ({summary.size_mb:.2f} MB)")
+            if summary.size_mb >= MAX_SIZE_MB:
+                _log(f"[SIZE WARN] {unit_id}/{ep_name}.mp4 is {summary.size_mb:.2f} MB (>= {MAX_SIZE_MB} MB limit!)")
+
+            episode_reports.append({
+                "episode": ep_name,
+                "status": "built",
+                "file": f"videos/{ep_name}.mp4",
+                "size_mb": round(summary.size_mb, 3),
+                "duration_sec": round(summary.duration_sec, 2),
+                "duration_mmss": _fmt_duration(summary.duration_sec),
+                "under_8mb": summary.size_mb < MAX_SIZE_MB,
+            })
+            built_count += 1
         except Exception as exc:
             err_msg = f"{type(exc).__name__}: {str(exc)[:220]}"
             _log(f"[ERROR] {unit_id}/{ep_name} failed: {err_msg}")
             traceback.print_exc()
             failed.append({"episode": ep_name, "error": err_msg})
+            episode_reports.append({"episode": ep_name, "status": "failed", "error": err_msg})
 
-    # Cleanup temporary staging folder cleanly
     shutil.rmtree(work_base, ignore_errors=True)
-    # Optional future R2 upload hook (no-op unless R2 credentials are set)
     upload_to_r2_if_configured(unit_backup_dir, unit_id)
 
-    total_eps = spine.total_episodes
-    rendered_eps = len(built) + len(skipped)
-    return {
+    rendered_eps = built_count + skipped_count
+    unit_report = {
         "unit_id": unit_id,
-        "total_episodes": total_eps,
+        "video_only": True,
+        "force_redo": force_redo,
+        "total_episodes": spine.total_episodes,
         "rendered_episodes": rendered_eps,
-        "built": built,
-        "skipped": skipped,
+        "built_count": built_count,
+        "skipped_count": skipped_count,
+        "failed_count": len(failed),
+        "episodes": episode_reports,
         "failed": failed,
+        "sources": {
+            "syllabus": str(inputs["syllabus_path"].name),
+            "unit_ppt": str(inputs["ppt_path"].name),
+            "mastery_notes": str(inputs["mastery_path"].name) if inputs["mastery_path"] else None,
+            "pyq_bank": str(inputs["pyq_path"].name) if inputs["pyq_path"] else None,
+        },
+        "completed_at": datetime.now(timezone.utc).isoformat(),
     }
+
+    unit_summary_path = unit_backup_dir / "batch_summary.json"
+    unit_summary_path.write_text(json.dumps(unit_report, indent=2), encoding="utf-8")
+
+    _log(f"----------- COMPLETION GATE [{unit_id}] -----------")
+    _log(f"  {rendered_eps} / {spine.total_episodes} episodes rendered (built={built_count}, skipped={skipped_count}, failed={len(failed)})")
+    for ep in episode_reports:
+        if ep["status"] in ("built", "skipped"):
+            tag = "OK" if ep.get("under_8mb", True) else "OVER-8MB"
+            _log(f"  [{ep['status'].upper():7s}] {ep['file']} | {ep['size_mb']:.2f} MB | {ep['duration_mmss']} | {tag}")
+        else:
+            _log(f"  [FAILED ] {ep['episode']} -> {ep['error']}")
+    _log(f"  Saved: {unit_summary_path}")
+    _log("---------------------------------------------------")
+    sys.stdout.flush()
+    return unit_report
+
+
+def resolve_target_units(units_arg: List[str], queue_root: Path, max_units: int = MAX_QUEUE_UNITS) -> List[str]:
+    if len(units_arg) == 1 and units_arg[0].strip().upper() == "AUTO":
+        if not queue_root.is_dir():
+            return []
+        found = sorted(
+            p.name for p in queue_root.iterdir()
+            if p.is_dir() and not p.name.startswith(".")
+        )
+        return found[: max(1, min(MAX_QUEUE_UNITS, max_units))]
+    return [u.strip() for u in units_arg if u.strip()][: max(1, min(MAX_QUEUE_UNITS, max_units))]
 
 
 def _clean_teardown() -> None:
@@ -1213,15 +1441,18 @@ def _clean_teardown() -> None:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="KTR CORΞBOOK Groq-Only Video-Only Kaggle Runner")
-    p.add_argument("--units", nargs="+", required=True, help="Target unit folder names inside queue/")
+    p = argparse.ArgumentParser(description="KTR CORΞBOOK Groq-Only Video-Only Studio Runner (4-File Workflow)")
+    p.add_argument("--units", nargs="+", required=True, help="Unit IDs (e.g. SEM2-bio_U1) or AUTO for up to 5 queued units")
+    p.add_argument("--max-units", type=int, default=MAX_QUEUE_UNITS, help="Max units to run sequentially (1-5, default: 5)")
     p.add_argument("--queue-dir", default="queue", help="Path to queue/ directory")
     p.add_argument("--output-dir", default=str(DEFAULT_KAGGLE_OUTPUT_DIR), help="Output directory")
     p.add_argument("--models-dir", default=str(DEFAULT_MODELS_DIR), help="Kokoro model directory")
     p.add_argument("--groq-model", default=os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL), help="Groq model ID")
     p.add_argument("--kokoro-voice", default=DEFAULT_KOKORO_VOICE, help="Kokoro voice (default: bm_george)")
     p.add_argument("--rate", type=int, default=DEFAULT_RATE_PCT, help="Speech rate percent (default: +15)")
-    p.add_argument("--llm-pause", type=float, default=GROQ_MIN_INTERVAL_SEC, help="Min seconds between Groq calls")
+    p.add_argument("--llm-pause", type=float, default=GROQ_MIN_INTERVAL_SEC, help="Min seconds between Groq calls (default: 7.0)")
+    p.add_argument("--force-redo", action="store_true", help="Archive old video checkpoints and redo all selected units fresh")
+    p.add_argument("--redo-units", nargs="*", default=[], help="Specific unit IDs to force redo fresh (e.g. SEM2-bio_U1 SEM2-bio_U2)")
     p.add_argument("--video-only", action="store_true", default=VIDEO_ONLY, help="Video-only mode (default: True)")
     return p
 
@@ -1229,9 +1460,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     args = build_arg_parser().parse_args(argv)
     exit_code = 0
-    summary: List[Dict[str, Any]] = []
+    all_reports: List[Dict[str, Any]] = []
     output_root = Path(args.output_dir).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
+    queue_root = Path(args.queue_dir).resolve()
 
     try:
         secrets = load_secrets()
@@ -1251,45 +1483,49 @@ def main(argv: Optional[List[str]] = None) -> int:
             max_tpm=GROQ_MAX_TPM,
         )
 
-        queue_root = Path(args.queue_dir).resolve()
-        for unit_id in args.units:
+        target_units = resolve_target_units(args.units, queue_root, max_units=args.max_units)
+        if not target_units:
+            raise RuntimeError(f"No unit folders found in {queue_root}")
+        redo_set = {u.strip() for u in (args.redo_units or []) if u.strip()}
+        _log(f"Strict sequential queue ({len(target_units)} unit(s), 1 at a time): {target_units}")
+
+        for unit_id in target_units:
+            unit_force_redo = bool(args.force_redo or unit_id in redo_set)
             try:
-                st = run_unit_video_only(
-                    unit_id=unit_id.strip(),
+                rep = run_unit_video_only(
+                    unit_id=unit_id,
                     queue_root=queue_root,
                     output_root=output_root,
                     groq_model=args.groq_model,
                     kokoro_voice=args.kokoro_voice,
                     rate_pct=args.rate,
+                    force_redo=unit_force_redo,
                 )
-                summary.append(st)
-                if st["failed"]:
+                all_reports.append(rep)
+                if rep["failed"]:
                     exit_code = 1
             except Exception as exc:
                 err_msg = f"{type(exc).__name__}: {exc}"
                 _log(f"[FATAL UNIT] {unit_id}: {err_msg}")
                 traceback.print_exc()
-                summary.append({
+                fail_rep = {
                     "unit_id": unit_id,
+                    "video_only": True,
+                    "force_redo": unit_force_redo,
                     "total_episodes": 0,
                     "rendered_episodes": 0,
-                    "built": [],
-                    "skipped": [],
+                    "built_count": 0,
+                    "skipped_count": 0,
+                    "failed_count": 1,
+                    "episodes": [],
                     "failed": [{"episode": "UNIT", "error": err_msg}],
-                })
+                }
+                all_reports.append(fail_rep)
                 exit_code = 1
 
-        # Save single clean batch summary manifest
-        summary_path = output_root / "batch_summary.json"
-        summary_path.write_text(json.dumps({"video_only": True, "units": summary}, indent=2), encoding="utf-8")
-
-        _log("==================== COMPLETION GATE ====================")
-        for st in summary:
-            _log(f"  {st['unit_id']}: {st['rendered_episodes']} / {st['total_episodes']} episodes rendered")
-            for f_item in st["failed"]:
-                _log(f"    FAILED -> {f_item['episode']}: {f_item['error']}")
-        _log(f"Summary saved: {summary_path}")
-        _log(f"EXIT CODE: {exit_code}")
+        top_summary = output_root / "batch_summary.json"
+        top_summary.write_text(json.dumps({"video_only": True, "units": all_reports}, indent=2), encoding="utf-8")
+        _log(f"Batch summary saved: {top_summary} | EXIT CODE: {exit_code}")
     finally:
         _clean_teardown()
 
