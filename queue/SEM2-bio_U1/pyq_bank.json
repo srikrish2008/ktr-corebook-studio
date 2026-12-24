@@ -1,0 +1,206 @@
+{
+  "course_code": "26BTB1001T",
+  "unit": "U1",
+  "title": "Cell Basics and Computing Analogies",
+  "count": 18,
+  "questions": [
+    {
+      "id": "CT1-2026-A-Q01",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S1",
+      "question": "State the two major principles proposed by Schleiden and Schwann in the development of cell theory."
+    },
+    {
+      "id": "CT1-2026-A-Q02",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S1",
+      "question": "Differentiate between prokaryotic and eukaryotic cells based on the location of their DNA."
+    },
+    {
+      "id": "CT1-2026-A-Q03",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "What is the fluid mosaic model? Name the two scientists associated with this model."
+    },
+    {
+      "id": "CT1-2026-A-Q04",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "What are the two subunits of a ribosome, and what is the major function of each?"
+    },
+    {
+      "id": "CT1-2026-A-Q05",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S3",
+      "question": "What is semi-conservative DNA replication? Why is it called semi-conservative?"
+    },
+    {
+      "id": "CT1-2026-B-Q01",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S4",
+      "question": "What are the three major cell-cycle checkpoints? State the function of any one checkpoint."
+    },
+    {
+      "id": "CT1-2026-B-Q02",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "In the cell-to-computer analogy, what do the nucleus, mitochondria, and ribosomes represent?"
+    },
+    {
+      "id": "CT1-2026-B-Q03",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "Differentiate between the cell wall and plasma membrane based on their structure and permeability."
+    },
+    {
+      "id": "CT1-2026-B-Q04",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "State any two functions of the Golgi apparatus."
+    },
+    {
+      "id": "CT1-2026-B-Q05",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U1",
+      "topic": "S1",
+      "question": "What was Rudolf Virchow's contribution to the cell theory?"
+    },
+    {
+      "id": "CT1-2026-A-Q11",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 4,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "Differentiate between rough endoplasmic reticulum and smooth endoplasmic reticulum with respect to their structure and functions."
+    },
+    {
+      "id": "CT1-2026-A-Q12",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 4,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "Describe the structure and functions of mitochondria. How does its internal structure support ATP production?"
+    },
+    {
+      "id": "CT1-2026-B-Q11",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 4,
+      "unit": "U1",
+      "topic": "S5",
+      "question": "Explain the terms — initialization, fitness evaluation, selection, crossover."
+    },
+    {
+      "id": "CT1-2026-B-Q12",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 4,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "Describe the structure and functions of lysosomes."
+    },
+    {
+      "id": "CT1-2026-A-Q16",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 12,
+      "unit": "U1",
+      "topic": "S4",
+      "question": "Differentiate Prokaryotes and eukaryotes based on cell division."
+    },
+    {
+      "id": "CT1-2026-A-Q17",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 12,
+      "unit": "U1",
+      "topic": "S2",
+      "question": "Describe the structure and functions of the major cellular organelles found in eukaryotic cells."
+    },
+    {
+      "id": "CT1-2026-B-Q16",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 12,
+      "unit": "U1",
+      "topic": "S6",
+      "question": "Explain evolutionary computing and its application to tissue modelling."
+    },
+    {
+      "id": "CT1-2026-B-Q17",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 12,
+      "unit": "U1",
+      "topic": "S4",
+      "question": "Explain mitosis and meiosis in detail. Describe the major stages of each process and compare their outcomes."
+    }
+  ]
+}
