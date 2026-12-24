@@ -309,7 +309,8 @@ HARD SYLLABUS-LOCK & ISOLATION RULES (ZERO EXCEPTIONS):
    - NEVER put polarity notations (`5' → 3'`) or base-pairing lines (`A ↔ T | C ↔ G`) as split flowchart nodes!
    - `sequence_bar`: use `is_end_mod: true` for ends and `is_cutout: true` for removed segments (e.g., introns).
 9. `narration`: ZERO raw LaTeX backslashes, ZERO `$` signs, ZERO markdown syntax. Say "five prime end", "partial derivative of f with respect to x", etc.
-10. Double-check math/theorem spelling (e.g., `Schwarz's theorem`). Return valid JSON matching `EpisodeScript` only."""
+10. Double-check math/theorem spelling (e.g., `Schwarz's theorem`).
+11. Never put literal double quotes inside string values; use single quotes instead (e.g. 'cell', not "cell"). Return complete, valid JSON matching `EpisodeScript` (5 to 7 full boards, 12 to 24 beats, >= 750 spoken words) only."""
 
 EXPAND_SYSTEM_PROMPT = """You are deepening a KTR CORΞBOOK blackboard lecture script that came out under the 750-word floor.
 
@@ -318,7 +319,7 @@ HARD RULES:
 2. NEVER repeat exam questions already covered in the draft! Deepen worked examples, visual diagrams, or exam traps strictly from the current episode's pages.
 3. Keep on-screen `beat.text` **<= 10–12 words** (keywords/formulas only) and plain ASCII `tag` pills only.
 4. Put rich conversational walkthroughs inside `narration` (ZERO LaTeX backslashes, ZERO `$` signs, ZERO markdown).
-5. Return valid JSON matching `ExpansionPatch` only."""
+5. Never put literal double quotes inside string values; use single quotes instead (e.g. 'cell', not "cell"). Return valid JSON matching `ExpansionPatch` only."""
 
 TIGHTEN_SYSTEM_PROMPT = """You are tightening spoken narration in a KTR CORΞBOOK blackboard script that exceeded 1,450 words.
 
@@ -767,6 +768,26 @@ def _sanitize_raw_json(raw: str) -> str:
     s = s.replace("\u201c", '"').replace("\u201d", '"').replace("\u2018", "'").replace("\u2019", "'")
     s = re.sub(r",\s*([}\]])", r"\1", s)
     return s.strip()
+
+
+def _parse_json_with_repair(raw: str, label: str = "") -> object:
+    """Strict json.loads -> sanitizer -> optional json_repair fallback."""
+    try:
+        return json.loads(_strip_json_fences(raw))
+    except json.JSONDecodeError:
+        pass
+    cleaned = _sanitize_raw_json(raw)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        try:
+            from json_repair import repair_json  # type: ignore
+
+            repaired = json.loads(repair_json(cleaned, return_objects=False))
+            print(f"[JSON REPAIRED] {label} ({len(raw):,} chars recovered via json_repair)", flush=True)
+            return repaired
+        except Exception:
+            return json.loads(cleaned)
 
 
 def _log_json_failure(label: str, raw_text: str, exc: Exception, attempt: int, max_attempts: int) -> None:

@@ -70,7 +70,7 @@ GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_MAX_TPM = 7200           # conservative cap under 8K TPM
 GROQ_MIN_INTERVAL_SEC = 7.0   # <= 8.5 RPM (safely under 10 RPM)
-GROQ_MAX_INPUT_CHARS = 12000  # ~3,300 input tokens at ~3.6 chars/token
+GROQ_MAX_INPUT_CHARS = 7200   # ~2,000 input tokens (stops 56s TPM stalls!)
 GROQ_MAX_RETRIES = 4
 GROQ_429_BACKOFF_SEC = (10.0, 20.0, 35.0, 50.0)
 
@@ -420,19 +420,39 @@ def _norm_kind(val: Any) -> str:
 
 
 def _extract_json_object(raw_text: str) -> Any:
-    cleaned = llm_planner._sanitize_raw_json(raw_text or "")
+    """Parse JSON strictly, then sanitize, then auto-repair via json_repair before giving up."""
+    raw = raw_text or ""
+    cleaned = llm_planner._sanitize_raw_json(raw)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
-        first_brace = cleaned.find("{")
-        last_brace = cleaned.rfind("}")
-        if first_brace != -1 and last_brace > first_brace:
-            return json.loads(llm_planner._sanitize_raw_json(cleaned[first_brace : last_brace + 1]))
-        first_br = cleaned.find("[")
-        last_br = cleaned.rfind("]")
-        if first_br != -1 and last_br > first_br:
-            return json.loads(llm_planner._sanitize_raw_json(cleaned[first_br : last_br + 1]))
-        raise
+        pass
+
+    # Try outermost {...} or [...] slice
+    for open_ch, close_ch in (("{", "}"), ("[", "]")):
+        first_i = cleaned.find(open_ch)
+        last_i = cleaned.rfind(close_ch)
+        if first_i != -1 and last_i > first_i:
+            sub = llm_planner._sanitize_raw_json(cleaned[first_i : last_i + 1])
+            try:
+                return json.loads(sub)
+            except json.JSONDecodeError:
+                pass
+
+    # Auto-repair unescaped inner quotes, trailing text, or minor syntax errors via json-repair
+    try:
+        from json_repair import repair_json  # type: ignore
+
+        repaired_str = repair_json(cleaned, return_objects=False)
+        parsed = json.loads(repaired_str)
+        _log(f"[JSON REPAIRED] Recovered {len(raw):,}-char LLM JSON via json_repair!")
+        return parsed
+    except ImportError:
+        _log("[WARN] json_repair not installed — cannot auto-repair malformed JSON.")
+    except Exception as rep_exc:
+        _log(f"[WARN] json_repair failed: {type(rep_exc).__name__}: {rep_exc}")
+
+    return json.loads(cleaned)
 
 
 def _coerce_diagram(raw: Any) -> Optional[Dict[str, Any]]:
@@ -767,6 +787,35 @@ def _chunk_prompt_for_groq(user_prompt: str, max_chars: int = GROQ_MAX_INPUT_CHA
     return f"{txt[:head].rstrip()}\n\n[...trimmed for 7.2K TPM budget...]\n\n{txt[-tail:].lstrip()}"
 
 
+_COMPACT_SCHEMAS: Dict[str, str] = {
+    "EpisodeScript": (
+        '{"ep_num":1,"total_episodes":6,"episode_label":"VIDEO 1 OF 6","title":"...","subtitle":"...",'
+        '"boards":[{"board_num":1,"section_tag":"HOOK|CORE|EXAMPLE|TRAP|EXAM|CHEAT SHEET","title":"...",'
+        '"diagram":null,"is_cheat_sheet":false,"cheat_sheet":null,'
+        '"beats":[{"beat_num":1,"kind":"line|formula|arrow_note|result|trap|question|diagram_step",'
+        '"tag":"HOOK|DEF|EX|TRAP|2M|4M|12M|KEY|SHEET","text":"<=12 words","sub_points":["cp1","cp2"],'
+        '"equation":"","accent":"white|cyan|amber|green|red","diagram_stage":0,"pause_after_sec":0.0,'
+        '"narration":"conversational spoken text (80-120 words per board, single quotes only)"}]}]}\n'
+        'Optional diagram: {"diagram_type":"flowchart|comparison|sequence_bar","title":"...","nodes":[{"label":"...","color":"cyan"}],'
+        '"edges":[{"from_idx":0,"to_idx":1,"label":""}],"left_title":"","right_title":"","rows":[{"left":"...","right":"..."}]}.\n'
+        'Final board cheat_sheet: {"core_definition":"...","core_formula":"","mini_flow":["A","B","C"],"top_exam_trap":"..."}.'
+    ),
+    "ExpansionPatch": (
+        '{"extra_boards":[{"board_num":1,"section_tag":"DEEP DIVE","title":"...","diagram":null,'
+        '"beats":[{"beat_num":1,"kind":"line|formula|arrow_note|result|trap|question|diagram_step",'
+        '"tag":"EX|TRAP|KEY","text":"<=12 words","sub_points":[],"equation":"","accent":"cyan",'
+        '"diagram_stage":0,"pause_after_sec":0.0,"narration":"rich spoken walkthrough (60-110 words, single quotes only)"}]}]}'
+    ),
+    "_SpineLLMOutput": (
+        '{"unit_title":"...","page_classifications":[{"page_num":1,"status":"IN_SYLLABUS|OUT_OF_SYLLABUS|SYLLABUS_GAP",'
+        '"topic_label":"2-5 words","reason":""}],"syllabus_gaps":[{"topic":"...","syllabus_line":"...","assigned_ep_num":1,'
+        '"source":"ai_synthesized"}],"episodes":[{"ep_num":1,"title":"...","pdf_pages":"Pages 1-10",'
+        '"in_syllabus_pages":[1,2],"scope_summary":"<=16 words","key_terms":["t1"],"gap_topics":[],"source":"pdf|mixed|ai_synthesized"}]}'
+    ),
+    "TightenPatch": '{"items":[{"board_num":1,"beat_num":1,"narration":"tightened spoken text"}]}',
+}
+
+
 def call_groq_with_retry(
     groq_api_key: str,
     groq_model: str,
@@ -784,43 +833,55 @@ def call_groq_with_retry(
     if not groq_api_key:
         raise RuntimeError("GROQ_API_KEY is missing. Set it in Kaggle Secrets or os.environ.")
 
-    compact_schema = json.dumps(schema_cls.model_json_schema(), ensure_ascii=False)
-    if len(compact_schema) > 4200:
-        compact_schema = compact_schema[:4200]
+    compact_schema = _COMPACT_SCHEMAS.get(schema_cls.__name__)
+    if not compact_schema:
+        raw_schema = json.dumps(schema_cls.model_json_schema(), ensure_ascii=False)
+        compact_schema = raw_schema[:2200]
     full_system = (
         f"{system_prompt}\n\n"
-        "Return ONLY one valid JSON object matching this schema (no markdown fences, no commentary):\n"
+        "STRICT JSON RULES:\n"
+        "- Never put literal double quotes inside string values; use single quotes instead (e.g. 'cell', not \"cell\").\n"
+        "- Return ONLY one complete, valid JSON object matching this schema (no markdown fences, no commentary):\n"
         f"{compact_schema}"
     )
     base_user = _chunk_prompt_for_groq(user_prompt, max_chars=GROQ_MAX_INPUT_CHARS)
     cur_user = base_user
     last_raw = ""
     last_exc: Optional[Exception] = None
+    use_json_format = True
 
     with OpenAI(api_key=groq_api_key, base_url=GROQ_BASE_URL) as client:
         for attempt in range(1, max_retries + 2):
             est_in = int((len(full_system) + len(cur_user)) / 3.6)
-            rate_limiter.wait_for_budget(est_tokens=est_in + 1200, sleep_fn=sleep_fn)
+            est_reserve = est_in + min(1200, max(500, max_tokens // 4))
+            rate_limiter.wait_for_budget(est_tokens=est_reserve, sleep_fn=sleep_fn)
             msg = f"[GROQ] {schema_cls.__name__} via {groq_model} (attempt {attempt}/{max_retries + 1}, ~{est_in} in-tok)"
             _log(msg)
             if status_cb:
                 status_cb(msg)
             try:
-                resp = client.chat.completions.create(
-                    model=groq_model,
-                    messages=[
+                req_kwargs: Dict[str, Any] = {
+                    "model": groq_model,
+                    "messages": [
                         {"role": "system", "content": full_system},
                         {"role": "user", "content": cur_user},
                     ],
-                    response_format={"type": "json_object"},
-                    max_tokens=max_tokens,
-                )
+                    "max_tokens": max_tokens,
+                }
+                if use_json_format:
+                    req_kwargs["response_format"] = {"type": "json_object"}
+                resp = client.chat.completions.create(**req_kwargs)
                 last_raw = (resp.choices[0].message.content or "").strip()
                 if not last_raw:
                     raise RuntimeError("Groq returned empty content.")
             except Exception as exc:
                 last_exc = exc
                 err_low = str(exc).lower()
+                # Gracefully drop response_format if a Groq model rejects json_object
+                if use_json_format and ("response_format" in err_low or "json_object" in err_low):
+                    _log("[GROQ] response_format=json_object unsupported — retrying without it.")
+                    use_json_format = False
+                    continue
                 is_429 = "429" in err_low or "rate_limit" in err_low or "rate limit" in err_low or "tpm" in err_low
                 if attempt <= max_retries:
                     hint = llm_planner._extract_retry_after_seconds(exc)
@@ -845,8 +906,8 @@ def call_groq_with_retry(
                     cur_user = (
                         f"Your previous JSON for `{schema_cls.__name__}` failed validation on these exact fields:\n"
                         f"{concise_err}\n\n"
-                        "FIX ONLY the failing fields above and return the COMPLETE, valid JSON object.\n"
-                        f"PREVIOUS JSON (truncated safely):\n{last_raw[:9000]}"
+                        "FIX ONLY the failing fields above (use single quotes inside text) and return the COMPLETE valid JSON object.\n"
+                        f"PREVIOUS JSON (truncated safely):\n{last_raw[:6500]}"
                     )
                     continue
                 raise
@@ -857,7 +918,8 @@ def call_groq_with_retry(
                     cur_user = (
                         f"{base_user}\n\n"
                         f"CRITICAL RETRY: Your previous reply was invalid JSON ({je}). "
-                        "Keep strings concise and return ONE complete, strictly valid JSON object only."
+                        "Never put literal double quotes inside strings (use single quotes only) "
+                        "and return ONE complete, strictly valid JSON object."
                     )
                     continue
                 raise
@@ -1154,16 +1216,23 @@ def _archive_video_checkpoints(unit_backup_dir: Path, unit_id: str) -> Optional[
     return archive_dir
 
 
-def _build_grounded_episode_slice(mastery_text: str, ppt_slice: str, ep_title: str) -> str:
+def _build_grounded_episode_slice(
+    mastery_text: str,
+    ppt_slice: str,
+    ep_title: str,
+    key_terms: Optional[List[str]] = None,
+) -> str:
+    """Keep ONLY the most relevant Mastery Notes + assigned PPT slice (~5.2K chars max to avoid TPM stalls)."""
     chunks: List[str] = [
         "MASTER GROUNDING RULE: Ground 100% of definitions, laws, formulas, comparisons, and examples "
-        "strictly in OFFICIAL SYLLABUS + MASTERY NOTES + UNIT PPT below. "
-        "Do NOT invent outside formulas, laws, analogies, or topics."
+        "strictly in MASTERY NOTES + UNIT PPT below. Do NOT invent outside formulas, laws, or topics."
     ]
+    terms_str = f"{ep_title} {' '.join(key_terms or [])}"
+    toks = _pyq_tokens(terms_str)
+
     if mastery_text:
-        cap_mn = 5200
+        cap_mn = 2600
         if len(mastery_text) > cap_mn:
-            toks = _pyq_tokens(ep_title)
             paras = [p.strip() for p in re.split(r"\n{2,}", mastery_text) if p.strip()]
             scored = [(len(toks & _pyq_tokens(p)), i, p) for i, p in enumerate(paras)]
             chosen = [p for sc, _, p in sorted(scored, key=lambda x: (-x[0], x[1])) if sc > 0]
@@ -1171,10 +1240,18 @@ def _build_grounded_episode_slice(mastery_text: str, ppt_slice: str, ep_title: s
             mn_excerpt = joined[:cap_mn]
         else:
             mn_excerpt = mastery_text
-        chunks.append(f"=== MASTERY NOTES (PRIMARY ACCURACY ANCHOR) ===\n{mn_excerpt}\n=== END MASTERY NOTES ===")
+        chunks.append(f"=== MASTERY NOTES (PRIMARY ANCHOR) ===\n{mn_excerpt}\n=== END MASTERY NOTES ===")
 
     if ppt_slice:
-        chunks.append(f"=== ASSIGNED UNIT PPT SLICE ===\n{ppt_slice[:5200]}\n=== END UNIT PPT SLICE ===")
+        cap_ppt = 2600
+        if len(ppt_slice) > cap_ppt:
+            paras = [p.strip() for p in re.split(r"\n{2,}", ppt_slice) if p.strip()]
+            scored = [(len(toks & _pyq_tokens(p)), i, p) for i, p in enumerate(paras)]
+            chosen = [p for sc, _, p in sorted(scored, key=lambda x: (-x[0], x[1])) if sc > 0]
+            ppt_excerpt = ("\n\n".join(chosen) if chosen else ppt_slice)[:cap_ppt]
+        else:
+            ppt_excerpt = ppt_slice
+        chunks.append(f"=== ASSIGNED UNIT PPT SLICE ===\n{ppt_excerpt}\n=== END UNIT PPT SLICE ===")
 
     return "\n\n".join(chunks)
 
@@ -1327,7 +1404,9 @@ def run_unit_video_only(
 
         try:
             ppt_slice = get_episode_sliced_text(inputs["ppt_text"], s_ep, spine)
-            grounded_slice = _build_grounded_episode_slice(inputs["mastery_text"], ppt_slice, s_ep.title)
+            grounded_slice = _build_grounded_episode_slice(
+                inputs["mastery_text"], ppt_slice, s_ep.title, key_terms=s_ep.key_terms
+            )
             pyq_ctx, matched_pyqs = build_pyq_context_for_episode(
                 inputs["pyq_entries"], s_ep.title, s_ep.scope_summary, s_ep.key_terms
             )
