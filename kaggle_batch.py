@@ -1058,12 +1058,28 @@ def resolve_four_file_unit_inputs(unit_dir: Path, output_root: Path) -> Dict[str
         queue_root / "syllabus.json",
         queue_root / "syllabus.txt",
     ]
-    syl_path = next((p for p in syl_candidates if p.exists()), None)
-    if not syl_path:
-        raise FileNotFoundError(f"Missing syllabus.pdf/.json/.txt for {unit_id} in {unit_dir}")
-    syllabus_text = _read_text_auto(syl_path)
+    syl_path: Optional[Path] = None
+    syllabus_text = ""
+    for cand in syl_candidates:
+        if not cand.exists():
+            continue
+        try:
+            extracted = _read_text_auto(cand).strip()
+        except Exception as exc:
+            _log(f"[WARN] Skipping unreadable/image-only syllabus file '{cand.name}': {exc}")
+            continue
+        if extracted:
+            syl_path = cand
+            syllabus_text = extracted
+            _log(f"Syllabus loaded: {cand.name} ({len(syllabus_text):,} chars)")
+            break
+        _log(f"[WARN] Skipping empty syllabus file '{cand.name}'.")
+
     if not syllabus_text:
-        raise ValueError(f"Syllabus file is empty: {syl_path}")
+        _log(
+            f"[WARN] No readable syllabus text for {unit_id} — "
+            "anchoring unit_spine.json and all episodes directly on mastery_notes.pdf + unit_ppt.pdf + pyq_bank.json."
+        )
 
     ppt_path = unit_dir / "unit_ppt.pdf"
     if not ppt_path.exists():
@@ -1229,9 +1245,13 @@ def run_unit_video_only(
                 f"=== MASTERY NOTES SUMMARY (PRIMARY ANCHOR) ===\n{inputs['mastery_text'][:4500]}\n"
                 f"=== END MASTERY NOTES ===\n\n{inputs['ppt_text']}"
             )
+        spine_syllabus_text = inputs["syllabus_text"] or (
+            f"Official scope anchored strictly on finalized mastery_notes.pdf and {inputs['ppt_path'].name} "
+            f"for {unit_id} (optional syllabus file was missing or image-only)."
+        )
         _log(f"[SPINE] Building locked unit_spine.json for {unit_id} via Groq ({groq_model})...")
         spine = build_unit_spine(
-            official_syllabus_text=inputs["syllabus_text"],
+            official_syllabus_text=spine_syllabus_text,
             base_pdf_text=combined_base,
             semester=semester,
             subject_code=subject_code,
@@ -1391,7 +1411,7 @@ def run_unit_video_only(
         "episodes": episode_reports,
         "failed": failed,
         "sources": {
-            "syllabus": str(inputs["syllabus_path"].name),
+            "syllabus": str(inputs["syllabus_path"].name) if inputs["syllabus_path"] else None,
             "unit_ppt": str(inputs["ppt_path"].name),
             "mastery_notes": str(inputs["mastery_path"].name) if inputs["mastery_path"] else None,
             "pyq_bank": str(inputs["pyq_path"].name) if inputs["pyq_path"] else None,
