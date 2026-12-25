@@ -1,0 +1,434 @@
+{
+  "course_code": "26EEE1001T",
+  "course_title": "Electrical and Electronics Engineering",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U2",
+  "title": "Analog Electronics & Integrated Circuits",
+  "count": 28,
+  "questions": [
+    {
+      "id": "U2-Q01",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q3)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Half-Wave Rectifier",
+      "question": "Draw the half-wave rectifier circuit with input and output waveforms.",
+      "answer_points": [
+        "Circuit: AC source → step-down transformer → single PN diode D in series with load resistor RL (output taken across RL).",
+        "Waveforms: Input is a full sinusoidal wave (+Vm to −Vm); output passes only positive half-cycles (0 to π) and clips negative half-cycles to zero (π to 2π)."
+      ]
+    },
+    {
+      "id": "U2-Q02",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Zener Breakdown",
+      "question": "Brief avalanche breakdown in a Zener diode.",
+      "answer_points": [
+        "Occurs under high reverse bias when strong junction electric field accelerates minority carriers to high kinetic energy.",
+        "Carriers collide with lattice atoms causing impact ionization, liberating new electron-hole pairs in a chain multiplication process.",
+        "Reverse current rises sharply while junction voltage remains nearly constant at the breakdown voltage (> ~6 V typically)."
+      ]
+    },
+    {
+      "id": "U2-Q03",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Biased Clipper",
+      "question": "For a shunt biased positive clipper with Vin = 50 sin(100πt) V and bias voltage Vb = 10 V (+ terminal connected to diode cathode, ideal diode), sketch the output voltage Vout waveform over two complete cycles.",
+      "answer_points": [
+        "Ideal diode D turns ON (acts as short) only when Vin > +Vb = +10 V → output is clamped flat at Vout = +10 V.",
+        "Whenever Vin ≤ +10 V (including the entire negative half-cycle down to −50 V), diode D is OFF (open circuit) → Vout = Vin.",
+        "Over two cycles (t = 0 to 40 ms, since f = 50 Hz, T = 20 ms): positive peaks are clipped flat at +10 V while negative half-cycles pass unclipped down to −50 V.",
+        "Key waveform markers: Period T = 20 ms, flat top at +10 V, negative troughs at −50 V at t = 15 ms and 35 ms."
+      ]
+    },
+    {
+      "id": "U2-Q04",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q9)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "BJT CB Characteristics",
+      "question": "Illustrate the variation of collector current (IC) with collector-base voltage (VCB) for different emitter currents (IE) in a CB configuration.",
+      "answer_points": [
+        "Plot IC (mA) on Y-axis against VCB (V) on X-axis for constant values of IE (0, 2, 4, 6, 8 mA).",
+        "Active region (VCB > 0, reverse biased): Curves are almost horizontal because IC ≈ α·IE ≈ IE and is nearly independent of VCB.",
+        "Saturation region (VCB < 0, forward biased): IC drops sharply to zero around VCB ≈ −0.7 V.",
+        "Cutoff region (IE = 0): Curve lies almost along the X-axis with tiny leakage current ICBO."
+      ]
+    },
+    {
+      "id": "U2-Q05",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q10)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "JFET vs BJT",
+      "question": "Compare JFET and BJT.",
+      "answer_points": [
+        "Unipolar (JFET) vs bipolar (BJT) carrier conduction.",
+        "Voltage-controlled (VGS controls ID) vs current-controlled (IB controls IC).",
+        "Very high input impedance (~MΩ) vs low-to-moderate input impedance.",
+        "Low noise and high thermal stability in JFET vs higher voltage gain in BJT."
+      ]
+    },
+    {
+      "id": "U2-Q06",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q12A)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "n-channel JFET",
+      "question": "With a neat diagram, explain the construction and operation of an n-channel JFET. Discuss the pinch-off condition, drain characteristics, transfer characteristics, and important JFET parameters.",
+      "answer_points": [
+        "Construction: Lightly doped n-type silicon bar forms the channel between Drain (D) and Source (S); two heavily doped p-type regions diffused on opposite sides are tied together as the Gate (G).",
+        "Operation: Gate-source junction is always reverse biased (VGS ≤ 0). Majority electrons drift from S to D when VDS > 0; gate-channel depletion width modulates channel thickness and drain current ID.",
+        "Pinch-off condition: As VDS rises at VGS = 0, depletion regions widen more near the drain until they almost touch at pinch-off voltage VP; beyond VP, ID saturates near constant value IDSS.",
+        "Effect of negative VGS: Making VGS more negative widens depletion layers earlier, lowering both the pinch-off voltage and saturation current until cutoff at VGS = VGS(off).",
+        "Drain characteristics (ID vs VDS): Shows Ohmic region (linear, VDS < VP), Saturation/Pinch-off region (constant ID, used for amplification), and Breakdown region.",
+        "Transfer characteristics (ID vs VGS): Parabolic curve governed by Shockley's equation ID = IDSS (1 − VGS / VGS(off))² from ID = IDSS (at VGS = 0) to ID = 0 (at VGS = VGS(off)).",
+        "Key JFET parameters: (i) AC drain resistance rd = ΔVDS / ΔID (const VGS), (ii) Transconductance gm = ΔID / ΔVGS (const VDS), (iii) Amplification factor µ = ΔVDS / ΔVGS = rd × gm."
+      ]
+    },
+    {
+      "id": "U2-Q07",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q12B)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "PN Junction Diode",
+      "question": "Analyze the operation of a PN-junction diode under forward and reverse bias conditions and explain its V–I characteristics with a neat diagram.",
+      "answer_points": [
+        "Formation: P-type and N-type semiconductors joined create a depletion layer with immobile negative ions on the P-side and positive ions on the N-side, establishing a barrier potential VB (≈ 0.7 V for Si, ≈ 0.3 V for Ge).",
+        "Forward bias: Battery '+' connects to P and '−' to N. External field opposes VB, narrowing the depletion layer; majority carriers cross easily once VF > Vk, producing large forward current (mA).",
+        "Reverse bias: Battery '−' connects to P and '+' to N. External field reinforces VB, widening the depletion layer; majority carriers are blocked and only a tiny minority leakage current (µA/nA) flows.",
+        "Forward V–I curve: Negligible current below knee voltage Vk; rises exponentially above Vk (0.7 V Si / 0.3 V Ge) following Shockley diode equation.",
+        "Reverse V–I curve: Nearly flat tiny saturation current IS until reverse breakdown voltage VBR, where current shoots up sharply (Zener or avalanche breakdown).",
+        "Dynamic resistance: Very low in forward bias (a few Ω), very high in reverse bias (MΩ), enabling unidirectional rectification."
+      ]
+    },
+    {
+      "id": "U2-Q08",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q3)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "PN Diode",
+      "question": "Define: Knee voltage.",
+      "answer_points": [
+        "Minimum forward-bias voltage at which a PN-junction diode overcomes its barrier potential and begins to conduct appreciable current.",
+        "Approximate values: 0.7 V for silicon (Si) and 0.3 V for germanium (Ge)."
+      ]
+    },
+    {
+      "id": "U2-Q09",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Biased Clipper",
+      "question": "Draw a biased negative clipper circuit with input and output waveforms.",
+      "answer_points": [
+        "Circuit: Series resistor R with shunt diode D (cathode up / anode to −VR battery bias), taking Vout across the diode-bias branch.",
+        "Waveforms: Input sine wave passes untouched above −VR, and any negative excursion below −VR is clipped flat at −VR."
+      ]
+    },
+    {
+      "id": "U2-Q10",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Bridge Rectifier",
+      "question": "Explain the working of a bridge rectifier with a suitable circuit diagram and waveforms.",
+      "answer_points": [
+        "Construction: Four PN diodes (D1, D2, D3, D4) arranged in a closed bridge across a step-down transformer secondary, feeding load RL.",
+        "Positive half-cycle: D1 and D2 are forward biased (D3, D4 reverse biased) → current flows through RL left-to-right producing a positive pulse.",
+        "Negative half-cycle: D3 and D4 conduct (D1, D2 OFF) → current still flows through RL in the same left-to-right direction producing another positive pulse.",
+        "Metrics: Full-wave pulsating DC output (ripple frequency = 2f); Vdc = 2Vm/π = 0.637 Vm, Vrms = Vm/√2, max efficiency η = 81.2%, PIV = Vm."
+      ]
+    },
+    {
+      "id": "U2-Q11",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q9)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Zener Diode",
+      "question": "Explain the operation of a Zener diode under reverse bias conditions.",
+      "answer_points": [
+        "Initially (VR < VZ), only a tiny reverse saturation leakage current flows.",
+        "At the Zener breakdown voltage VZ, strong electric field ruptures covalent bonds (Zener tunneling in heavily doped junctions; avalanche at higher voltages).",
+        "A large reverse current flows through the diode while voltage across it stays essentially constant at VZ.",
+        "This flat constant-voltage region makes the Zener diode ideal as a shunt voltage regulator."
+      ]
+    },
+    {
+      "id": "U2-Q12",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q10)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "BJT Symbols & Biasing",
+      "question": "Draw the symbol and biasing circuit of PNP and NPN transistors.",
+      "answer_points": [
+        "NPN symbol: Emitter arrow points OUT (away from base: Not Pointing iN); arrows indicate conventional current direction.",
+        "PNP symbol: Emitter arrow points IN (toward base).",
+        "Active-region biasing (NPN): Emitter-Base junction forward biased (VBE ≈ 0.7 V, B+ E−) and Collector-Base junction reverse biased (C+ B−).",
+        "Active-region biasing (PNP): Emitter-Base junction forward biased (E+ B−) and Collector-Base junction reverse biased (B+ C−)."
+      ]
+    },
+    {
+      "id": "U2-Q13",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q12A)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "BJT CE Characteristics",
+      "question": "Explain the input and output characteristics of an NPN transistor in the common-emitter (CE) configuration with suitable diagrams.",
+      "answer_points": [
+        "Test circuit: Emitter is common (grounded). Variable VBB + microammeter measure IB and VBE on the input side; variable VCC + milliammeter measure IC and VCE on the output side.",
+        "Input characteristics (IB vs VBE at constant VCE): Resembles a forward-biased diode curve. Starts conducting around VBE ≈ 0.6–0.7 V (Si); slight shift to the right as VCE increases due to Early effect (base-width modulation).",
+        "Dynamic input resistance: ri = ΔVBE / ΔIB at constant VCE (typically ~1 kΩ, much larger than CB).",
+        "Output characteristics (IC vs VCE at constant IB): Three distinct operating regions:",
+        "• Active region (both VBE > 0.7 V and VCE > 0.2 V): Flat horizontal curves where IC ≈ β·IB; used for linear amplification.",
+        "• Saturation region (VCE < 0.2 V): Both junctions forward biased; IC rises steeply with VCE; acts like a closed switch.",
+        "• Cutoff region (IB = 0): Both junctions reverse biased; only tiny leakage current ICEO flows; acts like an open switch.",
+        "Dynamic output resistance: ro = ΔVCE / ΔIC at constant IB (tens of kΩ); current gain β = IC / IB."
+      ]
+    },
+    {
+      "id": "U2-Q14",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q12B)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "MOSFET",
+      "question": "Explain the construction, working principle, and characteristics of a MOSFET with suitable diagrams.",
+      "answer_points": [
+        "Construction (n-channel): P-type silicon substrate with two heavily doped n+ regions (Source S and Drain D). A thin insulating silicon dioxide (SiO2) layer separates the metal Gate (G) from the channel — giving ultra-high input impedance (~10¹²–10¹⁵ Ω).",
+        "Two modes: Depletion-mode (D-MOSFET, pre-built n-channel; works for both −VGS and +VGS) and Enhancement-mode (E-MOSFET, no pre-built channel; requires VGS > Vth to induce inversion layer).",
+        "Working principle: Positive gate voltage attracts free electrons toward the SiO2 interface, forming an induced n-channel between S and D. Increasing VDS drives drain current ID; channel pinches off near drain when VDS ≥ VGS − Vth.",
+        "Drain characteristics (ID vs VDS): Shows linear/ohmic region (VDS < VGS − Vth), saturation/pinch-off region (constant ID), and cutoff region (VGS < Vth).",
+        "Transfer characteristics (ID vs VGS): E-MOSFET conducts only for VGS > Vth following ID = k(VGS − Vth)²; D-MOSFET passes through IDSS at VGS = 0.",
+        "Applications: CMOS digital logic gates, microprocessors, SMPS power switches, motor drives, and RF amplifiers."
+      ]
+    },
+    {
+      "id": "U2-Q15",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q3)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "PN Diode",
+      "question": "What is meant by breakdown voltage in a PN junction diode?",
+      "answer_points": [
+        "The critical reverse-bias voltage at which the diode loses its blocking capability and reverse current increases abruptly.",
+        "In ordinary diodes it can cause permanent thermal damage; in Zener diodes it is designed to be non-destructive for voltage regulation."
+      ]
+    },
+    {
+      "id": "U2-Q16",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Biased Clipper",
+      "question": "Draw a biased positive clipper circuit with input and output waveforms.",
+      "answer_points": [
+        "Circuit: Series resistor R followed by shunt diode D (anode up) in series with DC battery +VR (cathode to +VR).",
+        "Waveforms: Input voltage above +VR is clipped flat at +VR; everything below +VR passes unchanged."
+      ]
+    },
+    {
+      "id": "U2-Q17",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Zener Diode",
+      "question": "Explain the reverse-bias characteristics of a Zener diode with a diagram.",
+      "answer_points": [
+        "Plot −IR vertically downward vs −VR horizontally leftward in Quadrant III.",
+        "Region 1 (0 to −VZ): Only very small, nearly constant leakage current (few µA) flows.",
+        "Region 2 (at −VZ): Sharp knee occurs; reverse current jumps steeply to IL while terminal voltage stays locked at −VZ.",
+        "Regulated operating limits lie between IZ(min) (to stay in breakdown) and IZ(max) = PZM / VZ (thermal power limit)."
+      ]
+    },
+    {
+      "id": "U2-Q18",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q9)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "JFET vs BJT",
+      "question": "Write any 4 differences between JFET and BJT devices.",
+      "answer_points": [
+        "1. Carrier type: JFET is unipolar (majority carriers only); BJT is bipolar (both electrons & holes).",
+        "2. Control: JFET is voltage-controlled (VGS); BJT is current-controlled (IB).",
+        "3. Input impedance: JFET has very high input impedance (MΩ); BJT has low-to-moderate input impedance.",
+        "4. Noise & thermal stability: JFET produces lower noise and offers better thermal stability (no thermal runaway)."
+      ]
+    },
+    {
+      "id": "U2-Q19",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q10)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "JFET Pinch-Off",
+      "question": "What is pinch-off in a JFET?",
+      "answer_points": [
+        "Condition occurring when increasing drain-source voltage VDS causes the reverse-biased gate-channel depletion layers to widen near the drain until they nearly meet.",
+        "The minimum VDS at which this occurs (for VGS = 0) is called the pinch-off voltage VP.",
+        "The channel does not completely close to zero current; a thin conducting neck remains, keeping drain current saturated at constant IDSS for VDS ≥ VP.",
+        "With negative gate bias VGS < 0, pinch-off occurs earlier at VDS = VP − |VGS|."
+      ]
+    },
+    {
+      "id": "U2-Q20",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q12A)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "BJT CE Characteristics",
+      "question": "Explain in detail the characteristics of the CE configuration of a BJT with neat diagrams.",
+      "answer_points": [
+        "Circuit setup: Common emitter grounded; input loop (VBB, RB, µA, VBE); output loop (VCC, RC, mA, VCE).",
+        "Input curve (IB vs VBE): Diode-like exponential curve turning on near 0.7 V (Si); shifts right with higher VCE (Early effect).",
+        "Output curve (IC vs VCE for fixed IB): Shows Saturation (VCE < 0.2 V), Active (flat, IC ≈ β·IB), and Cutoff (IB = 0).",
+        "Current gain relation: β = IC / IB (typical 50–300), linked to CB gain α by β = α / (1 − α).",
+        "CE gives both high current gain AND high voltage gain — highest power gain among CB, CE, and CC — making it the most widely used amplifier stage.",
+        "Load-line / Q-point note: Placed near center of active region for maximum undistorted output swing (180° phase inversion between input and output)."
+      ]
+    },
+    {
+      "id": "U2-Q21",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q12B)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "MOSFET",
+      "question": "Explain the working and characteristics of a MOSFET with neat diagrams.",
+      "answer_points": [
+        "Insulated-gate field-effect transistor: SiO2 dielectric isolates Gate from P-type substrate → negligible gate current (IG ≈ 0) and ultra-high input resistance.",
+        "Enhancement MOSFET (E-MOSFET): Normally OFF; applying VGS > Vth creates an inverted n-type surface channel allowing electron flow from Source to Drain.",
+        "Depletion MOSFET (D-MOSFET): Built with physical n-channel; conducts at VGS = 0 (ID = IDSS), depletes for negative VGS, enhances for positive VGS.",
+        "Output curves (ID vs VDS): Triode/Ohmic region (acts as voltage-controlled resistor) and Saturation region (flat ID for amplifier use).",
+        "Transfer curves (ID vs VGS): Quadratic growth above Vth (E-MOSFET) or VGS(off) (D-MOSFET).",
+        "Advantages over BJT/JFET: Ultra-low gate drive power, compact IC packing density, high switching speed, ideal for VLSI/CMOS and power converters."
+      ]
+    },
+    {
+      "id": "U2-Q22",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q3)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "PN Diode",
+      "question": "Define knee voltage.",
+      "answer_points": [
+        "Forward-bias threshold voltage at which current through a PN-junction diode begins to increase sharply.",
+        "Knee voltage Vk ≈ 0.7 V for silicon and ≈ 0.3 V for germanium."
+      ]
+    },
+    {
+      "id": "U2-Q23",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "JFET vs BJT",
+      "question": "Justify why JFETs are preferred over BJTs in power electronic / high-impedance applications.",
+      "answer_points": [
+        "Voltage-controlled with nearly zero gate current → negligible input drive power and very high input impedance.",
+        "Negative temperature coefficient of drain current prevents thermal runaway (better thermal stability than BJT).",
+        "Unipolar conduction eliminates minority-carrier storage delay, giving faster switching and lower noise."
+      ]
+    },
+    {
+      "id": "U2-Q24",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Half-Wave Rectifier",
+      "question": "Derive the average value of a half-wave rectifier.",
+      "answer_points": [
+        "Half-wave output voltage: v(θ) = Vm sin θ (0 to π) and v(θ) = 0 (π to 2π).",
+        "Average (DC) value over full cycle 2π: Vdc = (1 / 2π) ∫₀²π v(θ) dθ = (1 / 2π) ∫₀π Vm sin θ dθ.",
+        "Integrate: Vdc = (Vm / 2π) [ −cos θ ]₀π = (Vm / 2π) [ −(−1) − (−1) ] = (Vm / 2π) × 2.",
+        "Final result: Vdc = Vm / π = 0.318 Vm (similarly Idc = Im / π)."
+      ]
+    },
+    {
+      "id": "U2-Q25",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q9)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Clippers",
+      "question": "Explain the working of positive and negative clippers.",
+      "answer_points": [
+        "Clipper (limiter): Diode wave-shaping circuit that removes a portion of an AC input waveform above or below a specified level without distorting the remaining part.",
+        "Positive clipper (shunt): Diode anode connected to input via R. During positive half-cycle, diode is forward biased (short) → output clipped to 0 V; during negative half-cycle, diode is reverse biased (open) → negative half-cycle appears across output.",
+        "Negative clipper (shunt): Diode reversed (cathode connected to input via R). Positive half-cycle passes unchanged (diode OFF); negative half-cycle is clipped to 0 V (diode ON).",
+        "Adding a DC bias battery ±VR shifts the clipping level to ±VR (biased positive/negative clippers)."
+      ]
+    },
+    {
+      "id": "U2-Q26",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q10)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Avalanche vs Zener",
+      "question": "Explain Avalanche and Zener breakdown.",
+      "answer_points": [
+        "Zener breakdown occurs in heavily doped junctions with very thin depletion layers; strong electric field directly ruptures covalent bonds (typically VZ < 5–6 V).",
+        "Avalanche breakdown occurs in lightly doped junctions with wider depletion layers; minority carriers gain kinetic energy and trigger impact ionization cascades (typically > 6 V)."
+      ]
+    },
+    {
+      "id": "U2-Q27",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q12A)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "BJT CB Characteristics",
+      "question": "With the help of a neat circuit diagram, explain the input and output characteristics of a transistor in Common Base (CB) configuration.",
+      "answer_points": [
+        "Circuit setup: Base is common (grounded). Input loop connects VEE, RE, mA (IE), and voltmeter (VEB) between emitter and base; output loop connects VCC, RC, mA (IC), and voltmeter (VCB) between collector and base.",
+        "Input characteristics (IE vs VEB at constant VCB): Looks like a forward-biased diode; turns on near 0.7 V (Si). Higher VCB slightly increases IE for same VEB (base-width narrowing).",
+        "Input resistance: Very low, ri = ΔVEB / ΔIE (typically 20–50 Ω).",
+        "Output characteristics (IC vs VCB at constant IE): Active region shows nearly horizontal lines with IC ≈ α·IE (α = 0.95–0.99); saturation occurs when VCB turns slightly forward biased (IC drops rapidly); cutoff occurs at IE = 0.",
+        "Output resistance: Very high, ro = ΔVCB / ΔIC (MΩ range).",
+        "Applications: High-frequency RF amplifiers, impedance-matching buffers (low input Z to high output Z), non-inverting amplifier stage."
+      ]
+    },
+    {
+      "id": "U2-Q28",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q12B)",
+      "marks": "13M",
+      "unit": "U2",
+      "topic": "JFET",
+      "question": "With a neat diagram, explain the construction, working and characteristics of a JFET.",
+      "answer_points": [
+        "Construction: n-channel bar between Source (S) and Drain (D) with two diffused p-type Gate (G) pockets tied internally; Gate-Source PN junction stays reverse biased.",
+        "Working: Reverse gate bias narrows the conducting channel by expanding depletion layers symmetrically (at VDS = 0) and asymmetrically wider near the drain (at VDS > 0).",
+        "Pinch-off: Increasing VDS narrows the channel near D until current saturates at constant IDSS (VGS = 0) or lower saturation level for negative VGS.",
+        "Drain characteristics (ID vs VDS): Ohmic (linear), Saturation (constant current), and Breakdown regions.",
+        "Transfer characteristics (ID vs VGS): Shockley parabolic law ID = IDSS(1 − VGS/VGS(off))²; zero current at VGS = VGS(off).",
+        "Key parameters: gm = ΔID/ΔVGS, rd = ΔVDS/ΔID, µ = gm · rd."
+      ]
+    }
+  ]
+}

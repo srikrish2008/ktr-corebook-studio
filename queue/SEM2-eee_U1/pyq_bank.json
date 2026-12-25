@@ -1,0 +1,461 @@
+{
+  "course_code": "26EEE1001T",
+  "course_title": "Electrical and Electronics Engineering",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U1",
+  "title": "Electric Circuit",
+  "count": 28,
+  "questions": [
+    {
+      "id": "U1-Q01",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Three-Phase Star",
+      "question": "For a star-connected load, balanced three-phase supply has VL = 415 V and IL = 5 A. Determine Vph and Iph.",
+      "answer_points": [
+        "For a balanced star (Y) connected load: Vph = VL / √3 and Iph = IL.",
+        "Phase voltage: Vph = 415 / √3 = 415 / 1.732 = 239.6 V.",
+        "Phase current: Iph = IL = 5 A."
+      ]
+    },
+    {
+      "id": "U1-Q02",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "KCL & Current Divider",
+      "question": "Apply Kirchhoff's Current Law (KCL) to the given circuit (10 A current source feeding parallel R1 = 220 Ω and R2 = 480 Ω, with R3 = 1 kΩ across the top loop) and determine the current flowing through R2.",
+      "answer_points": [
+        "By KCL at the junction, total source current splits between parallel branches R1 and R2: I = IR1 + IR2 = 10 A (R3 = 1 kΩ is shorted across the node pair as shown in the official key).",
+        "By current divider rule: IR2 = I × R1 / (R1 + R2) = 10 × 220 / (220 + 480) = 2200 / 700 = 3.143 A.",
+        "Check: IR1 = 10 − 3.143 = 6.857 A (IR1 + IR2 = 10.00 A)."
+      ]
+    },
+    {
+      "id": "U1-Q03",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q5)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Network Reduction",
+      "question": "Analyze the given resistor network (80 Ω at 'a', 10 Ω + 20 Ω + 30 Ω branch, two 60 Ω branches, and 40 Ω at 'b') and determine the equivalent resistance between terminals 'a' and 'b'. Show step-by-step reduction.",
+      "answer_points": [
+        "Step 1 (Series): The outer branch resistors 10 Ω, 20 Ω, and 30 Ω are connected in series → Rs = 10 + 20 + 30 = 60 Ω.",
+        "Step 2 (Parallel): Three 60 Ω resistors now lie in parallel between the two inner nodes → Rp = 60 / 3 = 20 Ω (since 1/Rp = 1/60 + 1/60 + 1/60 = 3/60).",
+        "Step 3 (Series): Terminals 'a' and 'b' add 80 Ω and 40 Ω in series with Rp → Rab = 80 + 20 + 40 = 140 Ω.",
+        "Final Answer: Rab = 140 Ω."
+      ]
+    },
+    {
+      "id": "U1-Q04",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Series RC Circuit",
+      "question": "A resistance of 100 Ω is connected in series with a 50 mF capacitor to a supply at 200 V, 50 Hz. Find (i) impedance, current, power factor and phase angle, and (ii) voltage across resistor and capacitor.",
+      "answer_points": [
+        "Given: R = 100 Ω, C = 50 mF = 0.05 F, V = 200 V, f = 50 Hz.",
+        "Capacitive reactance: XC = 1 / (2πfC) = 1 / (2π × 50 × 0.05) = 0.06366 Ω.",
+        "Impedance: Z = R − jXC = 100 − j0.06366 Ω → |Z| = √(100² + 0.06366²) = 100.00 Ω.",
+        "Current: I = V / |Z| = 200 / 100.00 = 2.00 A.",
+        "Power factor: cos φ = R / |Z| = 100 / 100.00 ≈ 1.0 (leading); phase angle φ = −tan⁻¹(0.06366 / 100) = −0.0365° (I leads V).",
+        "Branch voltages: VR = I × R = 200 V; VC = I × XC = 2 × 0.06366 = 0.127 V.",
+        "Exam note: Evaluated strictly for 50 mF as printed (if a paper prints 50 µF instead, XC = 63.66 Ω, |Z| = 118.54 Ω, I = 1.687 A, PF = 0.844 leading, VR = 168.7 V, VC = 107.4 V)."
+      ]
+    },
+    {
+      "id": "U1-Q05",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "AC RMS Derivation",
+      "question": "Derive the expression for the RMS value of a sinusoidal waveform.",
+      "answer_points": [
+        "Let instantaneous sinusoidal current be i(θ) = Im sin θ, where θ = ωt and one full cycle spans 0 to 2π.",
+        "RMS (Root Mean Square) value is defined as Irms = √[ (1 / 2π) ∫₀²π i² dθ ].",
+        "Square and apply trig identity: i² = Im² sin²θ = Im² (1 − cos 2θ) / 2.",
+        "Mean square = (Im² / 2π) ∫₀²π (1 − cos 2θ)/2 dθ = (Im² / 2π) [ θ/2 − (sin 2θ)/4 ]₀²π = (Im² / 2π) × π = Im² / 2.",
+        "Take square root: Irms = √(Im² / 2) = Im / √2 = 0.707 Im.",
+        "Similarly, for sinusoidal voltage v(t) = Vm sin ωt: Vrms = Vm / √2 = 0.707 Vm."
+      ]
+    },
+    {
+      "id": "U1-Q06",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q11A)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "Mesh Analysis",
+      "question": "Apply mesh analysis to the given 3-mesh DC circuit (left mesh: 3 V source + three 1 Ω resistors; top-right mesh: 1 Ω top, 1 Ω mid-left, 2 Ω + 2 V mid-branch; bottom-right mesh: 1 Ω mid-left, 2 Ω + 2 V mid-branch, 1 Ω right) and determine the current flowing through the 2 Ω resistor.",
+      "answer_points": [
+        "Assign clockwise mesh currents: I1 (left mesh), I2 (bottom-right mesh), I3 (top-right mesh) matching the standard SRM 3-mesh convention.",
+        "Write KVL mesh equations in matrix form [R][I] = [V]:",
+        "Mesh 1: (1 + 1 + 1)I1 − 1·I2 − 1·I3 = 3  ⇒  3I1 − I2 − I3 = 3.",
+        "Mesh 2 (bottom-right): −I1 + (1 + 2 + 1)I2 − 2I3 = −2  ⇒  −I1 + 4I2 − 2I3 = −2.",
+        "Mesh 3 (top-right): −I1 − 2I2 + (1 + 1 + 2)I3 = +2  ⇒  −I1 − 2I2 + 4I3 = 2.",
+        "Check symmetry: R matrix is symmetric [[3, −1, −1], [−1, 4, −2], [−1, −2, 4]].",
+        "Solving the 3×3 system (Cramer's rule / matrix inversion / scientific calculator): I1 = 1.500 A, I2 = 0.4167 A, I3 = 1.0833 A.",
+        "Current through the shared 2 Ω resistor: I_2Ω = |I3 − I2| = 1.0833 − 0.4167 = 0.6667 A (directed from right to left, following I3).",
+        "Verification (KVL Mesh 1): 3(1.5) − 0.4167 − 1.0833 = 4.5 − 1.5 = 3.0 V ✓."
+      ]
+    },
+    {
+      "id": "U1-Q07",
+      "year": "2026",
+      "paper": "CT1 2026 Set A (Q11B)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "Nodal Analysis",
+      "question": "Apply nodal analysis to the given 3-node network (V1 connected via 10 Ω to GND, 5 Ω to V2, 20 Ω to V3; V2 fed by 10 A upward current source and 10 Ω to V3; V3 via 5 Ω to GND) and determine the node voltages V1, V2, V3 and the branch current ix from V1 to V2.",
+      "answer_points": [
+        "Reference node: bottom rail connected to ground (0 V). Node voltages are V1, V2, V3.",
+        "KCL at Node 1: V1/10 + (V1 − V2)/5 + (V1 − V3)/20 = 0  ⇒  0.35 V1 − 0.20 V2 − 0.05 V3 = 0  (or 7V1 − 4V2 − V3 = 0).",
+        "KCL at Node 2: (V2 − V1)/5 + (V2 − V3)/10 = 10  ⇒  −0.20 V1 + 0.30 V2 − 0.10 V3 = 10  (or −2V1 + 3V2 − V3 = 100).",
+        "KCL at Node 3: (V3 − V1)/20 + (V3 − V2)/10 + V3/5 = 0  ⇒  −0.05 V1 − 0.10 V2 + 0.35 V3 = 0  (or −V1 − 2V2 + 7V3 = 0).",
+        "Solving the 3×3 nodal matrix: V1 = 45.45 V, V2 = 72.73 V, V3 = 27.27 V.",
+        "Branch current ix (arrow left→right from V1 to V2 through 5 Ω): ix = (V1 − V2) / 5 = (45.45 − 72.73) / 5 = −5.455 A.",
+        "Negative sign indicates actual current flows from Node 2 (higher potential) to Node 1 at 5.455 A.",
+        "Verification: Check Node 2 outflow = (72.73 − 45.45)/5 + (72.73 − 27.27)/10 = 5.456 + 4.546 = 10.00 A ✓."
+      ]
+    },
+    {
+      "id": "U1-Q08",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Network Reduction",
+      "question": "Find the equivalent resistance of the given circuit (R1 = 2 Ω in series with parallel combination of R2 = 12 Ω and R3 = 8 Ω).",
+      "answer_points": [
+        "Parallel combination: R2 || R3 = (12 × 8) / (12 + 8) = 96 / 20 = 4.8 Ω.",
+        "Add series resistor R1: Req = R1 + 4.8 = 2 + 4.8 = 6.8 Ω."
+      ]
+    },
+    {
+      "id": "U1-Q09",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Source Transformation",
+      "question": "For the circuit shown (10 A upward source, 6 Ω resistor, 18 A downward source, 3 Ω resistor all in parallel across A–B), obtain a single equivalent voltage source between terminals A and B.",
+      "answer_points": [
+        "Combine parallel resistors: Req = 6 || 3 = (6 × 3) / (6 + 3) = 2 Ω.",
+        "Combine parallel current sources: Inet = 10 A (up) − 18 A (down) = −8 A (i.e., 8 A downward).",
+        "Convert to equivalent voltage source: Veq = Inet × Req = 8 × 2 = 16 V (with terminal B positive, A negative), in series with Req = 2 Ω."
+      ]
+    },
+    {
+      "id": "U1-Q10",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q5)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Current Division",
+      "question": "Find the current I through the 12 Ω branch in the given circuit (10 A upward source feeding parallel branches of 12 Ω and series 3 Ω + 1 Ω). Also find the voltage across the 3 Ω resistor.",
+      "answer_points": [
+        "Combine the right branch resistors in series: Rright = 3 + 1 = 4 Ω.",
+        "Apply current division rule for the 12 Ω branch: I = 10 × 4 / (12 + 4) = 40 / 16 = 2.5 A.",
+        "Current through the 4 Ω branch (3 Ω and 1 Ω in series): I4 = 10 − 2.5 = 7.5 A (check: 10 × 12 / 16 = 7.5 A).",
+        "Voltage across the 3 Ω resistor: V3Ω = I4 × 3 = 7.5 × 3 = 22.5 V."
+      ]
+    },
+    {
+      "id": "U1-Q11",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Nodal Analysis",
+      "question": "Using nodal analysis, find the node voltage Va for the circuit (100 V source through 20 Ω to node Va; Va connected via 30 Ω to ground and via 50 Ω + 15 Ω series branch to ground).",
+      "answer_points": [
+        "Right branch series resistance: 50 + 15 = 65 Ω.",
+        "Apply KCL at node Va: (Va − 100)/20 + Va/30 + Va/65 = 0.",
+        "Combine Va coefficients: Va(1/20 + 1/30 + 1/65) = 100/20 = 5.",
+        "Compute conductance sum: 0.05 + 0.03333 + 0.01538 = 0.09872 S.",
+        "Solve: Va = 5 / 0.09872 = 50.65 V."
+      ]
+    },
+    {
+      "id": "U1-Q12",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Pure Inductive AC",
+      "question": "Consider a pure inductive circuit. An alternating voltage is applied across a pure inductor of self-inductance L henry. Draw the phasor diagram and waveform representations of voltage and current.",
+      "answer_points": [
+        "Applied voltage: v(t) = Vm sin ωt across pure inductor L gives induced EMF v = L (di/dt).",
+        "Integrating gives current: i(t) = Im sin(ωt − π/2), where Im = Vm / XL and XL = ωL = 2πfL.",
+        "Phase relationship: Current I lags applied voltage V by exactly 90° (π/2 rad); average power P = VI cos 90° = 0 W.",
+        "Phasor diagram: Draw V horizontally along 0° reference and I vertically downward at −90° (or I horizontal and V upward at +90°).",
+        "Waveform sketch: Sine wave v starts at 0° (peaks at 90°); sine wave i starts at −Im (crosses zero rising at 90°, peaks at 180°)."
+      ]
+    },
+    {
+      "id": "U1-Q13",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q11A)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "Mesh Analysis & Power",
+      "question": "Find the power dissipated by the 10 Ω, 6 Ω, and 15 Ω resistors in the given 3-mesh bridge circuit (100 V source driving mesh I1 with shared 10 Ω to top mesh I2 and 6 Ω to bottom mesh I3; I2 has 15 Ω outer and 5 Ω bridge; I3 has 8 Ω outer and 5 Ω bridge).",
+      "answer_points": [
+        "Assign clockwise mesh currents I1 (left), I2 (top-right), I3 (bottom-right).",
+        "KVL Mesh 1: (10 + 6)I1 − 10I2 − 6I3 = 100  ⇒  16I1 − 10I2 − 6I3 = 100.",
+        "KVL Mesh 2: −10I1 + (10 + 15 + 5)I2 − 5I3 = 0  ⇒  −10I1 + 30I2 − 5I3 = 0.",
+        "KVL Mesh 3: −6I1 − 5I2 + (6 + 5 + 8)I3 = 0  ⇒  −6I1 − 5I2 + 19I3 = 0.",
+        "Matrix form: [[16, −10, −6], [−10, 30, −5], [−6, −5, 19]] [I1, I2, I3]ᵀ = [100, 0, 0]ᵀ.",
+        "Solving yields: I1 = 10.603 A, I2 = 4.280 A, I3 = 4.475 A.",
+        "Branch currents: I_10Ω = I1 − I2 = 6.323 A; I_6Ω = I1 − I3 = 6.128 A; I_15Ω = I2 = 4.280 A.",
+        "Power dissipated: P_10Ω = (6.323)² × 10 = 399.80 W; P_6Ω = (6.128)² × 6 = 225.34 W; P_15Ω = (4.280)² × 15 = 274.80 W."
+      ]
+    },
+    {
+      "id": "U1-Q14",
+      "year": "2026",
+      "paper": "CT1 2026 Set B (Q11B)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "Series RLC Circuit",
+      "question": "A 50 Ω resistor, a 10 mH inductor, and a 150 µF capacitor are connected in series and supplied by a 200 V, 50 Hz AC supply. Calculate: (i) inductive reactance, (ii) capacitive reactance, (iii) impedance, (iv) current, (v) power factor, (vi) real power.",
+      "answer_points": [
+        "Given: R = 50 Ω, L = 10 mH = 0.01 H, C = 150 µF = 150 × 10⁻⁶ F, V = 200 V, f = 50 Hz.",
+        "(i) Inductive reactance: XL = 2πfL = 2π × 50 × 0.01 = 3.14 Ω.",
+        "(ii) Capacitive reactance: XC = 1 / (2πfC) = 1 / (2π × 50 × 150 × 10⁻⁶) = 21.22 Ω.",
+        "Net reactance: X = XL − XC = 3.14 − 21.22 = −18.08 Ω (net capacitive, XC > XL).",
+        "(iii) Impedance: |Z| = √(R² + X²) = √(50² + (−18.08)²) = √(2500 + 326.89) = 53.17 Ω (Z = 50 − j18.08 Ω).",
+        "(iv) Current: I = V / |Z| = 200 / 53.17 = 3.762 A.",
+        "(v) Power factor: cos φ = R / |Z| = 50 / 53.17 = 0.940 leading (current leads voltage since XC > XL).",
+        "(vi) Real power: P = V I cos φ = I² R = (3.762)² × 50 = 707.5 W."
+      ]
+    },
+    {
+      "id": "U1-Q15",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Source Transformation",
+      "question": "Convert the given circuit (12 V source in series with 6 Ω resistor, feeding parallel 3 Ω and 9 Ω load branches) to an equivalent current source circuit and draw it.",
+      "answer_points": [
+        "Convert the 12 V series 6 Ω source: I = V / R = 12 / 6 = 2 A (upward) in parallel with R = 6 Ω.",
+        "With parallel 3 Ω and 9 Ω branches retained, single equivalent parallel resistance is Req = 6 || 3 || 9 = 1 / (1/6 + 1/3 + 1/9) = 18/11 = 1.636 Ω (in parallel with the 2 A upward current source)."
+      ]
+    },
+    {
+      "id": "U1-Q16",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Three-Phase Star",
+      "question": "A balanced three-phase, star-connected load has a line voltage of 400 V (rms) and line current of 2 A. Determine the phase voltage and phase current of the load.",
+      "answer_points": [
+        "In a star (Y) connection: Vph = VL / √3 = 400 / 1.732 = 230.94 V.",
+        "Phase current equals line current: Iph = IL = 2 A."
+      ]
+    },
+    {
+      "id": "U1-Q17",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q5)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Network Reduction & Power",
+      "question": "If V = 5 V, determine the total power consumed by the circuit (between A–B: R1 = 10 Ω || R2 = 4 Ω; between B–C: R3 = 3 Ω; between C–D: R4 = 8 Ω || R5 = 1 Ω).",
+      "answer_points": [
+        "Parallel pair A–B: RAB = (10 × 4) / (10 + 4) = 40 / 14 = 2.857 Ω.",
+        "Parallel pair C–D: RCD = (8 × 1) / (8 + 1) = 8 / 9 = 0.889 Ω.",
+        "Total series equivalent resistance: Req = RAB + R3 + RCD = 2.857 + 3 + 0.889 = 6.746 Ω.",
+        "Total power consumed: P = V² / Req = 5² / 6.746 = 25 / 6.746 = 3.706 W (total current I = 5 / 6.746 = 0.741 A)."
+      ]
+    },
+    {
+      "id": "U1-Q18",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Nodal Analysis",
+      "question": "Using nodal analysis, determine the voltage at node V and the current through the 4 Ω resistor (10 V source through 2 Ω to node V; 4 Ω from V to GND).",
+      "answer_points": [
+        "Apply KCL at node V: (V − 10)/2 + V/4 = 0.",
+        "Multiply by 4: 2(V − 10) + V = 0  ⇒  3V = 20  ⇒  V = 20/3 = 6.667 V.",
+        "Current through the 4 Ω resistor: I4Ω = V / 4 = 6.667 / 4 = 1.667 A (flowing downward to ground)."
+      ]
+    },
+    {
+      "id": "U1-Q19",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Half-Wave Rectifier RMS",
+      "question": "Derive the RMS value of the output voltage of a half-wave rectifier.",
+      "answer_points": [
+        "Output voltage over one period 0 to 2π: v(θ) = Vm sin θ for 0 ≤ θ ≤ π, and v(θ) = 0 for π ≤ θ ≤ 2π.",
+        "RMS definition: Vrms = √[ (1 / 2π) ∫₀²π v²(θ) dθ ] = √[ (1 / 2π) ∫₀π Vm² sin²θ dθ ].",
+        "Substitute sin²θ = (1 − cos 2θ)/2: Vrms² = (Vm² / 4π) [ θ − (sin 2θ)/2 ]₀π = (Vm² / 4π) × π = Vm² / 4.",
+        "Take square root: Vrms = Vm / 2 = 0.5 Vm.",
+        "Related metric: Average value Vdc = Vm / π = 0.318 Vm → Form factor FF = Vrms / Vdc = π / 2 = 1.57."
+      ]
+    },
+    {
+      "id": "U1-Q20",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q11A)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "KVL / Mesh Analysis",
+      "question": "Applying KVL (mesh analysis), determine current I2 and the power consumed by the 3 Ω resistor in the 3-mesh circuit (Mesh 1: 10 V(+up), 2 Ω top, 2 Ω shared with M2; Mesh 2: 3 Ω top, 2 Ω shared with M1, 1 Ω shared with M3; Mesh 3: 1 Ω top, 1 Ω shared with M2, 6 V(+up) on right).",
+      "answer_points": [
+        "Assign clockwise mesh currents I1, I2, I3 across the three loops.",
+        "KVL Mesh 1: (2 + 2)I1 − 2I2 = 10  ⇒  4I1 − 2I2 = 10  (or 2I1 − I2 = 5).",
+        "KVL Mesh 2: −2I1 + (2 + 3 + 1)I2 − I3 = 0  ⇒  −2I1 + 6I2 − I3 = 0.",
+        "KVL Mesh 3: −I2 + (1 + 1)I3 = −6  ⇒  −I2 + 2I3 = −6.",
+        "Matrix form: [[4, −2, 0], [−2, 6, −1], [0, −1, 2]] [I1, I2, I3]ᵀ = [10, 0, −6]ᵀ.",
+        "From Eq(1): I1 = (I2 + 5)/2; from Eq(3): I3 = (I2 − 6)/2.",
+        "Substitute into Eq(2): −(I2 + 5) + 6I2 − (I2 − 6)/2 = 0  ⇒  4.5 I2 − 2 = 0  ⇒  I2 = 4/9 = 0.4444 A.",
+        "Back-substitute: I1 = 2.7222 A, I3 = −2.7778 A (actual I3 flows CCW).",
+        "Power consumed by the 3 Ω resistor (carries I2 only): P_3Ω = I2² × 3 = (0.4444)² × 3 = 0.5926 W."
+      ]
+    },
+    {
+      "id": "U1-Q21",
+      "year": "2026",
+      "paper": "CT1 2026 Set C (Q11B)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "Series RLC Circuit",
+      "question": "A series RLC circuit containing a resistance of 12 Ω, an inductance of 150 mH and a capacitor of 100 µF are connected in series across a 100 V, 50 Hz supply. Calculate the total circuit impedance, current, power factor and real power.",
+      "answer_points": [
+        "Given: R = 12 Ω, L = 150 mH = 0.15 H, C = 100 µF = 100 × 10⁻⁶ F, V = 100 V, f = 50 Hz.",
+        "Inductive reactance: XL = 2πfL = 2π × 50 × 0.15 = 47.12 Ω.",
+        "Capacitive reactance: XC = 1 / (2πfC) = 1 / (2π × 50 × 100 × 10⁻⁶) = 31.83 Ω.",
+        "Net reactance: X = XL − XC = 47.12 − 31.83 = +15.29 Ω (inductive, XL > XC).",
+        "Total impedance: |Z| = √(R² + X²) = √(12² + 15.29²) = √(144 + 233.78) = 19.44 Ω (Z = 12 + j15.29 Ω).",
+        "Circuit current: I = V / |Z| = 100 / 19.44 = 5.144 A.",
+        "Power factor: cos φ = R / |Z| = 12 / 19.44 = 0.6173 lagging (φ = +51.88°).",
+        "Real power: P = V I cos φ = I² R = (5.144)² × 12 = 317.6 W."
+      ]
+    },
+    {
+      "id": "U1-Q22",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Combination of DC Sources",
+      "question": "For the open series branch shown (from B to A: E1 = 100 V [+left], R1 = 1 Ω, E2 = 50 V [+up, printed E3 on slide], R2 = 0.5 Ω, E3 = 60 V [+left], R3 = 0.8 Ω), obtain a single voltage source and resistance between terminals A and B.",
+      "answer_points": [
+        "All elements are in series, so equivalent internal resistance is Req = R1 + R2 + R3 = 1 + 0.5 + 0.8 = 2.3 Ω.",
+        "Trace potential rise from B to A: VAB = +100 + 50 − 60 = 90 V (terminal A positive with respect to B).",
+        "Equivalent circuit: Single 90 V voltage source in series with 2.3 Ω resistor across terminals A and B."
+      ]
+    },
+    {
+      "id": "U1-Q23",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Three-Phase Star",
+      "question": "For a three-phase star-connected system with line voltage of 415 V, calculate the value of phase voltage.",
+      "answer_points": [
+        "For a balanced star (Y) system: Vph = VL / √3.",
+        "Vph = 415 / 1.732 = 239.6 V."
+      ]
+    },
+    {
+      "id": "U1-Q24",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q5)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Network Reduction",
+      "question": "In the given network (nodes A, B, C, D with A–B = 10 Ω, B–C = 5 Ω, diagonal A–C = 10 Ω, C–D = 7 Ω, and A–D = 3 Ω), find the equivalent resistance between points A and D.",
+      "answer_points": [
+        "Step 1 (Series A–B–C): 10 Ω and 5 Ω are in series → RABC = 10 + 5 = 15 Ω.",
+        "Step 2 (Parallel with diagonal A–C): 15 Ω || 10 Ω = (15 × 10) / (15 + 10) = 150 / 25 = 6 Ω.",
+        "Step 3 (Series with C–D): 6 Ω + 7 Ω = 13 Ω (now connected directly between A and D).",
+        "Step 4 (Parallel with A–D): RAD = 13 || 3 = (13 × 3) / (13 + 3) = 39 / 16 = 2.4375 Ω."
+      ]
+    },
+    {
+      "id": "U1-Q25",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Series RL Circuit",
+      "question": "A series RL circuit with R = 20 Ω and L = 0.1 H is connected to a 230 V, 50 Hz supply. Determine inductive reactance and circuit impedance.",
+      "answer_points": [
+        "Given: R = 20 Ω, L = 0.1 H, V = 230 V, f = 50 Hz.",
+        "Inductive reactance: XL = 2πfL = 2π × 50 × 0.1 = 31.42 Ω.",
+        "Impedance magnitude: |Z| = √(R² + XL²) = √(20² + 31.42²) = √(400 + 987.22) = 37.24 Ω.",
+        "Complex impedance: Z = 20 + j31.42 Ω (or 37.24 ∠ +57.52° Ω; current I = 230/37.24 = 6.18 A lagging)."
+      ]
+    },
+    {
+      "id": "U1-Q26",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Current Division & Power",
+      "question": "Find the current and power consumed in the 4 Ω resistor (10 V source feeding parallel 8 Ω and 4 Ω resistors, in series with an 8 Ω return resistor).",
+      "answer_points": [
+        "Parallel combination of 8 Ω and 4 Ω: Rp = (8 × 4) / (8 + 4) = 32 / 12 = 2.667 Ω.",
+        "Total equivalent resistance: Req = Rp + 8 = 2.667 + 8 = 10.667 Ω.",
+        "Total source current: I = 10 / 10.667 = 0.9375 A.",
+        "Current through the 4 Ω resistor (current divider): I2 = 0.9375 × 8 / (8 + 4) = 0.625 A.",
+        "Power consumed in the 4 Ω resistor: P4Ω = I2² × 4 = (0.625)² × 4 = 1.5625 W."
+      ]
+    },
+    {
+      "id": "U1-Q27",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q11A)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "Mesh Analysis",
+      "question": "Find the current in the 8 Ω resistor in the 2-mesh circuit shown (Mesh 1: 15 V(+up) left, 5 Ω top, 15 V(+up) & 8 Ω mid-branch, 5 Ω bottom, 10 Ω left; Mesh 2: 10 Ω top, 25 V(+up) right, 10 Ω bottom, shared 15 V(+up) & 8 Ω mid-branch).",
+      "answer_points": [
+        "Assign clockwise mesh currents i1 (left loop ABFE) and i2 (right loop BCDE).",
+        "KVL Mesh 1 (ABFE): Total R = 5 + 8 + 5 + 10 = 28 Ω; shared R = 8 Ω; net voltage rise = 15 − 15 = 0 V.",
+        "Equation (1): 28 i1 − 8 i2 = 0  ⇒  7 i1 = 2 i2  ⇒  i1 = (2/7) i2.",
+        "KVL Mesh 2 (BCDE): Total R = 10 + 10 + 8 = 28 Ω; shared R = 8 Ω; net voltage rise = 15 − 25 = −10 V.",
+        "Equation (2): −8 i1 + 28 i2 = −10.",
+        "Substitute i1 into Eq(2): −8(2/7)i2 + 28i2 = −10  ⇒  (180/7)i2 = −10  ⇒  i2 = −70/180 = −0.3889 A.",
+        "Back-substitute: i1 = (2/7)(−0.3889) = −0.1111 A (both actual currents circulate counter-clockwise).",
+        "Current through the central 8 Ω resistor: I_8Ω = i1 − i2 = −0.1111 − (−0.3889) = +0.2778 A (directed downward from B to E)."
+      ]
+    },
+    {
+      "id": "U1-Q28",
+      "year": "2026",
+      "paper": "CT1 2026 Set D (Q11B)",
+      "marks": "13M",
+      "unit": "U1",
+      "topic": "AC Power & Impedance",
+      "question": "A load of 20 kW operates at 0.8 lagging power factor when connected to a 400 V, 50 Hz source. Find (a) current in the load, (b) power factor angle, (c) impedance, (d) resistance, (e) reactance of the load, and (f) equations for instantaneous voltage and current.",
+      "answer_points": [
+        "Given: P = 20,000 W, cos φ = 0.8 lagging, Vrms = 400 V, f = 50 Hz.",
+        "(a) Load current: P = V I cos φ  ⇒  I = 20,000 / (400 × 0.8) = 62.50 A.",
+        "(b) Power factor & phase angle: cos φ = 0.8 lag  ⇒  φ = cos⁻¹(0.8) = 36.87° (current lags voltage); sin φ = 0.6.",
+        "(c) Impedance magnitude: |Z| = V / I = 400 / 62.50 = 6.40 Ω.",
+        "(d) Resistance: R = |Z| cos φ = 6.40 × 0.8 = 5.12 Ω.",
+        "(e) Inductive reactance: XL = |Z| sin φ = 6.40 × 0.6 = 3.84 Ω (inductance L = XL / 2πf = 12.22 mH).",
+        "(f) Peak values: Vm = √2 × 400 = 565.69 V; Im = √2 × 62.50 = 88.39 A; ω = 2π(50) = 314.16 rad/s.",
+        "Instantaneous equations: v(t) = 565.7 sin(314.16t) V; i(t) = 88.4 sin(314.16t − 36.87°) A."
+      ]
+    }
+  ]
+}

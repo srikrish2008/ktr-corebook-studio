@@ -1,0 +1,643 @@
+{
+  "course_code": "26CYB1002J",
+  "course_title": "Chemistry for Computer Science",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U1",
+  "title": "Quantum Chemistry",
+  "count": 47,
+  "questions": [
+    {
+      "id": "M1-Q01",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Classical vs Quantum",
+      "question": "Why does classical mechanics fail for very small particles like electrons? Give any two experimental observations that led to quantum theory.",
+      "answer_points": [
+        "Classical mechanics treats energy as continuous and ignores wave-particle duality — it fails at atomic/subatomic scales (size ~ Å, mass ~10⁻³¹ kg) where quantum discreteness and Heisenberg uncertainty dominate.",
+        "Two key experimental observations: (1) Blackbody radiation (ultraviolet catastrophe), (2) Photoelectric effect (also atomic line spectra / Compton effect)."
+      ]
+    },
+    {
+      "id": "M1-Q02",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "de Broglie Wavelength",
+      "question": "An electron is moving under a potential of 180 V. Calculate the wavelength λ of the electron waves.",
+      "answer_points": [
+        "Formula: λ = h / √(2 m e V) = 12.27 / √V Å (for electrons).",
+        "λ = 12.27 / √180 = 12.27 / 13.416 = 0.914 Å = 91.42 pm (9.14 × 10⁻¹¹ m)."
+      ]
+    },
+    {
+      "id": "M1-Q03",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Quantum Postulates",
+      "question": "Give any two postulates of quantum mechanics.",
+      "answer_points": [
+        "1. State postulate: Every physical system is completely described by a well-behaved wave function ψ(x,t) whose squared modulus |ψ|² gives probability density.",
+        "2. Operator postulate: Every observable physical quantity (energy, momentum, position) corresponds to a linear Hermitian operator (e.g., Ĥ for energy)."
+      ]
+    },
+    {
+      "id": "M1-Q04",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Heisenberg Uncertainty",
+      "question": "State Heisenberg's uncertainty principle. If the uncertainty in the position of an electron is 1.0 × 10⁻¹⁰ m, calculate the minimum uncertainty in its momentum.",
+      "answer_points": [
+        "Statement: It is impossible to simultaneously determine the exact position and exact momentum of a microscopic particle with arbitrary precision: Δx · Δp ≥ h / (4π).",
+        "Given: Δx = 1.0 × 10⁻¹⁰ m, h = 6.626 × 10⁻³⁴ J·s.",
+        "Δp_min = h / (4π Δx) = 6.626 × 10⁻³⁴ / (4 × 3.1416 × 1.0 × 10⁻¹⁰) = 5.27 × 10⁻²⁵ kg·m/s."
+      ]
+    },
+    {
+      "id": "M1-Q05",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "π-MO of 1,3-Butadiene",
+      "question": "Draw a clear, labelled diagram of the π-molecular orbitals of 1,3-butadiene.",
+      "answer_points": [
+        "4 p-orbitals (C1–C4) combine linearly to form 4 π-MOs arranged in increasing energy: ψ1 < ψ2 < ψ3* < ψ4*.",
+        "ψ1 (0 nodes, ++++): all in-phase bonding (2 π e⁻ ↑↓). ψ2 (1 central node, ++−−): bonding, HOMO (2 π e⁻ ↑↓).",
+        "ψ3* (2 nodes, +−−+): antibonding, LUMO (empty). ψ4* (3 nodes, +−+−): highest antibonding (empty)."
+      ]
+    },
+    {
+      "id": "M1-Q06",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Particle in 1-D Box",
+      "question": "For a particle confined to a one-dimensional infinite potential well, derive the wave function and allowed energy expression. Sketch the first three states and explain the occurrence of nodes.",
+      "answer_points": [
+        "Potential: V(x) = 0 inside (0 < x < L) and V(x) = ∞ outside (walls at x = 0, L ⇒ ψ = 0 at walls).",
+        "Inside box, Schrödinger eq: −(ħ²/2m) d²ψ/dx² = Eψ ⇒ d²ψ/dx² + k²ψ = 0, where k = √(2mE)/ħ.",
+        "General solution: ψ(x) = A sin(kx) + B cos(kx). Applying ψ(0) = 0 gives B = 0.",
+        "Applying ψ(L) = 0 gives A sin(kL) = 0 ⇒ kL = nπ (n = 1, 2, 3, …; n = 0 forbidden because ψ ≡ 0).",
+        "Quantized energy: E = k²ħ²/(2m) ⇒ En = n²h² / (8mL²). Ground state E1 = h²/(8mL²) is the non-zero Zero-Point Energy (ZPE).",
+        "Normalization ∫₀ᴸ A² sin²(nπx/L) dx = 1 ⇒ A = √(2/L) ⇒ ψn(x) = √(2/L) sin(nπx/L).",
+        "Nodes: Points inside (0, L) where ψn(x) = 0 (zero probability). State n has exactly (n − 1) internal nodes: n=1 (0 nodes), n=2 (1 node at L/2), n=3 (2 nodes at L/3, 2L/3)."
+      ]
+    },
+    {
+      "id": "M1-Q07",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Wave Function ψ",
+      "question": "Explain the physical significance of the wave function, ψ.",
+      "answer_points": [
+        "ψ itself is a complex mathematical amplitude with no direct physical meaning.",
+        "By Born's interpretation, |ψ|² (= ψ*ψ) represents the probability density of finding the particle at a given position; ∫|ψ|² dτ = 1 (normalization)."
+      ]
+    },
+    {
+      "id": "M1-Q08",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "1-D Box Nodes",
+      "question": "Demonstrate the concept of a node from the particle in a 1-D box model with an example.",
+      "answer_points": [
+        "A node is a point inside the box where the wave function ψn(x) = 0 and probability density |ψn(x)|² = 0.",
+        "Example: For n = 2, ψ2(x) = √(2/L) sin(2πx/L) equals zero at x = L/2 — giving 1 internal node (number of nodes = n − 1)."
+      ]
+    },
+    {
+      "id": "M1-Q09",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "BMO vs ABMO",
+      "question": "Explain the formation of bonding and antibonding molecular orbitals by the combination of atomic orbitals.",
+      "answer_points": [
+        "In-phase (constructive) overlap (ψB = ψA + ψB) concentrates electron density between nuclei, lowering energy → Bonding MO (BMO).",
+        "Out-of-phase (destructive) overlap (ψAB = ψA − ψB) creates a nodal plane between nuclei, raising energy → Antibonding MO (ABMO)."
+      ]
+    },
+    {
+      "id": "M1-Q10",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "1-D Box Numerical",
+      "question": "An electron is confined in a 1-D box of length 2.0 nm. Calculate the energy difference between the second and third energy levels (m = 9.1 × 10⁻³¹ kg, h = 6.626 × 10⁻³⁴ J·s).",
+      "answer_points": [
+        "Formula: ΔE = E3 − E2 = (3² − 2²) h² / (8 m L²) = 5 h² / (8 m L²).",
+        "Substitute L = 2.0 × 10⁻⁹ m: ΔE = 5 × (6.626 × 10⁻³⁴)² / [8 × 9.1 × 10⁻³¹ × (2.0 × 10⁻⁹)²].",
+        "ΔE = 7.54 × 10⁻²⁰ J = 0.471 eV."
+      ]
+    },
+    {
+      "id": "M1-Q11",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "π-MO of Benzene",
+      "question": "Draw a clear and labelled π-molecular orbital energy level diagram of benzene, showing BMO, ABMO, relative energies, electron occupancy, and HOMO/LUMO.",
+      "answer_points": [
+        "6 carbon 2p orbitals combine to yield 6 π-MOs arranged in a hexagon (Frost circle): 3 bonding + 3 antibonding.",
+        "Lowest: ψ1 (BMO, 0 nodes, α+2β, 2 e⁻ ↑↓). Next degenerate pair: ψ2, ψ3 (BMOs, 1 node each, α+β, 4 e⁻ ↑↓ ↑↓) — **HOMO**.",
+        "Upper degenerate pair: ψ4*, ψ5* (ABMOs, 2 nodes each, α−β, empty) — **LUMO**. Highest: ψ6* (ABMO, 3 nodes, α−2β, empty)."
+      ]
+    },
+    {
+      "id": "M1-Q12",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Schrödinger & Radial H-atom",
+      "question": "(i) Derive the 1-D time-independent Schrödinger equation [8M]. (ii) Explain the radial wave function R_nl(r) for the hydrogen atom [4M].",
+      "answer_points": [
+        "(i) Classical standing wave: d²ψ/dx² + (4π²/λ²)ψ = 0. Substitute de Broglie λ = h / p ⇒ d²ψ/dx² + (4π²p²/h²)ψ = 0.",
+        "Total energy E = K + V = p²/(2m) + V ⇒ p² = 2m(E − V).",
+        "Substitute p²: d²ψ/dx² + [8π²m / h²](E − V)ψ = 0 (or Ĥψ = Eψ where Ĥ = −(ħ²/2m)d²/dx² + V).",
+        "(ii) R_nl(r) depends on principal (n) and azimuthal (l) quantum numbers; describes probability variation strictly with distance r from nucleus.",
+        "Radial probability distribution function = 4πr² R²_nl(r); gives spherical shells of max electron density and (n − l − 1) radial nodes."
+      ]
+    },
+    {
+      "id": "M1-Q13",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Orbital Nodes",
+      "question": "Define a node in atomic orbital theory. Calculate the number of radial nodes and angular nodes present in a 3p orbital.",
+      "answer_points": [
+        "Node: Region in space around the nucleus where the probability of finding an electron (ψ²) is zero.",
+        "For 3p orbital (n = 3, l = 1): Radial nodes = n − l − 1 = 3 − 1 − 1 = 1; Angular nodes = l = 1 (total nodes = n − 1 = 2)."
+      ]
+    },
+    {
+      "id": "M1-Q14",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "de Broglie Wavelength",
+      "question": "Calculate the de Broglie wavelength of a proton having a kinetic energy of 80 eV (1 eV = 1.602 × 10⁻¹⁹ J).",
+      "answer_points": [
+        "KE = 80 × 1.602 × 10⁻¹⁹ = 1.282 × 10⁻¹⁷ J; proton mass mp = 1.673 × 10⁻²⁷ kg.",
+        "λ = h / √(2 mp KE) = 6.626 × 10⁻³⁴ / √(2 × 1.673 × 10⁻²⁷ × 1.282 × 10⁻¹⁷) = 3.20 × 10⁻¹² m = 3.20 pm."
+      ]
+    },
+    {
+      "id": "M1-Q15",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "π-MO of Benzene",
+      "question": "Draw a clear, labelled diagram for the π-molecular orbitals of Benzene.",
+      "answer_points": [
+        "6 π-electrons fill ψ1 (0 nodes, 2 e⁻) and degenerate HOMO pair ψ2, ψ3 (1 node each, 4 e⁻).",
+        "Unoccupied antibonding levels: degenerate LUMO pair ψ4*, ψ5* (2 nodes each) and highest ψ6* (3 nodes, alternating +/− lobes)."
+      ]
+    },
+    {
+      "id": "M1-Q16",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "LCAO & BMO/ABMO",
+      "question": "Explain the LCAO method for molecular orbital formation, specifying conditions for combination and comparing bonding and antibonding orbitals.",
+      "answer_points": [
+        "LCAO approximates MO wave functions as linear combinations: ψMO = c1 ψA ± c2 ψB (N AOs combine to give N MOs).",
+        "Three mandatory conditions: (1) Comparable energies of AOs, (2) Same symmetry about the internuclear axis, (3) Maximum spatial overlap.",
+        "BMO (ψA+ψB): constructive interference, lower energy, high internuclear electron density, stabilizes molecule. ABMO (ψA−ψB): destructive, nodal plane, higher energy, destabilizes."
+      ]
+    },
+    {
+      "id": "M1-Q17",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Heisenberg Derivation",
+      "question": "The uncertainty in the location of a particle is equal to its de Broglie wavelength. Calculate the uncertainty in its velocity.",
+      "answer_points": [
+        "Given Δx = λ = h / (m v). From Heisenberg: Δx · m Δv ≥ h / (4π).",
+        "Substitute Δx = h / (m v): [h / (m v)] × m Δv ≥ h / (4π).",
+        "Cancel h and m ⇒ Δv ≥ v / (4π) (minimum uncertainty Δv_min = v / 4π ≈ 0.0796 v)."
+      ]
+    },
+    {
+      "id": "M1-Q18",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Particle in 1-D Box",
+      "question": "Apply the time-independent Schrödinger equation to a particle in a 1-D box of length L with rigid walls and solve for wave functions and quantized energy levels.",
+      "answer_points": [
+        "Set V(x)=0 inside (0<x<L) and ∞ outside → d²ψ/dx² + k²ψ = 0 with k = √(2mE)/ħ.",
+        "Boundary conditions ψ(0)=0 ⇒ B=0; ψ(L)=0 ⇒ sin(kL)=0 ⇒ kL = nπ (n=1,2,3,…).",
+        "Energy quantization: En = n²h² / (8mL²) — discrete energy levels arise directly from rigid-wall boundary conditions.",
+        "Normalization gives ψn(x) = √(2/L) sin(nπx/L); zero-point energy E1 > 0 satisfies Heisenberg uncertainty."
+      ]
+    },
+    {
+      "id": "M1-Q19",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Heisenberg Uncertainty",
+      "question": "State Heisenberg's uncertainty principle and write its mathematical expression.",
+      "answer_points": [
+        "It is impossible to measure simultaneously both exact position (x) and exact momentum (p) of a microscopic particle.",
+        "Mathematical expression: Δx · Δpx ≥ h / (4π) = ħ / 2."
+      ]
+    },
+    {
+      "id": "M1-Q20",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Photon Energy",
+      "question": "Calculate the frequency and wavelength of a photon whose energy is 50 eV.",
+      "answer_points": [
+        "E = 50 × 1.602 × 10⁻¹⁹ = 8.01 × 10⁻¹⁸ J.",
+        "Frequency: ν = E / h = 8.01 × 10⁻¹⁸ / 6.626 × 10⁻³⁴ = 1.21 × 10¹⁶ Hz.",
+        "Wavelength: λ = c / ν = 3.0 × 10⁸ / 1.21 × 10¹⁶ = 2.48 × 10⁻⁸ m = 24.8 nm."
+      ]
+    },
+    {
+      "id": "M1-Q21",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Acceptable Wave Function",
+      "question": "List the four conditions that an acceptable (well-behaved) wave function ψ should satisfy.",
+      "answer_points": [
+        "1. Single-valued at every point in space.  2. Finite everywhere (never diverges to ∞).",
+        "3. Continuous and smooth (first derivative dψ/dx continuous).  4. Normalized / square-integrable: ∫|ψ|² dτ = 1 (vanishes at ∞)."
+      ]
+    },
+    {
+      "id": "M1-Q22",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Angular Wave Function",
+      "question": "Explain the significance of the angular wave function Y_lm(θ, φ) of the hydrogen atom.",
+      "answer_points": [
+        "Angular wave function depends on azimuthal (l) and magnetic (m) quantum numbers — determines the 3-D **shape and orientation** of atomic orbitals.",
+        "s orbital (l=0): spherically symmetric (independent of θ, φ). p orbitals (l=1): dumbbell-shaped (px, py, pz) with 1 angular nodal plane. d orbitals (l=2): cloverleaf with 2 angular nodes."
+      ]
+    },
+    {
+      "id": "M1-Q23",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Eigenvalue & Applications",
+      "question": "Define eigenvalue and eigenfunction. State any two applications of the Schrödinger wave equation.",
+      "answer_points": [
+        "In operator equation Âψ = aψ, ψ is the **eigenfunction** (state) and constant scalar a is the **eigenvalue** (measurable quantity, e.g., allowed energy En for Ĥψ = Eψ).",
+        "Two applications: (1) Particle in a 1-D box (conjugated dyes, quantum dots), (2) Hydrogen atom orbitals (radial/angular probability distributions)."
+      ]
+    },
+    {
+      "id": "M1-Q24",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Schrödinger & Postulates",
+      "question": "Derive the time-independent Schrödinger wave equation for a particle in motion. Mention any two postulates of quantum chemistry.",
+      "answer_points": [
+        "Start from classical 1-D wave eq d²ψ/dx² + (4π²/λ²)ψ = 0; insert de Broglie λ = h/p and p² = 2m(E − V).",
+        "Obtain d²ψ/dx² + (8π²m/h²)(E − V)ψ = 0, rearranged into operator form Ĥψ = Eψ.",
+        "3-D extension replaces d²/dx² with Laplacian ∇² = ∂²/∂x² + ∂²/∂y² + ∂²/∂z².",
+        "Postulates: (1) System described by normalized well-behaved ψ; (2) Every observable corresponds to a Hermitian operator whose eigenvalues are the only measurable results."
+      ]
+    },
+    {
+      "id": "M1-Q25",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "de Broglie Hypothesis",
+      "question": "State de Broglie's hypothesis.",
+      "answer_points": [
+        "Every moving material particle exhibits wave-like properties alongside particle properties (wave-particle duality).",
+        "Wavelength is inversely proportional to momentum: λ = h / p = h / (m v)."
+      ]
+    },
+    {
+      "id": "M1-Q26",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Hamiltonian Operator",
+      "question": "What is meant by Hamiltonian Operator? (Explain without explicit mathematical expression.)",
+      "answer_points": [
+        "The quantum-mechanical operator representing the **total energy** (kinetic + potential energy) of a system.",
+        "Operating on a stationary-state wave function ψ returns the quantized total energy eigenvalue E (Ĥψ = Eψ)."
+      ]
+    },
+    {
+      "id": "M1-Q27",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Radial Plot (1s)",
+      "question": "Draw the probability density plot of the radial distribution function (r²ψ² vs r) for the 1s orbital of the hydrogen atom.",
+      "answer_points": [
+        "Starts at 0 at the nucleus (r = 0, since r² = 0), rises smoothly to a single sharp maximum at Bohr radius **a₀ = 0.529 Å**, and decays exponentially to zero as r → ∞.",
+        "Contains zero radial nodes (n − l − 1 = 1 − 0 − 1 = 0)."
+      ]
+    },
+    {
+      "id": "M1-Q28",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Zero-Point Energy",
+      "question": "Write the general equation of energy for a particle in a 1-D box. What is zero-point energy and what does it signify?",
+      "answer_points": [
+        "General energy equation: En = n²h² / (8mL²), where n = 1, 2, 3, …",
+        "Zero-point energy (ZPE): Lowest allowed energy at n = 1, E1 = h² / (8mL²) ≠ 0.",
+        "Significance: A confined particle can never be completely at rest (p = 0 would violate Heisenberg's uncertainty principle Δx·Δp ≥ h/4π)."
+      ]
+    },
+    {
+      "id": "M1-Q29",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "LCAO & 1-D Box Setup",
+      "question": "(i) Discuss LCAO in MO theory [7M]. (ii) For a 1-D box of length L, state V inside/outside, kinetic & total energy operators, and write the Schrödinger equation (do not solve) [5M].",
+      "answer_points": [
+        "(i) LCAO constructs molecular orbitals by adding/subtracting AOs of comparable energy, matching symmetry, and strong overlap → gives BMO (lower E, bonding) and ABMO (higher E, nodal plane). Predicts bond order = (Nb − Na)/2 and magnetic nature.",
+        "(ii) Potential energy: V = 0 inside (0 < x < L); V = ∞ outside.",
+        "Kinetic energy operator: T̂ = −(ħ²/2m) d²/dx²; Total Hamiltonian: Ĥ = −(ħ²/2m) d²/dx² + V(x).",
+        "Inside box Schrödinger eq: −(h²/8π²m) d²ψ/dx² = Eψ."
+      ]
+    },
+    {
+      "id": "M1-Q30",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Planck Quantization",
+      "question": "Explain Planck's concept of quantization of energy.",
+      "answer_points": [
+        "Blackbody radiators emit or absorb energy NOT continuously, but in discrete packets called **quanta (photons)**.",
+        "Each quantum carries energy E = n h ν (n = 1, 2, 3, …; h = 6.626 × 10⁻³⁴ J·s)."
+      ]
+    },
+    {
+      "id": "M1-Q31",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Wave Function ψ",
+      "question": "What is a wave function in quantum mechanics? State its physical significance.",
+      "answer_points": [
+        "Mathematical solution ψ to the Schrödinger equation describing a quantum particle's state.",
+        "|ψ|² gives the probability density of locating the particle at a given coordinate."
+      ]
+    },
+    {
+      "id": "M1-Q32",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Classical vs Quantum",
+      "question": "Differentiate between classical mechanics and quantum mechanics by stating two key differences.",
+      "answer_points": [
+        "1. Energy: Continuous in classical mechanics; quantized/discrete in quantum mechanics.",
+        "2. Trajectory: Deterministic exact paths (x, p) in classical; probabilistic wave description (|ψ|²) limited by uncertainty in quantum."
+      ]
+    },
+    {
+      "id": "M1-Q33",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q4)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "MO Bond Order (H2)",
+      "question": "Calculate the bond order of the H2 molecule using its molecular orbital diagram.",
+      "answer_points": [
+        "H2 has 2 electrons filling σ1s (BMO): configuration (σ1s)² (σ*1s)⁰.",
+        "Bond Order = (Nb − Na) / 2 = (2 − 0) / 2 = 1 (single covalent bond, diamagnetic)."
+      ]
+    },
+    {
+      "id": "M1-Q34",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Photon Mass",
+      "question": "A photon has a wavelength of 3.6 Å. Calculate its effective relativistic mass.",
+      "answer_points": [
+        "Equate E = hc/λ = mc² ⇒ m = h / (c λ).",
+        "Substitute λ = 3.6 × 10⁻¹⁰ m: m = 6.626 × 10⁻³⁴ / (3.0 × 10⁸ × 3.6 × 10⁻¹⁰) = 6.135 × 10⁻³³ kg."
+      ]
+    },
+    {
+      "id": "M1-Q35",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Schrödinger & Well-Behaved ψ",
+      "question": "(i) Derive the time-independent Schrödinger wave equation [8M]. (ii) State four conditions of an acceptable wave function [4M].",
+      "answer_points": [
+        "(i) Classical standing wave + de Broglie λ = h/p + E = p²/2m + V ⇒ d²ψ/dx² + (8π²m/h²)(E − V)ψ = 0 (Ĥψ = Eψ).",
+        "(ii) Four conditions: (1) Single-valued, (2) Finite, (3) Continuous (with continuous first derivative), (4) Square-integrable / normalized (∫|ψ|² dτ = 1)."
+      ]
+    },
+    {
+      "id": "M1-Q36",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Heisenberg Uncertainty",
+      "question": "State Heisenberg's uncertainty principle and write its mathematical expression.",
+      "answer_points": [
+        "Position and momentum of a subatomic particle cannot both be known exactly at the same instant: Δx · Δp ≥ h / (4π)."
+      ]
+    },
+    {
+      "id": "M1-Q37",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "de Broglie Wavelength",
+      "question": "An electron is accelerated through a potential difference of 150 V. Calculate its wavelength λ.",
+      "answer_points": [
+        "λ = 12.27 / √V Å = 12.27 / √150 = 12.27 / 12.247 = 1.001 Å = 100.14 pm."
+      ]
+    },
+    {
+      "id": "M1-Q38",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Probability Density",
+      "question": "What does |ψ²| represent in quantum mechanics?",
+      "answer_points": [
+        "Probability density — the probability per unit volume of finding the particle at a specific point in space (always real and non-negative)."
+      ]
+    },
+    {
+      "id": "M1-Q39",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Radial Wave Function",
+      "question": "Explain the radial wave function of the hydrogen atom, its dependence on n and l, radial nodes, and radial probability distribution.",
+      "answer_points": [
+        "R_nl(r) depends on n and l; describes amplitude variation solely with radius r.",
+        "Radial probability distribution 4πr² R²_nl(r) peaks at most probable radius (1s peak = a0 = 0.529 Å).",
+        "Number of radial nodes = n − l − 1 (1s: 0, 2s: 1, 2p: 0, 3s: 2, 3p: 1)."
+      ]
+    },
+    {
+      "id": "M1-Q40",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "π-MO of 1,3-Butadiene",
+      "question": "Describe the π-molecular orbitals of 1,3-butadiene using LCAO. Explain how nodes change with energy and identify HOMO & LUMO.",
+      "answer_points": [
+        "4 p-orbitals combine into 4 π-MOs: ψ1 (0 nodes, 2e⁻), ψ2 (1 node, 2e⁻), ψ3* (2 nodes, empty), ψ4* (3 nodes, empty).",
+        "Energy increases strictly with the number of nodal planes (each extra node reduces bonding overlap).",
+        "HOMO = ψ2 (bonding); LUMO = ψ3* (antibonding)."
+      ]
+    },
+    {
+      "id": "M1-Q41",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Particle in 1-D Box",
+      "question": "For a particle in a 1-D infinite potential well, obtain allowed energy levels and normalized wave functions. Explain why energy is quantized.",
+      "answer_points": [
+        "Solve d²ψ/dx² + k²ψ = 0 under walls ψ(0) = ψ(L) = 0 ⇒ kL = nπ (n = 1, 2, 3, …).",
+        "Normalized eigenfunctions: ψn(x) = √(2/L) sin(nπx/L). Allowed energies: En = n²h² / (8mL²).",
+        "Why quantized: Only standing waves fitting an integer number of half-wavelengths (n λ/2 = L) vanish at both rigid walls; continuous arbitrary wavelengths violate boundary conditions."
+      ]
+    },
+    {
+      "id": "M1-Q42",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q1)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "de Broglie Hypothesis",
+      "question": "State de Broglie's hypothesis and write the expression for the wavelength of a particle.",
+      "answer_points": [
+        "Moving matter exhibits wave-particle duality with wavelength λ = h / (m v) = h / p."
+      ]
+    },
+    {
+      "id": "M1-Q43",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q2)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Angular Wave Function",
+      "question": "What is the angular component of the hydrogen atom wave function? Mention the quantum numbers associated with it.",
+      "answer_points": [
+        "The spherical harmonic Y_lm(θ, φ) describing the 3-D shape and spatial orientation of an orbital.",
+        "Associated quantum numbers: Azimuthal quantum number (l) and Magnetic quantum number (m)."
+      ]
+    },
+    {
+      "id": "M1-Q44",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q3)",
+      "marks": "2M",
+      "unit": "U1",
+      "topic": "Bonding MO Energy",
+      "question": "Explain why a bonding molecular orbital has lower energy than the corresponding atomic orbitals.",
+      "answer_points": [
+        "Constructive (in-phase) overlap concentrates negative electron density between the two positive nuclei, maximizing attractive electron–nucleus forces and shielding internuclear repulsion."
+      ]
+    },
+    {
+      "id": "M1-Q45",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q6)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "1-D Box Numerical",
+      "question": "An electron is confined in a 1-D infinite well of length L = 1 nm. Calculate ground-state (n=1) and first excited-state (n=2) energies.",
+      "answer_points": [
+        "E1 = h² / (8 m L²) = (6.626×10⁻³⁴)² / [8 × 9.1×10⁻³¹ × (10⁻⁹)²] = 6.03 × 10⁻²⁰ J = 0.376 eV.",
+        "E2 = 2² × E1 = 4 × 6.03 × 10⁻²⁰ = 2.41 × 10⁻¹⁹ J = 1.506 eV."
+      ]
+    },
+    {
+      "id": "M1-Q46",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q7)",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "π-MO of Benzene",
+      "question": "Describe the π-molecular orbitals of benzene using LCAO. Sketch the orbital picture, state node counts, and specify BMO/ABMO.",
+      "answer_points": [
+        "6 C(2p) AOs → 6 π-MOs: ψ1 (0 nodes, BMO, 2e⁻), ψ2 & ψ3 (1 node each, BMO/HOMO, 2e⁻ each).",
+        "Antibonding: ψ4* & ψ5* (2 nodes each, ABMO/LUMO, empty), ψ6* (3 nodes, ABMO, empty)."
+      ]
+    },
+    {
+      "id": "M1-Q47",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q9a)",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "Schrödinger Derivation",
+      "question": "Derive the time-independent Schrödinger wave equation using de Broglie hypothesis and classical momentum/energy expressions. Explain physical significance of ψ and |ψ²|.",
+      "answer_points": [
+        "Classical standing wave: d²ψ/dx² + (4π²/λ²)ψ = 0. Insert λ = h/p and p² = 2m(E − V) ⇒ d²ψ/dx² + (8π²m/h²)(E − V)ψ = 0 (Ĥψ = Eψ).",
+        "ψ: Complex wave amplitude encoding system state (no direct physical meaning).",
+        "|ψ|²: Probability density of finding the particle per unit volume (real, non-negative, normalized ∫|ψ|² dτ = 1)."
+      ]
+    }
+  ]
+}

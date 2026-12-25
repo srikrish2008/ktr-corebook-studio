@@ -1,0 +1,486 @@
+{
+  "course_code": "26CYB1002J",
+  "course_title": "Chemistry for Computer Science",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U2",
+  "title": "Periodic Properties and Cheminformatics",
+  "count": 36,
+  "questions": [
+    {
+      "id": "M2-Q01",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Ionic Radii",
+      "question": "Why is the ionic radius of Na⁺ smaller than the atomic radius of Na?",
+      "answer_points": [
+        "Na (2,8,1) loses its entire outer 3s¹ shell to become Na⁺ (2,8), reducing the number of electron shells from 3 to 2.",
+        "Same nuclear charge (+11) now pulls fewer electrons (10) much closer with stronger effective attraction."
+      ]
+    },
+    {
+      "id": "M2-Q02",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Electron Affinity",
+      "question": "Why do noble gases generally have positive electron affinities?",
+      "answer_points": [
+        "Noble gases have completely filled, ultra-stable valence shells (ns² np⁶).",
+        "Adding an extra electron forces it into a higher-energy, strongly shielded outer shell, requiring energy input (endothermic, positive EA)."
+      ]
+    },
+    {
+      "id": "M2-Q03",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Electronegativity",
+      "question": "Define electronegativity and explain its variation across a period and down a group with suitable examples.",
+      "answer_points": [
+        "Electronegativity (EN): Relative tendency of a bonded atom to attract shared bonding electrons toward itself (dimensionless Pauling scale).",
+        "Across a period (left → right): **Increases** (Zeff rises, atomic radius shrinks). Example: Li (1.0) < C (2.5) < O (3.5) < F (4.0).",
+        "Down a group (top → bottom): **Decreases** (extra shells increase distance & shielding). Example: F (4.0) > Cl (3.0) > Br (2.8) > I (2.5)."
+      ]
+    },
+    {
+      "id": "M2-Q04",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S1 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "Slater's Rule & Fajan's Rule",
+      "question": "(i) Using Slater's rules, calculate Zeff for a 3p electron in P (Z=15) and S (Z=16) and explain their first IE trend [8M]. (ii) State Fajan's rule and explain covalent character in NaCl, MgCl2, and AlCl3 [4M].",
+      "answer_points": [
+        "(i) Phosphorus P (Z=15): [1s²][2s² 2p⁶][3s² 3p³]. Target = 3p; same group (n=3) has 4 other e⁻; (n−1) has 8 e⁻; (n−2) has 2 e⁻.",
+        "σ(P) = 4(0.35) + 8(0.85) + 2(1.0) = 1.40 + 6.80 + 2.00 = 10.20 ⇒ Zeff(P) = 15 − 10.20 = 4.80.",
+        "Sulfur S (Z=16): [1s²][2s² 2p⁶][3s² 3p⁴]. σ(S) = 5(0.35) + 8(0.85) + 2(1.0) = 10.55 ⇒ Zeff(S) = 16 − 10.55 = 5.45.",
+        "Observed IE1 exception: Even though Zeff(S) > Zeff(P), **IE1(P) > IE1(S)** because P has a stable half-filled 3p³ subshell, whereas S has one paired 3p⁴ orbital creating inter-electronic repulsion.",
+        "(ii) Fajan's rule: Smaller/higher-charged cation + larger/higher-charged anion ⇒ greater anion polarization ⇒ higher covalent character.",
+        "Series Na⁺ (+1) < Mg²⁺ (+2) < Al³⁺ (+3): size shrinks & charge rises across the period, so covalent character increases: **NaCl < MgCl2 < AlCl3**."
+      ]
+    },
+    {
+      "id": "M2-Q05",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Isoelectronic Radii",
+      "question": "Why is O²⁻ larger than F⁻, although both ions are isoelectronic?",
+      "answer_points": [
+        "Both have 10 electrons (2,8), but nuclear charge is lower in O²⁻ (Z = 8) than in F⁻ (Z = 9).",
+        "Weaker pull by 8 protons allows the electron cloud of O²⁻ to expand more → r(O²⁻) > r(F⁻)."
+      ]
+    },
+    {
+      "id": "M2-Q06",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "IE1 Exception (Mg vs Al)",
+      "question": "Why is the first ionization energy of magnesium higher than that of aluminium?",
+      "answer_points": [
+        "Mg has a stable completely filled 3s² valence subshell (closer to nucleus, higher penetration).",
+        "Al has one loosely held 3p¹ electron shielded by the filled 3s² shell, requiring less energy to remove."
+      ]
+    },
+    {
+      "id": "M2-Q07",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Slater's Rule (Br 3d)",
+      "question": "Using Slater's rule, calculate the effective nuclear charge (Zeff) experienced by a 3d electron in bromine (Z = 35).",
+      "answer_points": [
+        "Group configuration: [1s²][2s² 2p⁶][3s² 3p⁶][3d¹⁰][4s² 4p⁵].",
+        "For a 3d target: electrons in outer [4s, 4p] contribute **0**; 9 other 3d e⁻ contribute 0.35 each; all 18 inner e⁻ ([1s]–[3p]) contribute 1.00 each.",
+        "σ = 9(0.35) + 18(1.00) = 3.15 + 18.00 = 21.15 ⇒ Zeff = 35 − 21.15 = 13.85."
+      ]
+    },
+    {
+      "id": "M2-Q08",
+      "year": "2026",
+      "paper": "CT1 9 Oct FN S2 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "EA & Polarizability",
+      "question": "Explain the variation of electron affinity and polarizability in terms of Zeff, shielding, and atomic size, with suitable examples and important exceptions.",
+      "answer_points": [
+        "Electron Affinity (EA): Energy change when an isolated gaseous atom gains an electron. Magnitude increases across a period (higher Zeff, smaller radius) and decreases down a group (larger radius, stronger shielding).",
+        "Key EA exceptions: (1) Cl > F (compact 2p subshell in F causes strong inter-electronic repulsion); (2) Noble gases positive EA (filled shells); (3) N, Be, Mg very low/positive (half/full subshell stability).",
+        "Polarizability (α): Ease with which an atom/anion's electron cloud is distorted by an external electric field. Increases down a group (larger radius, loosely held outer electrons: F⁻ < Cl⁻ < Br⁻ < I⁻) and decreases across a period (higher Zeff holds electrons tightly)."
+      ]
+    },
+    {
+      "id": "M2-Q09",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "IE1 Exception (P vs S)",
+      "question": "Compare the first ionization energies of Phosphorus and Sulphur.",
+      "answer_points": [
+        "IE1(P) > IE1(S) despite S having larger Z (16 vs 15).",
+        "P has stable half-filled 3p³; S has paired 3p⁴ electrons causing repulsion, making removal easier."
+      ]
+    },
+    {
+      "id": "M2-Q10",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Slater's Rule (K 4s)",
+      "question": "Calculate Zeff experienced by the 4s electron of Potassium (Z = 19) using Slater's rules.",
+      "answer_points": [
+        "Groups: [1s²][2s² 2p⁶][3s² 3p⁶][4s¹]. Target 4s has 0 peers; 8 e⁻ in (n−1=3) × 0.85; 10 inner e⁻ × 1.00.",
+        "σ = 8(0.85) + 10(1.0) = 16.80 ⇒ Zeff = 19 − 16.80 = 2.20."
+      ]
+    },
+    {
+      "id": "M2-Q11",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Halogen EA Order",
+      "question": "Arrange Br, F, I, and Cl in order of increasing electron affinity and give reasons.",
+      "answer_points": [
+        "Increasing order of negative EA magnitude: **I < Br < F < Cl**.",
+        "General trend decreases down group (I < Br < Cl) as radius grows & shielding rises.",
+        "Exception: F < Cl because F's tiny 2p subshell produces intense electron–electron repulsion against the incoming electron."
+      ]
+    },
+    {
+      "id": "M2-Q12",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S1 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "Fajan's Rules",
+      "question": "State and explain Fajan's rules. Discuss the effects of (i) cation size, (ii) cation charge, (iii) anion size, and (iv) anion charge on polarization with examples.",
+      "answer_points": [
+        "Fajan's rule predicts covalent character in ionic compounds based on distortion (polarization) of the anion's electron cloud by the cation.",
+        "(i) Small cation size → high charge density & polarizing power (e.g., LiCl more covalent than CsCl; BeCl2 > BaCl2).",
+        "(ii) High cation charge → stronger pull on anion cloud (e.g., NaCl < MgCl2 < AlCl3 < SiCl4).",
+        "(iii) Large anion size → outer electrons loosely held, high polarizability (e.g., LiF < LiCl < LiBr < LiI; AgF < AgI).",
+        "(iv) High anion charge → more diffuse cloud, easier to distort (e.g., O²⁻ / N³⁻ more polarizable than F⁻)."
+      ]
+    },
+    {
+      "id": "M2-Q13",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "IE1 Exception (Mg vs Al)",
+      "question": "Compare the first ionization energy of Magnesium and Aluminium.",
+      "answer_points": [
+        "IE1(Mg) > IE1(Al): Mg removes a penetrating, stable filled 3s² electron, whereas Al loses a more shielded, higher-energy 3p¹ electron."
+      ]
+    },
+    {
+      "id": "M2-Q14",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Slater's Rule (Mg 3s)",
+      "question": "Calculate Zeff experienced by the 3s electron of Magnesium (Z = 12) using Slater's rules.",
+      "answer_points": [
+        "Groups: [1s²][2s² 2p⁶][3s²]. σ = 1(0.35) + 8(0.85) + 2(1.0) = 9.15 ⇒ Zeff = 12 − 9.15 = 2.85."
+      ]
+    },
+    {
+      "id": "M2-Q15",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Zeff & Shielding",
+      "question": "Explain effective nuclear charge and shielding constant, and state how they are related with an example.",
+      "answer_points": [
+        "Shielding constant (σ): Repulsive screening by inner/peer electrons that reduces nuclear attraction felt by an outer electron.",
+        "Relation: **Zeff = Z − σ** (Z = actual atomic number).",
+        "Example: In Mg (Z=12), σ for a 3s electron = 9.15 ⇒ Zeff = 12 − 9.15 = 2.85 (much less than +12!)."
+      ]
+    },
+    {
+      "id": "M2-Q16",
+      "year": "2026",
+      "paper": "CT1 9 Oct AN S2 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "EA & EN Trends",
+      "question": "Define electron affinity and electronegativity. Explain periodic trends across a period and down a group, accounting for at least two exceptions.",
+      "answer_points": [
+        "Definitions: EA = energy change adding an e⁻ to a gaseous atom; EN = relative attraction for shared bond electrons (Pauling scale).",
+        "Across a period: Both increase (higher Zeff, smaller radius). Down a group: Both decrease (larger size, higher shielding).",
+        "Exceptions: (1) Cl has higher EA than F (small 2p repulsion); (2) Noble gases have positive EA (filled valence shell); (3) N / Be have anomalously low EA due to half/full subshell stability."
+      ]
+    },
+    {
+      "id": "M2-Q17",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Slater's Rule (H)",
+      "question": "What is the effective nuclear charge faced by the 1s electron of the hydrogen atom?",
+      "answer_points": [
+        "Hydrogen has only 1 electron (no other electron to shield it) ⇒ σ = 0 ⇒ Zeff = Z − σ = 1 − 0 = 1.0."
+      ]
+    },
+    {
+      "id": "M2-Q18",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Halogen EA Exception",
+      "question": "Fluorine is more electronegative than chlorine, however electron affinity of fluorine is smaller than chlorine. Explain.",
+      "answer_points": [
+        "F has a very compact 2p subshell; adding an electron causes strong electron–electron repulsion, reducing released energy.",
+        "Cl's larger 3p subshell accommodates the incoming electron with far less repulsion, so |EA(Cl)| > |EA(F)|."
+      ]
+    },
+    {
+      "id": "M2-Q19",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q7)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Electronegativity Factors",
+      "question": "What are the factors that govern the values of electronegativity?",
+      "answer_points": [
+        "1. Atomic radius (smaller radius → higher EN).  2. Effective nuclear charge (higher Zeff → higher EN).",
+        "3. Oxidation state (higher positive charge → higher EN).  4. Hybridization (% s-character: sp 50% > sp² 33% > sp³ 25%)."
+      ]
+    },
+    {
+      "id": "M2-Q20",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Fajan's Rule",
+      "question": "Describe Fajan's rule. What are the factors that govern polarization of an anion?",
+      "answer_points": [
+        "Greater distortion (polarization) of the anion's electron cloud by the cation increases covalent character.",
+        "Factors: Small cation radius, high cation charge, large anion radius, high anion charge, and pseudo-noble-gas cation configuration (d¹⁰)."
+      ]
+    },
+    {
+      "id": "M2-Q21",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S1 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "Slater (Fe³⁺) & Benzene Note",
+      "question": "Explain the steps of Slater's rule and calculate Zeff for the last (3d) electron of Fe³⁺ (Z = 26) [6M]. (Cross-linked part ii: π-MO of benzene [6M], full diagram in M1-Q11.)",
+      "answer_points": [
+        "Slater steps: Write grouped config [1s][2s,2p][3s,3p][3d][4s,4p]…; drop groups right of target; sum σ using 0.35 (same group, 0.30 for 1s), 0.85 (n−1 for s/p), 1.00 (≤ n−2, or ALL inner groups for d/f).",
+        "Fe³⁺ (Z=26, 23 e⁻): loses two 4s + one 3d → [1s²][2s² 2p⁶][3s² 3p⁶][3d⁵].",
+        "For 3d target: 4 other 3d e⁻ × 0.35 + 18 inner e⁻ × 1.00 = 1.40 + 18.00 = 19.40 ⇒ Zeff = 26 − 19.40 = 6.60."
+      ]
+    },
+    {
+      "id": "M2-Q22",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Fajan's Rule",
+      "question": "Account for the higher covalent character of AgI compared to AgF.",
+      "answer_points": [
+        "Same cation (Ag⁺); iodide ion (I⁻) is much larger and far more polarizable than small fluoride ion (F⁻).",
+        "By Fajan's rule, AgI shows greater anion distortion and higher covalent character than AgF."
+      ]
+    },
+    {
+      "id": "M2-Q23",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q6)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Slater's Rule (Cl⁻)",
+      "question": "Calculate the effective nuclear charge of the 3p electron of chloride ion Cl⁻ (Z = 17).",
+      "answer_points": [
+        "Cl⁻ has 18 electrons: [1s²][2s² 2p⁶][3s² 3p⁶].",
+        "σ = 7(0.35) + 8(0.85) + 2(1.0) = 2.45 + 6.80 + 2.00 = 11.25 ⇒ Zeff = 17 − 11.25 = 5.75."
+      ]
+    },
+    {
+      "id": "M2-Q24",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Halogen EA Order",
+      "question": "Arrange the halogens in increasing order of electron affinity and explain the trend.",
+      "answer_points": [
+        "Order: **I < Br < F < Cl** (Cl has most exothermic EA due to low inter-electronic repulsion in 3p vs F's compact 2p)."
+      ]
+    },
+    {
+      "id": "M2-Q25",
+      "year": "2026",
+      "paper": "CT1 7 Oct FN S2 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "Ionization Energy Trends",
+      "question": "What is ionization energy? Explain its periodic trends and the factors governing ionization energy [8M]. (Cross-linked part ii: 1-D box ψ1, ψ2 [4M], see M1-Q06.)",
+      "answer_points": [
+        "IE: Minimum energy to remove the most loosely bound electron from an isolated gaseous atom.",
+        "Factors: Zeff (↑ IE), atomic size (↓ IE), shielding (↓ IE), penetration (s > p > d > f), half/full subshell stability (↑ IE).",
+        "Across period: increases (exceptions: Be>B, N>O, Mg>Al, P>S). Down group: decreases."
+      ]
+    },
+    {
+      "id": "M2-Q26",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Fajan's Rule",
+      "question": "Arrange LiF, LiCl, LiBr, and LiI in increasing order of covalent character. Give a reason.",
+      "answer_points": [
+        "Order: **LiF < LiCl < LiBr < LiI**. Anion size increases F⁻ < Cl⁻ < Br⁻ < I⁻, increasing polarizability and covalent character (Fajan's rule)."
+      ]
+    },
+    {
+      "id": "M2-Q27",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Halogen EA Exception",
+      "question": "The electron affinity of Cl is more negative than that of F. Explain this trend.",
+      "answer_points": [
+        "Compact 2p orbital of F causes stronger electron–electron repulsion against the incoming electron compared to Cl's larger 3p orbital."
+      ]
+    },
+    {
+      "id": "M2-Q28",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Slater's Rule (Fe 3d)",
+      "question": "Calculate Zeff experienced by a 3d electron in Fe (Z = 26) using Slater's rules.",
+      "answer_points": [
+        "Groups: [1s²][2s² 2p⁶][3s² 3p⁶][3d⁶][4s²]. Outer 4s² gives **0** shielding.",
+        "σ = 5(0.35) + 18(1.00) = 1.75 + 18.00 = 19.75 ⇒ Zeff = 26 − 19.75 = 6.25."
+      ]
+    },
+    {
+      "id": "M2-Q29",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S1 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "BMO/ABMO & IE1 Trends",
+      "question": "(i) Distinguish BMO and ABMO [4M]. (ii) Define IE1 and explain trends across a period and down a group via Zeff, size & shielding [8M].",
+      "answer_points": [
+        "(i) BMO: constructive overlap, lower E, no internuclear node, stabilizes. ABMO: destructive overlap, higher E, nodal plane, destabilizes.",
+        "(ii) IE1 increases left→right (Zeff ↑, radius ↓) and decreases top→bottom (new shells ↑, shielding ↑), with half/full-subshell exceptions (Be>B, N>O, Mg>Al, P>S)."
+      ]
+    },
+    {
+      "id": "M2-Q30",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q4)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Second Ionization Energy",
+      "question": "Why is the second ionization energy of Na exceptionally high?",
+      "answer_points": [
+        "After losing 3s¹, Na⁺ attains the stable noble-gas octet (1s² 2s² 2p⁶).",
+        "Removing a second electron must break this tightly bound inner octet shell, needing huge energy."
+      ]
+    },
+    {
+      "id": "M2-Q31",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q5)",
+      "marks": "2M",
+      "unit": "U2",
+      "topic": "Fajan's Rule",
+      "question": "Which is more covalent, BeCl2 or BaCl2? Explain using Fajan's rule.",
+      "answer_points": [
+        "**BeCl2** is more covalent because Be²⁺ is much smaller than Ba²⁺, giving far higher charge density and polarizing power on Cl⁻."
+      ]
+    },
+    {
+      "id": "M2-Q32",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q8)",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Slater's Rule (Ca 4s)",
+      "question": "Using Slater's rules, calculate Zeff experienced by the first valence (4s) electron of Calcium (Z = 20).",
+      "answer_points": [
+        "Groups: [1s²][2s² 2p⁶][3s² 3p⁶][4s²].",
+        "σ = 1(0.35) + 8(0.85) + 10(1.00) = 0.35 + 6.80 + 10.00 = 17.15 ⇒ Zeff = 20 − 17.15 = 2.85."
+      ]
+    },
+    {
+      "id": "M2-Q33",
+      "year": "2026",
+      "paper": "CT1 7 Oct AN S2 (Q9b)",
+      "marks": "12M",
+      "unit": "U2",
+      "topic": "EA & EN Trends",
+      "question": "Explain periodic trends in electron affinity and electronegativity across periods and down groups via atomic size, Zeff, and shielding.",
+      "answer_points": [
+        "Across period: Zeff increases & radius shrinks → both EA magnitude and EN rise.",
+        "Down group: New shells add distance & shielding → both EA magnitude and EN drop (exceptions: Cl > F, noble gases positive EA, N/Be low EA)."
+      ]
+    },
+    {
+      "id": "M2-Q34",
+      "year": "2026",
+      "paper": "CT1 Feb S1 (Q3)*",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Ionic Radii (MCQ)",
+      "question": "Correct order of ionic radii is: (a) Li⁺ > Na⁺ > K⁺, (b) K⁺ > Na⁺ > Li⁺, (c) Na⁺ > K⁺ > Li⁺, (d) K⁺ > Li⁺ > Na⁺.",
+      "answer_points": [
+        "Answer: **(b) K⁺ > Na⁺ > Li⁺** — number of electron shells increases down Group 1."
+      ]
+    },
+    {
+      "id": "M2-Q35",
+      "year": "2026",
+      "paper": "CT1 Feb S2 (Q5)*",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "EN & Hybridization (MCQ)",
+      "question": "In which compound is the carbon atom most electronegative? (a) CH≡CH, (b) CH2=CH2, (c) CH3−CH3, (d) CH3−CH2−CH3.",
+      "answer_points": [
+        "Answer: **(a) CH≡CH (ethyne)** — sp-hybridized carbon has 50% s-character (closest to nucleus, highest EN)."
+      ]
+    },
+    {
+      "id": "M2-Q36",
+      "year": "2026",
+      "paper": "CT1 Feb S2 (Q6a)*",
+      "marks": "10M",
+      "unit": "U2",
+      "topic": "Slater's Rule (Cr 4s & 3d)",
+      "question": "Write the steps for Slater's rule and calculate σ and Zeff for the 4s and 3d electrons of Chromium Cr (Z = 24).",
+      "answer_points": [
+        "Exceptional half-filled config: Cr (24) = [1s²][2s² 2p⁶][3s² 3p⁶][3d⁵][4s¹].",
+        "For 4s electron: 0 same-group; 13 e⁻ in (n−1=3: 3s²3p⁶3d⁵) × 0.85; 10 inner e⁻ × 1.00 ⇒ σ = 21.05 ⇒ **Zeff(4s) = 24 − 21.05 = 2.95**.",
+        "For 3d electron: 4 other 3d e⁻ × 0.35 + 18 inner e⁻ × 1.00 (4s gives 0) ⇒ σ = 19.40 ⇒ **Zeff(3d) = 24 − 19.40 = 4.60**."
+      ]
+    }
+  ]
+}
