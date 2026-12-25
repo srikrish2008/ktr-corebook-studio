@@ -882,14 +882,26 @@ def call_groq_with_retry(
                     _log("[GROQ] response_format=json_object unsupported — retrying without it.")
                     use_json_format = False
                     continue
-                is_429 = "429" in err_low or "rate_limit" in err_low or "rate limit" in err_low or "tpm" in err_low
+                err_name_low = type(exc).__name__.lower()
+                is_429 = (
+                    "ratelimit" in err_name_low
+                    or "429" in err_low
+                    or "rate_limit" in err_low
+                    or "rate limit" in err_low
+                    or "tpm" in err_low
+                )
                 if attempt <= max_retries:
                     hint = llm_planner._extract_retry_after_seconds(exc)
-                    base_wait = GROQ_429_BACKOFF_SEC[min(attempt - 1, len(GROQ_429_BACKOFF_SEC) - 1)]
-                    wait = (hint + 2.0) if (hint and is_429) else (base_wait + random.uniform(1.0, 3.0))
+                    if is_429:
+                        wait = max(65.0, (hint + 2.0) if hint else 65.0)
+                    else:
+                        base_wait = GROQ_429_BACKOFF_SEC[min(attempt - 1, len(GROQ_429_BACKOFF_SEC) - 1)]
+                        wait = base_wait + random.uniform(1.0, 3.0)
                     _log(f"[GROQ RETRY] {type(exc).__name__}: {str(exc)[:140]} — waiting {wait:.1f}s")
                     sleep_fn(wait)
                     if is_429:
+                        with rate_limiter._lock:
+                            rate_limiter._window.clear()
                         cur_user = _chunk_prompt_for_groq(base_user, max_chars=int(GROQ_MAX_INPUT_CHARS * 0.78))
                     continue
                 raise
