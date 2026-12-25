@@ -917,6 +917,9 @@ def call_groq_with_retry(
     last_exc: Optional[Exception] = None
     # Mode progression on JSON 400 errors: json_schema -> json_object -> none
     response_format_mode = initial_response_format if initial_response_format in ("json_schema", "json_object", "none") else "json_object"
+    is_gpt_oss = "gpt-oss" in (groq_model or "").lower()
+    use_reasoning_effort = is_gpt_oss
+    boost_completion_tokens = False
 
     def _validate_raw_json(raw_text: str):
         parsed = _extract_json_object(raw_text)
@@ -965,9 +968,21 @@ def call_groq_with_retry(
             est_in = int((len(full_system) + len(cur_user)) / 3.6)
             est_reserve = est_in + min(1200, max(500, max_tokens // 4))
             rate_limiter.wait_for_budget(est_tokens=est_reserve, sleep_fn=sleep_fn)
+            # For gpt-oss reasoning models, boost completion budget on ExpansionPatch / retries / repair
+            if is_gpt_oss and (
+                schema_cls.__name__ == "ExpansionPatch"
+                or boost_completion_tokens
+                or attempt > 1
+            ):
+                req_max_tokens = max(max_tokens, 6144)
+                req_max_tokens = min(req_max_tokens, 8192)
+            else:
+                req_max_tokens = max_tokens
+            eff_tag = "low" if (is_gpt_oss and use_reasoning_effort) else "default"
             msg = (
                 f"[GROQ] {schema_cls.__name__} via {groq_model} "
-                f"(attempt {attempt}/{max_retries + 1}, fmt={response_format_mode}, ~{est_in} in-tok)"
+                f"(attempt {attempt}/{max_retries + 1}, fmt={response_format_mode}, "
+                f"max_tok={req_max_tokens}, effort={eff_tag}, ~{est_in} in-tok)"
             )
             _log(msg)
             if status_cb:
@@ -979,8 +994,13 @@ def call_groq_with_retry(
                         {"role": "system", "content": full_system},
                         {"role": "user", "content": cur_user},
                     ],
-                    "max_tokens": max_tokens,
                 }
+                if is_gpt_oss:
+                    req_kwargs["max_completion_tokens"] = req_max_tokens
+                    if use_reasoning_effort:
+                        req_kwargs["reasoning_effort"] = "low"
+                else:
+                    req_kwargs["max_tokens"] = req_max_tokens
                 if response_format_mode == "json_schema":
                     req_kwargs["response_format"] = {
                         "type": "json_schema",
@@ -993,12 +1013,45 @@ def call_groq_with_retry(
                 elif response_format_mode == "json_object":
                     req_kwargs["response_format"] = {"type": "json_object"}
                 resp = client.chat.completions.create(**req_kwargs)
-                last_raw = (resp.choices[0].message.content or "").strip()
+                choice0 = resp.choices[0]
+                last_raw = (choice0.message.content or "").strip()
                 if not last_raw:
-                    raise RuntimeError("Groq returned empty content.")
+                    finish_r = getattr(choice0, "finish_reason", "unknown")
+                    raise RuntimeError(f"Groq returned empty content (finish_reason={finish_r}).")
             except Exception as exc:
                 last_exc = exc
                 err_low = str(exc).lower()
+
+                # Gracefully drop reasoning_effort if a model/endpoint rejects it
+                if use_reasoning_effort and "reasoning_effort" in err_low:
+                    _log("[GROQ] reasoning_effort parameter unsupported — retrying without it.")
+                    use_reasoning_effort = False
+                    continue
+
+                # Handle empty content immediately (e.g., reasoning tokens ate budget or fmt=none stalled)
+                if "empty content" in err_low:
+                    boost_completion_tokens = True
+                    prev_mode = response_format_mode
+                    if response_format_mode == "none":
+                        response_format_mode = "json_object"
+                        _log(
+                            f"[GROQ EMPTY CONTENT] {schema_cls.__name__} returned empty content in fmt=none — "
+                            f"switching {prev_mode} -> json_object with compact prompt immediately."
+                        )
+                    else:
+                        _log(
+                            f"[GROQ EMPTY CONTENT] {schema_cls.__name__} returned empty content (fmt={prev_mode}) — "
+                            "compacting prompt and boosting completion budget."
+                        )
+                    if attempt <= max_retries:
+                        compact_base = _chunk_prompt_for_groq(base_user, max_chars=int(GROQ_MAX_INPUT_CHARS * 0.65))
+                        cur_user = (
+                            f"{compact_base}\n\n"
+                            "CRITICAL: Return ONLY the compact, complete valid JSON object immediately. "
+                            "Minimize internal reasoning and do not leave content empty."
+                        )
+                        continue
+                    raise
 
                 # Handle Groq 400 BadRequestError: "Failed to validate JSON" / "Failed to generate JSON"
                 if _is_groq_json_400_error(exc):
