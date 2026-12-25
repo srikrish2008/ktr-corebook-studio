@@ -822,6 +822,66 @@ _COMPACT_SCHEMAS: Dict[str, str] = {
 }
 
 
+def _is_groq_json_400_error(exc: Exception) -> bool:
+    """Detect Groq 400 BadRequestError for server-side JSON validation/generation failures."""
+    err_low = str(exc).lower()
+    err_name_low = type(exc).__name__.lower()
+    status_code = getattr(exc, "status_code", None)
+    is_400 = (status_code == 400) or ("400" in err_low) or ("badrequest" in err_name_low)
+    is_json_fail = (
+        "failed to validate json" in err_low
+        or "failed to generate json" in err_low
+        or "json_validate_failed" in err_low
+    )
+    return is_400 and is_json_fail
+
+
+def _extract_failed_generation(exc: Exception) -> str:
+    """Extract `failed_generation` string from a Groq BadRequestError body/response/message."""
+    def _pull_from_obj(obj: Any) -> str:
+        if isinstance(obj, dict):
+            err = obj.get("error")
+            if isinstance(err, dict):
+                fg = err.get("failed_generation")
+                if isinstance(fg, str) and fg.strip():
+                    return fg.strip()
+            fg = obj.get("failed_generation")
+            if isinstance(fg, str) and fg.strip():
+                return fg.strip()
+        return ""
+
+    # 1. openai SDK BadRequestError.body
+    fg = _pull_from_obj(getattr(exc, "body", None))
+    if fg:
+        return fg
+
+    # 2. httpx response JSON
+    resp = getattr(exc, "response", None)
+    if resp is not None:
+        try:
+            fg = _pull_from_obj(resp.json())
+            if fg:
+                return fg
+        except Exception:
+            pass
+
+    # 3. Fallback: parse embedded JSON/dict fragment from str(exc)
+    msg = str(exc)
+    if "failed_generation" in msg:
+        for pat in (
+            r'"failed_generation"\s*:\s*"((?:\\.|[^"\\])*)"',
+            r"'failed_generation'\s*:\s*'((?:\\.|[^'\\])*)'",
+        ):
+            m = re.search(pat, msg, flags=re.DOTALL)
+            if m:
+                raw_frag = m.group(1)
+                try:
+                    return bytes(raw_frag, "utf-8").decode("unicode_escape").strip()
+                except Exception:
+                    return raw_frag.strip()
+    return ""
+
+
 def call_groq_with_retry(
     groq_api_key: str,
     groq_model: str,
@@ -833,6 +893,7 @@ def call_groq_with_retry(
     max_tokens: int = 4096,
     status_cb: StatusCallback = None,
     sleep_fn: Callable[[float], None] = time.sleep,
+    initial_response_format: str = "json_object",
 ):
     from openai import OpenAI  # type: ignore
 
@@ -854,14 +915,60 @@ def call_groq_with_retry(
     cur_user = base_user
     last_raw = ""
     last_exc: Optional[Exception] = None
-    use_json_format = True
+    # Mode progression on JSON 400 errors: json_schema -> json_object -> none
+    response_format_mode = initial_response_format if initial_response_format in ("json_schema", "json_object", "none") else "json_object"
+
+    def _validate_raw_json(raw_text: str):
+        parsed = _extract_json_object(raw_text)
+        coerced = coerce_payload_for_schema(parsed, schema_cls)
+        validated = schema_cls.model_validate(coerced)
+        if schema_cls.__name__ == "_SpineLLMOutput":
+            ep_count = len(getattr(validated, "episodes", None) or [])
+            if ep_count < 3:
+                raise ValueError(
+                    f"_SpineLLMOutput returned only {ep_count} episodes — "
+                    "`episodes` must contain 5 to 7 non-overlapping episodes (minimum 3)."
+                )
+            out_set = {
+                pc.page_num
+                for pc in (getattr(validated, "page_classifications", None) or [])
+                if getattr(pc, "status", "") == "OUT_OF_SYLLABUS"
+            }
+            in_set = {
+                pc.page_num
+                for pc in (getattr(validated, "page_classifications", None) or [])
+                if getattr(pc, "status", "") == "IN_SYLLABUS"
+            }
+            for ep in (getattr(validated, "episodes", None) or []):
+                in_set.update(getattr(ep, "in_syllabus_pages", None) or [])
+            in_set -= out_set
+            if len(out_set) > len(in_set):
+                raise ValueError(
+                    f"_SpineLLMOutput rejected too many pages: OUT_OF_SYLLABUS ({len(out_set)}) > "
+                    f"IN_SYLLABUS ({len(in_set)}). Do NOT drop unit pages — treat unit material as IN_SYLLABUS."
+                )
+        return validated
+
+    def _step_down_response_format(reason: str) -> None:
+        nonlocal response_format_mode
+        prev_mode = response_format_mode
+        if response_format_mode == "json_schema":
+            response_format_mode = "json_object"
+        elif response_format_mode == "json_object":
+            response_format_mode = "none"
+        else:
+            return
+        _log(f"[GROQ 400 FALLBACK] {reason}: response_format {prev_mode} -> {response_format_mode}")
 
     with OpenAI(api_key=groq_api_key, base_url=GROQ_BASE_URL) as client:
         for attempt in range(1, max_retries + 2):
             est_in = int((len(full_system) + len(cur_user)) / 3.6)
             est_reserve = est_in + min(1200, max(500, max_tokens // 4))
             rate_limiter.wait_for_budget(est_tokens=est_reserve, sleep_fn=sleep_fn)
-            msg = f"[GROQ] {schema_cls.__name__} via {groq_model} (attempt {attempt}/{max_retries + 1}, ~{est_in} in-tok)"
+            msg = (
+                f"[GROQ] {schema_cls.__name__} via {groq_model} "
+                f"(attempt {attempt}/{max_retries + 1}, fmt={response_format_mode}, ~{est_in} in-tok)"
+            )
             _log(msg)
             if status_cb:
                 status_cb(msg)
@@ -874,7 +981,16 @@ def call_groq_with_retry(
                     ],
                     "max_tokens": max_tokens,
                 }
-                if use_json_format:
+                if response_format_mode == "json_schema":
+                    req_kwargs["response_format"] = {
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": schema_cls.__name__,
+                            "strict": True,
+                            "schema": schema_cls.model_json_schema(),
+                        },
+                    }
+                elif response_format_mode == "json_object":
                     req_kwargs["response_format"] = {"type": "json_object"}
                 resp = client.chat.completions.create(**req_kwargs)
                 last_raw = (resp.choices[0].message.content or "").strip()
@@ -883,10 +999,86 @@ def call_groq_with_retry(
             except Exception as exc:
                 last_exc = exc
                 err_low = str(exc).lower()
-                # Gracefully drop response_format if a Groq model rejects json_object
-                if use_json_format and ("response_format" in err_low or "json_object" in err_low):
-                    _log("[GROQ] response_format=json_object unsupported — retrying without it.")
-                    use_json_format = False
+
+                # Handle Groq 400 BadRequestError: "Failed to validate JSON" / "Failed to generate JSON"
+                if _is_groq_json_400_error(exc):
+                    failed_gen = _extract_failed_generation(exc)
+                    if failed_gen:
+                        last_raw = failed_gen
+                        try:
+                            validated = _validate_raw_json(failed_gen)
+                            _log(
+                                f"[GROQ 400 RECOVERED] Extracted & repaired failed_generation "
+                                f"for {schema_cls.__name__} (chars={len(failed_gen)})."
+                            )
+                            return validated, groq_model
+                        except ValidationError as ve:
+                            last_exc = ve
+                            concise_err = _format_validation_errors(ve)
+                            _log(
+                                f"[GROQ 400] failed_generation parsed but failed Pydantic "
+                                f"for {schema_cls.__name__}:\n{concise_err}"
+                            )
+                            _step_down_response_format("400 failed_generation schema mismatch")
+                            if attempt <= max_retries:
+                                cur_user = (
+                                    f"Your previous JSON for `{schema_cls.__name__}` failed validation on these exact fields:\n"
+                                    f"{concise_err}\n\n"
+                                    "FIX ONLY the failing fields above (use single quotes inside text) and return the COMPLETE valid JSON object.\n"
+                                    f"PREVIOUS JSON (truncated safely):\n{failed_gen[:6500]}"
+                                )
+                                continue
+                            raise
+                        except ValueError as ve:
+                            if schema_cls.__name__ == "_SpineLLMOutput" and (
+                                "episodes" in str(ve) or "OUT_OF_SYLLABUS" in str(ve)
+                            ):
+                                last_exc = RuntimeError(
+                                    f"{ve} (refusing to lock or save invalid unit_spine.json; chars={len(failed_gen)})"
+                                )
+                                _log(f"[SPINE ERROR] {schema_cls.__name__} from failed_generation: {ve}")
+                                _step_down_response_format("400 spine validation failure")
+                                if attempt <= max_retries:
+                                    cur_user = (
+                                        f"{base_user}\n\n"
+                                        f"CRITICAL RETRY: Your previous JSON failed spine validation: {ve}\n"
+                                        "Output `episodes` FIRST with 5 to 7 non-empty episode objects covering the full unit. "
+                                        "Leave `page_classifications: []` unless a page is indisputably unrelated. "
+                                        "Return ONE complete, strictly valid JSON object (use single quotes inside text)."
+                                    )
+                                    continue
+                                raise last_exc
+                            snippet = repr(failed_gen[:200])
+                            _log(
+                                f"[GROQ 400] failed_generation repair failed for {schema_cls.__name__} "
+                                f"(chars={len(failed_gen)}): {snippet} | err={ve}"
+                            )
+                        except json.JSONDecodeError as je:
+                            snippet = repr(failed_gen[:200])
+                            _log(
+                                f"[GROQ 400] failed_generation repair failed for {schema_cls.__name__} "
+                                f"(chars={len(failed_gen)}): {snippet} | err={je}"
+                            )
+                    else:
+                        _log(
+                            f"[GROQ 400] {schema_cls.__name__} JSON validation/generation error "
+                            f"(no failed_generation body returned): {str(exc)[:220]}"
+                        )
+
+                    _step_down_response_format("400 JSON validate/generate error")
+                    if attempt <= max_retries:
+                        cur_user = (
+                            f"{base_user}\n\n"
+                            "CRITICAL RETRY: Your previous output triggered a server-side JSON validation/generation error. "
+                            "Never put literal double quotes inside string values (use single quotes only) "
+                            "and return ONE complete, strictly valid JSON object matching the schema."
+                        )
+                        continue
+                    raise
+
+                # Gracefully drop response_format if a Groq model rejects json_object/json_schema
+                if response_format_mode != "none" and ("response_format" in err_low or "json_object" in err_low or "json_schema" in err_low):
+                    _step_down_response_format("response_format unsupported")
                     continue
                 err_name_low = type(exc).__name__.lower()
                 is_429 = (
@@ -913,35 +1105,7 @@ def call_groq_with_retry(
                 raise
 
             try:
-                parsed = _extract_json_object(last_raw)
-                coerced = coerce_payload_for_schema(parsed, schema_cls)
-                validated = schema_cls.model_validate(coerced)
-                if schema_cls.__name__ == "_SpineLLMOutput":
-                    ep_count = len(getattr(validated, "episodes", None) or [])
-                    if ep_count < 3:
-                        raise ValueError(
-                            f"_SpineLLMOutput returned only {ep_count} episodes — "
-                            "`episodes` must contain 5 to 7 non-overlapping episodes (minimum 3)."
-                        )
-                    out_set = {
-                        pc.page_num
-                        for pc in (getattr(validated, "page_classifications", None) or [])
-                        if getattr(pc, "status", "") == "OUT_OF_SYLLABUS"
-                    }
-                    in_set = {
-                        pc.page_num
-                        for pc in (getattr(validated, "page_classifications", None) or [])
-                        if getattr(pc, "status", "") == "IN_SYLLABUS"
-                    }
-                    for ep in (getattr(validated, "episodes", None) or []):
-                        in_set.update(getattr(ep, "in_syllabus_pages", None) or [])
-                    in_set -= out_set
-                    if len(out_set) > len(in_set):
-                        raise ValueError(
-                            f"_SpineLLMOutput rejected too many pages: OUT_OF_SYLLABUS ({len(out_set)}) > "
-                            f"IN_SYLLABUS ({len(in_set)}). Do NOT drop unit pages — treat unit material as IN_SYLLABUS."
-                        )
-                return validated, groq_model
+                return _validate_raw_json(last_raw), groq_model
             except ValueError as ve:
                 if isinstance(ve, ValidationError):
                     last_exc = ve
