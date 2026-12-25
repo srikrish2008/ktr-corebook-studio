@@ -662,57 +662,86 @@ def _draw_flowchart(
     w: int,
     h: int,
     stage: int,
-) -> None:
+) -> int:
     nodes = list(diag.nodes)
     if not nodes:
-        return
+        return y
     title_font = _load_font(15, kind="mono_bold")
     cur_y = y
     if diag.title:
         draw.text((x, cur_y), diag.title, font=title_font, fill=COLOR_CYAN)
-        cur_y += 28
+        cur_y += 26
 
     n = len(nodes)
-    # Progressive reveal: stage 1 shows first 1-2 nodes, each subsequent stage adds more
     visible_n = n if stage >= n else max(1, min(n, stage + (1 if n >= 4 and stage >= 1 else 0)))
     lbl_font = _load_font(16, kind="bold")
     sub_font = _load_font(12, kind="mono")
     edge_font = _load_font(12, kind="mono_bold")
 
     if diag.direction == "vertical" or n > 5:
-        avail_h = h - (cur_y - y) - 8
-        row_h = min(50, max(32, (avail_h - (n - 1) * 18) // n))
-        box_w = min(680, w - 80)
+        avail_h = max(90, h - (cur_y - y) - 8)
+        row_gap = max(10, min(16, int(avail_h * 0.055)))
+        row_h = max(26, min(46, (avail_h - (n - 1) * row_gap) // n))
+        # Clamp strictly inside [cur_y, y + h - 4] so nodes NEVER overlap DEF / STEP 1 below!
+        if n * row_h + (n - 1) * row_gap > avail_h:
+            row_gap = 8
+            row_h = max(22, (avail_h - (n - 1) * row_gap) // n)
+        box_w = min(640, w - 160)
         bx = x + (w - box_w) // 2
-        v_font = _load_font(15 if n <= 5 else 13, kind="bold")
+        v_font = _load_font(14 if row_h >= 34 else 12, kind="bold")
         centers = []
+        used_bottom = cur_y
         for i, nd in enumerate(nodes):
-            by = cur_y + i * (row_h + 18)
-            centers.append((bx + box_w / 2, by, by + row_h))
+            by = cur_y + i * (row_h + row_gap)
+            by2 = min(y + h - 4, by + row_h)
+            centers.append((bx + box_w / 2, by, by2, bx, bx + box_w))
             if i >= visible_n:
                 continue
+            used_bottom = max(used_bottom, by2)
             col = COLOR_MAP.get(nd.color, COLOR_CYAN)
-            draw.rounded_rectangle([bx, by, bx + box_w, by + row_h], radius=8, fill=_tint_fill(col, 38), outline=col, width=2)
+            draw.rounded_rectangle([bx, by, bx + box_w, by2], radius=8, fill=_tint_fill(col, 38), outline=col, width=2)
             txt = nd.label + (f" ({nd.sublabel})" if nd.sublabel else "")
             use_f = v_font
             lines = _wrap_plain(txt, use_f, int(box_w - 24))
             if len(lines) > 2:
-                use_f = _load_font(12, kind="bold")
+                use_f = _load_font(11, kind="bold")
                 lines = _wrap_plain(txt, use_f, int(box_w - 20))[:2]
-            step = max(13, int(use_f.size * 1.2))
-            ty = by + max(3, (row_h - len(lines) * step) / 2)
+            step = max(12, int(use_f.size * 1.18))
+            actual_h = by2 - by
+            ty = by + max(2, (actual_h - len(lines) * step) / 2)
             for ln in lines:
                 tw = use_f.getlength(ln)
                 draw.text((bx + (box_w - tw) / 2, ty), ln, font=use_f, fill=CHALK_WHITE)
                 ty += step
-        for ed in diag.edges:
+
+        edges = list(diag.edges) or [
+            DiagramEdge(from_idx=i, to_idx=i + 1, label="", color="amber") for i in range(n - 1)
+        ]
+        skip_lane = 0
+        for ed in edges:
             if ed.from_idx < visible_n and ed.to_idx < visible_n and max(ed.from_idx, ed.to_idx) < len(centers):
-                cx = bx + box_w / 2
-                _draw_arrow(draw, (cx, centers[ed.from_idx][2] + 2), (cx, centers[ed.to_idx][1] - 2), COLOR_MAP.get(ed.color, COLOR_AMBER), width=2, head_len=8)
-                if ed.label:
-                    el_f = _load_font(11, kind="mono_bold")
-                    draw.text((cx + 14, (centers[ed.from_idx][2] + centers[ed.to_idx][1]) / 2 - 7), ed.label, font=el_f, fill=COLOR_AMBER)
-        return
+                c1 = centers[ed.from_idx]
+                c2 = centers[ed.to_idx]
+                ec = COLOR_MAP.get(ed.color, COLOR_AMBER)
+                if ed.to_idx == ed.from_idx + 1:
+                    # Direct adjacent downward connector cleanly between box borders
+                    _draw_arrow(draw, (c1[0], c1[2] + 1), (c2[0], c2[1] - 1), ec, width=2, head_len=7)
+                    if ed.label:
+                        el_f = _load_font(11, kind="mono_bold")
+                        draw.text((c1[0] + 14, (c1[2] + c2[1]) / 2 - 7), ed.label, font=el_f, fill=ec)
+                else:
+                    # Non-adjacent / loopback connector: route cleanly AROUND right border (never through text!)
+                    lane_x = min(x + w - 18, c1[4] + 28 + skip_lane * 22)
+                    skip_lane += 1
+                    mid1_y = (c1[1] + c1[2]) / 2
+                    mid2_y = (c2[1] + c2[2]) / 2
+                    draw.line([(c1[4] + 2, mid1_y), (lane_x, mid1_y)], fill=ec, width=2)
+                    draw.line([(lane_x, mid1_y), (lane_x, mid2_y)], fill=ec, width=2)
+                    _draw_arrow(draw, (lane_x, mid2_y), (c2[4] + 2, mid2_y), ec, width=2, head_len=7)
+                    if ed.label:
+                        el_f = _load_font(10, kind="mono_bold")
+                        draw.text((lane_x + 6, (mid1_y + mid2_y) / 2 - 6), ed.label, font=el_f, fill=ec)
+        return int(used_bottom)
 
     # Horizontal flowchart (2 to 5 nodes) — auto-fit safely with clean word-wrapping & zero truncation
     gap = max(24, min(56, int(w * 0.042))) if n > 1 else 0
@@ -773,24 +802,39 @@ def _draw_flowchart(
                 draw.text((bx + (actual_w - stw) / 2, ty), sln, font=sub_font, fill=_dim_rgba(col, 0.9))
                 ty += sub_step
 
-    # Edges (auto-link sequentially if LLM omitted edges)
+    # Edges (auto-link sequentially if LLM omitted edges; route skips cleanly ABOVE boxes!)
     edges = list(diag.edges) or [
         DiagramEdge(from_idx=i, to_idx=i + 1, label="", color="amber") for i in range(n - 1)
     ]
+    h_skip_lane = 0
     for ed in edges:
         if ed.from_idx < visible_n and ed.to_idx < visible_n and max(ed.from_idx, ed.to_idx) < len(rects):
             r1, r2 = rects[ed.from_idx], rects[ed.to_idx]
             ec = COLOR_MAP.get(ed.color, COLOR_AMBER)
-            mid_y = (r1[1] + r1[3]) / 2
-            _draw_arrow(draw, (r1[2] + 4, mid_y), (r2[0] - 4, mid_y), ec, width=3, head_len=10)
-            if ed.label:
-                el_lines = _wrap_plain(ed.label, edge_font, gap + 24)[:2]
-                ely = r1[1] - 18 - (len(el_lines) - 1) * 14
-                mx = (r1[2] + r2[0]) / 2
-                for ln in el_lines:
-                    lw = edge_font.getlength(ln)
-                    draw.text((mx - lw / 2, ely), ln, font=edge_font, fill=ec)
-                    ely += 14
+            if ed.to_idx == ed.from_idx + 1:
+                mid_y = (r1[1] + r1[3]) / 2
+                _draw_arrow(draw, (r1[2] + 3, mid_y), (r2[0] - 3, mid_y), ec, width=3, head_len=9)
+                if ed.label:
+                    el_lines = _wrap_plain(ed.label, edge_font, gap + 24)[:2]
+                    ely = r1[1] - 18 - (len(el_lines) - 1) * 14
+                    mx = (r1[2] + r2[0]) / 2
+                    for ln in el_lines:
+                        lw = edge_font.getlength(ln)
+                        draw.text((mx - lw / 2, ely), ln, font=edge_font, fill=ec)
+                        ely += 14
+            else:
+                # Non-adjacent / loopback edge: route cleanly ABOVE box borders
+                lane_y = max(cur_y + 2, r1[1] - 18 - h_skip_lane * 16)
+                h_skip_lane += 1
+                mx1 = (r1[0] + r1[2]) / 2
+                mx2 = (r2[0] + r2[2]) / 2
+                draw.line([(mx1, r1[1] - 2), (mx1, lane_y)], fill=ec, width=2)
+                draw.line([(mx1, lane_y), (mx2, lane_y)], fill=ec, width=2)
+                _draw_arrow(draw, (mx2, lane_y), (mx2, r2[1] - 2), ec, width=2, head_len=8)
+                if ed.label:
+                    lw = edge_font.getlength(ed.label)
+                    draw.text(((mx1 + mx2 - lw) / 2, lane_y - 14), ed.label, font=edge_font, fill=ec)
+    return int(by + box_h)
 
 
 def _measure_comparison_tchart(
@@ -1037,7 +1081,7 @@ def _draw_diagram(
     if dt == "sequence_bar":
         _draw_sequence_bar(draw, diag, x, y, w, h, stage)
     elif dt == "flowchart":
-        _draw_flowchart(draw, diag, x, y, w, h, stage)
+        return _draw_flowchart(draw, diag, x, y, w, h, stage)
     elif dt == "comparison":
         return _draw_comparison_tchart(draw, diag, x, y, w, h, stage)
     elif dt == "number_line":
@@ -1214,82 +1258,106 @@ def render_cheat_sheet_png(
     cs = board.cheat_sheet
 
     # Title
-    y = 92
+    y = 88
     tag_font = _load_font(13, kind="mono_bold")
     draw.text((margin_x, y), "1-PAGE CHEAT SHEET  |  SCREENSHOT FOR REVISION", font=tag_font, fill=COLOR_CYAN)
     y += 24
-    title_font = _load_font(31, kind="bold")
-    title_lines = _wrap_plain(fix_math_spelling(board.title), title_font, content_w)[:2]
+    title_font = _load_font(29, kind="bold")
+    title_lines = _wrap_plain(fix_math_spelling(board.title), title_font, content_w)
+    if len(title_lines) > 2:
+        title_font = _load_font(23, kind="bold")
+        title_lines = _wrap_plain(fix_math_spelling(board.title), title_font, content_w)
+    t_step = int(title_font.size * 1.24)
     for tl in title_lines:
         draw.text((margin_x, y), tl, font=title_font, fill=CHALK_WHITE)
-        y += 38
+        y += t_step
     _draw_chalk_underline(draw, margin_x, margin_x + 420, y + 2, COLOR_CYAN, width=3)
     draw.line([(margin_x + 430, y + 3), (VIDEO_WIDTH - margin_x, y + 3)], fill=(38, 54, 74, 170), width=1)
-    y += 38
+    y += 28
 
     lbl_font = _load_font(14, kind="mono_bold")
-    body_font = _load_font(23, kind="semibold")
+    footer_limit = VIDEO_HEIGHT - 64
 
-    # (1) Core Definition / Formula
+    # (1) Core Definition / Formula — auto-shrink font so NOTHING ever truncates mid-sentence!
     draw.text((margin_x, y), "1. CORE DEFINITION / FORMULA", font=lbl_font, fill=COLOR_CYAN)
-    y += 28
+    y += 24
     def_txt = fix_math_spelling((cs.core_definition if cs else board.title).strip())
-    for ln in _wrap_plain(def_txt, body_font, content_w - 20)[:2]:
-        draw.text((margin_x + 14, y), ln, font=body_font, fill=CHALK_WHITE)
-        y += 31
+    def_font = _load_font(22, kind="semibold")
+    def_lines: List[str] = []
+    for fsize in (22, 20, 18, 16, 14):
+        cand_f = _load_font(fsize, kind="semibold")
+        cand_l = _wrap_plain(def_txt, cand_f, content_w - 20)
+        def_font, def_lines = cand_f, cand_l
+        if len(cand_l) * int(fsize * 1.3) <= 105:
+            break
+    d_step = int(def_font.size * 1.30)
+    for ln in def_lines:
+        draw.text((margin_x + 14, y), ln, font=def_font, fill=CHALK_WHITE)
+        y += d_step
     if cs and cs.core_formula.strip():
-        eq_img = _render_equation_rgba(cs.core_formula.strip(), HEX_MAP["green"], 24, content_w - 40, 66)
+        eq_img = _render_equation_rgba(cs.core_formula.strip(), HEX_MAP["green"], 22, content_w - 40, 56)
         if eq_img is not None:
-            y += 10
+            y += 8
             overlay.alpha_composite(eq_img, (margin_x + 18, y))
-            y += eq_img.size[1] + 6
-    y += 34
+            y += eq_img.size[1] + 4
+    y += 24
 
-    # (2) Mini Visual Flow
+    # (2) Mini Visual Flow — dynamic box height & font fit so zero step labels clip
     draw.text((margin_x, y), "2. MINI VISUAL FLOW", font=lbl_font, fill=COLOR_AMBER)
-    y += 30
+    y += 26
     steps = [s.strip() for s in ((cs.mini_flow if cs else []) or []) if s.strip()][:5]
     if not steps:
         steps = ["Concept", "Core Rule", "Example", "Exam Result"]
     n = len(steps)
-    gap = max(24, min(52, int(content_w * 0.04))) if n > 1 else 0
+    gap = max(22, min(48, int(content_w * 0.038))) if n > 1 else 0
     box_w = (content_w - gap * (n - 1)) / n
-    box_h = 74
     palette = [COLOR_AMBER, COLOR_CYAN, COLOR_GREEN, COLOR_CYAN, COLOR_GREEN]
-    f_font = _load_font(16, kind="bold")
-    for i, st_lbl in enumerate(steps):
+    use_f = _load_font(15, kind="bold")
+    step_wrapped: List[List[str]] = []
+    for fsize in (15, 14, 13, 12, 11):
+        cand_f = _load_font(fsize, kind="bold")
+        cand_all = [_wrap_plain(st_lbl, cand_f, int(max(58, box_w - 14))) for st_lbl in steps]
+        use_f, step_wrapped = cand_f, cand_all
+        if max(len(x) for x in cand_all) <= 3:
+            break
+    lstep = int(use_f.size * 1.24)
+    box_h = max(68, max(len(x) for x in step_wrapped) * lstep + 22)
+    box_h = min(box_h, max(68, footer_limit - y - 130))
+    for i, flines in enumerate(step_wrapped):
         bx = margin_x + i * (box_w + gap)
         bx2 = min(float(VIDEO_WIDTH - margin_x), bx + box_w)
         col = palette[i % len(palette)]
         draw.rounded_rectangle([bx, y, bx2, y + box_h], radius=10, fill=_tint_fill(col, 42), outline=col, width=2)
         actual_w = bx2 - bx
-        flines = _wrap_plain(st_lbl, f_font, int(max(60, actual_w - 14)))
-        if len(flines) > 2:
-            f_small = _load_font(13, kind="bold")
-            flines = _wrap_plain(st_lbl, f_small, int(max(60, actual_w - 12)))[:2]
-            use_f = f_small
-            lstep = 18
-        else:
-            use_f = f_font
-            lstep = 20
-        ty = y + (box_h - len(flines) * lstep) / 2
+        ty = y + max(6, (box_h - len(flines) * lstep) / 2)
         for ln in flines:
             draw.text((bx + (actual_w - use_f.getlength(ln)) / 2, ty), ln, font=use_f, fill=CHALK_WHITE)
             ty += lstep
         if i < n - 1:
-            _draw_arrow(draw, (bx2 + 4, y + box_h / 2), (bx2 + gap - 4, y + box_h / 2), COLOR_AMBER, width=3, head_len=10)
-    y += box_h + 44
+            _draw_arrow(draw, (bx2 + 3, y + box_h / 2), (bx2 + gap - 3, y + box_h / 2), COLOR_AMBER, width=3, head_len=9)
+    y += box_h + 28
 
-    # (3) #1 Exam Trap
+    # (3) #1 Exam Trap — auto-shrink font so FULL trap sentence displays cleanly!
     draw.text((margin_x, y), "3. #1 EXAM TRAP", font=lbl_font, fill=COLOR_RED)
-    y += 30
-    _draw_vector_beat_marker(draw, "trap", margin_x + 12, y + 8, COLOR_RED)
+    y += 26
+    _draw_vector_beat_marker(draw, "trap", margin_x + 12, y + 6, COLOR_RED)
     trap_txt = fix_math_spelling((cs.top_exam_trap if cs else "Verify key definitions, labels, and contrast rules.").strip())
-    trap_font = _load_font(22, kind="semibold")
-    for ln in _wrap_plain(trap_txt, trap_font, content_w - 48)[:2]:
+    rem_trap_h = max(40, footer_limit - y - 12)
+    trap_font = _load_font(21, kind="semibold")
+    trap_lines: List[str] = []
+    for fsize in (21, 19, 17, 15, 13):
+        cand_f = _load_font(fsize, kind="semibold")
+        cand_l = _wrap_plain(trap_txt, cand_f, content_w - 48)
+        trap_font, trap_lines = cand_f, cand_l
+        if len(cand_l) * int(fsize * 1.28) <= rem_trap_h:
+            break
+    tr_step = int(trap_font.size * 1.28)
+    for ln in trap_lines:
+        if y + tr_step > footer_limit:
+            break
         draw.text((margin_x + 36, y), ln, font=trap_font, fill=COLOR_RED)
-        y += 30
-    _draw_chalk_underline(draw, margin_x + 36, min(VIDEO_WIDTH - margin_x, margin_x + 480), y + 4, COLOR_RED, width=2)
+        y += tr_step
+    _draw_chalk_underline(draw, margin_x + 36, min(VIDEO_WIDTH - margin_x, margin_x + 480), min(footer_limit, y + 3), COLOR_RED, width=2)
 
     _draw_footer(draw, ep_num, board_idx, total_boards, global_beat_idx, total_beats, total_episodes=total_episodes)
     Image.alpha_composite(canvas, overlay).convert("RGB").save(str(out_png_path), format="PNG", optimize=True)

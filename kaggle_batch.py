@@ -975,7 +975,11 @@ _PYQ_STOP = {
     "the", "and", "for", "with", "from", "into", "that", "this", "what", "when", "where",
     "unit", "part", "explain", "define", "write", "notes", "compare", "differentiate",
     "describe", "briefly", "detail", "diagram", "example", "short", "long", "questions",
-    "basics", "introduction", "overview", "structure", "function", "process", "types",
+    "basics", "introduction", "overview", "structure", "function", "functions", "process",
+    "types", "cell", "cells", "cellular", "major", "state", "name", "give", "role", "list",
+    "model", "system", "systems", "analogies", "analogy", "computing", "computer",
+    "principles", "associated", "called", "based", "between", "development", "proposed",
+    "difference", "differences", "biology", "biological", "chapter", "topic",
 }
 
 
@@ -999,12 +1003,17 @@ def _load_pyq_entries(pyq_path: Path) -> List[Dict[str, str]]:
         session = str(it.get("session") or it.get("exam") or year or "PYQ").strip()
         if year and year not in session:
             session = f"{year} {session}".strip()
-        slot_set = " ".join(
-            str(it.get(k) or "").strip()
-            for k in ("slot", "set", "paper")
-            if str(it.get(k) or "").strip()
-        )
-        cite = f"{session} ({slot_set})" if slot_set else session
+        slot_val = str(it.get("slot") or "").strip()
+        set_val = str(it.get("set") or "").strip()
+        paper_val = str(it.get("paper") or "").strip()
+        slot_parts: List[str] = []
+        if slot_val:
+            slot_parts.append(slot_val if slot_val.lower().startswith("slot") else f"Slot {slot_val}")
+        if set_val:
+            slot_parts.append(set_val if set_val.lower().startswith("set") else f"Set {set_val}")
+        if paper_val:
+            slot_parts.append(paper_val)
+        cite = f"{session} - {' '.join(slot_parts)}" if slot_parts else session
         topic = str(it.get("topic") or it.get("tag") or "").strip()
         tags = it.get("tags") or it.get("topic_tags") or []
         tag_str = " ".join(str(t) for t in tags) if isinstance(tags, list) else str(tags)
@@ -1050,13 +1059,18 @@ def build_pyq_context_for_episode(
             [],
         )
 
+    ep_title_toks = _pyq_tokens(f"{ep_title} {' '.join(key_terms)}")
     ep_toks = _pyq_tokens(f"{ep_title} {ep_scope} {' '.join(key_terms)}")
     scored: List[Tuple[int, Dict[str, str]]] = []
     for item in pyq_entries:
+        # Ignore bare syllabus codes like 'S1', 'S2', 'S3' inside topic field
         q_toks = _pyq_tokens(f"{item.get('topic', '')} {item.get('tags', '')} {item.get('question', '')}")
-        overlap = len(ep_toks & q_toks)
-        if overlap > 0:
-            scored.append((overlap, item))
+        overlap_all = ep_toks & q_toks
+        overlap_core = ep_title_toks & q_toks
+        # Strict match: >=2 distinctive token hits OR >=1 highly specific >=6-char title/key_term match
+        strong_single = any(len(tok) >= 6 for tok in overlap_core)
+        if len(overlap_all) >= 2 or strong_single:
+            scored.append((len(overlap_core) * 2 + len(overlap_all), item))
     scored.sort(key=lambda pair: pair[0], reverse=True)
 
     selected: List[Dict[str, str]] = []
@@ -1085,6 +1099,141 @@ def build_pyq_context_for_episode(
         lines.append(f"- [{it.get('session', 'PYQ')} | {it.get('marks', '4M')}] {it.get('question', '')}")
     lines.append("Cover these exact questions on the penultimate 2M / 4M / 12M SRM Exam Walkthrough board.")
     return "\n".join(lines), selected
+
+
+# ---------------------------------------------------------------------------
+# 5b. Free Automatic Pre-Render Python QA Gate (Blocks Broken Scripts!)
+# ---------------------------------------------------------------------------
+
+_TRUNCATED_END_RE = re.compile(
+    r"(?:\b(?:of|the|and|or|to|with|for|in|on|at|by|from|as|is|are|was|were|that|which|a|an)|[:,;])$",
+    re.IGNORECASE,
+)
+_PLACEHOLDER_BOARD_RE = re.compile(
+    r"^(?:diagram|illustration|figure|image|visual|drawing|sketch)\s+of\b|"
+    r"\b(?:plant|animal|eukaryotic|prokaryotic)\s+cell\s+with\s+labeled\b|"
+    r"^labeled\s+(?:diagram|organelles|structure|cell)\b",
+    re.IGNORECASE,
+)
+_KNOWN_SCIENTIST_TOKENS = {"schleiden", "schwann", "virchow", "hooke", "leeuwenhoek", "janssen", "nicolson", "singer", "meselson", "stahl"}
+
+
+def run_episode_qa_gate(
+    script: llm_planner.EpisodeScript,
+    ep_title: str,
+    ep_scope: str,
+    key_terms: List[str],
+    all_episodes: Optional[List[Any]] = None,
+    matched_pyqs: Optional[List[Dict[str, str]]] = None,
+) -> List[str]:
+    """
+    Fast, free Python QA check executed BEFORE TTS/FFmpeg.
+    Returns list of human-readable failure reasons (empty list = PASS!).
+    """
+    issues: List[str] = []
+    if not script.boards:
+        return ["Script has zero boards."]
+
+    mentions_cheat_sheet = False
+    own_ctx = f"{ep_title} {ep_scope} {' '.join(key_terms)}".lower()
+    own_toks = _pyq_tokens(own_ctx)
+    foreign_names = {
+        nm for nm in _KNOWN_SCIENTIST_TOKENS if nm not in own_ctx
+    }
+    if all_episodes:
+        for oe in all_episodes:
+            oe_title = getattr(oe, "title", "")
+            if oe_title and oe_title.strip().lower() != ep_title.strip().lower():
+                ot = _pyq_tokens(f"{oe_title} {' '.join(getattr(oe, 'key_terms', []) or [])}")
+                for nm in (ot & _KNOWN_SCIENTIST_TOKENS):
+                    if nm not in own_ctx:
+                        foreign_names.add(nm)
+
+    for b in script.boards:
+        # 1. Leaked raw JSON / schema tokens
+        for lbl, txt, allow_chalk in (
+            (f"Board {b.board_num} title", b.title, False),
+            (f"Board {b.board_num} section_tag", b.section_tag, False),
+        ):
+            hit = llm_planner.detect_leaked_schema_text(txt, allow_chalk_braces=allow_chalk)
+            if hit:
+                issues.append(f"Schema leak in {lbl}: {hit!r}")
+
+        if b.cheat_sheet:
+            for field_name, field_val in (
+                ("core_definition", b.cheat_sheet.core_definition),
+                ("top_exam_trap", b.cheat_sheet.top_exam_trap),
+            ):
+                hit = llm_planner.detect_leaked_schema_text(field_val, allow_chalk_braces=False)
+                if hit:
+                    issues.append(f"Schema leak in cheat_sheet.{field_name}: {hit!r}")
+                fv = (field_val or "").strip()
+                if fv and _TRUNCATED_END_RE.search(fv):
+                    issues.append(f"Truncated cheat_sheet.{field_name}: ends with {fv[-32:]!r}")
+
+        # 2. Empty placeholder boards (bare caption with no diagram & no bullets)
+        has_diag = False
+        if b.diagram:
+            d = b.diagram
+            has_diag = bool(d.nodes or d.rows or d.segments or d.matrix_rows or (d.points and len(d.points) >= 2) or d.diagram_type == "number_line")
+        if not b.is_cheat_sheet and not has_diag and len(b.beats) == 1:
+            bt0 = b.beats[0]
+            bt0_clean = re.sub(r"(\*\*|\[\[|\]\]|\{\{|\}\}|!!)", "", (bt0.text or "")).strip()
+            if (not bt0.sub_points) and (_PLACEHOLDER_BOARD_RE.search(bt0_clean) or _PLACEHOLDER_BOARD_RE.search(b.title or "")):
+                issues.append(
+                    f"Board {b.board_num} ('{b.title}') is an empty placeholder caption ('{bt0_clean}') with no diagram or bullets."
+                )
+
+        # 3. Beat-level schema leaks, truncated narration, and wrong-topic PYQ check
+        for bt in b.beats:
+            for lbl, txt, allow_chalk in (
+                (f"B{b.board_num}.T{bt.beat_num}.text", bt.text, True),
+                (f"B{b.board_num}.T{bt.beat_num}.narration", bt.narration, False),
+            ):
+                hit = llm_planner.detect_leaked_schema_text(txt, allow_chalk_braces=allow_chalk)
+                if hit:
+                    issues.append(f"Schema leak in {lbl}: {hit!r}")
+            for sp in (bt.sub_points or []):
+                hit = llm_planner.detect_leaked_schema_text(sp, allow_chalk_braces=True)
+                if hit:
+                    issues.append(f"Schema leak in B{b.board_num}.T{bt.beat_num}.sub_points: {hit!r}")
+
+            narr_s = (bt.narration or "").strip()
+            if narr_s:
+                if "cheat sheet" in narr_s.lower() or "screenshot" in narr_s.lower():
+                    mentions_cheat_sheet = True
+                # Check abrupt trailing word (ignore trailing punctuation like . ? !)
+                if not narr_s.endswith((".", "!", "?")) and _TRUNCATED_END_RE.search(narr_s):
+                    issues.append(f"Truncated narration in B{b.board_num}.T{bt.beat_num}: ends with {narr_s[-32:]!r}")
+
+            # 4. Wrong-topic PYQ bleed inside exam/question beats
+            is_exam_beat = bt.kind == "question" or bt.tag in ("2M", "4M", "12M") or "CA1" in (bt.text or "") or "PYQ" in (bt.tag or "")
+            if is_exam_beat:
+                q_blob = f"{bt.text} {' '.join(bt.sub_points or [])} {bt.narration}".lower()
+                # Check matched_pyqs weren't silently replaced by a foreign scientist question
+                for fnm in sorted(foreign_names):
+                    if re.search(rf"\b{re.escape(fnm)}\b", q_blob):
+                        # Only flag if none of the actually-matched PYQs mention this scientist
+                        if not any(fnm in (mp.get("question", "").lower()) for mp in (matched_pyqs or [])):
+                            issues.append(
+                                f"Wrong-topic PYQ bleed in B{b.board_num}.T{bt.beat_num}: mentions '{fnm}' (not in '{ep_title}' or matched PYQs)."
+                            )
+
+    # 5. Cheat-sheet existence check when narration mentions cheat sheet / screenshot
+    last_b = script.boards[-1]
+    if mentions_cheat_sheet:
+        bad_title = "misconception" in (last_b.title or "").lower()
+        if not last_b.is_cheat_sheet or last_b.cheat_sheet is None or bad_title:
+            issues.append(
+                f"Narration mentions 'cheat sheet'/'screenshot' but final board is '{last_b.title}' (is_cheat_sheet={last_b.is_cheat_sheet})."
+            )
+        else:
+            if not (last_b.cheat_sheet.core_definition or "").strip():
+                issues.append("Final cheat sheet is missing core_definition.")
+            if not (last_b.cheat_sheet.top_exam_trap or "").strip():
+                issues.append("Final cheat sheet is missing top_exam_trap.")
+
+    return issues
 
 
 # ---------------------------------------------------------------------------
@@ -1287,6 +1436,7 @@ def run_unit_video_only(
     kokoro_voice: str,
     rate_pct: int,
     force_redo: bool = False,
+    only_eps: Optional[Set[int]] = None,
 ) -> Dict[str, Any]:
     unit_dir = queue_root / unit_id
     if not unit_dir.is_dir():
@@ -1370,10 +1520,17 @@ def run_unit_video_only(
 
     for s_ep, p_ep in zip(spine.episodes, plan_items):
         ep_name = f"EP{s_ep.ep_num:02d}"
+        ep_targeted = (only_eps is not None and s_ep.ep_num in only_eps)
+        if only_eps is not None and not ep_targeted:
+            _log(f"[SKIP] {unit_id}/{ep_name} not in --only-eps {sorted(only_eps)}.")
+            skipped_count += 1
+            continue
+
         final_mp4 = unit_backup_dir / "videos" / f"{ep_name}.mp4"
         final_script = unit_backup_dir / "_scripts" / f"{ep_name}_script.json"
 
-        if not force_redo and final_mp4.exists() and final_mp4.stat().st_size >= MIN_VALID_MP4_BYTES:
+        ep_force = bool(force_redo or ep_targeted)
+        if not ep_force and final_mp4.exists() and final_mp4.stat().st_size >= MIN_VALID_MP4_BYTES:
             size_mb = round(final_mp4.stat().st_size / (1024 * 1024), 3)
             try:
                 dur_sec = tts_engine.probe_media_duration(final_mp4)
@@ -1393,7 +1550,7 @@ def run_unit_video_only(
             continue
 
         pre_script = None
-        if not force_redo and final_script.exists() and final_script.stat().st_size > 100:
+        if not ep_force and final_script.exists() and final_script.stat().st_size > 100:
             try:
                 raw_s = json.loads(final_script.read_text(encoding="utf-8"))
                 coerced_s = coerce_payload_for_schema(raw_s, llm_planner.EpisodeScript)
@@ -1410,6 +1567,52 @@ def run_unit_video_only(
             pyq_ctx, matched_pyqs = build_pyq_context_for_episode(
                 inputs["pyq_entries"], s_ep.title, s_ep.scope_summary, s_ep.key_terms
             )
+
+            # Generate script first & run FREE automatic Python QA Gate BEFORE TTS/FFmpeg!
+            qa_issues: List[str] = []
+            validated_script = pre_script
+            for qa_attempt in range(1, 3):
+                if validated_script is None:
+                    extra_pyq_ctx = pyq_ctx
+                    if qa_issues:
+                        extra_pyq_ctx += (
+                            "\n\nCRITICAL QA FIXES REQUIRED (previous draft rejected BEFORE render):\n"
+                            + "\n".join(f"- {iss}" for iss in qa_issues)
+                        )
+                    validated_script = llm_planner.generate_episode_script(
+                        pdf_text=inputs["ppt_text"],
+                        semester=semester,
+                        subject_code=subject_code,
+                        unit_tag=unit_tag,
+                        episode=p_ep,
+                        all_episodes=plan_items,
+                        api_key="",
+                        model=groq_model,
+                        unit_title=spine.unit_title,
+                        key_label="Groq",
+                        use_strict_tier=True,
+                        gap_topics=s_ep.gap_topics,
+                        sliced_text_override=grounded_slice,
+                        pyq_context_text=extra_pyq_ctx,
+                        status_cb=_log,
+                    )
+                qa_issues = run_episode_qa_gate(
+                    validated_script,
+                    ep_title=s_ep.title,
+                    ep_scope=s_ep.scope_summary,
+                    key_terms=s_ep.key_terms,
+                    all_episodes=plan_items,
+                    matched_pyqs=matched_pyqs,
+                )
+                if not qa_issues:
+                    _log(f"[QA PASS] {unit_id}/{ep_name} passed all pre-render QA checks!")
+                    break
+                _log(f"[QA FAIL] {unit_id}/{ep_name} attempt {qa_attempt}/2:\n  " + "\n  ".join(qa_issues))
+                if qa_attempt < 2:
+                    validated_script = None
+                else:
+                    raise RuntimeError(f"Pre-render QA Gate failed: {'; '.join(qa_issues[:4])}")
+
             _log(
                 f"[BUILD] {unit_id}/{ep_name} ({s_ep.ep_num}/{spine.total_episodes}): {s_ep.title} "
                 f"| matched_pyqs={len(matched_pyqs)}"
@@ -1433,7 +1636,7 @@ def run_unit_video_only(
                 gap_topics=s_ep.gap_topics,
                 sliced_text_override=grounded_slice,
                 pyq_context_text=pyq_ctx,
-                pre_script=pre_script,
+                pre_script=validated_script,
                 progress_cb=lambda pct, stg, dtl, en=ep_name: _log(f"  {en} [{int(pct*100):3d}%] {stg}: {dtl}"),
             )
             if summary.output_path.exists():
@@ -1552,6 +1755,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--llm-pause", type=float, default=GROQ_MIN_INTERVAL_SEC, help="Min seconds between Groq calls (default: 7.0)")
     p.add_argument("--force-redo", action="store_true", help="Archive old video checkpoints and redo all selected units fresh")
     p.add_argument("--redo-units", nargs="*", default=[], help="Specific unit IDs to force redo fresh (e.g. SEM2-bio_U1 SEM2-bio_U2)")
+    p.add_argument("--only-eps", nargs="*", type=int, default=[], help="Optional episode numbers to re-run ONLY (e.g. --only-eps 2 3 6 7)")
     p.add_argument("--video-only", action="store_true", default=VIDEO_ONLY, help="Video-only mode (default: True)")
     return p
 
@@ -1586,10 +1790,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not target_units:
             raise RuntimeError(f"No unit folders found in {queue_root}")
         redo_set = {u.strip() for u in (args.redo_units or []) if u.strip()}
+        only_eps_set = set(args.only_eps) if args.only_eps else None
+        if only_eps_set:
+            _log(f"Targeted episode re-run mode: ONLY EP {sorted(only_eps_set)}")
         _log(f"Strict sequential queue ({len(target_units)} unit(s), 1 at a time): {target_units}")
 
         for unit_id in target_units:
-            unit_force_redo = bool(args.force_redo or unit_id in redo_set)
+            unit_force_redo = bool((args.force_redo or unit_id in redo_set) and not only_eps_set)
             try:
                 rep = run_unit_video_only(
                     unit_id=unit_id,
@@ -1599,6 +1806,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     kokoro_voice=args.kokoro_voice,
                     rate_pct=args.rate,
                     force_redo=unit_force_redo,
+                    only_eps=only_eps_set,
                 )
                 all_reports.append(rep)
                 if rep["failed"]:

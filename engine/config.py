@@ -424,6 +424,9 @@ _ROMAN_PAIR_RE = re.compile(
 _TTS_PHONETIC_OVERRIDES = [
     (re.compile(r"\bcentromeres\b", re.IGNORECASE), "sentro-meers"),
     (re.compile(r"\bcentromere\b", re.IGNORECASE), "sentro-meer"),
+    (re.compile(r"\bSchleiden\b", re.IGNORECASE), "Shly-den"),
+    (re.compile(r"\bSchwann\b", re.IGNORECASE), "Shvahn"),
+    (re.compile(r"\bVirchow\b", re.IGNORECASE), "Veer-koh"),
     (re.compile(r"\bNicolson\b", re.IGNORECASE), "Nickolson"),
     (re.compile(r"\bJanssen\b", re.IGNORECASE), "Yansen"),
     (re.compile(r"\bkinetochores\b", re.IGNORECASE), "ky-neto-cores"),
@@ -436,6 +439,23 @@ _TTS_PHONETIC_OVERRIDES = [
     (re.compile(r"\beukaryotic\b", re.IGNORECASE), "yoo-karry-otic"),
     (re.compile(r"\bprokaryotic\b", re.IGNORECASE), "pro-karry-otic"),
 ]
+
+
+def normalize_exam_tag_display(text: str) -> str:
+    """Clean cramped tags like '2026 CA1 (A A | 12M)' -> '2026 CA1 · Slot A Set A | 12M' & normalize '&' spacing."""
+    if not text:
+        return ""
+    out = text
+    # Fix cramped ampersands like 'Schleiden&Schwann' -> 'Schleiden & Schwann'
+    out = re.sub(r"([A-Za-z0-9])&([A-Za-z0-9])", r"\1 & \2", out)
+    # Fix '2026 CA1 (A A | 12M)' -> '2026 CA1 - Slot A Set A | 12M'
+    out = re.sub(
+        r"\b(\d{4}\s+(?:CA|CT)\s*\d)\s*\(\s*([A-D])\s+([A-D])\s*(?:\|\s*(\d+M))?\s*\)",
+        lambda m: f"{m.group(1)} - Slot {m.group(2)} Set {m.group(3)}" + (f" | {m.group(4)}" if m.group(4) else ""),
+        out,
+        flags=re.IGNORECASE,
+    )
+    return re.sub(r"[ \t]{2,}", " ", out).strip()
 
 
 def _replace_roman_pair(m: re.Match) -> str:
@@ -452,11 +472,28 @@ def _replace_roman_term(m: re.Match) -> str:
 def fix_tts_pronunciation(text: str) -> str:
     if not text:
         return ""
-    out = fix_math_spelling(text)
+    out = fix_math_spelling(normalize_exam_tag_display(text))
     out = re.sub(r"COR\u039eBOOK|COREBOOK", "Corebook", out, flags=re.IGNORECASE)
     out = re.sub(r"\bKTR\b", "K T R", out, flags=re.IGNORECASE)
     out = re.sub(r"\bktrcorebook\b", "K T R Corebook", out, flags=re.IGNORECASE)
     out = re.sub(r"\b([35])[′']", r"\1 prime", out)
+    # Clean exam tags for natural spoken TTS ('2026 CA1 (A B)' -> '2026 C A one, Slot A, Set B')
+    out = re.sub(
+        r"\b(CA|CT)\s*(\d)\s*,?\s*(?:-\s*)?(?:Slot\s+([A-D])\s+Set\s+([A-D])|\(\s*([A-D])\s+([A-D])\s*\)|([A-D])\s+([A-D]))\b",
+        lambda m: (
+            f"{'C A' if m.group(1).upper() == 'CA' else 'C T'} "
+            f"{_ROMAN_SPOKEN.get(m.group(2), {'1': 'one', '2': 'two', '3': 'three'}.get(m.group(2), m.group(2)))}, "
+            f"Slot {m.group(3) or m.group(5) or m.group(7)}, "
+            f"Set {m.group(4) or m.group(6) or m.group(8)}"
+        ),
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(r"\bCA\s*1\b", "C A one", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bCA\s*2\b", "C A two", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bCT\s*1\b", "C T one", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bCT\s*2\b", "C T two", out, flags=re.IGNORECASE)
+    out = re.sub(r"\s*&\s*", " and ", out)
     out = out.replace("$$", " ").replace("$", " ")
     for pat, repl in _TTS_LATEX_REPLACEMENTS:
         out = re.sub(pat, repl, out)

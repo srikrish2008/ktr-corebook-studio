@@ -36,6 +36,7 @@ from .config import (
     fix_math_spelling,
     get_available_api_keys,
     get_tier_model_chain,
+    normalize_exam_tag_display,
 )
 from .pdf_extractor import slice_pdf_pages
 
@@ -1119,19 +1120,45 @@ _PAUSE_CUE_RE = re.compile(
 )
 
 
+_LEAKED_SCHEMA_RE = re.compile(
+    r"(?:\bis_cheat_sheet\b|\bcheat_sheet_title\b|\bcheat_sheet\b\s*:|"
+    r"\bdiagram\s*:\s*null\b|\bboard\s+null\b|\bdiagram_stage\b|"
+    r"\bpause_after_sec\b|\bsection_tag\b|\bsub_points\b|\bboard_num\b|"
+    r"\bbeat_num\b|\bepisode_label\b|\btotal_episodes\b|\bcore_definition\b|"
+    r"\btop_exam_trap\b|\bmini_flow\b)",
+    re.IGNORECASE,
+)
+
+
+def detect_leaked_schema_text(text: str, allow_chalk_braces: bool = False) -> Optional[str]:
+    """Return matched leaked JSON/schema artifact if found, else None."""
+    s = (text or "").strip()
+    if not s:
+        return None
+    m = _LEAKED_SCHEMA_RE.search(s)
+    if m:
+        return m.group(0)
+    check_s = re.sub(r"\{\{[a-zA-Z0-9_]+\}\}|\{\{|\}\}", "", s) if allow_chalk_braces else s
+    if "{" in check_s or "}" in check_s:
+        return "raw brace '{' or '}'"
+    return None
+
+
 def _ensure_cheat_sheet_board(script: EpisodeScript) -> None:
-    """Ensure every episode ends with a clean screenshot-ready 1-Page Cheat Sheet board."""
-    if script.boards and (script.boards[-1].is_cheat_sheet or script.boards[-1].cheat_sheet):
+    """Ensure every episode ends with a real screenshot-ready 1-Page Cheat Sheet board (never Common Misconceptions!)."""
+    if script.boards:
         last = script.boards[-1]
-        last.is_cheat_sheet = True
-        if last.cheat_sheet is None:
-            last.cheat_sheet = CheatSheetData(
-                core_definition=script.title,
-                core_formula="",
-                mini_flow=[b.title[:22] for b in script.boards[:-1][:4]],
-                top_exam_trap="Review key distinctions highlighted in red.",
-            )
-        return
+        is_real_cs = bool(last.is_cheat_sheet or last.cheat_sheet) and "misconception" not in (last.title or "").lower()
+        if is_real_cs:
+            last.is_cheat_sheet = True
+            if last.cheat_sheet is None:
+                last.cheat_sheet = CheatSheetData(
+                    core_definition=script.title,
+                    core_formula="",
+                    mini_flow=[b.title[:22] for b in script.boards[:-1][:4]],
+                    top_exam_trap="Review key distinctions highlighted in red.",
+                )
+            return
 
     # Auto-derive a concise Cheat Sheet strictly from the episode's own existing boards
     core_def = script.title
@@ -1295,9 +1322,9 @@ def sanitize_episode_script(
             beat.beat_num = bt_idx
             raw_tag = fix_math_spelling((beat.tag or "").strip()).upper()
             beat.tag = re.sub(r"[^A-Z0-9\s\-+/'&:.]", "", raw_tag).strip()
-            beat.text = fix_math_spelling((beat.text or "").strip())
-            beat.sub_points = [fix_math_spelling(sp.strip()) for sp in (beat.sub_points or []) if sp and sp.strip()][:4]
-            narr = fix_math_spelling((beat.narration or "").strip())
+            beat.text = normalize_exam_tag_display(fix_math_spelling((beat.text or "").strip()))
+            beat.sub_points = [normalize_exam_tag_display(fix_math_spelling(sp.strip())) for sp in (beat.sub_points or []) if sp and sp.strip()][:4]
+            narr = normalize_exam_tag_display(fix_math_spelling((beat.narration or "").strip()))
             if tot != 10:
                 narr = of_wrong.sub(rf"\1 {ep_num} of {tot}", narr)
             else:
