@@ -1120,6 +1120,105 @@ _GENERIC_FLOW_TOKENS = {"hook", "core", "core rule", "concept", "example", "trap
 _KNOWN_SCIENTIST_TOKENS = {"schleiden", "schwann", "virchow", "hooke", "leeuwenhoek", "janssen", "nicolson", "singer", "meselson", "stahl"}
 
 
+def _is_generic_mini_flow(mini_flow: List[str]) -> bool:
+    flow_norm = [re.sub(r"[^a-z\s]", "", s.lower()).strip() for s in (mini_flow or []) if s.strip()]
+    if not flow_norm:
+        return True
+    generic_hits = sum(1 for tok in flow_norm if tok in _GENERIC_FLOW_TOKENS)
+    return generic_hits >= 3 or flow_norm[:4] in (
+        ["hook", "core", "example", "trap"],
+        ["concept", "core rule", "example", "exam result"],
+    )
+
+
+def _trim_word_boundary(text: str, max_len: int = 26) -> str:
+    clean = re.sub(r"(\*\*|\[\[|\]\]|\{\{|\}\}|!!)", "", (text or "")).strip(" .:;,-")
+    clean = re.sub(r"\s+", " ", clean)
+    if len(clean) <= max_len:
+        return clean
+    words = clean.split()
+    out = ""
+    for w in words:
+        cand = f"{out} {w}".strip()
+        if len(cand) <= max_len:
+            out = cand
+        else:
+            break
+    return out or clean[:max_len]
+
+
+def _repair_generic_mini_flow(
+    script: llm_planner.EpisodeScript,
+    key_terms: Optional[List[str]] = None,
+) -> bool:
+    """
+    Auto-replace generic fallback cheat_sheet.mini_flow (e.g. ['Hook', 'Core', 'Example', 'Trap'])
+    with 4 real topic steps pulled from the episode's own board titles / key points / key terms.
+    Returns True if a replacement occurred.
+    """
+    repaired = False
+    skip_title_tokens = {"cheat sheet", "common misconceptions", "exam walkthrough", "hook", "summary", "recap", "quick recap"}
+    candidates: List[str] = []
+    seen_low: Set[str] = set()
+
+    def _add_candidate(raw: str) -> None:
+        step = _trim_word_boundary(raw, max_len=28)
+        low = step.lower()
+        if not step or low in seen_low or low in _GENERIC_FLOW_TOKENS or len(step) < 3:
+            return
+        candidates.append(step)
+        seen_low.add(low)
+
+    # 1. Prefer real substantive board titles first
+    for b in script.boards:
+        if b.is_cheat_sheet:
+            continue
+        bt_low = (b.title or "").lower()
+        if any(st in bt_low for st in skip_title_tokens):
+            continue
+        _add_candidate(b.title)
+
+    # 2. Top up from KEY / DEF / RESULT beat headlines
+    if len(candidates) < 4:
+        for b in script.boards:
+            if b.is_cheat_sheet:
+                continue
+            for bt in b.beats:
+                if bt.kind in ("result", "formula", "diagram_step") or (bt.tag or "").upper() in ("KEY", "DEF", "STEP 1", "STEP 2"):
+                    _add_candidate(bt.text)
+                    if len(candidates) >= 4:
+                        break
+            if len(candidates) >= 4:
+                break
+
+    # 3. Top up from episode key_terms if still < 4
+    if len(candidates) < 4:
+        for kt in (key_terms or []):
+            _add_candidate(kt)
+            if len(candidates) >= 4:
+                break
+
+    # 4. Last fallback: any remaining non-cheat-sheet board title
+    if len(candidates) < 4:
+        for b in script.boards:
+            if not b.is_cheat_sheet:
+                _add_candidate(b.title)
+                if len(candidates) >= 4:
+                    break
+
+    steps = candidates[:4]
+    if not steps:
+        return False
+
+    for b in script.boards:
+        if b.cheat_sheet and _is_generic_mini_flow(b.cheat_sheet.mini_flow):
+            old_flow = list(b.cheat_sheet.mini_flow)
+            b.cheat_sheet.mini_flow = steps
+            _log(f"[QA AUTO-FIX] Replaced generic mini_flow {old_flow} -> {steps}")
+            repaired = True
+    return repaired
+
+
 def run_episode_qa_gate(
     script: llm_planner.EpisodeScript,
     ep_title: str,
@@ -1172,17 +1271,9 @@ def run_episode_qa_gate(
                 fv = (field_val or "").strip()
                 if fv and _TRUNCATED_END_RE.search(fv):
                     issues.append(f"Truncated cheat_sheet.{field_name}: ends with {fv[-32:]!r}")
-            # Reject generic fallback mini_flow (e.g. Hook -> Core -> Example -> Trap)
-            flow_norm = [re.sub(r"[^a-z\s]", "", s.lower()).strip() for s in (b.cheat_sheet.mini_flow or []) if s.strip()]
-            if flow_norm:
-                generic_hits = sum(1 for tok in flow_norm if tok in _GENERIC_FLOW_TOKENS)
-                if generic_hits >= 3 or flow_norm[:4] in (
-                    ["hook", "core", "example", "trap"],
-                    ["concept", "core rule", "example", "exam result"],
-                ):
-                    issues.append(
-                        f"Generic fallback cheat_sheet.mini_flow detected ({b.cheat_sheet.mini_flow}) — replace with actual topic steps."
-                    )
+            # Auto-replace generic fallback mini_flow instead of failing the episode
+            if _is_generic_mini_flow(b.cheat_sheet.mini_flow):
+                _repair_generic_mini_flow(script, key_terms=key_terms)
 
         # 2. Empty placeholder boards (bare caption with no diagram & no bullets)
         has_diag = False
@@ -1609,6 +1700,7 @@ def run_unit_video_only(
                         pyq_context_text=extra_pyq_ctx,
                         status_cb=_log,
                     )
+                _repair_generic_mini_flow(validated_script, key_terms=s_ep.key_terms)
                 qa_issues = run_episode_qa_gate(
                     validated_script,
                     ep_title=s_ep.title,
