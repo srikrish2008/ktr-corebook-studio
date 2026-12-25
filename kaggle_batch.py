@@ -909,19 +909,41 @@ def call_groq_with_retry(
             try:
                 parsed = _extract_json_object(last_raw)
                 coerced = coerce_payload_for_schema(parsed, schema_cls)
-                return schema_cls.model_validate(coerced), groq_model
-            except ValidationError as ve:
-                last_exc = ve
-                concise_err = _format_validation_errors(ve)
-                _log(f"[PYDANTIC ERROR] {schema_cls.__name__} attempt {attempt}:\n{concise_err}")
-                if attempt <= max_retries:
-                    cur_user = (
-                        f"Your previous JSON for `{schema_cls.__name__}` failed validation on these exact fields:\n"
-                        f"{concise_err}\n\n"
-                        "FIX ONLY the failing fields above (use single quotes inside text) and return the COMPLETE valid JSON object.\n"
-                        f"PREVIOUS JSON (truncated safely):\n{last_raw[:6500]}"
+                validated = schema_cls.model_validate(coerced)
+                if schema_cls.__name__ == "_SpineLLMOutput" and len(getattr(validated, "episodes", None) or []) == 0:
+                    raise ValueError(
+                        "_SpineLLMOutput returned 0 episodes — `episodes` must be a non-empty list of 5-7 episodes."
                     )
-                    continue
+                return validated, groq_model
+            except ValueError as ve:
+                if isinstance(ve, ValidationError):
+                    last_exc = ve
+                    concise_err = _format_validation_errors(ve)
+                    _log(f"[PYDANTIC ERROR] {schema_cls.__name__} attempt {attempt}:\n{concise_err}")
+                    if attempt <= max_retries:
+                        cur_user = (
+                            f"Your previous JSON for `{schema_cls.__name__}` failed validation on these exact fields:\n"
+                            f"{concise_err}\n\n"
+                            "FIX ONLY the failing fields above (use single quotes inside text) and return the COMPLETE valid JSON object.\n"
+                            f"PREVIOUS JSON (truncated safely):\n{last_raw[:6500]}"
+                        )
+                        continue
+                    raise
+                if schema_cls.__name__ == "_SpineLLMOutput" and "0 episodes" in str(ve):
+                    last_exc = RuntimeError(
+                        f"{ve} (refusing to lock or save empty unit_spine.json; chars={len(last_raw)})"
+                    )
+                    _log(f"[SPINE ERROR] {schema_cls.__name__} attempt {attempt}: {ve} (chars={len(last_raw)})")
+                    if attempt <= max_retries:
+                        cur_user = (
+                            f"{base_user}\n\n"
+                            "CRITICAL RETRY: Your previous JSON returned `episodes: []` (0 episodes). "
+                            "You MUST populate `episodes` with 5 to 7 non-empty episode objects covering the material "
+                            "(each with ep_num, title, pdf_pages, in_syllabus_pages, scope_summary, key_terms). "
+                            "Return ONE complete, strictly valid JSON object (use single quotes inside text)."
+                        )
+                        continue
+                    raise last_exc
                 raise
             except json.JSONDecodeError as je:
                 last_exc = je
@@ -1574,14 +1596,28 @@ def run_unit_video_only(
     (unit_backup_dir / "_scripts").mkdir(parents=True, exist_ok=True)
 
     spine_out = unit_backup_dir / "unit_spine.json"
+    spine: Optional[UnitSpine] = None
     if not force_redo and spine_out.exists():
-        spine = UnitSpine.load(spine_out)
-        _log(f"[RESUME] Loaded existing unit_spine.json ({spine.total_episodes} episodes).")
+        loaded_spine = UnitSpine.load(spine_out)
+        if loaded_spine.episodes:
+            spine = loaded_spine
+            _log(f"[RESUME] Loaded existing unit_spine.json ({spine.total_episodes} episodes).")
+        else:
+            _log(
+                f"[WARNING] Existing {spine_out} has 0 episodes — ignoring empty spine and rebuilding fresh."
+            )
     elif not force_redo and inputs["existing_spine_path"] is not None:
-        spine = UnitSpine.load(inputs["existing_spine_path"])
-        spine.save(spine_out)
-        _log(f"[RESUME] Loaded {inputs['existing_spine_path']} ({spine.total_episodes} episodes).")
-    else:
+        loaded_spine = UnitSpine.load(inputs["existing_spine_path"])
+        if loaded_spine.episodes:
+            spine = loaded_spine
+            spine.save(spine_out)
+            _log(f"[RESUME] Loaded {inputs['existing_spine_path']} ({spine.total_episodes} episodes).")
+        else:
+            _log(
+                f"[WARNING] Existing {inputs['existing_spine_path']} has 0 episodes — ignoring empty spine and rebuilding fresh."
+            )
+
+    if spine is None:
         combined_base = inputs["ppt_text"]
         if inputs["mastery_text"]:
             combined_base = (
@@ -1605,7 +1641,17 @@ def run_unit_video_only(
             base_material_name=inputs["ppt_path"].name,
             status_cb=_log,
         )
+        if not spine.episodes or len(spine.episodes) == 0:
+            raise RuntimeError(
+                f"unit_spine.json generation for {unit_id} returned 0 episodes — "
+                "refusing to lock or save empty unit_spine.json."
+            )
         spine.save(spine_out)
+
+    if len(spine.episodes) == 0:
+        raise RuntimeError(
+            f"unit_spine.json for {unit_id} has 0 episodes — refusing to proceed with 0 / 0 render."
+        )
 
     load_or_init_manifest(
         bundle_root=unit_backup_dir,
