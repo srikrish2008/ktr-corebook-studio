@@ -1668,6 +1668,9 @@ def run_unit_video_only(
     rate_pct: int,
     force_redo: bool = False,
     only_eps: Optional[Set[int]] = None,
+    retry_passes: int = 2,
+    retry_sleep_sec: float = 30.0,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ) -> Dict[str, Any]:
     unit_dir = queue_root / unit_id
     if not unit_dir.is_dir():
@@ -1765,9 +1768,8 @@ def run_unit_video_only(
     )
 
     plan_items = spine_to_plan_items(spine)
-    episode_reports: List[Dict[str, Any]] = []
-    failed: List[Dict[str, str]] = []
-    built_count = 0
+    selected_eps: List[Tuple[Any, Any]] = []
+    reports_by_ep: Dict[int, Dict[str, Any]] = {}
     skipped_count = 0
 
     for s_ep, p_ep in zip(spine.episodes, plan_items):
@@ -1777,11 +1779,16 @@ def run_unit_video_only(
             _log(f"[SKIP] {unit_id}/{ep_name} not in --only-eps {sorted(only_eps)}.")
             skipped_count += 1
             continue
+        selected_eps.append((s_ep, p_ep))
 
+    def _attempt_episode(s_ep: Any, p_ep: Any, pass_num: int) -> Dict[str, Any]:
+        ep_name = f"EP{s_ep.ep_num:02d}"
+        ep_targeted = (only_eps is not None and s_ep.ep_num in only_eps)
         final_mp4 = unit_backup_dir / "videos" / f"{ep_name}.mp4"
         final_script = unit_backup_dir / "_scripts" / f"{ep_name}_script.json"
 
-        ep_force = bool(force_redo or ep_targeted)
+        # On retry passes (pass_num > 1), do not reuse failed/partial checkpoints
+        ep_force = bool(force_redo or ep_targeted or pass_num > 1)
         if not ep_force and final_mp4.exists() and final_mp4.stat().st_size >= MIN_VALID_MP4_BYTES:
             size_mb = round(final_mp4.stat().st_size / (1024 * 1024), 3)
             try:
@@ -1789,17 +1796,17 @@ def run_unit_video_only(
             except Exception:
                 dur_sec = 0.0
             _log(f"[SKIP] {unit_id}/{ep_name}.mp4 already rendered ({size_mb:.2f} MB, {_fmt_duration(dur_sec)}).")
-            episode_reports.append({
+            return {
                 "episode": ep_name,
+                "ep_num": s_ep.ep_num,
                 "status": "skipped",
                 "file": f"videos/{ep_name}.mp4",
                 "size_mb": size_mb,
                 "duration_sec": round(dur_sec, 2),
                 "duration_mmss": _fmt_duration(dur_sec),
                 "under_8mb": size_mb < MAX_SIZE_MB,
-            })
-            skipped_count += 1
-            continue
+                "attempts": pass_num,
+            }
 
         pre_script = None
         if not ep_force and final_script.exists() and final_script.stat().st_size > 100:
@@ -1867,8 +1874,8 @@ def run_unit_video_only(
                     raise RuntimeError(f"Pre-render QA Gate failed: {'; '.join(qa_issues[:4])}")
 
             _log(
-                f"[BUILD] {unit_id}/{ep_name} ({s_ep.ep_num}/{spine.total_episodes}): {s_ep.title} "
-                f"| matched_pyqs={len(matched_pyqs)}"
+                f"[BUILD] {unit_id}/{ep_name} ({s_ep.ep_num}/{spine.total_episodes}) "
+                f"[pass {pass_num}]: {s_ep.title} | matched_pyqs={len(matched_pyqs)}"
             )
             summary = pipeline.run_episode_pipeline(
                 pdf_text=inputs["ppt_text"],
@@ -1913,22 +1920,72 @@ def run_unit_video_only(
             if summary.size_mb >= MAX_SIZE_MB:
                 _log(f"[SIZE WARN] {unit_id}/{ep_name}.mp4 is {summary.size_mb:.2f} MB (>= {MAX_SIZE_MB} MB limit!)")
 
-            episode_reports.append({
+            return {
                 "episode": ep_name,
+                "ep_num": s_ep.ep_num,
                 "status": "built",
                 "file": f"videos/{ep_name}.mp4",
                 "size_mb": round(summary.size_mb, 3),
                 "duration_sec": round(summary.duration_sec, 2),
                 "duration_mmss": _fmt_duration(summary.duration_sec),
                 "under_8mb": summary.size_mb < MAX_SIZE_MB,
-            })
-            built_count += 1
+                "attempts": pass_num,
+            }
         except Exception as exc:
-            err_msg = f"{type(exc).__name__}: {str(exc)[:220]}"
-            _log(f"[ERROR] {unit_id}/{ep_name} failed: {err_msg}")
+            err_msg = f"{type(exc).__name__}: {str(exc)[:500]}"
+            _log(f"[ERROR] {unit_id}/{ep_name} failed (pass {pass_num}): {err_msg}")
             traceback.print_exc()
-            failed.append({"episode": ep_name, "error": err_msg})
-            episode_reports.append({"episode": ep_name, "status": "failed", "error": err_msg})
+            return {
+                "episode": ep_name,
+                "ep_num": s_ep.ep_num,
+                "status": "failed",
+                "error": err_msg,
+                "attempts": pass_num,
+            }
+
+    # --- Pass 1: all selected episodes ---
+    for s_ep, p_ep in selected_eps:
+        reports_by_ep[s_ep.ep_num] = _attempt_episode(s_ep, p_ep, pass_num=1)
+
+    # --- Automatic Retry Passes: only failed ep_nums, sleep 30s between passes ---
+    retry_passes_used = 0
+    for retry_idx in range(1, max(0, int(retry_passes)) + 1):
+        failed_eps = [
+            (s_ep, p_ep)
+            for s_ep, p_ep in selected_eps
+            if reports_by_ep[s_ep.ep_num]["status"] == "failed"
+        ]
+        if not failed_eps:
+            break
+        retry_passes_used = retry_idx
+        failed_nums = [s_ep.ep_num for s_ep, _ in failed_eps]
+        _log(
+            f"[RETRY PASS {retry_idx}/{retry_passes}] {unit_id}: "
+            f"{len(failed_eps)} failed episode(s) (ep_num={failed_nums}) — "
+            f"sleeping {retry_sleep_sec:.0f}s before retrying..."
+        )
+        sleep_fn(retry_sleep_sec)
+        for s_ep, p_ep in failed_eps:
+            reports_by_ep[s_ep.ep_num] = _attempt_episode(s_ep, p_ep, pass_num=1 + retry_idx)
+
+    # Build final ordered summaries
+    episode_reports: List[Dict[str, Any]] = []
+    failed: List[Dict[str, Any]] = []
+    built_count = 0
+    for s_ep, _ in selected_eps:
+        rep = reports_by_ep[s_ep.ep_num]
+        episode_reports.append(rep)
+        if rep["status"] == "built":
+            built_count += 1
+        elif rep["status"] == "skipped":
+            skipped_count += 1
+        elif rep["status"] == "failed":
+            failed.append({
+                "episode": rep["episode"],
+                "ep_num": s_ep.ep_num,
+                "attempts": rep.get("attempts", 1),
+                "error": rep["error"],
+            })
 
     shutil.rmtree(work_base, ignore_errors=True)
     upload_to_r2_if_configured(unit_backup_dir, unit_id)
@@ -1938,6 +1995,7 @@ def run_unit_video_only(
         "unit_id": unit_id,
         "video_only": True,
         "force_redo": force_redo,
+        "retry_passes_used": retry_passes_used,
         "total_episodes": spine.total_episodes,
         "rendered_episodes": rendered_eps,
         "built_count": built_count,
@@ -1958,14 +2016,26 @@ def run_unit_video_only(
     unit_summary_path.write_text(json.dumps(unit_report, indent=2), encoding="utf-8")
 
     _log(f"----------- COMPLETION GATE [{unit_id}] -----------")
-    _log(f"  {rendered_eps} / {spine.total_episodes} episodes rendered (built={built_count}, skipped={skipped_count}, failed={len(failed)})")
+    _log(
+        f"  {rendered_eps} / {spine.total_episodes} episodes rendered "
+        f"(built={built_count}, skipped={skipped_count}, failed={len(failed)}, retry_passes_used={retry_passes_used})"
+    )
     for ep in episode_reports:
         if ep["status"] in ("built", "skipped"):
             tag = "OK" if ep.get("under_8mb", True) else "OVER-8MB"
             _log(f"  [{ep['status'].upper():7s}] {ep['file']} | {ep['size_mb']:.2f} MB | {ep['duration_mmss']} | {tag}")
         else:
-            _log(f"  [FAILED ] {ep['episode']} -> {ep['error']}")
+            _log(f"  [FAILED ] {ep['episode']} (after {ep.get('attempts', 1)} attempt(s)) -> {ep['error']}")
     _log(f"  Saved: {unit_summary_path}")
+    if failed:
+        _log(f"  [FAILURE SUMMARY] {len(failed)} episode(s) FAILED after all retries:")
+        for f_item in failed:
+            _log(
+                f"    - {f_item['episode']} (ep_num={f_item['ep_num']}, "
+                f"attempts={f_item['attempts']}): {f_item['error']}"
+            )
+    elif retry_passes_used > 0:
+        _log(f"  [RECOVERY PASS] All previously failed episodes succeeded after {retry_passes_used} retry pass(es)!")
     _log("---------------------------------------------------")
     sys.stdout.flush()
     return unit_report
