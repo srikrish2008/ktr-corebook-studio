@@ -1312,17 +1312,22 @@ def render_cheat_sheet_png(
     gap = max(22, min(48, int(content_w * 0.038))) if n > 1 else 0
     box_w = (content_w - gap * (n - 1)) / n
     palette = [COLOR_AMBER, COLOR_CYAN, COLOR_GREEN, COLOR_CYAN, COLOR_GREEN]
+    max_box_h = max(68, footer_limit - y - 130)
     use_f = _load_font(15, kind="bold")
     step_wrapped: List[List[str]] = []
-    for fsize in (15, 14, 13, 12, 11):
+    for fsize in (15, 14, 13, 12, 11, 10, 9):
         cand_f = _load_font(fsize, kind="bold")
         cand_all = [_wrap_plain(st_lbl, cand_f, int(max(58, box_w - 14))) for st_lbl in steps]
+        cand_step = int(fsize * 1.24)
+        needed_h = max(len(x) for x in cand_all) * cand_step + 18
         use_f, step_wrapped = cand_f, cand_all
-        if max(len(x) for x in cand_all) <= 3:
+        if needed_h <= max_box_h:
             break
-    lstep = int(use_f.size * 1.24)
-    box_h = max(68, max(len(x) for x in step_wrapped) * lstep + 22)
-    box_h = min(box_h, max(68, footer_limit - y - 130))
+    lstep = max(11, int(use_f.size * 1.24))
+    box_h = min(max_box_h, max(68, max(len(x) for x in step_wrapped) * lstep + 20))
+    # Final safety cap so lines never cross past bottom border of the box
+    max_lines_fit = max(1, (box_h - 10) // lstep)
+    step_wrapped = [fl[:max_lines_fit] for fl in step_wrapped]
     for i, flines in enumerate(step_wrapped):
         bx = margin_x + i * (box_w + gap)
         bx2 = min(float(VIDEO_WIDTH - margin_x), bx + box_w)

@@ -1110,11 +1110,13 @@ _TRUNCATED_END_RE = re.compile(
     re.IGNORECASE,
 )
 _PLACEHOLDER_BOARD_RE = re.compile(
-    r"^(?:diagram|illustration|figure|image|visual|drawing|sketch)\s+of\b|"
+    r"^(?:diagram|illustration|figure|image|visual|drawing|sketch|schematic)\s+of\b|"
+    r"\bstructural\s+sketch\b|\bdiagram\s+placeholder\b|\bvisual\s+placeholder\b|"
     r"\b(?:plant|animal|eukaryotic|prokaryotic)\s+cell\s+with\s+labeled\b|"
     r"^labeled\s+(?:diagram|organelles|structure|cell)\b",
     re.IGNORECASE,
 )
+_GENERIC_FLOW_TOKENS = {"hook", "core", "core rule", "concept", "example", "trap", "exam trap", "exam result", "summary", "recap", "visual intuition"}
 _KNOWN_SCIENTIST_TOKENS = {"schleiden", "schwann", "virchow", "hooke", "leeuwenhoek", "janssen", "nicolson", "singer", "meselson", "stahl"}
 
 
@@ -1170,6 +1172,17 @@ def run_episode_qa_gate(
                 fv = (field_val or "").strip()
                 if fv and _TRUNCATED_END_RE.search(fv):
                     issues.append(f"Truncated cheat_sheet.{field_name}: ends with {fv[-32:]!r}")
+            # Reject generic fallback mini_flow (e.g. Hook -> Core -> Example -> Trap)
+            flow_norm = [re.sub(r"[^a-z\s]", "", s.lower()).strip() for s in (b.cheat_sheet.mini_flow or []) if s.strip()]
+            if flow_norm:
+                generic_hits = sum(1 for tok in flow_norm if tok in _GENERIC_FLOW_TOKENS)
+                if generic_hits >= 3 or flow_norm[:4] in (
+                    ["hook", "core", "example", "trap"],
+                    ["concept", "core rule", "example", "exam result"],
+                ):
+                    issues.append(
+                        f"Generic fallback cheat_sheet.mini_flow detected ({b.cheat_sheet.mini_flow}) — replace with actual topic steps."
+                    )
 
         # 2. Empty placeholder boards (bare caption with no diagram & no bullets)
         has_diag = False
