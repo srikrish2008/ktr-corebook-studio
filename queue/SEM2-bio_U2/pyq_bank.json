@@ -1,0 +1,228 @@
+{
+  "course_code": "26BTB1001T",
+  "unit": "U2",
+  "title": "Biomolecules as Data Structures",
+  "count": 20,
+  "questions": [
+    {
+      "id": "CT1-2026-A-Q06",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S5",
+      "question": "What is BLAST? Mention any two applications of BLAST in computational biology."
+    },
+    {
+      "id": "CT1-2026-A-Q07",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S2",
+      "question": "What are nucleic acids? Name the two major types of nucleic acids."
+    },
+    {
+      "id": "CT1-2026-A-Q08",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "Why is cholesterol important to cells? Mention any two biological functions."
+    },
+    {
+      "id": "CT1-2026-A-Q09",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "Why is glycogen considered a storage form of glucose in humans?"
+    },
+    {
+      "id": "CT1-2026-A-Q10",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "What are polysaccharides? Give two examples and state their biological roles."
+    },
+    {
+      "id": "CT1-2026-B-Q06",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "Define carbohydrates and give one example."
+    },
+    {
+      "id": "CT1-2026-B-Q07",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "What is a glycosidic bond? How is it formed?"
+    },
+    {
+      "id": "CT1-2026-B-Q08",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "What does an amphipathic molecule mean? Give an example."
+    },
+    {
+      "id": "CT1-2026-B-Q09",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S4",
+      "question": "List the three components of a nucleotide."
+    },
+    {
+      "id": "CT1-2026-B-Q10",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 2,
+      "unit": "U2",
+      "topic": "S6",
+      "question": "What is the Human Genome Project? Mention any two major objectives of the project."
+    },
+    {
+      "id": "CT1-2026-A-Q13",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 4,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "Explain the biological importance of carbohydrates. Discuss their roles in energy supply, energy storage, structural support, cell recognition, and signalling."
+    },
+    {
+      "id": "CT1-2026-A-Q14",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 4,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "Describe the structure of ATP and explain how ATP functions as the universal energy currency of the cell."
+    },
+    {
+      "id": "CT1-2026-A-Q15",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 4,
+      "unit": "U2",
+      "topic": "S1",
+      "question": "Describe the structure and functions of triglycerides and phospholipids. How does their structure relate to their biological roles?"
+    },
+    {
+      "id": "CT1-2026-B-Q13",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 4,
+      "unit": "U2",
+      "topic": "S3",
+      "question": "Compare the lock-and-key and induced-fit models of enzyme action. Which model better explains the dynamic nature of enzyme–substrate interactions?"
+    },
+    {
+      "id": "CT1-2026-B-Q14",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 4,
+      "unit": "U2",
+      "topic": "S2",
+      "question": "Explain the Central Dogma of Molecular Biology"
+    },
+    {
+      "id": "CT1-2026-B-Q15",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 4,
+      "unit": "U2",
+      "topic": "S4",
+      "question": "Explain the structure of DNA and the role of complementary base pairing in maintaining genetic information."
+    },
+    {
+      "id": "CT1-2026-A-Q18",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 12,
+      "unit": "U2",
+      "topic": "S2",
+      "question": "Explain the structure–function relationship of proteins."
+    },
+    {
+      "id": "CT1-2026-A-Q19",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "A",
+      "marks": 12,
+      "unit": "U2",
+      "topic": "S4",
+      "question": "Compare DNA and RNA in detail Explain how these structural differences enable them to perform different roles."
+    },
+    {
+      "id": "CT1-2026-B-Q18",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 12,
+      "unit": "U2",
+      "topic": "S2",
+      "question": "“Biomolecules can be viewed as biological data structures.” Discuss this statement."
+    },
+    {
+      "id": "CT1-2026-B-Q19",
+      "year": 2026,
+      "exam": "CA1",
+      "slot": "A",
+      "set": "B",
+      "marks": 12,
+      "unit": "U2",
+      "topic": "S5",
+      "question": "Explain BLAST as a computational tool for biological sequence analysis."
+    }
+  ]
+}
