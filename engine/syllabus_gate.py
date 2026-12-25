@@ -88,25 +88,43 @@ class UnitSpine(BaseModel):
         return cls.model_validate_json(Path(path).read_text(encoding="utf-8"))
 
 
-SPINE_SYSTEM_PROMPT = f"""You are a strict university Syllabus Gatekeeper building `unit_spine.json` for KTR CORΞBOOK.
+SPINE_SYSTEM_PROMPT = f"""You are a university Syllabus Gatekeeper building `unit_spine.json` for KTR CORΞBOOK.
 
-STRICT RULES (ZERO EXCEPTIONS):
-1. Compare EVERY page/topic of the Base Learning Material against the Official Syllabus Text.
-2. Classify each page in `page_classifications`:
-   - `IN_SYLLABUS`: Page teaches a topic required by the Official Syllabus.
-   - `OUT_OF_SYLLABUS`: Extra/unrelated/filler page (hard-dropped from all downstream assets!).
-   - `SYLLABUS_GAP`: Syllabus topic missing from Base Material (also add to `syllabus_gaps` with `source: "ai_synthesized"`).
-3. Split all `IN_SYLLABUS` content + `SYLLABUS_GAP` topics naturally into **{MIN_EPISODES} to {MAX_EPISODES} cohesive, non-overlapping episodes** (merge thin sub-topics).
-4. Each episode's `in_syllabus_pages` MUST contain ONLY `IN_SYLLABUS` page numbers. Set `pdf_pages` cleanly (e.g., "Pages 4-11").
-5. Keep ALL JSON string fields ultra-concise so output stays well under the token limit:
+STRICT RULES:
+1. Build **`episodes` FIRST** (before `page_classifications` and `syllabus_gaps`) so output is never truncated before episodes are emitted.
+2. Split all unit topics naturally into **{MIN_EPISODES} to {MAX_EPISODES} cohesive, non-overlapping episodes** (merge thin sub-topics; never return fewer than 3 episodes for a full unit).
+3. Syllabus mode:
+   - If a separate **OFFICIAL SYLLABUS** with explicit topics is provided, mark genuinely unrelated/extra pages as `OUT_OF_SYLLABUS` and missing syllabus topics as `SYLLABUS_GAP`.
+   - If **NO separate syllabus file** is provided (mastery_notes + unit_ppt mode), treat ALL content in `mastery_notes.pdf` and `unit_ppt.pdf` as `IN_SYLLABUS` — DO NOT drop pages as `OUT_OF_SYLLABUS`!
+   - Never mark diagram-heavy or omitted/summarized lecture pages as `OUT_OF_SYLLABUS`.
+4. `page_classifications`: keep it COMPACT! Only list `OUT_OF_SYLLABUS` or `SYLLABUS_GAP` exceptions (plus optional representative `IN_SYLLABUS` entries). You may leave `page_classifications: []` on large decks when all pages are in-syllabus — `in_syllabus_pages` inside each episode tracks coverage.
+5. Each episode's `in_syllabus_pages` MUST contain ONLY valid in-syllabus page numbers. Set `pdf_pages` cleanly (e.g., "Pages 4-11").
+6. Keep ALL JSON string fields ultra-concise so output stays well under the token limit:
    - `topic_label`: 2–5 words max.
    - `reason`: leave empty `""` unless `OUT_OF_SYLLABUS` (then <= 6 words).
    - `scope_summary`: <= 16 words.
    - `syllabus_line`: <= 12 words.
    - `key_terms`: <= 8 short terms per episode.
    - `forbidden_topics`: leave empty `[]` (auto-populated in Python).
-6. If an episode has `gap_topics`: set `source` to `"ai_synthesized"` or `"mixed"`; otherwise `"pdf"`.
-7. Return complete, valid JSON matching `_SpineLLMOutput` only."""
+7. If an episode has `gap_topics`: set `source` to `"ai_synthesized"` or `"mixed"`; otherwise `"pdf"`.
+8. Return complete, valid JSON matching `_SpineLLMOutput` only."""
+
+
+def validate_unit_spine(spine: UnitSpine, min_episodes: int = 3) -> None:
+    """Refuse to lock or save a degenerate unit_spine.json."""
+    ep_count = len(spine.episodes or [])
+    if ep_count < min_episodes:
+        raise RuntimeError(
+            f"unit_spine.json validation failed for {spine.subject_code}/{spine.unit_tag}: "
+            f"only {ep_count} episodes (minimum required: {min_episodes}) — refusing to lock or save."
+        )
+    in_count = len(spine.in_syllabus_pages or [])
+    out_count = len(spine.out_of_syllabus_pages or [])
+    if out_count > in_count:
+        raise RuntimeError(
+            f"unit_spine.json validation failed for {spine.subject_code}/{spine.unit_tag}: "
+            f"OUT_OF_SYLLABUS ({out_count}) > IN_SYLLABUS ({in_count}) — refusing to lock or save."
+        )
 
 
 def _populate_forbidden_and_sanitize(
@@ -118,11 +136,26 @@ def _populate_forbidden_and_sanitize(
     used_model: str,
     official_syllabus_text: str,
     base_material_name: str,
+    strict_syllabus_filter: bool = True,
 ) -> UnitSpine:
-    """Hard-enforce zero OUT_OF_SYLLABUS leakage and auto-populate FORBIDDEN_TOPICS per episode."""
+    """Hard-enforce zero OUT_OF_SYLLABUS leakage (when strict) and auto-populate FORBIDDEN_TOPICS."""
     in_pages: Set[int] = set()
     out_pages: Set[int] = set()
+    cleaned_pcs: List[PageClassification] = []
     for pc in raw.page_classifications:
+        if not strict_syllabus_filter and pc.status == "OUT_OF_SYLLABUS":
+            # No separate syllabus file was provided: do not drop unit_ppt/mastery_notes pages.
+            in_pages.add(pc.page_num)
+            cleaned_pcs.append(
+                PageClassification(
+                    page_num=pc.page_num,
+                    status="IN_SYLLABUS",
+                    topic_label=pc.topic_label,
+                    reason="",
+                )
+            )
+            continue
+        cleaned_pcs.append(pc)
         if pc.status == "IN_SYLLABUS":
             in_pages.add(pc.page_num)
         elif pc.status == "OUT_OF_SYLLABUS":
@@ -185,7 +218,7 @@ def _populate_forbidden_and_sanitize(
         used_model=used_model,
         official_syllabus_text=official_syllabus_text.strip(),
         base_material_name=base_material_name,
-        page_classifications=raw.page_classifications,
+        page_classifications=cleaned_pcs,
         in_syllabus_pages=sorted(in_pages),
         out_of_syllabus_pages=sorted(out_pages),
         syllabus_gaps=gaps,
@@ -204,6 +237,7 @@ def build_unit_spine(
     key_label: str = "Key 1",
     base_material_name: str = "base_material.pdf",
     status_cb: StatusCallback = None,
+    strict_syllabus_filter: bool = True,
 ) -> UnitSpine:
     """Build strict unit_spine.json using HIGH_TIER (locked per unit)."""
     if not (official_syllabus_text or "").strip():
@@ -216,11 +250,12 @@ def build_unit_spine(
         f"- Semester: {semester}\n"
         f"- Subject Code: {subject_code}\n"
         f"- Unit: {unit_tag}\n"
-        f"- Base Material: {base_material_name}\n\n"
+        f"- Base Material: {base_material_name}\n"
+        f"- Separate Official Syllabus Provided: {'YES' if strict_syllabus_filter else 'NO (treat ALL base material pages as IN_SYLLABUS)'}\n\n"
         f"=== OFFICIAL SYLLABUS (AUTHORITATIVE CONTRACT) ===\n"
         f"{official_syllabus_text.strip()}\n"
         f"=== END OFFICIAL SYLLABUS ===\n\n"
-        f"=== BASE LEARNING MATERIAL (CLASSIFY EVERY PAGE) ===\n"
+        f"=== BASE LEARNING MATERIAL (DIGEST / PAGES) ===\n"
         f"{base_pdf_text.strip()}\n"
         f"=== END BASE LEARNING MATERIAL ==="
     )
@@ -246,7 +281,9 @@ def build_unit_spine(
         used_model=used_model,
         official_syllabus_text=official_syllabus_text,
         base_material_name=base_material_name,
+        strict_syllabus_filter=strict_syllabus_filter,
     )
+    validate_unit_spine(spine, min_episodes=3)
     if status_cb:
         status_cb(
             f"unit_spine.json locked via {used_model}: {len(spine.episodes)} eps | "

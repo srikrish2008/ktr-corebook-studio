@@ -58,7 +58,13 @@ from engine.config import (
 )
 from engine.manifest_r2 import load_or_init_manifest, update_manifest_video
 from engine.pdf_extractor import extract_pdf_bytes
-from engine.syllabus_gate import UnitSpine, build_unit_spine, get_episode_sliced_text, spine_to_plan_items
+from engine.syllabus_gate import (
+    UnitSpine,
+    build_unit_spine,
+    get_episode_sliced_text,
+    spine_to_plan_items,
+    validate_unit_spine,
+)
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -807,10 +813,10 @@ _COMPACT_SCHEMAS: Dict[str, str] = {
         '"diagram_stage":0,"pause_after_sec":0.0,"narration":"rich spoken walkthrough (60-110 words, single quotes only)"}]}]}'
     ),
     "_SpineLLMOutput": (
-        '{"unit_title":"...","page_classifications":[{"page_num":1,"status":"IN_SYLLABUS|OUT_OF_SYLLABUS|SYLLABUS_GAP",'
-        '"topic_label":"2-5 words","reason":""}],"syllabus_gaps":[{"topic":"...","syllabus_line":"...","assigned_ep_num":1,'
-        '"source":"ai_synthesized"}],"episodes":[{"ep_num":1,"title":"...","pdf_pages":"Pages 1-10",'
-        '"in_syllabus_pages":[1,2],"scope_summary":"<=16 words","key_terms":["t1"],"gap_topics":[],"source":"pdf|mixed|ai_synthesized"}]}'
+        '{"unit_title":"...","episodes":[{"ep_num":1,"title":"...","pdf_pages":"Pages 1-15",'
+        '"in_syllabus_pages":[1,2,3],"scope_summary":"<=16 words","key_terms":["t1"],"gap_topics":[],"source":"pdf"}],'
+        '"syllabus_gaps":[{"topic":"...","syllabus_line":"...","assigned_ep_num":1,"source":"ai_synthesized"}],'
+        '"page_classifications":[]}'
     ),
     "TightenPatch": '{"items":[{"board_num":1,"beat_num":1,"narration":"tightened spoken text"}]}',
 }
@@ -910,10 +916,31 @@ def call_groq_with_retry(
                 parsed = _extract_json_object(last_raw)
                 coerced = coerce_payload_for_schema(parsed, schema_cls)
                 validated = schema_cls.model_validate(coerced)
-                if schema_cls.__name__ == "_SpineLLMOutput" and len(getattr(validated, "episodes", None) or []) == 0:
-                    raise ValueError(
-                        "_SpineLLMOutput returned 0 episodes — `episodes` must be a non-empty list of 5-7 episodes."
-                    )
+                if schema_cls.__name__ == "_SpineLLMOutput":
+                    ep_count = len(getattr(validated, "episodes", None) or [])
+                    if ep_count < 3:
+                        raise ValueError(
+                            f"_SpineLLMOutput returned only {ep_count} episodes — "
+                            "`episodes` must contain 5 to 7 non-overlapping episodes (minimum 3)."
+                        )
+                    out_set = {
+                        pc.page_num
+                        for pc in (getattr(validated, "page_classifications", None) or [])
+                        if getattr(pc, "status", "") == "OUT_OF_SYLLABUS"
+                    }
+                    in_set = {
+                        pc.page_num
+                        for pc in (getattr(validated, "page_classifications", None) or [])
+                        if getattr(pc, "status", "") == "IN_SYLLABUS"
+                    }
+                    for ep in (getattr(validated, "episodes", None) or []):
+                        in_set.update(getattr(ep, "in_syllabus_pages", None) or [])
+                    in_set -= out_set
+                    if len(out_set) > len(in_set):
+                        raise ValueError(
+                            f"_SpineLLMOutput rejected too many pages: OUT_OF_SYLLABUS ({len(out_set)}) > "
+                            f"IN_SYLLABUS ({len(in_set)}). Do NOT drop unit pages — treat unit material as IN_SYLLABUS."
+                        )
                 return validated, groq_model
             except ValueError as ve:
                 if isinstance(ve, ValidationError):
@@ -929,17 +956,20 @@ def call_groq_with_retry(
                         )
                         continue
                     raise
-                if schema_cls.__name__ == "_SpineLLMOutput" and "0 episodes" in str(ve):
+                if schema_cls.__name__ == "_SpineLLMOutput" and (
+                    "episodes" in str(ve) or "OUT_OF_SYLLABUS" in str(ve)
+                ):
                     last_exc = RuntimeError(
-                        f"{ve} (refusing to lock or save empty unit_spine.json; chars={len(last_raw)})"
+                        f"{ve} (refusing to lock or save invalid unit_spine.json; chars={len(last_raw)})"
                     )
                     _log(f"[SPINE ERROR] {schema_cls.__name__} attempt {attempt}: {ve} (chars={len(last_raw)})")
                     if attempt <= max_retries:
                         cur_user = (
                             f"{base_user}\n\n"
-                            "CRITICAL RETRY: Your previous JSON returned `episodes: []` (0 episodes). "
-                            "You MUST populate `episodes` with 5 to 7 non-empty episode objects covering the material "
+                            f"CRITICAL RETRY: Your previous JSON failed spine validation: {ve}\n"
+                            "Output `episodes` FIRST with 5 to 7 non-empty episode objects covering the full unit "
                             "(each with ep_num, title, pdf_pages, in_syllabus_pages, scope_summary, key_terms). "
+                            "Leave `page_classifications: []` unless a page is indisputably unrelated. "
                             "Return ONE complete, strictly valid JSON object (use single quotes inside text)."
                         )
                         continue
@@ -1566,6 +1596,69 @@ def upload_to_r2_if_configured(unit_backup_dir: Path, unit_id: str) -> bool:
 # 8. Sequential Video-Only Unit Runner + Per-Unit Completion Gate
 # ---------------------------------------------------------------------------
 
+def _build_compact_spine_digest(ppt_text: str, mastery_text: str, max_chars: int = 5600) -> str:
+    """
+    Build a full-unit topic digest that fits cleanly inside GROQ_MAX_INPUT_CHARS
+    so head/tail truncation never hides pages 7..N-5 of large slide decks.
+    """
+    sections: List[str] = []
+    mn_budget = 1900 if mastery_text else 0
+    if mastery_text:
+        mn_clean = re.sub(r"\s+", " ", mastery_text).strip()
+        sections.append(
+            "=== MASTERY NOTES CONTENTS / PRIMARY ANCHOR ===\n"
+            + mn_clean[:mn_budget]
+            + ("\n[...]" if len(mn_clean) > mn_budget else "")
+        )
+
+    page_re = re.compile(r"--- PDF PAGE (\d+) ---")
+    parts = page_re.split(ppt_text or "")
+    pages: List[Tuple[int, str]] = []
+    if len(parts) >= 3:
+        i = 1
+        while i + 1 < len(parts):
+            pnum = int(parts[i])
+            body = re.sub(r"\s+", " ", parts[i + 1]).strip()
+            # Drop lone slide-number prefixes like "14 "
+            body = re.sub(r"^\d{1,3}\s*", "", body).strip()
+            pages.append((pnum, body))
+            i += 2
+
+    ppt_budget = max(1200, max_chars - sum(len(s) for s in sections) - 120)
+    if pages:
+        total_p = len(pages)
+        p1_num, p1_body = pages[0]
+        p1_slice = p1_body[: min(850, ppt_budget // 3)]
+        lines: List[str] = [f"UNIT PPT TOTAL PAGES: {total_p}"]
+        if p1_slice:
+            lines.append(f"p{p1_num}: {p1_slice}")
+        rem = ppt_budget - sum(len(ln) + 1 for ln in lines)
+        rest = [(n, b) for (n, b) in pages[1:] if b]
+        if rest and rem > 120:
+            # Sample evenly across ALL non-empty pages so start, middle, and end are represented
+            per_line = 58
+            max_lines = max(8, rem // (per_line + 12))
+            if len(rest) > max_lines:
+                step = (len(rest) - 1) / max(1, max_lines - 1)
+                sampled = [rest[round(k * step)] for k in range(max_lines)]
+            else:
+                sampled = rest
+            # Deduplicate while preserving order
+            seen_p: Set[int] = set()
+            for n, b in sampled:
+                if n in seen_p:
+                    continue
+                seen_p.add(n)
+                snippet = b[:per_line].rstrip()
+                lines.append(f"p{n}: {snippet}")
+        sections.append("=== UNIT PPT FULL-DECK DIGEST ===\n" + "\n".join(lines))
+    elif ppt_text:
+        clean_ppt = re.sub(r"\s+", " ", ppt_text).strip()
+        sections.append("=== UNIT PPT DIGEST ===\n" + clean_ppt[:ppt_budget])
+
+    return "\n\n".join(sections)[:max_chars]
+
+
 def run_unit_video_only(
     unit_id: str,
     queue_root: Path,
@@ -1599,36 +1692,39 @@ def run_unit_video_only(
     spine: Optional[UnitSpine] = None
     if not force_redo and spine_out.exists():
         loaded_spine = UnitSpine.load(spine_out)
-        if loaded_spine.episodes:
+        try:
+            validate_unit_spine(loaded_spine, min_episodes=3)
             spine = loaded_spine
             _log(f"[RESUME] Loaded existing unit_spine.json ({spine.total_episodes} episodes).")
-        else:
-            _log(
-                f"[WARNING] Existing {spine_out} has 0 episodes — ignoring empty spine and rebuilding fresh."
-            )
+        except RuntimeError as exc:
+            _log(f"[WARNING] Ignoring invalid existing {spine_out}: {exc} — rebuilding fresh.")
     elif not force_redo and inputs["existing_spine_path"] is not None:
         loaded_spine = UnitSpine.load(inputs["existing_spine_path"])
-        if loaded_spine.episodes:
+        try:
+            validate_unit_spine(loaded_spine, min_episodes=3)
             spine = loaded_spine
             spine.save(spine_out)
             _log(f"[RESUME] Loaded {inputs['existing_spine_path']} ({spine.total_episodes} episodes).")
-        else:
-            _log(
-                f"[WARNING] Existing {inputs['existing_spine_path']} has 0 episodes — ignoring empty spine and rebuilding fresh."
-            )
+        except RuntimeError as exc:
+            _log(f"[WARNING] Ignoring invalid existing {inputs['existing_spine_path']}: {exc} — rebuilding fresh.")
 
     if spine is None:
-        combined_base = inputs["ppt_text"]
-        if inputs["mastery_text"]:
-            combined_base = (
-                f"=== MASTERY NOTES SUMMARY (PRIMARY ANCHOR) ===\n{inputs['mastery_text'][:4500]}\n"
-                f"=== END MASTERY NOTES ===\n\n{inputs['ppt_text']}"
+        has_official_syllabus = bool((inputs["syllabus_text"] or "").strip())
+        combined_base = _build_compact_spine_digest(inputs["ppt_text"], inputs["mastery_text"])
+        if has_official_syllabus:
+            spine_syllabus_text = inputs["syllabus_text"].strip()
+        else:
+            spine_syllabus_text = (
+                f"NO SEPARATE SYLLABUS FILE PROVIDED FOR {unit_id}. "
+                f"Treat ALL content in mastery_notes.pdf and {inputs['ppt_path'].name} as IN_SYLLABUS "
+                "(do NOT mark unit pages as OUT_OF_SYLLABUS; leave page_classifications empty [] and "
+                "split ALL unit topics evenly into 5 to 7 cohesive episodes covering pages 1 through "
+                f"{inputs['ppt_pages']})."
             )
-        spine_syllabus_text = inputs["syllabus_text"] or (
-            f"Official scope anchored strictly on finalized mastery_notes.pdf and {inputs['ppt_path'].name} "
-            f"for {unit_id} (optional syllabus file was missing or image-only)."
+        _log(
+            f"[SPINE] Building locked unit_spine.json for {unit_id} via Groq ({groq_model}) "
+            f"| strict_syllabus={has_official_syllabus} | digest={len(combined_base)} chars..."
         )
-        _log(f"[SPINE] Building locked unit_spine.json for {unit_id} via Groq ({groq_model})...")
         spine = build_unit_spine(
             official_syllabus_text=spine_syllabus_text,
             base_pdf_text=combined_base,
@@ -1640,18 +1736,12 @@ def run_unit_video_only(
             key_label="Groq",
             base_material_name=inputs["ppt_path"].name,
             status_cb=_log,
+            strict_syllabus_filter=has_official_syllabus,
         )
-        if not spine.episodes or len(spine.episodes) == 0:
-            raise RuntimeError(
-                f"unit_spine.json generation for {unit_id} returned 0 episodes — "
-                "refusing to lock or save empty unit_spine.json."
-            )
+        validate_unit_spine(spine, min_episodes=3)
         spine.save(spine_out)
 
-    if len(spine.episodes) == 0:
-        raise RuntimeError(
-            f"unit_spine.json for {unit_id} has 0 episodes — refusing to proceed with 0 / 0 render."
-        )
+    validate_unit_spine(spine, min_episodes=3)
 
     load_or_init_manifest(
         bundle_root=unit_backup_dir,
