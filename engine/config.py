@@ -503,7 +503,33 @@ def fix_tts_pronunciation(text: str) -> str:
     # Phonetic overrides for commonly mispronounced terms (audio only)
     for pat, repl in _TTS_PHONETIC_OVERRIDES:
         out = pat.sub(repl, out)
+    # Scientific notation & Unicode superscripts -> natural spoken English
+    _sup_trans = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+    out = re.sub(
+        r"×\s*10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)",
+        lambda m: f" times 10 to the {m.group(1).translate(_sup_trans).replace('-', 'minus ')}",
+        out,
+    )
+    out = re.sub(
+        r"\b10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)",
+        lambda m: f"10 to the {m.group(1).translate(_sup_trans).replace('-', 'minus ')}",
+        out,
+    )
+    out = re.sub(r"×\s*10\^\s*-\s*(\d+)", r" times 10 to the minus \1", out)
+    out = re.sub(r"×\s*10\^\s*(\d+)", r" times 10 to the \1", out)
+    out = re.sub(r"×\s*10\^", " times 10 to the ", out)
+    out = re.sub(r"\b10\^\s*-\s*(\d+)", r"10 to the minus \1", out)
+    out = re.sub(r"\b10\^\s*(\d+)", r"10 to the \1", out)
+    out = out.replace("×", " times ")
+    # Negative differential/variable prefix (e.g. '-d' -> 'minus d', without breaking hyphenated words)
+    out = re.sub(r"(?<![A-Za-z0-9])[-−]d(?![a-z]{2})", "minus d", out)
+    # Greek & subscript symbols (specific compounds BEFORE bare 'ε')
+    out = out.replace("εᵣ", " epsilon r ").replace("\u03b5\u1d63", " epsilon r ")
+    out = out.replace("ε_r", " epsilon r ").replace("ε₀", " epsilon zero ")
+    out = out.replace("ε_0", " epsilon zero ").replace("ε", " epsilon ")
+    out = out.replace("ρ", " rho ").replace("∇", " del ")
     out = out.replace("∂", " partial ").replace("∫", " integral ").replace("∑", " sum ")
+    out = re.sub(r"\bdl\b", "d l", out)
     out = out.replace("≠", " not equal to ").replace("≤", " less than or equal to ")
     out = out.replace("≥", " greater than or equal to ").replace("∞", " infinity ")
     out = out.replace("→", " leads to ").replace("⇒", " implies ").replace("±", " plus or minus ")
