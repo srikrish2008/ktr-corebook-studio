@@ -843,14 +843,23 @@ def _load_episode_files(scripts_dir: Path) -> List[Tuple[Path, Dict[str, Any], O
     return loaded
 
 
+def _norm_ws_hyphen(text: str) -> str:
+    """Normalize hyphens/dashes and consecutive whitespace to single spaces for keyword matching."""
+    return re.sub(r"[\-\u2010-\u2015\s]+", " ", (text or "").strip().lower()).strip()
+
+
 def _keyword_matches(keyword: str, text_low: str) -> bool:
     kw = keyword.strip().lower()
     if not kw:
         return False
     kw_norm = _compact_cmp(kw)
+    kw_space = _norm_ws_hyphen(kw)
+    txt_space = _norm_ws_hyphen(text_low)
     if any(ch in kw for ch in ("=", "*", "/", "-", " ")):
-        if kw in text_low or kw_norm in _compact_cmp(text_low):
+        if kw in text_low or kw_norm in _compact_cmp(text_low) or kw_space in txt_space:
             return True
+    if re.search(rf"\b{re.escape(kw_space)}\b", txt_space):
+        return True
     return bool(re.search(rf"\b{re.escape(kw)}\b", text_low))
 
 

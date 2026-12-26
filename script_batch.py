@@ -48,7 +48,7 @@ from engine.config import (
 )
 from engine.llm_planner import EpisodeScript
 from engine.pdf_extractor import extract_pdf_bytes, slice_pdf_pages
-from engine.qa_gate import audit_episode, audit_unit
+from engine.qa_gate import _keyword_matches, audit_episode, audit_unit
 from engine.syllabus_gate import (
     SPINE_SYSTEM_PROMPT,
     UnitSpine,
@@ -56,6 +56,57 @@ from engine.syllabus_gate import (
     _populate_forbidden_and_sanitize,
     validate_unit_spine,
 )
+
+
+def _autoload_dotenv(env_path: Optional[Path] = None) -> None:
+    """Auto-load .env at startup (python-dotenv with tiny built-in fallback; never overrides existing env)."""
+    target = env_path or (APP_ROOT / ".env")
+    if not target.is_file():
+        return
+    try:
+        from dotenv import load_dotenv  # type: ignore
+
+        load_dotenv(dotenv_path=target, override=False)
+        return
+    except ImportError:
+        pass
+    for raw_line in target.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
+_autoload_dotenv()
+
+
+def _missing_spine_sessions(spine: UnitSpine, invariants: Optional[Dict[str, Any]]) -> List[str]:
+    """Return formatted list of invariants.json sessions not covered by any episode in unit_spine.json."""
+    if not invariants or not isinstance(invariants.get("sessions"), list):
+        return []
+    combined = " \n ".join(
+        " ".join([
+            ep.title or "",
+            ep.scope_summary or "",
+            " ".join(ep.key_terms or []),
+            " ".join(ep.gap_topics or []),
+        ])
+        for ep in (spine.episodes or [])
+    ).lower()
+    missing: List[str] = []
+    for sess in invariants["sessions"]:
+        if not isinstance(sess, dict):
+            continue
+        sid = str(sess.get("id") or "").strip()
+        stitle = str(sess.get("title") or "").strip()
+        kws = [str(k) for k in (sess.get("keywords") or []) if str(k).strip()]
+        if kws and not any(_keyword_matches(kw, combined) for kw in kws):
+            missing.append(f"{sid}: {stitle} (keywords: {', '.join(kws[:5])})")
+    return missing
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -829,6 +880,12 @@ def run_script_batch(
         loaded = UnitSpine.load(spine_path)
         try:
             validate_unit_spine(loaded, min_episodes=3)
+            missing_sess = _missing_spine_sessions(loaded, invariants)
+            if missing_sess:
+                _log(
+                    f"[WARN] Existing spine missing explicit keyword(s) for session(s): {missing_sess} "
+                    "(keeping resumed spine; use --force to rebuild)."
+                )
             spine = loaded
             _log(f"[RESUME] Loaded existing {spine_path} ({spine.total_episodes} episodes).")
         except RuntimeError as exc:
@@ -851,6 +908,13 @@ def run_script_batch(
                 strict_syllabus_filter=bool(gt["syllabus_text"]),
             )
             validate_unit_spine(built, min_episodes=3)
+            missing_sess = _missing_spine_sessions(built, invariants)
+            if missing_sess:
+                raise ValueError(
+                    "unit_spine.json is missing required syllabus session(s): "
+                    + "; ".join(missing_sess)
+                    + ". Add/expand episodes so EVERY session is explicitly covered in title, scope_summary, or key_terms."
+                )
             return parsed, built
 
         (_, spine), used_m = active_router.call_json(
