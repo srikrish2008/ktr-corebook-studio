@@ -71,7 +71,7 @@
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Consider a particle of mass m trapped between two perfectly rigid walls located at x equals zero and x equals L. Inside the box, potential energy V is zero so the particle moves freely. At and beyond both walls, potential energy V jumps to infinity, making it completely impossible for the particle to escape. By continuity of the wave function, psi must vanish right at both boundaries: psi of zero equals zero and psi of L equals zero. Think of the infinite walls as mathematical mirrors that force the electron wave to pinch cleanly to zero at both ends, much like a guitar string tied tightly at two fixed bridge posts."
+          "narration": "Consider a particle of mass m trapped between two perfectly rigid walls located at x equals zero and x equals L. Inside the box, potential energy V is zero so the particle moves freely. At and beyond both walls, potential energy V jumps to infinity, making it completely impossible for the particle to escape. By continuity of the wave function, psi must vanish right at both boundaries: psi of zero equals zero and psi of L equals zero. Think of the infinite walls as mathematical mirrors that force the electron wave to pinch cleanly to zero at both ends, much like a guitar string tied tightly at two fixed bridge posts. Because the walls are infinitely high, the wave function cannot tunnel or leak outside the region from zero to L. Even the tiniest probability outside the box would demand infinite energy, which is physically impossible, so psi vanishes strictly at both endpoints x equals zero and x equals L."
         },
         {
           "beat_num": 3,
@@ -220,7 +220,7 @@
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Why can quantum number n never equal zero? If n were zero, sine of zero would force psi of x to be zero everywhere inside the box, meaning zero probability of finding the particle at all. Therefore the lowest allowed state is n equals one, giving a strictly positive zero-point energy E 1 equals h squared over 8 m L squared. Physically, a confined particle can never be completely motionless because exact zero momentum inside finite width L would violate Heisenberg's uncertainty principle."
+          "narration": "Why can quantum number n never equal zero? If n were zero, sine of zero would force psi of x to be zero everywhere inside the box, meaning zero probability of finding the particle at all. Therefore the lowest allowed state is n equals one, giving a strictly positive zero-point energy E 1 equals h squared over 8 m L squared. Physically, a confined particle can never be completely motionless because exact zero momentum inside finite width L would violate Heisenberg's uncertainty principle. Look at how neatly this connects Heisenberg's uncertainty principle to quantum confinement: squeezing the box width L smaller shrinks delta x, which forces the momentum spread delta p upward, raising the minimum kinetic energy E 1 inversely as one over L squared."
         },
         {
           "beat_num": 9,
@@ -291,7 +291,7 @@
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Solve model question M1-Q45 for an electron trapped in a one-nanometer box. Plug h equals 6 point 6 2 6 times 10 to the minus 34, electron mass 9 point 1 1 times 10 to the minus 31 kilograms, and L equals 10 to the minus 9 meters into E 1. You obtain 6 point 0 2 times 10 to the minus 20 joules. Dividing by 1 point 6 0 2 times 10 to the minus 19 converts cleanly to 0 point 3 7 6 electron-volts. The first excited state n equals 2 is four times larger: 1 point 5 0 4 electron-volts. Even on a tight exam clock, verify your exponent quickly: h squared is order ten to the minus 67, mass times L squared is order ten to the minus 48, so E 1 must land around ten to the minus 20 joules."
+          "narration": "Solve model question M1-Q45 for an electron trapped in a one-nanometer box. Plug h equals 6 point 6 2 6 times 10 to the minus 34, electron mass 9 point 1 1 times 10 to the minus 31 kilograms, and L equals 10 to the minus 9 meters into E 1. You obtain 6 point 0 2 times 10 to the minus 20 joules. Dividing by 1 point 6 0 2 times 10 to the minus 19 converts cleanly to 0 point 3 7 6 electron-volts. The first excited state n equals 2 is four times larger: 1 point 5 0 4 electron-volts. Even on a tight exam clock, verify your exponent quickly: h squared is order ten to the minus 67, mass times L squared is order ten to the minus 48, so E 1 must land around ten to the minus 20 joules. In an exam numerical, always double-check that you squared both L and Planck's constant h before dividing, and remember the quick conversion factor: one electron-volt equals 1 point 6 0 2 times 10 to the minus 19 joules."
         },
         {
           "beat_num": 13,

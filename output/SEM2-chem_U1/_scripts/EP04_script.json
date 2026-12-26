@@ -66,7 +66,7 @@
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Keep this clean separation locked in memory: the radial wave function R n l of r depends on principal quantum number n and azimuthal quantum number l, describing how electron density varies with distance r from the nucleus. The angular wave function Y l m of theta and phi depends on l and magnetic quantum number m, defining the exact three-dimensional shape and spatial orientation of every atomic orbital."
+          "narration": "Keep this clean separation locked in memory: the radial wave function R n l of r depends on principal quantum number n and azimuthal quantum number l, describing how electron density varies with distance r from the nucleus. The angular wave function Y l m of theta and phi depends on l and magnetic quantum number m, defining the exact three-dimensional shape and spatial orientation of every atomic orbital. That separation of variables is why chemists can study shell size and energy separately from 3-D bond geometry. Changing only n stretches the radial wave function farther from the nucleus without altering the fundamental sphere, dumbbell, or cloverleaf shape dictated by the angular part."
         },
         {
           "beat_num": 3,
@@ -139,7 +139,7 @@
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Trace the iconic 1s radial distribution plot asked in M1-Q27: at the nucleus r equals zero, four pi r squared forces the RDF to start right at zero. As r increases, the growing shell area pulls the curve upward to a single sharp peak at exactly the Bohr radius a zero equals 0 point 5 2 9 angstroms. Beyond that peak, the exponential decay of R squared pulls the curve smoothly back to zero as r approaches infinity. That exact 2s penetration effect also explains the Madelung filling order taught in general chemistry, where lower l subshells experience stronger effective nuclear charge inside the same principal shell."
+          "narration": "Trace the iconic 1s radial distribution plot asked in M1-Q27: at the nucleus r equals zero, four pi r squared forces the RDF to start right at zero. As r increases, the growing shell area pulls the curve upward to a single sharp peak at exactly the Bohr radius a zero equals 0 point 5 2 9 angstroms. Beyond that peak, the exponential decay of R squared pulls the curve smoothly back to zero as r approaches infinity. That exact 2s penetration effect also explains the Madelung filling order taught in general chemistry, where lower l subshells experience stronger effective nuclear charge inside the same principal shell. Students often ask why the 1s electron does not collapse straight onto the nucleus where R squared is largest. The answer sits right in the RDF factor four pi r squared: at r equals zero the thin spherical shell has zero volume, so the radial distribution curve peaks instead at the Bohr radius a zero equals 0 point 5 2 9 angstroms."
         },
         {
           "beat_num": 7,
@@ -235,7 +235,7 @@
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Even though d z squared looks like a dumbbell with a torus ring around its waist, it still follows the exact rule: l equals 2 gives two angular nodes in the form of two nodal cones."
+          "narration": "Even though d z squared looks like a dumbbell with a torus ring around its waist, it still follows the exact rule: l equals 2 gives two angular nodes in the form of two nodal cones. Keep that visual distinction ready for 4M diagrams: draw spherical concentric shells for radial nodes, and flat planes or double cones slicing straight through the nucleus for angular nodes."
         },
         {
           "beat_num": 11,

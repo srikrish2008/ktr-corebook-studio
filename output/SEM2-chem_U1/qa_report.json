@@ -4,8 +4,8 @@
   "status": "PASS",
   "episode_count": 5,
   "expected_count": 5,
-  "total_words": 5978,
-  "est_duration_min": 43.32,
+  "total_words": 6242,
+  "est_duration_min": 45.23,
   "session_coverage": {
     "S1": {
       "title": "Introduction of classical mechanics, Postulates of Quantum mechanics",
@@ -191,10 +191,10 @@
       "episode": "EP03",
       "ep_num": 3,
       "status": "PASS",
-      "word_count": 1196,
+      "word_count": 1325,
       "board_count": 6,
       "beat_count": 20,
-      "est_duration_min": 8.67,
+      "est_duration_min": 9.6,
       "errors": [],
       "warnings": []
     },
@@ -202,10 +202,10 @@
       "episode": "EP04",
       "ep_num": 4,
       "status": "PASS",
-      "word_count": 1194,
+      "word_count": 1329,
       "board_count": 6,
       "beat_count": 20,
-      "est_duration_min": 8.65,
+      "est_duration_min": 9.63,
       "errors": [],
       "warnings": []
     },
