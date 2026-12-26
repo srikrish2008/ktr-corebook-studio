@@ -1,0 +1,432 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "Classical Failure, Duality, Uncertainty & Postulates",
+  "subtitle": "26CYB1002J Unit 1 (S1 & S4-S5) · Planck, de Broglie, Heisenberg, 4 Postulates & Lab Intro",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "12.27 / sqrt(180)",
+      "expected": 0.9145
+    },
+    {
+      "expr": "12.27 / sqrt(150)",
+      "expected": 1.0018
+    },
+    {
+      "expr": "6.626e-34 / (4 * pi * 1e-10)",
+      "expected": 5.2728e-25
+    },
+    {
+      "expr": "6.626e-34 / (3e8 * 3.6e-10)",
+      "expected": 6.135e-33
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Why Classical Mechanics Breaks Down Inside Atoms",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Quantum Chemistry** (Unit 1)",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S1 & S4-S5",
+            "5 crisp videos covering 100% of Unit 1"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 1, Quantum Chemistry, video 1 of 5, Regulation R2026. Classical mechanics predicts planetary orbits and thrown cricket balls flawlessly, yet it collapses completely when applied to electrons inside atoms and molecules. In this crisp five-video series we cover every syllabus topic and exam pattern. Today we start with session S1 — classical failure, Planck quanta, de Broglie waves, Heisenberg's uncertainty principle, and the four postulates of quantum mechanics — plus a quick lab bridge for sessions S4 to S5."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Four experiments forced the **quantum leap**",
+          "sub_points": [
+            "Blackbody radiation (Planck: discrete E = n h nu)",
+            "Photoelectric effect & Compton scattering",
+            "Discrete atomic line spectra (hydrogen)"
+          ],
+          "equation": "E = n * h * nu = n * h * c / lambda",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four landmark observations broke classical physics: blackbody radiation, the photoelectric effect, Compton scattering, and discrete atomic line spectra. Classical theory predicted continuous energy transfer and an ultraviolet catastrophe for blackbodies. Max Planck fixed this by introducing energy quantization: oscillators absorb or emit energy only in discrete packets called quanta, with E equal to n h nu, where h is 6 point 6 2 6 times 10 to the minus 34 joule seconds."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Classical vs Quantum** at a glance",
+          "sub_points": [
+            "Scale: macroscopic vs microscopic (e-, atoms)",
+            "Energy: continuous vs quantized discrete packets",
+            "State: exact trajectory (x, p) vs wave function psi"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For two-mark questions comparing classical mechanics and quantum mechanics, always write three crisp pairs: classical handles macroscopic objects with continuous energy and exact position-momentum trajectories, whereas quantum mechanics governs microscopic particles with quantized energy levels and probabilistic wave functions. That single shift from deterministic paths to probabilistic waves unlocked every modern semiconductor, laser, and molecular simulation used in computer science and engineering today."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "de Broglie Matter Waves & Photon Effective Mass",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "WAVE-PARTICLE DUALITY FORMULAS",
+        "left_title": "Quantity",
+        "right_title": "Exact Equation",
+        "rows": [
+          {
+            "left": "de Broglie wavelength",
+            "right": "lambda = h / p = h / (m*v)"
+          },
+          {
+            "left": "Accelerated electron (V volts)",
+            "right": "lambda = 12.27 / sqrt(V) Angstrom"
+          },
+          {
+            "left": "Photon energy",
+            "right": "E = h*nu = h*c / lambda"
+          },
+          {
+            "left": "Photon effective mass",
+            "right": "m_eff = E / c^2 = h / (c*lambda)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**de Broglie Hypothesis**: moving matter behaves as a wave",
+          "sub_points": [
+            "Every particle with momentum p = mv has wavelength lambda = h / p",
+            "Explains electron diffraction & Bohr orbit quantization"
+          ],
+          "equation": "lambda = h / p = h / (m * v)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Louis de Broglie proposed that if light waves can behave like particles, then moving matter particles must exhibit wave properties too. Any particle with momentum p equals m v carries an associated matter wavelength lambda equal to h over m v. For an electron accelerated from rest through a potential difference of V volts, plugging in the electron mass and charge gives the super fast exam shortcut: lambda equals 12 point 2 7 divided by the square root of V in angstroms."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Numericals: **180 V**, **150 V** & **3.6 A photon**",
+          "sub_points": [
+            "V = 180 V (M1-Q02): 12.27 / sqrt(180) = 0.915 Angstrom",
+            "V = 150 V (M1-Q37): 12.27 / sqrt(150) = 1.002 Angstrom",
+            "Photon 3.6 A (M1-Q34): m_eff = h/(c*lambda) = 6.14e-33 kg"
+          ],
+          "equation": "lambda(180V) = 0.915 A  |  m_eff = 6.14 x 10^-33 kg",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check three model-bank numericals quickly. At 180 volts, 12 point 2 7 divided by square root of 180 gives 0 point 9 1 5 angstroms. At 150 volts, 12 point 2 7 divided by square root of 150 gives 1 point 0 0 2 angstroms. And for a photon of wavelength 3 point 6 angstroms, its rest mass is zero, yet its relativistic effective mass m equals h over c lambda equals 6 point 1 4 times 10 to the minus 33 kilograms."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **eV to Joules** & **Angstrom to meters**!",
+          "sub_points": [
+            "1 eV = 1.602 x 10^-19 J  |  1 Angstrom = 10^-10 m",
+            "Rest mass of photon = 0, effective mass = h / (c*lambda)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never mix units inside Planck's constant formula. Convert electron-volts to joules by multiplying by 1 point 6 0 2 times 10 to the minus 19, and convert angstroms to meters using 10 to the minus 10. Also remember that a photon has zero rest mass even though its effective moving mass is non-zero."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Model **M1-Q14 (2M)**: Proton KE = **80 eV** -> lambda?",
+          "sub_points": [
+            "KE = 80 x 1.602e-19 = 1.282e-17 J",
+            "m_p = 1.673e-27 kg -> lambda = h / sqrt(2 * m_p * KE)"
+          ],
+          "equation": "lambda = 6.626e-34 / sqrt(2*1.673e-27*1.282e-17)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check model question M1-Q14 because it catches a common shortcut mistake. An 80 electron-volt proton cannot use the electron shortcut 12 point 2 7 over root V — that formula contains the electron mass! Instead, convert 80 eV to 1 point 2 8 2 times 10 to the minus 17 joules, use the proton mass 1 point 6 7 3 times 10 to the minus 27 kilograms, and compute lambda equals h divided by square root of 2 m K E."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S1",
+      "title": "Heisenberg's Uncertainty Principle & Worked Numerical",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**dx * dp >= h / (4*pi) = hbar / 2**",
+          "sub_points": [
+            "Cannot simultaneously know exact position x & momentum p",
+            "Tighter localization (small dx) forces larger spread dp"
+          ],
+          "equation": "dx * dp >= h / (4*pi)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Heisenberg's uncertainty principle states that it is fundamentally impossible to simultaneously measure both the exact position and exact momentum of a microscopic particle with unlimited precision. The product of uncertainty in position delta x and uncertainty in momentum delta p must always be greater than or equal to h over four pi, which is h-bar over two. This is not a flaw in our microscope — it is an intrinsic wave property of nature."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (M1-Q04, 4M): **dx = 1.0 x 10^-10 m**",
+          "sub_points": [
+            "Use h = 6.626 x 10^-34 J s",
+            "Find minimum uncertainty dp_min = h / (4*pi*dx)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve model question M1-Q04: if an electron's position uncertainty is 1 point 0 times 10 to the minus 10 meters, what is the minimum uncertainty in its momentum?"
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **dp_min = 5.27 x 10^-25 kg m/s**",
+          "sub_points": [
+            "dp = 6.626e-34 / (4 * 3.1416 * 1.0e-10) = 5.27e-25 kg m/s",
+            "Bonus (M1-Q17): if dx = lambda = h/(mv), then dv >= v / (4*pi)"
+          ],
+          "equation": "dp_min = 5.27 x 10^-25 kg m/s",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Dividing 6 point 6 2 6 times 10 to the minus 34 by four pi times 10 to the minus 10 gives 5 point 2 7 times 10 to the minus 25 kilogram meters per second. And notice the neat 4M twist in M1-Q17: if delta x equals the de Broglie wavelength h over m v, substituting into delta x times m delta v greater than or equal to h over four pi cancels h and m immediately, giving delta v greater than or equal to v over four pi."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Model **M1-Q20 (2M)**: **50 eV Photon** -> nu & lambda",
+          "sub_points": [
+            "E = 50 x 1.602e-19 = 8.01e-18 J",
+            "nu = E / h = 1.21e16 Hz  |  lambda = c / nu = 24.8 nm"
+          ],
+          "equation": "nu = E / h   |   lambda = h * c / E",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Another fast two-mark win from model question M1-Q20: find the frequency and wavelength of a 50 electron-volt photon. Convert 50 eV into 8 point 0 1 times 10 to the minus 18 joules, divide by Planck's constant h to get frequency nu around 1 point 2 1 times 10 to the 16 hertz, and divide speed of light c by nu to get 24 point 8 nanometers in the extreme ultraviolet region."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S1",
+      "title": "The Four Core Postulates of Quantum Mechanics",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Postulate 1 & 2: **State Function** & **Hermitian Operators**",
+          "sub_points": [
+            "1. System state encoded by psi; |psi|^2 dtau = probability (Born)",
+            "2. Every observable maps to a linear Hermitian operator",
+            "Examples: x_hat = x  |  p_x = -i*hbar d/dx  |  H_hat"
+          ],
+          "equation": "p_x = -i*hbar*(d/dx)   |   H_hat = -(hbar^2/2m)*del^2 + V",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now lock down the four postulates of quantum mechanics for session S1. Postulate one: the complete physical state of a microscopic system is encoded in a wave function psi, and the squared magnitude modulus psi squared d tau gives the probability of finding the particle in volume element d tau. Postulate two: every measurable observable like position, momentum, or total energy corresponds to a linear Hermitian operator, guaranteeing that physical measurement outcomes are always real numbers. Notice that for a particle moving along x, the momentum operator contains minus i h-bar times partial by partial x, while the position operator simply multiplies by x. Combining kinetic energy operator minus h-bar squared over 2 m times del squared with potential energy V forms the Hamiltonian operator H-hat."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Postulate 3 & 4: **Eigenvalues** & **Expectation Value**",
+          "sub_points": [
+            "3. Only eigenvalues 'a' from A_hat * psi = a * psi are measured",
+            "4. Average of repeated measurements = int psi* A_hat psi dtau"
+          ],
+          "equation": "A_hat * psi = a * psi   |   <A> = int psi* A_hat psi dtau",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Postulate three: the only possible result of measuring observable A is an eigenvalue a satisfying the eigenvalue equation A-hat psi equals a psi. Postulate four: the average or expectation value across many identical measurements equals the integral of psi star A-hat psi d tau for a normalized wave function."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "LAB",
+          "text": "Sessions **S4-S5 (P)**: **Experimentation Introduction**",
+          "sub_points": [
+            "Lab safety protocols, glasswares & calibration basics",
+            "Error analysis, significant figures & clean data logging"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Briefly noting practical sessions S4 to S5: experimentation introduction covers chemistry lab safety rules, proper handling of analytical glassware and instruments, calibration checks, significant figures, and recording reproducible experimental observations cleanly."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MODEL PYQ",
+      "title": "Model Paper Walkthrough: 2M / 4M / 12M Focus",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M**: Classical vs Quantum, de Broglie & Postulates",
+          "sub_points": [
+            "M1-Q01 / Q32: 2 key differences + 2 observations",
+            "M1-Q02 / Q37: lambda = 12.27 / sqrt(V) Angstrom",
+            "M1-Q03 / Q25 / Q30: Postulates, de Broglie, Planck"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For two-mark questions, the model bank hits classical-versus-quantum differences, Planck quantization, de Broglie wavelength from accelerating voltage, and stating any two quantum postulates. Keep definitions to two sharp lines and box the formula with units. Always leave room to write the SI units of Planck's constant, electron mass, and velocity beside your final boxed numerical result so examiners award every step mark."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Model **4M**: Heisenberg (M1-Q04, Q17) & Photon Mass (Q34)",
+          "sub_points": [
+            "Always state dx * dp >= h / (4*pi) first",
+            "Convert Angstrom (10^-10 m) and eV (1.602e-19 J) carefully"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For four-mark numericals like Heisenberg uncertainty and photon effective mass, write the symbolic inequality or formula first, convert every unit into SI, show one clean substitution line, and box the answer with units."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "Link to **12M**: Postulates pair with **Schrodinger** (Video 2)",
+          "sub_points": [
+            "M1-Q24 asks Schrodinger derivation + 2 postulates",
+            "No standalone 12M solely on S1 — pairs with S2!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "No standalone twelve-mark question covers S1 alone; instead, examiners pair two quantum postulates directly onto the Schrodinger derivation, which we master next in video 2 of 5."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Foundations & Postulates",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Microscopic matter exhibits wave-particle duality and quantized energy, governed by Hermitian operators, eigenvalues, and Born probability |psi|^2.",
+        "core_formula": "E = h*nu | lambda = h/p = 12.27/sqrt(V) A | dx*dp >= h/(4*pi) | A_hat*psi = a*psi",
+        "mini_flow": [
+          "Classical Fails",
+          "de Broglie",
+          "Uncertainty",
+          "4 Postulates"
+        ],
+        "top_exam_trap": "Convert eV to Joules (x1.602e-19) and Angstroms to meters (x10^-10). A photon has 0 rest mass, effective mass m = h/(c*lambda)."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Quantum Foundations** cheat sheet",
+          "sub_points": [
+            "lambda = 12.27 / sqrt(V) Angstrom (electron shortcut)",
+            "dx * dp >= h / (4*pi)  |  m_eff = h / (c*lambda)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet for Quantum Foundations: Planck energy packets, de Broglie wavelength, Heisenberg uncertainty, and the four core postulates."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Hermitian operators guarantee **real eigenvalues**",
+          "sub_points": [
+            "State -> psi  |  Probability -> |psi|^2 dtau",
+            "Experimentation intro (S4-S5): lab safety & accuracy"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that Hermitian operators guarantee real measurement outcomes, and Born's rule turns wave function amplitude squared into physical probability density."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 2 of 5**: Schrodinger Wave Equation",
+          "sub_points": [
+            "Never forget eV -> J and Angstrom -> m conversions",
+            "Next: 1-D & 3-D derivation, H_hat & well-behaved psi"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always double-check unit conversions before touching your calculator. In video 2 of 5, we derive the time-independent Schrodinger wave equation and master acceptable wave function conditions."
+        }
+      ]
+    }
+  ]
+}

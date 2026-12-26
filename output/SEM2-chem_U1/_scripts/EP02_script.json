@@ -1,0 +1,440 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "Schrodinger Wave Equation & Wave Function Significance",
+  "subtitle": "26CYB1002J Unit 1 (S2 & S8) · 1-D/3-D Derivation, Hamiltonian, Eigenvalues & Acceptable psi",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "8 * pi**2",
+      "expected": 78.9568
+    },
+    {
+      "expr": "4 * pi**2 * 2",
+      "expected": 78.9568
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "The Master Equation of Quantum Chemistry",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**Schrodinger Equation** — top 12M derivation!",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S2 & S8",
+            "Combines standing wave + de Broglie + total energy"
+          ],
+          "equation": "H_hat * psi = E * psi",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 1, Quantum Chemistry, video 2 of 5, Regulation R2026. If Newton's second law F equals m a governs classical motion, then the time-independent Schrodinger wave equation governs every electron inside every atom and molecule. It appeared repeatedly as an eight-to-twelve mark derivation in the model question bank, paired with the physical significance of the wave function from tutorial session S8."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three building blocks of the **1-D derivation**",
+          "sub_points": [
+            "1. Classical standing wave equation along x",
+            "2. de Broglie wavelength: lambda = h / p",
+            "3. Total energy conservation: E = K + V = p^2/(2m) + V"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "You only need three simple building blocks to derive the entire equation from scratch without memorizing symbols blindly: first, the classical standing wave equation; second, de Broglie's wavelength lambda equals h over p; and third, non-relativistic total energy conservation E equals kinetic energy p squared over 2 m plus potential energy V. Because those three steps rely purely on standard calculus and conservation of energy, you can reproduce the entire derivation under exam pressure in under five minutes without risking a single memorized sign error."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Time-independent means **stationary states**",
+          "sub_points": [
+            "Potential V(x) does not depend on time t",
+            "Energy eigenvalues E remain fixed and quantized"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "We call it time-independent because the potential energy V depends only on position, not on time. Its solutions describe stationary quantum states whose allowed energies E stay constant over time — exactly like electron orbitals in atoms."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Step-by-Step 1-D & 3-D Derivation",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "SCHRODINGER DERIVATION FLOW",
+        "nodes": [
+          {
+            "label": "Standing Wave",
+            "sublabel": "d2psi/dx2+(4pi^2/l^2)psi=0",
+            "color": "cyan"
+          },
+          {
+            "label": "de Broglie",
+            "sublabel": "l = h / p",
+            "color": "amber"
+          },
+          {
+            "label": "Schrodinger",
+            "sublabel": "8pi^2 m/h^2 (E-V)psi",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "sub l",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "p^2=2m(E-V)",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 1 & 2: Standing wave + **lambda = h / p**",
+          "sub_points": [
+            "Start: psi(x) = A sin(2*pi*x / lambda) -> differentiate twice",
+            "Standing wave: d^2 psi / dx^2 + (4*pi^2 / lambda^2) * psi = 0",
+            "Substitute lambda = h / p -> (4*pi^2 * p^2 / h^2) * psi"
+          ],
+          "equation": "d^2 psi / dx^2 + (4*pi^2 * p^2 / h^2) * psi = 0",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Step one: consider a one-dimensional standing wave psi equals A sine of 2 pi x over lambda. Differentiating once pulls out 2 pi over lambda times cosine; differentiating twice pulls out minus 4 pi squared over lambda squared times psi. Rearranging gives the classical standing wave equation: d squared psi by d x squared plus 4 pi squared over lambda squared times psi equals zero. Step two: substitute de Broglie's wavelength lambda equals h over p, turning the coefficient into 4 pi squared p squared over h squared."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 3: Substitute **p^2 = 2m(E - V)** -> Final **1-D Equation**",
+          "sub_points": [
+            "Total energy E = p^2 / (2m) + V  ->  p^2 = 2m(E - V)",
+            "Multiply: 4*pi^2 * 2m = 8*pi^2 * m"
+          ],
+          "equation": "d^2 psi / dx^2 + (8*pi^2*m / h^2) * (E - V) * psi = 0",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Step three: use total energy E equals kinetic energy p squared over 2 m plus potential energy V. Solving for momentum squared gives p squared equals 2 m times quantity E minus V. Substituting that directly multiplies 4 pi squared by 2 m to yield 8 pi squared m. Box the result cleanly: d squared psi by d x squared plus 8 pi squared m over h squared times E minus V times psi equals zero."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Step 4: **3-D Form** replaces d^2/dx^2 with **Laplacian del^2**",
+          "sub_points": [
+            "del^2 = d^2/dx^2 + d^2/dy^2 + d^2/dz^2",
+            "Compact operator form: H_hat * psi = E * psi"
+          ],
+          "equation": "del^2 psi + (8*pi^2*m / h^2) * (E - V) * psi = 0",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "To generalize into three dimensions, replace the second derivative d squared by d x squared with the Laplacian operator del squared, which sums the second partial derivatives along x, y, and z. Note that you can also rewrite the entire equation cleanly in compact operator form as H-hat psi equals E psi. Writing out all three Cartesian components explicitly — partial squared by partial x squared, plus partial squared by partial y squared, plus partial squared by partial z squared — shows examiners you understand the jump from one dimension to real three-dimensional atoms."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Standing wave check: **psi(x) = A sin(2*pi*x / lambda)**",
+          "sub_points": [
+            "1st derivative: (2*pi/lambda) * A cos(2*pi*x/lambda)",
+            "2nd derivative: -(4*pi^2/lambda^2) * A sin(2*pi*x/lambda)",
+            "Rearrange -> d^2 psi / dx^2 + (4*pi^2 / lambda^2) * psi = 0"
+          ],
+          "equation": "d^2 psi / dx^2 = -(4*pi^2 / lambda^2) * psi",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever an examiner asks you to start from scratch like in M1-Q47, show those two quick derivative lines explicitly. Start with psi equals A sine of 2 pi x over lambda. Differentiate once to get cosine with factor 2 pi over lambda. Differentiate a second time to get minus sine with factor 4 pi squared over lambda squared. Recognize A sine of 2 pi x over lambda as psi itself, move the term to the left, and you have proven the standing wave equation cleanly in three lines."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S2",
+      "title": "Hamiltonian Operator, Eigenvalues & Eigenfunctions",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Hamiltonian Operator H_hat**: total energy operator",
+          "sub_points": [
+            "Sum of kinetic energy operator + potential energy operator",
+            "Rearrange Schrodinger eq. to isolate E * psi on the right",
+            "Using hbar = h / (2*pi): -(hbar^2 / 2m) * del^2 + V"
+          ],
+          "equation": "H_hat = -(hbar^2 / 2m) * del^2 + V",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Rearranging the 3-D Schrodinger equation to place E psi alone on the right defines the Hamiltonian operator H-hat. In plain words — notice model question M1-Q26 specifically asks without formulas — the Hamiltonian operator is the quantum-mechanical total energy operator representing the sum of a system's kinetic energy and potential energy. When you see H-hat written with a small caret or hat symbol on top, remember that the hat always signals a mathematical operator waiting to act on the wave function directly to its right."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Eigenfunction (psi)** vs **Eigenvalue (E)**",
+          "sub_points": [
+            "Eigenfunction psi: valid wave function (atomic/molecular orbital)",
+            "Eigenvalue E: discrete allowed energy returned by operator",
+            "Key applications: 1-D box, H-atom orbitals, harmonic oscillator"
+          ],
+          "equation": "H_hat * psi = E * psi",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In H-hat psi equals E psi, operating with H-hat on a special well-behaved function psi reproduces the exact same function multiplied by a constant E. Here psi is called the eigenfunction — physically an orbital or stationary state — and the constant E is its energy eigenvalue, giving the quantized allowed energy level. In chemistry, solving that single eigenvalue equation for different potentials gives us everything in this unit: quantized translational levels for a particle in a box, discrete radial and angular orbitals for hydrogen, and delocalized pi molecular orbitals for conjugated molecules like 1,3-butadiene and benzene."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **8*pi^2*m / h^2**, NOT **4*pi^2*m / h^2**!",
+          "sub_points": [
+            "4*pi^2 from standing wave x 2m from KE = p^2 / (2m) = 8*pi^2*m",
+            "Keep the sign positive before (E - V)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Catch the classic sign and factor trap: standing wave gives 4 pi squared, kinetic energy gives 2 m, so the numerator is always 8 pi squared m, and the sign in front of quantity E minus V is strictly plus."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S8",
+      "title": "Physical Significance of psi & 4 Acceptable Conditions",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**psi** has no direct meaning; **|psi|^2** is Probability Density",
+          "sub_points": [
+            "psi is a probability amplitude (can be positive, negative or complex)",
+            "Born interpretation: |psi|^2 = psi* * psi >= 0 (always real!)",
+            "|psi|^2 dtau = probability of finding electron in volume dtau"
+          ],
+          "equation": "P = int |psi|^2 dtau = int psi* * psi dtau",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Turning to tutorial session S8: the wave function psi itself is a mathematical probability amplitude that may be positive, negative, or even complex — so it has no direct standalone physical meaning. By Max Born's interpretation, its squared modulus modulus psi squared, equal to psi star times psi, is always real and non-negative and represents the probability density of locating the electron at that point in space."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: List the **4 conditions** for acceptable psi",
+          "sub_points": [
+            "What mathematical flaws must a real orbital avoid?",
+            "Think about uniqueness, infinity, smoothness & total probability"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and recall the four conditions an acceptable, well-behaved wave function must satisfy to represent a real particle."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "4 **Well-Behaved** Conditions for Acceptable **psi**",
+          "sub_points": [
+            "1. Single-valued at every coordinate (unique probability)",
+            "2. Finite everywhere (no infinity blow-up)",
+            "3. Continuous (along with first derivative dpsi/dx)",
+            "4. Square-integrable / Normalized: int |psi|^2 dtau = 1"
+          ],
+          "equation": "int_-inf^+inf |psi|^2 dtau = 1",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First, single-valued, so each point in space has only one probability density. Second, finite everywhere, avoiding unphysical infinite probability. Third, continuous along with its first derivative so kinetic energy remains well-defined. And fourth, square-integrable or normalized so the total probability of finding the particle somewhere in all of space equals exactly one. Notice that normalization fixes any arbitrary constant multiplying psi, leaving the physical shape of the orbital and every energy eigenvalue completely unchanged."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Why bad functions get **rejected** (exam clarity!)",
+          "sub_points": [
+            "tan(x) fails finiteness (blows up to infinity at pi/2)",
+            "A kinked corner fails continuous slope dpsi/dx",
+            "Unbounded e^(+x) fails normalization (integral = infinity)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Testing quick counterexamples makes the four acceptable conditions unforgettable. Tangent of x blows up to infinity at pi over two, so it fails finiteness. A sharp corner or kink breaks the continuity of the first derivative d psi by d x, making kinetic energy undefined. And a growing exponential e to the plus x diverges as x increases, so it cannot be normalized to total probability one. Only smooth, finite, single-valued, square-integrable curves survive as real atomic and molecular orbitals."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MODEL PYQ",
+      "title": "Model Paper Walkthrough: 2M / 4M / 12M Focus",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M** — M1-Q07, Q21, Q26, Q31, Q38",
+          "sub_points": [
+            "Physical significance of psi vs |psi|^2 (Born rule)",
+            "4 conditions of well-behaved psi (single, finite, cont., norm.)",
+            "Hamiltonian operator in words (total energy = K + V)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how heavily session S2 and S8 repeat in two-mark questions: physical significance of psi, meaning of modulus psi squared, four conditions for acceptable psi, and explaining the Hamiltonian operator cleanly in words."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Model **4M** — M1-Q23: Eigenvalue & Applications",
+          "sub_points": [
+            "Define eigenvalue E & eigenfunction psi via H_hat*psi = E*psi",
+            "State 2 apps: 1-D box quantization & H-atom orbitals"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For four marks, define eigenvalue and eigenfunction crisply using H-hat psi equals E psi and list two concrete applications: particle in a one-dimensional box and solving hydrogen atom orbitals."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "Model **12M** — M1-Q12(i), Q24, Q35, Q47",
+          "sub_points": [
+            "4-step derivation -> box 1-D & 3-D forms clearly",
+            "Add requested companion: 2 postulates or 4 psi conditions"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For the 12M derivation, present all four clean steps, box both the 1-D and 3-D equations plus H-hat psi equals E psi, and include the requested partner part such as two postulates or the four well-behaved wave function conditions. Keep your handwriting airy, align equals signs vertically, and always state what each symbol represents — m for particle mass, h for Planck's constant, E for total energy, V for potential energy, and psi for the wave function amplitude."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Schrodinger Equation & psi",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Time-independent Schrodinger equation H_hat*psi = E*psi yields stationary-state wave functions (eigenfunctions) and quantized energies (eigenvalues).",
+        "core_formula": "d^2 psi/dx^2 + (8*pi^2*m/h^2)*(E-V)*psi = 0 | H_hat*psi = E*psi | int |psi|^2 dtau = 1",
+        "mini_flow": [
+          "Standing Wave",
+          "de Broglie",
+          "E = K + V",
+          "Well-Behaved psi"
+        ],
+        "top_exam_trap": "Coefficient is 8*pi^2*m/h^2 (4*pi^2 x 2m), sign is +, and |psi|^2 (NOT psi) is the probability density."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Schrodinger** cheat sheet",
+          "sub_points": [
+            "1-D: d^2 psi/dx^2 + (8*pi^2*m/h^2)(E-V)psi = 0",
+            "3-D: replace d^2/dx^2 with Laplacian del^2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet for the Schrodinger wave equation and the four acceptable wave function conditions."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "4 conditions: **Single, Finite, Continuous, Normalized**",
+          "sub_points": [
+            "Born rule: |psi|^2 dtau = probability in dtau",
+            "Hamiltonian H_hat = total energy operator (K + V)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Recall the four-word memory hook for well-behaved psi: single-valued, finite, continuous, and normalized."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 5**: Particle in a 1-D Box",
+          "sub_points": [
+            "Always keep factor 8*pi^2*m / h^2 and + sign",
+            "Next: exact solution psi_n(x), E_n, ZPE & nodes"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep 8 pi squared m over h squared locked in memory. In video 3 of 5, we solve the Schrodinger equation exactly for a particle trapped inside a one-dimensional infinite potential box."
+        }
+      ]
+    }
+  ]
+}

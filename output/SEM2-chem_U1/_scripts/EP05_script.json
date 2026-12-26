@@ -1,0 +1,484 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "Diatomic MOs, 1,3-Butadiene & Benzene pi-MOs",
+  "subtitle": "26CYB1002J Unit 1 (S11-S13 & S14-S15) · LCAO, Bond Order, HOMO/LUMO, Frost Circle & Lab",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "(2 - 0) / 2",
+      "expected": 1.0
+    },
+    {
+      "expr": "(10 - 4) / 2",
+      "expected": 3.0
+    },
+    {
+      "expr": "(10 - 6) / 2",
+      "expected": 2.0
+    },
+    {
+      "expr": "(10 - 8) / 2",
+      "expected": 1.0
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "From Atomic Orbitals to Molecules & Aromatic Rings",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Why **O2 is paramagnetic** & **benzene is extra stable**!",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S11, S12, S13 & S14-S15",
+            "Covers LCAO, diatomics, butadiene & benzene pi-MOs"
+          ],
+          "equation": "Bond Order (BO) = (N_b - N_a) / 2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 1, Quantum Chemistry, video 5 of 5, Regulation R2026. Why does liquid oxygen cling between the poles of a magnet even though simple Lewis dots show all electrons paired? And why is benzene extraordinarily stable compared to ordinary alkenes? Molecular orbital theory answers both questions effortlessly. In this final Unit 1 episode we cover sessions S11, S12, S13, and a quick lab bridge for S14 to S15."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**LCAO Principle** & 3 Conditions for Combination",
+          "sub_points": [
+            "N atomic orbitals combine linearly -> N molecular orbitals",
+            "1. Comparable energies  2. Same symmetry about bond axis",
+            "3. Significant spatial overlap between atomic orbitals"
+          ],
+          "equation": "psi_MO = c1 * psi_A  +/-  c2 * psi_B",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Linear Combination of Atomic Orbitals, or LCAO, N atomic orbitals combine to produce exactly N molecular orbitals. Three strict conditions must be met for effective overlap: the combining atomic orbitals must have comparable energies, possess the same symmetry about the internuclear bond axis, and overlap significantly in space. If two atomic orbitals differ wildly in energy or have mismatched symmetry — like a 1s orbital approaching a sideways p x orbital — their net overlap cancels strictly to zero, producing no chemical bond."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Bonding MO (BMO)** vs **Antibonding MO (ABMO)**",
+          "sub_points": [
+            "BMO (psi_A + psi_B): constructive, LOWER energy, no node",
+            "ABMO (psi_A - psi_B): destructive, HIGHER energy, node between nuclei"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In-phase constructive addition creates a bonding molecular orbital, concentrating electron density between the two nuclei, removing the internuclear node, and lowering energy relative to the parent atomic orbitals. Out-of-phase destructive subtraction creates an antibonding molecular orbital with a nodal plane between nuclei and higher destabilizing energy."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Why **BMO is lower in energy** (M1-Q44, 2M)",
+          "sub_points": [
+            "Electron density builds up BETWEEN both positive nuclei",
+            "Attracts both nuclei simultaneously & shields repulsion",
+            "ABMO pulls density AWAY -> leaves node & raises energy"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Examiners frequently ask model question M1-Q44: why does a bonding molecular orbital have lower energy than the parent atomic orbitals? In constructive overlap, electron density concentrates right inside the internuclear region between both positively charged nuclei. That shared negative charge pulls both nuclei together simultaneously and screens internuclear repulsion, stabilizing the molecule. In contrast, destructive interference pushes density away from the middle, creating a node and driving energy upward."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S11",
+      "title": "Diatomic Molecular Orbitals & Bond Order Table",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "DIATOMIC BOND ORDER & MAGNETISM",
+        "left_title": "Molecule (total e-)",
+        "right_title": "Bond Order = (Nb-Na)/2 & Magnetism",
+        "rows": [
+          {
+            "left": "H2 (2 e-)",
+            "right": "BO = (2-0)/2 = 1 | Diamagnetic"
+          },
+          {
+            "left": "He2 (4 e-)",
+            "right": "BO = (2-2)/2 = 0 | Does not exist"
+          },
+          {
+            "left": "N2 (14 e-)",
+            "right": "BO = (10-4)/2 = 3 | Diamagnetic"
+          },
+          {
+            "left": "O2 (16 e-)",
+            "right": "BO = (10-6)/2 = 2 | Paramagnetic (2 unpaired pi*)"
+          },
+          {
+            "left": "F2 (18 e-)",
+            "right": "BO = (10-8)/2 = 1 | Diamagnetic"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Bond Order checks **existence, strength & length**",
+          "sub_points": [
+            "H2: BO = 1 (single)  |  He2: BO = 0 (unstable)",
+            "N2: BO = 3 (triple bond, diamagnetic)",
+            "O2: BO = 2 (double, PARAMAGNETIC)  |  F2: BO = 1"
+          ],
+          "equation": "Higher BO -> stronger & shorter bond",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Compute bond order using N b minus N a divided by two, where N b counts electrons in bonding MOs and N a counts electrons in antibonding MOs. Hydrogen has bond order 1, while helium gives bond order 0 so He 2 does not exist. Nitrogen has 14 electrons yielding bond order 3, a super strong triple bond. Oxygen has 16 electrons yielding bond order 2 — and crucially, its last two electrons sit unpaired in degenerate pi star antibonding orbitals, explaining why oxygen is paramagnetic. Check the subtle periodic trend too: bond order increases straight from F 2 at 1, to O 2 at 2, to N 2 at 3, while bond length shrinks smoothly and bond dissociation energy climbs higher."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **O2 is paramagnetic**, NOT diamagnetic!",
+          "sub_points": [
+            "Hund's rule puts 2 unpaired e- in degenerate pi*2p MOs",
+            "Lewis dot structure fails to predict this — MO succeeds!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never fall for the Lewis-structure trap: O 2 is strictly paramagnetic because Hund's rule places two unpaired electrons with parallel spins into its degenerate pi star antibonding orbitals."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: **sigma vs pi** molecular orbitals",
+          "sub_points": [
+            "sigma MO: head-on axial overlap (s-s, s-pz, pz-pz)",
+            "pi MO: lateral side-by-side overlap (px-px, py-py)",
+            "Head-on overlap is stronger -> lower sigma energy than pi"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the clean geometry distinction between sigma and pi orbitals: sigma bonds form by head-on overlap along the internuclear axis, giving cylindrical symmetry and stronger overlap. Pi bonds form by sideways parallel overlap of p orbitals, leaving a nodal plane containing the bond axis."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S12",
+      "title": "pi-Molecular Orbitals of 1,3-Butadiene (4 MOs)",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "1,3-BUTADIENE (4 C 2pz -> 4 PI-MOS)",
+        "segments": [
+          {
+            "label": "psi1 (0 nodes, 2e-)",
+            "color": "green"
+          },
+          {
+            "label": "psi2 HOMO (1 node, 2e-)",
+            "color": "cyan"
+          },
+          {
+            "label": "psi3* LUMO (2 nodes)",
+            "color": "amber"
+          },
+          {
+            "label": "psi4* (3 nodes)",
+            "color": "red"
+          }
+        ],
+        "result_label": "4 pi-electrons fill psi1 & psi2  |  HOMO = psi2, LUMO = psi3*"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**1,3-Butadiene (CH2=CH-CH=CH2)**: 4 C(2pz) -> **4 pi-MOs**",
+          "sub_points": [
+            "Energy rises monotonically with node count (0, 1, 2, 3)",
+            "psi1 (0 nodes, BMO): 2 e-  |  psi2 (1 node, BMO): 2 e-",
+            "psi3* (2 nodes, ABMO): empty | psi4* (3 nodes, ABMO): empty"
+          ],
+          "equation": "HOMO = psi2 (1 node)   |   LUMO = psi3* (2 nodes)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Moving to session S12: 1,3-butadiene has four conjugated carbon 2p z orbitals and four pi electrons, combining into four delocalized pi molecular orbitals ordered strictly by node count. Psi 1 has zero nodes with all four lobes in phase, lowest in energy. Psi 2 has one central node between carbons 2 and 3. Psi 3 star has two nodes, and psi 4 star has three nodes with alternating phases at every carbon. Following Aufbau and Pauli rules, the four pi electrons fill psi 1 and psi 2 completely — making psi 2 the HOMO and psi 3 star the LUMO. Counting nodes left to right across the four carbon atoms always confirms your drawing in one second: psi 1 has zero sign flips, psi 2 has one, psi 3 star has two, and psi 4 star has three."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "How to **sketch phases** in 4M exam questions (M1-Q05, Q40)",
+          "sub_points": [
+            "psi1: (+ + + +)  |  psi2: (+ + | - -)",
+            "psi3*: (+ | - - | +)  |  psi4*: (+ | - | + | -)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "To sketch 1,3-butadiene effortlessly for full four-mark credit, just shade lobe signs symmetrically: zero flips for psi 1, one central flip for psi 2, two outer flips for psi 3 star, and three alternating flips for psi 4 star. Label HOMO on psi 2 and LUMO on psi 3 star."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "UV-Vis link: **HOMO -> LUMO transition** in 1,3-butadiene",
+          "sub_points": [
+            "Absorbing a photon promotes 1 e- from psi2 (HOMO) to psi3* (LUMO)",
+            "Smaller energy gap than isolated ethene -> longer wavelength"
+          ],
+          "equation": "Delta E = E(LUMO) - E(HOMO) = h * c / lambda",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Here is why 1,3-butadiene connects directly back to your 1-D box model in video 3: conjugation spreads the four pi electrons across a longer molecule, shrinking the energy gap between the HOMO psi 2 and the LUMO psi 3 star compared with isolated ethene. As a result, 1,3-butadiene absorbs UV light at a longer wavelength around 217 nanometers instead of 171 nanometers."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S13",
+      "title": "pi-Molecular Orbitals of Benzene (Frost Circle, 6 MOs)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "BENZENE (C6H6) — 6 PI-MOS (HUCKEL 4n+2, n=1)",
+        "left_title": "MO Level & Huckel Energy",
+        "right_title": "Nodes, Type & Electrons (6 pi e-)",
+        "rows": [
+          {
+            "left": "psi6* (alpha - 2*beta)",
+            "right": "3 nodal planes | ABMO | 0 e-"
+          },
+          {
+            "left": "psi4*, psi5* (alpha - beta)",
+            "right": "2 nodal planes | LUMO (degenerate) | 0 e-"
+          },
+          {
+            "left": "psi2, psi3 (alpha + beta)",
+            "right": "1 nodal plane | HOMO (degenerate) | 4 e-"
+          },
+          {
+            "left": "psi1 (alpha + 2*beta)",
+            "right": "0 nodal planes | BMO (lowest) | 2 e-"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Benzene (C6H6)**: 6 C(2pz) -> **6 pi-MOs** (Frost Circle!)",
+          "sub_points": [
+            "Inscribe regular hexagon vertex-down inside energy circle",
+            "Lowest psi1: alpha + 2*beta (0 nodes, 2 e-)",
+            "Degenerate HOMO (psi2, psi3): alpha + beta (1 node, 4 e-)"
+          ],
+          "equation": "Huckel rule: 4n + 2 = 6 pi e- (n = 1 -> aromatic!)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Tutorial session S13 introduces benzene's six pi molecular orbitals via the Frost circle. Inscribe a regular hexagon vertex-down: each vertex marks one pi MO energy level. Psi 1 sits alone at the bottom at alpha plus 2 beta with zero nodal planes. Next come two degenerate bonding MOs, psi 2 and psi 3, at alpha plus beta with one nodal plane each. Above the non-bonding line sit degenerate antibonding MOs psi 4 star and psi 5 star at alpha minus beta, and at the top sits psi 6 star at alpha minus 2 beta with three nodal planes. Because both the HOMO and LUMO of benzene appear as degenerate energy pairs, benzene displays high symmetry in both its UV-Vis spectrum and its remarkably uniform carbon-carbon bond lengths of 1 point 3 9 angstroms."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Which benzene MOs are **HOMO & LUMO**?",
+          "sub_points": [
+            "Place 6 pi-electrons bottom-up into 6 MOs",
+            "Are HOMO and LUMO single or degenerate pairs?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and fill benzene's six pi electrons from the bottom up. Which orbitals form the HOMO and LUMO?"
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Closed shell! **Degenerate HOMO (psi2, psi3)** & **LUMO (psi4*, psi5*)**",
+          "sub_points": [
+            "All 6 pi e- completely fill bonding MOs (2 in psi1, 4 in psi2/3)",
+            "Zero electrons in ABMO -> extraordinary aromatic stability!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Two electrons fill psi 1 and four fill the degenerate pair psi 2 and psi 3. Every single bonding MO is full and every antibonding MO is empty — giving benzene its legendary closed-shell aromatic stability matching Huckel's 4 n plus 2 rule."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Frost Circle **Energy Trick** for ANY cyclic polyene",
+          "sub_points": [
+            "Draw circle of radius 2*beta centered at alpha",
+            "Inscribe regular n-gon with ONE VERTEX pointing straight DOWN",
+            "Below center = BMO | On center = Non-bonding | Above = ABMO"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "You can reconstruct benzene's exact energy ladder in ten seconds using the Frost circle rule: draw a circle of radius 2 beta centered at the non-bonding energy alpha, and inscribe a regular hexagon with one vertex pointing straight down. Every vertex height marks an allowed pi molecular orbital energy level. Levels below the center line are bonding, levels directly on the line are non-bonding, and levels above are antibonding. Notice how every bonding level lies completely filled with benzene's six pi electrons."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "LAB & PYQ",
+      "title": "Chloride Lab Bridge (S14-S15) & Model Paper Walkthrough",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "LAB",
+          "text": "Sessions **S14-S15 (P)**: **Chloride Content** in Water Sample",
+          "sub_points": [
+            "Mohr's argentometric titration using standard AgNO3",
+            "K2CrO4 indicator signals endpoint (white AgCl -> brick-red Ag2CrO4)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Bridging practical sessions S14 to S15: estimating chloride content in a water sample uses argentometric titration with standard silver nitrate and potassium chromate indicator. Chloride precipitates as white silver chloride first; the first excess drop of silver nitrate forms brick-red silver chromate at the endpoint. Remember that Mohr's titration works best in a nearly neutral pH range between 6 point 5 and 9 so that chromate does not convert into dichromate before the endpoint."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M** — M1-Q09, Q15, Q33, Q44",
+          "sub_points": [
+            "Q09 / Q44: BMO vs ABMO & why BMO is lower energy",
+            "Q33: H2 bond order = 1 | Q15: benzene pi-MO sketch"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For two-mark questions, prepare BMO versus ABMO, why bonding orbitals sit lower in energy, H 2 bond order equal to 1, and a quick clean sketch of benzene's six pi orbitals."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Model **4M & 12M** — Q05, Q11, Q16, Q29(i), Q40, Q46",
+          "sub_points": [
+            "Butadiene (4 MOs, HOMO psi2, LUMO psi3*)",
+            "Benzene (6 MOs, Frost circle, degenerate HOMO & LUMO)",
+            "LCAO (12M part i): 3 conditions + BMO/ABMO comparison"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four-mark questions ask full labeled diagrams of 1,3-butadiene and benzene pi-MOs, while LCAO appears as both a 4M question and a 7M sub-part inside M1-Q29. Unit 1 Quantum Chemistry is now 100 percent complete!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: MO Theory, Butadiene & Benzene",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "LCAO combines N atomic orbitals into N molecular orbitals; conjugated pi-systems fill bonding MOs from lowest to highest node count.",
+        "core_formula": "BO = (Nb - Na)/2 | Butadiene: 4 MOs (HOMO psi2, LUMO psi3*) | Benzene: 6 MOs (4n+2)",
+        "mini_flow": [
+          "LCAO Rules",
+          "Bond Order",
+          "Butadiene 4",
+          "Benzene 6"
+        ],
+        "top_exam_trap": "O2 is paramagnetic (BO = 2, 2 unpaired pi* e-). Never confuse 1,3-butadiene's single HOMO (psi2) with benzene's degenerate HOMO pair (psi2, psi3)."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this final **MO Theory & pi-MOs** cheat sheet",
+          "sub_points": [
+            "BO = (Nb - Na)/2 | H2=1, He2=0, N2=3, O2=2 (para), F2=1",
+            "Butadiene: 4 MOs (0,1,2,3 nodes) | Benzene: 6 MOs (0,1,1,2,2,3)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final cheat sheet for Unit 1: bond orders, diatomic magnetism, 1,3-butadiene's four pi orbitals, and benzene's six pi orbitals."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Unit 1 **Quantum Chemistry** Complete (5/5 Videos!)",
+          "sub_points": [
+            "All syllabus sessions S1-S15 covered end to end",
+            "Chloride lab (S14-S15): AgNO3 + K2CrO4 indicator"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "You have now completed every syllabus session from S1 through S15 for 26CYB1002J Unit 1 Quantum Chemistry across five crisp videos."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Final Trap Check: **O2 paramagnetism** & **degenerate HOMO**",
+          "sub_points": [
+            "Never confuse butadiene HOMO (psi2) with benzene (psi2, psi3)",
+            "Review all 5 cheat sheets right before your exam!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep O 2 paramagnetism and benzene's degenerate HOMO pair locked in mind. Review all five one-page cheat sheets before the exam and score full marks!"
+        }
+      ]
+    }
+  ]
+}

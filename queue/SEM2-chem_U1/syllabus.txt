@@ -1,0 +1,17 @@
+Course Code: 26CYB1002J
+Course Title: Chemistry for Computer Science
+Regulation: R2026
+Unit 1: Quantum Chemistry
+
+S1 (L): Introduction of classical mechanics, Postulates of Quantum mechanics
+S2 (L): Schrodinger equation
+S3 (T): Tutorial: Particle in a box solution
+S4 to S5 (P): Practice: Experimentation Introduction
+S6 (L): Radial wave function of H-atom
+S7 (L): Angular wave function of H-atom
+S8 (T): Tutorial: Significance of wave function in Schrodinger equation
+S9 to S10 (P): Practice: Particle in a 1-D box, solving and visualizing wavefunctions
+S11 (L): Molecular orbitals of diatomic molecules
+S12 (L): pi-molecular orbitals of butadiene
+S13 (T): Tutorial: pi-molecular orbitals of benzene
+S14 to S15 (P): Practice: Estimation of the amount of chloride content of a water sample

@@ -1,0 +1,224 @@
+{
+  "unit": "SEM2-chem_U1",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 5978,
+  "est_duration_min": 43.32,
+  "session_coverage": {
+    "S1": {
+      "title": "Introduction of classical mechanics, Postulates of Quantum mechanics",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Heisenberg",
+        "Hermitian",
+        "classical mechanics",
+        "de Broglie",
+        "postulates"
+      ]
+    },
+    "S2": {
+      "title": "Schrodinger equation",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "Hamiltonian",
+        "Schrodinger",
+        "eigenfunction",
+        "eigenvalue"
+      ]
+    },
+    "S3": {
+      "title": "Tutorial: Particle in a box solution",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "1-D box",
+        "quantized",
+        "zero-point energy"
+      ]
+    },
+    "S4-S5": {
+      "title": "Practice: Experimentation Introduction",
+      "covered_by": [
+        "EP01"
+      ],
+      "matched_keywords": [
+        "experimentation",
+        "lab safety"
+      ]
+    },
+    "S6": {
+      "title": "Radial wave function of H-atom",
+      "covered_by": [
+        "EP04"
+      ],
+      "matched_keywords": [
+        "Bohr radius",
+        "radial distribution function",
+        "radial nodes",
+        "radial wave function"
+      ]
+    },
+    "S7": {
+      "title": "Angular wave function of H-atom",
+      "covered_by": [
+        "EP04"
+      ],
+      "matched_keywords": [
+        "angular nodes",
+        "angular wave function",
+        "cloverleaf",
+        "dumbbell"
+      ]
+    },
+    "S8": {
+      "title": "Tutorial: Significance of wave function in Schrodinger equation",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "Born",
+        "probability density",
+        "single-valued",
+        "well-behaved"
+      ]
+    },
+    "S9-S10": {
+      "title": "Practice: Particle in a 1-D box, solving and visualizing wavefunctions",
+      "covered_by": [
+        "EP03"
+      ],
+      "matched_keywords": [
+        "internal nodes",
+        "visualizing wavefunctions"
+      ]
+    },
+    "S11": {
+      "title": "Molecular orbitals of diatomic molecules",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "LCAO",
+        "antibonding",
+        "bond order",
+        "bonding molecular orbital"
+      ]
+    },
+    "S12": {
+      "title": "pi-molecular orbitals of butadiene",
+      "covered_by": [
+        "EP02",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "HOMO",
+        "LUMO",
+        "butadiene"
+      ]
+    },
+    "S13": {
+      "title": "Tutorial: pi-molecular orbitals of benzene",
+      "covered_by": [
+        "EP02",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Frost circle",
+        "Huckel",
+        "benzene",
+        "degenerate"
+      ]
+    },
+    "S14-S15": {
+      "title": "Practice: Estimation of the amount of chloride content of a water sample",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "chloride",
+        "water sample"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1184,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 8.58,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1201,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 8.7,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1196,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 8.67,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1194,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 8.65,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1203,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 8.72,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

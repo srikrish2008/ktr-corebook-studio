@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "course_code": "26CYB1002J",
+  "course_title": "Chemistry for Computer Science",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U1",
+  "unit_title": "Quantum Chemistry",
+  "sessions": [
+    {
+      "id": "S1",
+      "type": "L",
+      "title": "Introduction of classical mechanics, Postulates of Quantum mechanics",
+      "keywords": [
+        "classical mechanics",
+        "postulates",
+        "de Broglie",
+        "Heisenberg",
+        "Hermitian"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "L",
+      "title": "Schrodinger equation",
+      "keywords": [
+        "Schrodinger",
+        "Hamiltonian",
+        "eigenvalue",
+        "eigenfunction"
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "T",
+      "title": "Tutorial: Particle in a box solution",
+      "keywords": [
+        "1-D box",
+        "potential well",
+        "zero-point energy",
+        "quantized"
+      ]
+    },
+    {
+      "id": "S4-S5",
+      "type": "P",
+      "title": "Practice: Experimentation Introduction",
+      "keywords": [
+        "experimentation",
+        "lab safety"
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "L",
+      "title": "Radial wave function of H-atom",
+      "keywords": [
+        "radial wave function",
+        "radial distribution function",
+        "Bohr radius",
+        "radial nodes"
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "L",
+      "title": "Angular wave function of H-atom",
+      "keywords": [
+        "angular wave function",
+        "angular nodes",
+        "dumbbell",
+        "cloverleaf"
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "T",
+      "title": "Tutorial: Significance of wave function in Schrodinger equation",
+      "keywords": [
+        "probability density",
+        "Born",
+        "well-behaved",
+        "single-valued"
+      ]
+    },
+    {
+      "id": "S9-S10",
+      "type": "P",
+      "title": "Practice: Particle in a 1-D box, solving and visualizing wavefunctions",
+      "keywords": [
+        "visualizing wavefunctions",
+        "internal nodes"
+      ]
+    },
+    {
+      "id": "S11",
+      "type": "L",
+      "title": "Molecular orbitals of diatomic molecules",
+      "keywords": [
+        "LCAO",
+        "bonding molecular orbital",
+        "antibonding",
+        "bond order"
+      ]
+    },
+    {
+      "id": "S12",
+      "type": "L",
+      "title": "pi-molecular orbitals of butadiene",
+      "keywords": [
+        "butadiene",
+        "HOMO",
+        "LUMO"
+      ]
+    },
+    {
+      "id": "S13",
+      "type": "T",
+      "title": "Tutorial: pi-molecular orbitals of benzene",
+      "keywords": [
+        "benzene",
+        "Frost circle",
+        "Huckel",
+        "degenerate"
+      ]
+    },
+    {
+      "id": "S14-S15",
+      "type": "P",
+      "title": "Practice: Estimation of the amount of chloride content of a water sample",
+      "keywords": [
+        "chloride",
+        "water sample"
+      ]
+    }
+  ],
+  "canonical_formulas": {
+    "planck": "E = h*nu = h*c/lambda",
+    "de_broglie": "lambda = h/(m*v) = 12.27/sqrt(V) Angstrom (for electron)",
+    "heisenberg": "dx * dp >= h / (4*pi)",
+    "schrodinger_1d": "d^2 psi/dx^2 + (8*pi^2*m/h^2)*(E - V)*psi = 0",
+    "box_1d": "psi_n = sqrt(2/L)*sin(n*pi*x/L), E_n = n^2*h^2/(8*m*L^2), nodes = n - 1 (n >= 1)",
+    "h_atom_nodes": "radial = n - l - 1, angular = l, total = n - 1",
+    "bond_order": "(Nb - Na) / 2"
+  },
+  "banned_confusions": [
+    {
+      "id": "box_n_zero_allowed",
+      "context": "1-D box",
+      "banned_patterns": [
+        "n = 0 is the ground state",
+        "lowest state is n = 0"
+      ],
+      "reason": "For a particle in a 1-D box, n starts at 1 (n = 0 gives trivial psi = 0 everywhere)."
+    },
+    {
+      "id": "o2_diamagnetic",
+      "context": "O2",
+      "banned_patterns": [
+        "O2 is diamagnetic"
+      ],
+      "reason": "O2 has 2 unpaired electrons in pi* antibonding orbitals, so it is paramagnetic (BO = 2)."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2025",
+    "R2024",
+    "R2021"
+  ]
+}

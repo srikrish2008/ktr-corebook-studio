@@ -1,0 +1,449 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Particle in a 1-D Infinite Potential Box",
+  "subtitle": "26CYB1002J Unit 1 (S3 & S9-S10) · Exact psi_n(x), Quantized E_n, Zero-Point Energy & Nodes",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "(6.626e-34)**2 / (8 * 9.11e-31 * (1e-9)**2)",
+      "expected": 6.024e-20
+    },
+    {
+      "expr": "6.024e-20 / 1.602e-19",
+      "expected": 0.376
+    },
+    {
+      "expr": "4 * 0.376",
+      "expected": 1.504
+    },
+    {
+      "expr": "9 - 4",
+      "expected": 5
+    },
+    {
+      "expr": "5 * 0.094",
+      "expected": 0.47
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "How Confinement Automatically Quantizes Energy",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**1-D Infinite Box** — Unit 1's #1 12M derivation!",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S3 & S9-S10",
+            "Explains discrete energy, zero-point energy & nodes"
+          ],
+          "equation": "E_n = n^2 * h^2 / (8 * m * L^2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 1, Quantum Chemistry, video 3 of 5, Regulation R2026. The particle in a one-dimensional infinite potential box is the single most celebrated exact solution in quantum chemistry because it proves, in just half a page of algebra, why trapping a particle forces its energy to split into discrete quantized levels. Today we cover tutorial session S3 and practical visualization sessions S9 to S10 completely."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Box Setup & **Boundary Conditions**",
+          "sub_points": [
+            "Inside box (0 < x < L): potential V(x) = 0 (particle free)",
+            "Outside / walls (x <= 0, x >= L): V(x) = infinity",
+            "Particle cannot escape -> psi(0) = 0 and psi(L) = 0"
+          ],
+          "equation": "V = 0  (0 < x < L)   |   V = inf  (outside)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Consider a particle of mass m trapped between two perfectly rigid walls located at x equals zero and x equals L. Inside the box, potential energy V is zero so the particle moves freely. At and beyond both walls, potential energy V jumps to infinity, making it completely impossible for the particle to escape. By continuity of the wave function, psi must vanish right at both boundaries: psi of zero equals zero and psi of L equals zero. Think of the infinite walls as mathematical mirrors that force the electron wave to pinch cleanly to zero at both ends, much like a guitar string tied tightly at two fixed bridge posts."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Schrodinger equation **inside the box** (V = 0)",
+          "sub_points": [
+            "d^2 psi / dx^2 + (8*pi^2*m*E / h^2) * psi = 0",
+            "Define k^2 = 8*pi^2*m*E / h^2 = 2*m*E / hbar^2",
+            "General solution: psi(x) = A sin(kx) + B cos(kx)"
+          ],
+          "equation": "d^2 psi / dx^2 + k^2 * psi = 0",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Setting V equals zero inside the box simplifies the 1-D Schrodinger equation to d squared psi by d x squared plus k squared psi equals zero, where k equals square root of 2 m E divided by h-bar. This classic harmonic differential equation has the general solution psi of x equals A sine k x plus B cosine k x."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S3",
+      "title": "Applying Boundary Conditions & Normalization",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "SOLVING THE 1-D BOX STEP BY STEP",
+        "nodes": [
+          {
+            "label": "psi(0) = 0",
+            "sublabel": "Forces B = 0",
+            "color": "cyan"
+          },
+          {
+            "label": "psi(L) = 0",
+            "sublabel": "kL = n*pi (n >= 1)",
+            "color": "amber"
+          },
+          {
+            "label": "Normalize",
+            "sublabel": "A = sqrt(2 / L)",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "next wall",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "int = 1",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Apply **psi(0) = 0** & **psi(L) = 0** -> Quantization!",
+          "sub_points": [
+            "At x = 0: A sin(0) + B cos(0) = 0 -> B = 0",
+            "At x = L: A sin(kL) = 0 -> sin(kL) = 0 -> kL = n*pi",
+            "k = n*pi / L  with quantum number n = 1, 2, 3, ..."
+          ],
+          "equation": "k = n*pi / L   (n = 1, 2, 3, ...)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Apply the left boundary condition first: at x equals zero, sine of zero is zero and cosine of zero is one, so B must equal zero. That trims the solution to psi of x equals A sine k x. Now apply the right boundary condition at x equals L: A sine k L equals zero. Since A cannot be zero without erasing the particle completely, sine k L must vanish, forcing k L equals n pi, where n is a positive integer."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Solve for **Quantized Energy E_n**",
+          "sub_points": [
+            "Equate k^2 = n^2*pi^2 / L^2 = 8*pi^2*m*E / h^2",
+            "Cancel pi^2 from both sides and isolate E_n",
+            "Energy scales as n^2 / L^2 -> ratios 1 : 4 : 9 : 16"
+          ],
+          "equation": "E_n = n^2 * h^2 / (8 * m * L^2)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Equate the two expressions for k squared: n squared pi squared over L squared equals 8 pi squared m E over h squared. Cancel pi squared and solve for E n to get the iconic quantized energy formula: E n equals n squared h squared divided by 8 m L squared. Notice the energy levels are spaced quadratically as 1, 4, 9, 16 times the ground-state energy E 1."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Normalize** to find constant **A = sqrt(2 / L)**",
+          "sub_points": [
+            "int_0^L A^2 sin^2(n*pi*x / L) dx = 1",
+            "Integral of sin^2 over n half-waves equals L / 2",
+            "So A^2 * (L / 2) = 1  ->  A = sqrt(2 / L)"
+          ],
+          "equation": "psi_n(x) = sqrt(2 / L) * sin(n*pi*x / L)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Finally normalize the wave function so total probability inside the box equals one. Integrating A squared sine squared of n pi x over L from zero to L uses the identity sine squared theta equals one minus cosine two theta over two, yielding A squared times L over two equals one. Solving gives A equals square root of 2 over L, completing the normalized wave function psi n of x equals root 2 over L times sine n pi x over L."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: **Where is |psi_1|^2 maximum?**",
+          "sub_points": [
+            "psi_1(x) = sqrt(2/L) * sin(pi*x / L)",
+            "Peak occurs at x = L / 2 (center of box!)"
+          ],
+          "equation": "|psi_1(L/2)|^2 = 2 / L",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check the probability density for the ground state n equals 1: squaring psi 1 gives 2 over L times sine squared pi x over L. Its single maximum sits right at the center x equals L over 2, completely unlike a classical particle bouncing uniformly across the box."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S3 & S9-S10",
+      "title": "Zero-Point Energy, Nodes & Wavefunction Visualization",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Zero-Point Energy (ZPE)**: why **n = 0** is forbidden!",
+          "sub_points": [
+            "If n = 0 -> psi(x) = 0 everywhere (particle vanishes!)",
+            "Lowest allowed state is n = 1: E1 = h^2 / (8*m*L^2) > 0",
+            "Particle can never sit still (would violate Heisenberg)"
+          ],
+          "equation": "E_ZPE = E_1 = h^2 / (8 * m * L^2) > 0",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Why can quantum number n never equal zero? If n were zero, sine of zero would force psi of x to be zero everywhere inside the box, meaning zero probability of finding the particle at all. Therefore the lowest allowed state is n equals one, giving a strictly positive zero-point energy E 1 equals h squared over 8 m L squared. Physically, a confined particle can never be completely motionless because exact zero momentum inside finite width L would violate Heisenberg's uncertainty principle."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Visualizing Wavefunctions (**S9-S10**): **Internal Nodes = n - 1**",
+          "sub_points": [
+            "n = 1 (E1): 1 half-wave, 0 internal nodes (peak at L/2)",
+            "n = 2 (4E1): 2 half-waves, 1 internal node at x = L/2",
+            "n = 3 (9E1): 3 half-waves, 2 internal nodes at L/3, 2L/3"
+          ],
+          "equation": "Internal Nodes = n - 1   |   Delta E_(n->n+1) = (2n + 1) * E_1",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Connecting directly to practical sessions S9 to S10 on solving and visualizing wavefunctions: a node is an interior point where psi and probability density modulus psi squared equal zero. For level n, there are exactly n minus 1 internal nodes. The ground state n equals 1 has zero internal nodes with its probability peak right at L over 2. State n equals 2 has one internal node at x equals L over 2. State n equals 3 has two internal nodes at L over 3 and 2 L over 3. More nodes mean sharper curvature and higher energy."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Longer box L -> smaller energy spacing!**",
+          "sub_points": [
+            "E_n is inversely proportional to L^2 (1 / L^2)",
+            "Longer conjugated molecules absorb longer (redder) light"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the inverse-square box-length rule: because E n is proportional to one over L squared, doubling the box length shrinks every energy level by a factor of four. That explains why longer conjugated polyenes absorb lower-energy, longer-wavelength visible light."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: **Correspondence Principle** at large n",
+          "sub_points": [
+            "At high n, probability maxima pack tightly across the box",
+            "Average |psi_n|^2 approaches flat classical value 1 / L"
+          ],
+          "equation": "avg |psi_n(x)|^2 -> 1 / L  (large n)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "As quantum number n grows very large, the oscillating peaks of modulus psi n squared pack so closely together that any macroscopic probe averages them into a uniform flat probability of 1 over L — recovering classical behavior cleanly."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED",
+      "title": "Worked Numericals: L = 1 nm & L = 2 nm Electron",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Model **M1-Q45 (4M)**: Electron in **L = 1 nm** box",
+          "sub_points": [
+            "E1 = h^2 / (8 * m_e * L^2) = 6.02 x 10^-20 J = 0.376 eV",
+            "E2 = 4 * E1 = 4 * 0.376 = 1.504 eV"
+          ],
+          "equation": "E1 = 0.376 eV   |   E2 = 4*E1 = 1.504 eV",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Solve model question M1-Q45 for an electron trapped in a one-nanometer box. Plug h equals 6 point 6 2 6 times 10 to the minus 34, electron mass 9 point 1 1 times 10 to the minus 31 kilograms, and L equals 10 to the minus 9 meters into E 1. You obtain 6 point 0 2 times 10 to the minus 20 joules. Dividing by 1 point 6 0 2 times 10 to the minus 19 converts cleanly to 0 point 3 7 6 electron-volts. The first excited state n equals 2 is four times larger: 1 point 5 0 4 electron-volts. Even on a tight exam clock, verify your exponent quickly: h squared is order ten to the minus 67, mass times L squared is order ten to the minus 48, so E 1 must land around ten to the minus 20 joules."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (M1-Q10, 4M): **L = 2.0 nm**, find **Delta E_(2->3)**",
+          "sub_points": [
+            "Doubling L cuts E1 by factor of 4 (0.376 / 4 = 0.094 eV)",
+            "Transition n=2 to n=3 equals (3^2 - 2^2) * E1 = ?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve model question M1-Q10: when box length doubles to 2 point 0 nanometers, E 1 drops by four to 0 point 0 9 4 electron-volts. What is the energy gap between n equals 2 and n equals 3?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **Delta E_(2->3) = 5 * E1 = 0.47 eV**",
+          "sub_points": [
+            "3^2 - 2^2 = 9 - 4 = 5",
+            "5 * 0.094 eV = 0.47 eV (shortcut: (2n+1)*E1 with n=2!)"
+          ],
+          "equation": "Delta E_(2->3) = (9 - 4) * 0.094 = 0.47 eV",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Subtract 2 squared from 3 squared to get 5. Multiplying 5 times 0 point 0 9 4 gives 0 point 4 7 electron-volts. Notice the adjacent-level shortcut delta E from n to n plus 1 equals 2 n plus 1 times E 1 saves precious minutes in every exam."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MODEL PYQ",
+      "title": "Model Paper Walkthrough: 2M / 4M / 12M Focus",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M** — M1-Q08: Concept of a **Node** in 1-D Box",
+          "sub_points": [
+            "Point inside box where psi(x) = 0 and |psi|^2 = 0",
+            "Example: n = 2 has 1 node right at x = L / 2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For two marks on M1-Q08, define a node cleanly as an interior point where psi and probability density vanish, and cite n equals 2 having one internal node at x equals L over 2."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Model **4M** — M1-Q10, Q28 (ZPE), Q45",
+          "sub_points": [
+            "ZPE: E1 = h^2/(8mL^2) > 0 because n = 0 erases psi",
+            "Numericals: convert nm -> m and J -> eV cleanly"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four-mark questions ask either zero-point energy significance or L equals 1 nm and 2 nm transition numericals. Always double-check nanometer-to-meter squaring before dividing."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "Model **12M** — M1-Q06, Q18, Q29(ii), Q41",
+          "sub_points": [
+            "Boundary conditions -> quantization -> E_n -> normalization",
+            "Sketch first 3 states (psi1, psi2, psi3) showing nodes = n-1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "This derivation appeared as a full 12M question four times in the model bank. Include every boundary step, box both psi n and E n, explain why n equals zero is forbidden, and sketch psi 1, psi 2, and psi 3 neatly showing zero, one, and two internal nodes."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Particle in a 1-D Box",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Confinement between infinite walls at x=0 and x=L quantizes the particle into standing waves with discrete energies proportional to n^2/L^2.",
+        "core_formula": "psi_n = sqrt(2/L)*sin(n*pi*x/L) | E_n = n^2*h^2/(8*m*L^2) | Nodes = n-1 (n >= 1)",
+        "mini_flow": [
+          "V=0 Inside",
+          "B=0, kL=n*pi",
+          "Normalize A",
+          "ZPE & Nodes"
+        ],
+        "top_exam_trap": "Quantum number n starts at 1 (NEVER 0). Convert box length L from nm to m (10^-9) before squaring."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **1-D Box** cheat sheet",
+          "sub_points": [
+            "psi_n = sqrt(2/L) sin(n*pi*x/L)  |  E_n = n^2*h^2/(8mL^2)",
+            "Energy ratio E1 : E2 : E3 = 1 : 4 : 9  |  Nodes = n - 1"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for the particle in a 1-D infinite potential box."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **ZPE = E1 > 0** & **Delta E = (2n+1)*E1**",
+          "sub_points": [
+            "L = 1 nm electron: E1 = 0.376 eV",
+            "n = 0 forbidden -> psi(x) vanishes identically"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep the benchmark value E 1 equals 0 point 3 7 6 eV for a 1 nm electron handy — it checks every numerical instantly."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 5**: Hydrogen Atom Wave Functions",
+          "sub_points": [
+            "Never start quantum number n at 0 in a 1-D box",
+            "Next: radial R_nl(r), angular Y_lm(theta, phi) & nodes"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never forget n starts at 1. In video 4 of 5, we split the hydrogen atom wave function into radial and angular parts and master node counting for every atomic orbital."
+        }
+      ]
+    }
+  ]
+}

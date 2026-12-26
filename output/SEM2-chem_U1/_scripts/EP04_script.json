@@ -1,0 +1,466 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "Hydrogen Atom: Radial & Angular Wave Functions",
+  "subtitle": "26CYB1002J Unit 1 (S6 & S7) · R_nl(r), RDF 4*pi*r^2*R^2, Y_lm(theta,phi), Shapes & Node Table",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "3 - 1 - 1",
+      "expected": 1
+    },
+    {
+      "expr": "3 - 0 - 1",
+      "expected": 2
+    },
+    {
+      "expr": "3 - 2 - 1",
+      "expected": 0
+    },
+    {
+      "expr": "2 * 2 + 1",
+      "expected": 5
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Splitting the 3-D Hydrogen Atom into Distance & Angle",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "How **s, p, d, f** orbitals emerge from pure math!",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S6 & S7",
+            "Splits psi(r, theta, phi) into R_nl(r) * Y_lm(theta, phi)"
+          ],
+          "equation": "psi(r, theta, phi) = R_nl(r) * Y_lm(theta, phi)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 1, Quantum Chemistry, video 4 of 5, Regulation R2026. Why is an s orbital spherical, a p orbital dumbbell-shaped, and a d orbital shaped like a cloverleaf? Solving Schrodinger's equation for the hydrogen atom in spherical polar coordinates splits the orbital cleanly into two independent pieces: the radial part from session S6 and the angular part from session S7."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two factors control **size** vs **shape**",
+          "sub_points": [
+            "Radial R_nl(r): depends on n & l -> distance r from nucleus",
+            "Angular Y_lm(theta, phi): depends on l & m -> 3-D shape & orientation"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep this clean separation locked in memory: the radial wave function R n l of r depends on principal quantum number n and azimuthal quantum number l, describing how electron density varies with distance r from the nucleus. The angular wave function Y l m of theta and phi depends on l and magnetic quantum number m, defining the exact three-dimensional shape and spatial orientation of every atomic orbital."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Master **3 Node Formulas** (zero errors allowed!)",
+          "sub_points": [
+            "Radial nodes (spherical shells): n - l - 1",
+            "Angular nodes (planes / cones): l",
+            "Total nodes: (n - l - 1) + l = n - 1"
+          ],
+          "equation": "Radial = n - l - 1  |  Angular = l  |  Total = n - 1",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize these three node formulas together because examiners test them constantly. Radial nodes equal n minus l minus one. Angular nodes equal l. Adding them cancels l cleanly to give total nodes equal to n minus one. Checking any orbital takes three seconds: subtract l plus one from n for radial nodes, read off l directly for angular nodes, and confirm their sum equals n minus one."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Review: **4 Quantum Numbers** of an Electron",
+          "sub_points": [
+            "n = 1, 2, 3, ... (principal: shell size & energy)",
+            "l = 0 to n-1 (azimuthal: subshell shape s, p, d, f)",
+            "m = -l to +l (magnetic: 2l+1 spatial orientations)"
+          ],
+          "equation": "n >= 1   |   0 <= l <= n - 1   |   -l <= m <= +l",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how naturally the three spatial quantum numbers emerge from solving the hydrogen atom in spherical coordinates r, theta, and phi. The principal quantum number n takes positive integers 1, 2, 3 and sets shell size and energy. The azimuthal quantum number l runs from 0 to n minus 1, labeling s, p, d, and f subshells. The magnetic quantum number m runs from minus l to plus l, generating 2 l plus 1 distinct spatial orientations in a magnetic field. Spin quantum number m s completes the electron's full address."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S6",
+      "title": "Radial Wave Function R_nl(r) & RDF 4*pi*r^2*R^2",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Radial Distribution Function (RDF) = 4*pi*r^2 * R_nl^2(r)**",
+          "sub_points": [
+            "Probability of finding electron inside thin spherical shell of radius r",
+            "Balances shrinking R^2(r) with growing shell volume 4*pi*r^2 dr"
+          ],
+          "equation": "RDF = 4 * pi * r^2 * R_nl^2(r)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Be careful not to confuse radial probability density R squared with the radial distribution function, RDF, equal to four pi r squared R n l squared of r. Because the surface area of a spherical shell grows as four pi r squared as you move outward from the nucleus, the RDF measures the total probability of finding the electron anywhere inside a thin spherical shell of radius r."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**1s RDF Plot** (M1-Q27, 2M): single peak at **Bohr radius a0**",
+          "sub_points": [
+            "Starts strictly at 0 when r = 0 (since 4*pi*r^2 = 0)",
+            "Rises to one sharp maximum at a0 = 0.529 Angstrom",
+            "Decays smoothly toward 0 as r -> infinity (0 radial nodes)"
+          ],
+          "equation": "a0 = 0.529 Angstrom   (1s max probability radius)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Trace the iconic 1s radial distribution plot asked in M1-Q27: at the nucleus r equals zero, four pi r squared forces the RDF to start right at zero. As r increases, the growing shell area pulls the curve upward to a single sharp peak at exactly the Bohr radius a zero equals 0 point 5 2 9 angstroms. Beyond that peak, the exponential decay of R squared pulls the curve smoothly back to zero as r approaches infinity. That exact 2s penetration effect also explains the Madelung filling order taught in general chemistry, where lower l subshells experience stronger effective nuclear charge inside the same principal shell."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Radial Node Shells in **2s, 2p, 3s, 3p, 3d**",
+          "sub_points": [
+            "2s (n=2, l=0): 1 radial node (2 peaks in RDF)",
+            "3s (n=3, l=0): 2 radial nodes (3 peaks in RDF)",
+            "2p (n=2, l=1): 0 radial nodes | 3p: 1 radial node"
+          ],
+          "equation": "Number of RDF peaks = radial nodes + 1 = n - l",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every radial node creates a spherical shell of zero probability where the RDF touches the horizontal axis. Thus 2s has one radial node and two peaks, 3s has two radial nodes and three peaks, 2p has zero radial nodes and one peak, and 3p has one radial node and two peaks."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Why **2s** differs from **1s** in the RDF plot",
+          "sub_points": [
+            "2s has 1 tiny inner peak close to nucleus (penetration!)",
+            "1 radial node separates small inner peak from larger outer peak",
+            "Explains why 2s lies slightly lower in energy than 2p in multi-e- atoms"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look closely at the 2s radial distribution curve compared with 1s and 2p. Because 2s has one radial node, its RDF rises to a small inner hump close to the nucleus, drops sharply to zero at the radial node, and then climbs to a larger outer peak far beyond the Bohr radius. That tiny inner hump means a 2s electron penetrates closer to the nuclear charge than a 2p electron, experiencing stronger attraction and slightly lower energy in multi-electron atoms."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "Angular Wave Function Y_lm(theta, phi) & Orbital Shapes",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ATOMIC ORBITAL SHAPES & ORIENTATIONS",
+        "left_title": "Orbital (l value)",
+        "right_title": "3-D Shape, Nodes & Count (2l+1)",
+        "rows": [
+          {
+            "left": "s orbital (l = 0)",
+            "right": "Spherical | 0 angular nodes | 1 orientation"
+          },
+          {
+            "left": "p orbital (l = 1)",
+            "right": "Dumbbell | 1 nodal plane | 3 orientations"
+          },
+          {
+            "left": "d orbital (l = 2)",
+            "right": "Cloverleaf | 2 nodal planes/cones | 5 orient."
+          },
+          {
+            "left": "f orbital (l = 3)",
+            "right": "Multi-lobed | 3 angular nodes | 7 orient."
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "How **l** controls 3-D shape & **m** controls orientation",
+          "sub_points": [
+            "s (l=0): independent of theta, phi -> perfect sphere (1)",
+            "p (l=1): dumbbell along x, y, z -> px, py, pz (3)",
+            "d (l=2): cloverleaf -> dxy, dxz, dyz, dx^2-y^2, dz^2 (5)"
+          ],
+          "equation": "Orientations = 2*l + 1",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The angular function Y l m depends purely on theta and phi. For s orbitals where l equals zero, Y is a constant completely independent of angle, giving a symmetric sphere with one orientation. For p orbitals where l equals one, we get three mutually perpendicular dumbbell shapes p x, p y, and p z, each carrying one flat nodal plane. For d orbitals where l equals two, we get five cloverleaf-type orientations carrying two angular nodes, and for f orbitals where l equals three, we get seven complex multi-lobed orientations. Keep in mind that the lobe plus and minus signs inside a p or d orbital represent the mathematical phase of the wave function psi, NOT positive or negative electrical charges."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember: **d_z^2** has **2 nodal cones** (still l = 2!)",
+          "sub_points": [
+            "Total angular nodes always equal l, never change shape count",
+            "Number of degenerate sub-orbitals always equals 2l + 1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Even though d z squared looks like a dumbbell with a torus ring around its waist, it still follows the exact rule: l equals 2 gives two angular nodes in the form of two nodal cones."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Sketching **nodal planes** for **p_x, p_y, p_z**",
+          "sub_points": [
+            "p_x lies along x-axis -> nodal plane is the yz-plane",
+            "p_y lies along y-axis -> nodal plane is the xz-plane",
+            "p_z lies along z-axis -> nodal plane is the xy-plane"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Naming nodal planes in exams takes two seconds once you spot the pattern: whichever axis the p orbital points along is missing from its nodal plane. So p x carries its nodal plane in the y z plane, p y carries its nodal plane in the x z plane, and p z carries its nodal plane in the x y plane. Each flat plane passes directly through the nucleus where electron probability drops cleanly to zero."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "TABLE & CHECK",
+      "title": "Master Node Table & Pause-and-Predict (3p Orbital)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "QUICK NODE COUNTING TABLE (1s TO 3d)",
+        "left_title": "Orbital (n, l)",
+        "right_title": "Radial (n-l-1) | Angular (l) | Total (n-1)",
+        "rows": [
+          {
+            "left": "1s (n=1, l=0)",
+            "right": "Radial: 0 | Angular: 0 | Total: 0"
+          },
+          {
+            "left": "2s (n=2, l=0)",
+            "right": "Radial: 1 | Angular: 0 | Total: 1"
+          },
+          {
+            "left": "2p (n=2, l=1)",
+            "right": "Radial: 0 | Angular: 1 | Total: 1"
+          },
+          {
+            "left": "3s (n=3, l=0)",
+            "right": "Radial: 2 | Angular: 0 | Total: 2"
+          },
+          {
+            "left": "3p (n=3, l=1)",
+            "right": "Radial: 1 | Angular: 1 | Total: 2"
+          },
+          {
+            "left": "3d (n=3, l=2)",
+            "right": "Radial: 0 | Angular: 2 | Total: 2"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (M1-Q13, 2M): Nodes in a **3p orbital**?",
+          "sub_points": [
+            "Identify n = 3 and l = 1 for a 3p orbital",
+            "Compute radial (n-l-1), angular (l) and total (n-1)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve model question M1-Q13: how many radial nodes, angular nodes, and total nodes are present in a 3p orbital?"
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **1 Radial, 1 Angular, 2 Total** nodes!",
+          "sub_points": [
+            "Radial = 3 - 1 - 1 = 1  |  Angular = 1  |  Total = 3 - 1 = 2",
+            "Quick check: 3s -> 2R, 0A | 3d -> 0R, 2A (all sum to 2!)"
+          ],
+          "equation": "3p: (3 - 1 - 1) + 1 = 1 + 1 = 2",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For 3p, n equals 3 and l equals 1. Radial nodes equal 3 minus 1 minus 1 equals 1. Angular nodes equal l equals 1. Total nodes equal 3 minus 1 equals 2. Notice that 3s, 3p, and 3d all share the same total of 2 nodes, just traded between spherical radial shells and angular planes. Check the same rule on a 4d orbital to be unbeatable in exams: n equals 4 and l equals 2 give 4 minus 2 minus 1 equals 1 radial node, 2 angular nodes, and 1 plus 2 equals 3 total nodes matching n minus 1. Whenever a problem asks you to compare two orbitals of the same shell, such as 3s versus 3p versus 3d, start from total nodes equal to n minus one so you never drop a node."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Never swap Radial & Angular node formulas!**",
+          "sub_points": [
+            "Radial = n - l - 1 (NOT l!)",
+            "Angular = l (NOT n - l - 1!)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never swap the two formulas under exam pressure: radial nodes use n minus l minus one, and angular nodes simply equal l."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MODEL PYQ",
+      "title": "Model Paper Walkthrough: 2M / 4M / 12M Focus",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M** — M1-Q13, Q27, Q43",
+          "sub_points": [
+            "Q13: 3p radial (1) & angular (1) node counts",
+            "Q27: 1s RDF curve peaking at a0 = 0.529 Angstrom",
+            "Q43: Y_lm(theta, phi) associated with l & m"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Two-mark questions target three fast wins: calculating 3p node counts, sketching the single-peak 1s RDF curve labeled with Bohr radius a zero, and naming l and m for the angular wave function."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Model **4M** — M1-Q22 (Angular) & Q39 (Radial)",
+          "sub_points": [
+            "Radial: n, l dependence, RDF 4*pi*r^2*R^2, radial nodes",
+            "Angular: l, m dependence, s/p/d shapes, 2l+1 count"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four-mark answers should always pair the exact mathematical formula, the quantum numbers responsible, the node formula, and a neat labeled sketch of either the RDF curve or the s, p, and d orbital shapes."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "Link to **12M** — M1-Q12(ii) (paired with Schrodinger)",
+          "sub_points": [
+            "Radial R_nl(r) forms the 4M partner of Schrodinger 12M",
+            "No standalone 12M purely on S6/S7 in model bank"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In the model bank, radial wave function joins the Schrodinger derivation inside twelve-mark question M1-Q12 rather than appearing alone. Practicing both the radial RDF sketch and the angular nodal plane sketches side by side guarantees you can handle either part swiftly under exam timing."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Hydrogen Atom Wave Functions",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Separating the H-atom wave function splits radial distance behavior R_nl(r) from 3-D angular orbital shapes Y_lm(theta, phi).",
+        "core_formula": "RDF = 4*pi*r^2*R^2 | a0 = 0.529 A | Radial = n-l-1 | Angular = l | Total = n-1",
+        "mini_flow": [
+          "psi = R * Y",
+          "RDF 1s Peak",
+          "s, p, d Shapes",
+          "Node Table"
+        ],
+        "top_exam_trap": "Radial nodes = n - l - 1; Angular nodes = l. Never swap them, and always start the 1s RDF curve at (0, 0)."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **H-Atom** cheat sheet",
+          "sub_points": [
+            "psi = R_nl(r) * Y_lm(theta, phi)",
+            "1s RDF peak: Bohr radius a0 = 0.529 Angstrom"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet for hydrogen atom radial and angular wave functions."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Shapes: **s (sphere), p (dumbbell), d (cloverleaf)**",
+          "sub_points": [
+            "Radial nodes = n - l - 1  |  Angular nodes = l",
+            "Total nodes = n - 1  |  Orientations = 2l + 1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down the three node formulas and orbital orientation count 2 l plus 1 for fast two-mark and four-mark wins."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 5 of 5**: MO Theory, Butadiene & Benzene",
+          "sub_points": [
+            "Always start the 1s RDF curve at origin (0, 0)",
+            "Next: final Unit 1 video — LCAO, bond order & pi-MOs!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always start the 1s RDF curve at zero. In video 5 of 5 — the final episode of Unit 1 — we cover molecular orbitals of diatomics, 1,3-butadiene, benzene's Frost circle, and the chloride lab bridge."
+        }
+      ]
+    }
+  ]
+}
