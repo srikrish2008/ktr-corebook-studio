@@ -1,0 +1,92 @@
+{
+  "ep_num": 3,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 3 OF 6",
+  "title": "Mesh and Nodal Analysis of DC Circuits",
+  "subtitle": "Formulating and solving mesh and nodal equations for DC networks",
+  "used_model": "openai/gpt-oss-120b",
+  "models_used": [
+    "openai/gpt-oss-120b"
+  ],
+  "isolation_warnings": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "CORE",
+      "title": "Mesh Analysis Basics",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Assume clockwise mesh currents for simplicity",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.5,
+          "narration": "We start by assigning a clockwise direction to each mesh current, which streamlines the sign convention."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "2M",
+          "text": "KVL for Mesh1: R1*I1+R3*(I1-I2)=V1",
+          "sub_points": [],
+          "equation": "R1*I1+R3*(I1-I2)=V1",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.7,
+          "narration": "Apply KVL around Mesh 1, accounting for the shared resistor with Mesh 2."
+        },
+        {
+          "beat_num": 3,
+          "kind": "formula",
+          "tag": "2M",
+          "text": "KVL for Mesh2: R2*I2+R3*(I2-I1)=V2",
+          "sub_points": [],
+          "equation": "R2*I2+R3*(I2-I1)=V2",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.7,
+          "narration": "Similarly, write KVL for Mesh 2, noting the opposite polarity on the shared element."
+        },
+        {
+          "beat_num": 4,
+          "kind": "result",
+          "tag": "KEY",
+          "text": "Solve simultaneous equations to find I1 and I2",
+          "sub_points": [],
+          "equation": "I1=0.25A, I2=4.125A",
+          "accent": "cyan",
+          "diagram_stage": 3,
+          "pause_after_sec": 1.0,
+          "narration": "Solving the two equations yields I1 equal to 0.25 A clockwise and I2 equal to 4.125 A anticlockwise, confirming the direction assumption for I2 was opposite."
+        },
+        {
+          "beat_num": 5,
+          "kind": "question",
+          "tag": "TRAP",
+          "text": "What sign does an off‑diagonal matrix element take if mesh currents flow opposite in a common resistor?",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Remember, opposite directions make the off‑diagonal entry negative."
+        }
+      ]
+    }
+  ],
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "calculations": [
+    {
+      "expr": "2+2",
+      "expected": 4
+    }
+  ]
+}

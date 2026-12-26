@@ -1,0 +1,92 @@
+{
+  "ep_num": 2,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 2 OF 6",
+  "title": "Kirchhoff Laws and Network Reduction",
+  "subtitle": "KCL, KVL, series‑parallel simplification",
+  "used_model": "openai/gpt-oss-120b",
+  "models_used": [
+    "openai/gpt-oss-120b"
+  ],
+  "isolation_warnings": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "CORE",
+      "title": "Kirchhoff Fundamentals",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "KCL: ΣI_in = ΣI_out",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "At any node, the sum of currents entering equals the sum leaving."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "KVL: ΣV_drop = ΣV_rise",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Around a closed loop, voltage drops equal voltage rises."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Series resistors add: R_eq = R1+R2+...",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "When resistors share the same current, simply sum them."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Parallel: R_eq = (R1*R2)/(R1+R2)",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For two parallel branches, use the product over sum formula."
+        },
+        {
+          "beat_num": 5,
+          "kind": "question",
+          "tag": "TRAP",
+          "text": "If a node has three branches with 2A, 3A entering, what leaves?",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Apply KCL to find the missing current direction."
+        }
+      ]
+    }
+  ],
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "calculations": [
+    {
+      "expr": "5*0.25",
+      "expected": 1.25
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "ep_num": 1,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 1 OF 6",
+  "title": "DC Sources: Types, Transformation, Combination",
+  "subtitle": "Classify ideal/practical sources, convert between voltage and current, series‑parallel connections",
+  "used_model": "openai/gpt-oss-120b",
+  "models_used": [
+    "openai/gpt-oss-120b"
+  ],
+  "isolation_warnings": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "CORE",
+      "title": "DC Source Foundations",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Ideal voltage source: zero internal resistance",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "An ideal voltage source maintains a constant voltage regardless of current drawn."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Practical voltage source: series resistance",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Real sources include a small series resistance causing voltage drop under load."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Ideal current source: infinite internal resistance",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "An ideal current source delivers constant current irrespective of voltage across it."
+        },
+        {
+          "beat_num": 4,
+          "kind": "formula",
+          "tag": "TRAP",
+          "text": "Source transformation formula",
+          "sub_points": [],
+          "equation": "Vs = Is * R (series) <-> Is = Vs / R (parallel)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Convert a voltage source with series resistance to an equivalent current source in parallel, and vice‑versa."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Series voltage sources add algebraically",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "When connecting voltage sources in series, total voltage is the sum of individual voltages."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Parallel current sources add currents",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Parallel current sources deliver a combined current equal to the sum of each source's current."
+        },
+        {
+          "beat_num": 7,
+          "kind": "question",
+          "tag": "12M",
+          "text": "What is the equivalent current of a 12 V source with 4 Ω series resistance?",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Apply the transformation formula: Is = Vs / R, so Is = 12 V / 4 Ω = 3 A."
+        }
+      ]
+    }
+  ],
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "calculations": [
+    {
+      "expr": "5*2",
+      "expected": 10
+    }
+  ]
+}

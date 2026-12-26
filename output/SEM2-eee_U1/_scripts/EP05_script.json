@@ -1,0 +1,128 @@
+{
+  "ep_num": 5,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 5 OF 6",
+  "title": "Single‑Phase and Three‑Phase AC Circuits",
+  "subtitle": "RLC analysis, power factor, star‑delta connections",
+  "used_model": "openai/gpt-oss-120b",
+  "models_used": [
+    "openai/gpt-oss-120b"
+  ],
+  "isolation_warnings": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "CORE",
+      "title": "RLC Series Power and Star‑Delta Relations",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "RLC series impedance combines R, XL and XC",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The total impedance Z equals sqrt(R^2 plus (XL minus XC) squared."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "2M",
+          "text": "Z = sqrt(R^2 + (XL - XC)^2)",
+          "sub_points": [],
+          "equation": "Z = sqrt(R**2 + (XL - XC)**2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Use this formula to compute magnitude of impedance."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Real power uses cosine of phase angle",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Real power P equals V times I times cos(phi)."
+        },
+        {
+          "beat_num": 4,
+          "kind": "formula",
+          "tag": "4M",
+          "text": "P = V * I * cos(phi)",
+          "sub_points": [],
+          "equation": "P = V * I * cos(phi)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Calculate active power with voltage, current and power factor."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Star connection: line voltage is sqrt(3) times phase voltage",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In a Y‑connected system, VL = sqrt(3)*Vph."
+        },
+        {
+          "beat_num": 6,
+          "kind": "formula",
+          "tag": "12M",
+          "text": "VL = sqrt(3) * Vph",
+          "sub_points": [],
+          "equation": "VL = sqrt(3) * Vph",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Use this relation for star connections."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Delta connection: line current is sqrt(3) times phase current",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In a Δ‑connected system, IL = sqrt(3)*Iph."
+        },
+        {
+          "beat_num": 8,
+          "kind": "formula",
+          "tag": "4M",
+          "text": "IL = sqrt(3) * Iph",
+          "sub_points": [],
+          "equation": "IL = sqrt(3) * Iph",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Apply this for delta connections."
+        }
+      ]
+    }
+  ],
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "calculations": [
+    {
+      "expr": "4*12",
+      "expected": 48
+    }
+  ]
+}

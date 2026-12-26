@@ -1,0 +1,92 @@
+{
+  "ep_num": 6,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 6 OF 6",
+  "title": "Practice: DC Mesh/Nodal & Single-Phase AC Power Measurement",
+  "subtitle": "Mesh/Nodal analysis and AC power factor practice",
+  "used_model": "openai/gpt-oss-120b",
+  "models_used": [
+    "openai/gpt-oss-120b"
+  ],
+  "isolation_warnings": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "CORE",
+      "title": "Mesh/Nodal & Power Measurement Overview",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Mesh analysis solves loop currents via KVL",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "We write KVL around each independent loop to form simultaneous equations."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "2M",
+          "text": "I1*R1+I2*R2=Vsource",
+          "sub_points": [],
+          "equation": "I1*R1+I2*R2=Vsource",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Example: two-loop circuit with shared resistor."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Nodal analysis uses KCL at each node",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Sum of currents leaving a node equals zero, giving node voltage equations."
+        },
+        {
+          "beat_num": 4,
+          "kind": "formula",
+          "tag": "4M",
+          "text": "P=V*I*cos(phi) for AC power",
+          "sub_points": [],
+          "equation": "P=V*I*cos(phi)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Real power equals voltage times current times power factor."
+        },
+        {
+          "beat_num": 5,
+          "kind": "question",
+          "tag": "12M",
+          "text": "Calculate power if V=120V, I=5A, pf=0.8",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Plug values into P=V*I*cos(phi) to find real power."
+        }
+      ]
+    }
+  ],
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "calculations": [
+    {
+      "expr": "12*5",
+      "expected": 60
+    }
+  ]
+}

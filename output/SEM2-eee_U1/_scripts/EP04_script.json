@@ -1,0 +1,84 @@
+{
+  "ep_num": 4,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 4 OF 6",
+  "title": "Fundamentals of AC Waveforms",
+  "subtitle": "Sine wave properties, RMS, average, form & peak factors, rectified waves",
+  "used_model": "openai/gpt-oss-120b",
+  "models_used": [
+    "openai/gpt-oss-120b"
+  ],
+  "isolation_warnings": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "CORE",
+      "title": "Pure sine and rectified wave fundamentals",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "Vrms = Vm/√2 for pure sine",
+          "sub_points": [],
+          "equation": "Vrms = Vm/√2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The RMS value of a pure sine wave equals its peak divided by the square root of two."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "Vavg (half‑cycle) = 2Vm/π",
+          "sub_points": [],
+          "equation": "Vavg = 2*Vm/π",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The average value over a half‑cycle is two times the peak over pi."
+        },
+        {
+          "beat_num": 3,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "Form factor Kf = Vrms/Vavg = 1.11",
+          "sub_points": [],
+          "equation": "Kf = Vrms/Vavg",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Form factor is the ratio of RMS to average, about 1.11 for a pure sine."
+        },
+        {
+          "beat_num": 4,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "Peak factor Kp = Vm/Vrms = 1.414",
+          "sub_points": [],
+          "equation": "Kp = Vm/Vrms",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Peak factor is the ratio of peak to RMS, approximately 1.414."
+        }
+      ]
+    }
+  ],
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "calculations": [
+    {
+      "expr": "10/sqrt(2)",
+      "expected": 7.07
+    },
+    {
+      "expr": "2*10/3.14159",
+      "expected": 6.37
+    }
+  ]
+}

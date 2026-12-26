@@ -1,0 +1,166 @@
+{
+  "unit": "SEM2-eee_U1",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 6,
+  "expected_count": 6,
+  "session_coverage": {
+    "S1": {
+      "title": "DC circuits: Types, transformation, and combination of DC sources",
+      "covered_by": [
+        "EP01"
+      ],
+      "matched_keywords": [
+        "DC source",
+        "Vs = Is * R",
+        "current source",
+        "practical source",
+        "source transformation",
+        "voltage source"
+      ]
+    },
+    "S2": {
+      "title": "Kirchhoff's current law and Kirchhoff's voltage law",
+      "covered_by": [
+        "EP02",
+        "EP03",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "KCL",
+        "KVL",
+        "loop",
+        "node"
+      ]
+    },
+    "S3": {
+      "title": "Network reduction technique: Series, parallel, and series-parallel circuits",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "network reduction",
+        "series-parallel"
+      ]
+    },
+    "S4": {
+      "title": "Mesh current analysis and Nodal voltage analysis",
+      "covered_by": [
+        "EP03",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "mesh analysis",
+        "nodal analysis"
+      ]
+    },
+    "S5": {
+      "title": "AC circuits: Sine wave, RMS, average, form factor, peak factor, and rectified sine wave",
+      "covered_by": [
+        "EP04"
+      ],
+      "matched_keywords": [
+        "RMS value",
+        "average value",
+        "form factor",
+        "peak factor",
+        "sine wave"
+      ]
+    },
+    "S6": {
+      "title": "Single-phase AC circuits: Analysis of pure R, L, and C circuits",
+      "covered_by": [
+        "EP05"
+      ],
+      "matched_keywords": [
+        "XC",
+        "XL",
+        "phase angle"
+      ]
+    },
+    "S7": {
+      "title": "Analysis of RL, RC, RLC series circuits, power, power factor, and phasor diagram",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "RLC series",
+        "impedance",
+        "power factor",
+        "real power"
+      ]
+    },
+    "S8": {
+      "title": "Three-phase AC system: Star and delta winding connections, line vs phase quantities",
+      "covered_by": [
+        "EP05"
+      ],
+      "matched_keywords": [
+        "delta",
+        "line current",
+        "line voltage",
+        "phase current",
+        "phase voltage",
+        "star",
+        "three phase"
+      ]
+    },
+    "S9": {
+      "title": "Practice: Mesh and nodal analysis in DC circuits; power and power factor measurement in single-phase AC circuits",
+      "covered_by": [
+        "EP06"
+      ],
+      "matched_keywords": [
+        "single phase AC"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP06",
+      "ep_num": 6,
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
