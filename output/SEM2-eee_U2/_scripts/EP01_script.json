@@ -1,0 +1,538 @@
+{
+  "ep_num": 1,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 1 OF 6",
+  "title": "PN Junction Diode & Zener Breakdown Regulation",
+  "subtitle": "26EEE1001T Unit 2 (S1) · Semiconductors, knee voltage, V-I curves, Zener vs avalanche & regulator",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "0.5 / 5",
+      "expected": 0.1
+    },
+    {
+      "expr": "(12 - 5) / 100",
+      "expected": 0.07
+    },
+    {
+      "expr": "5 / 500",
+      "expected": 0.01
+    },
+    {
+      "expr": "0.07 - 0.01",
+      "expected": 0.06
+    },
+    {
+      "expr": "(10 - 0.7) / 1000",
+      "expected": 0.0093
+    },
+    {
+      "expr": "(10 - 0.3) / 1000",
+      "expected": 0.0097
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Semiconductors: Where Every Electronic Device Begins",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Unit 2 opens with **PN junctions & Zener diodes**",
+          "sub_points": [
+            "26EEE1001T · R2026 · Syllabus S1",
+            "CT1 2026 heavy: 2M, 4M & 13M questions"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 2, Analog Electronics and Integrated Circuits, video 1 of 6, Regulation R2026. In Unit 1 you mastered passive circuits with resistors, inductors, and capacitors. Unit 2 moves into active semiconductor devices — starting with PN junction diodes and Zener diodes from session S1. These concepts power every phone charger, voltage regulator, and logic chip, and they appeared repeatedly as 2M, 4M, and 13M questions in CT1 2026."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Intrinsic vs **Extrinsic** doping",
+          "sub_points": [
+            "Intrinsic (Si, Ge): pure, equal electrons & holes",
+            "N-type: pentavalent donor (P, As, Sb) -> electrons",
+            "P-type: trivalent acceptor (B, Al, Ga) -> holes"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Conductors pass current easily, insulators block it, and semiconductors like silicon and germanium sit right in between. Pure silicon is intrinsic: thermal energy creates equal numbers of free electrons and holes, so conductivity is modest. To make it useful, we dope it deliberately. Adding pentavalent donor impurities like phosphorus, arsenic, or antimony gives N-type silicon rich in free electrons. Adding trivalent acceptors like boron, aluminum, or gallium gives P-type silicon rich in holes."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Energy gap controls **thermal conduction**",
+          "sub_points": [
+            "At 0 K: valence band full, acts like insulator",
+            "At room T: small field lifts electrons to conduction band",
+            "Majority vs minority carriers flip between P & N"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Think of the energy band picture. At absolute zero, the valence band is full and the conduction band is empty, so silicon behaves like an insulator. At room temperature, a relatively small energy gap lets some electrons jump into the conduction band, leaving holes behind. In N-type material, electrons are majority carriers and holes are minority carriers. In P-type material, holes are majority carriers and electrons are minority carriers. Never call a doped semiconductor charged — both remain electrically neutral overall."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "PN Junction Formation & Depletion Region",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "JUNCTION STRUCTURE (UNBIASED)",
+        "segments": [
+          {
+            "label": "P-REGION (holes)",
+            "color": "amber"
+          },
+          {
+            "label": "P-IONS (-)",
+            "color": "red"
+          },
+          {
+            "label": "N-IONS (+)",
+            "color": "cyan"
+          },
+          {
+            "label": "N-REGION (e-)",
+            "color": "green"
+          }
+        ],
+        "result_label": "Depletion Layer (Vk = 0.7 V Si / 0.3 V Ge)"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "DEF",
+          "text": "**Depletion region** = charge-free barrier zone",
+          "sub_points": [
+            "Diffusion uncovers immobile ions at the boundary",
+            "Negative ions on P-side; positive ions on N-side"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Join a P-type crystal and an N-type crystal atomically and a PN junction diode is born. Right at the boundary, free electrons from the N-side diffuse into the P-side and recombine with holes. That leaves behind fixed, immobile negative acceptor ions on the P-side and fixed positive donor ions on the N-side. This thin zone stripped of mobile carriers is the depletion region."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "LAW",
+          "text": "**Barrier / knee voltage Vk** stops diffusion",
+          "sub_points": [
+            "Silicon (Si): Vk ≈ 0.7 V",
+            "Germanium (Ge): Vk ≈ 0.3 V"
+          ],
+          "equation": "Vk(Si) = 0.7 V   |   Vk(Ge) = 0.3 V",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Those uncovered ions create a built-in electric field pointing from the N-side back toward the P-side. Once that built-in potential becomes strong enough, further diffusion stops and equilibrium is reached. Exam memory lock: the barrier or knee voltage Vk is approximately 0.7 volts for silicon and 0.3 volts for germanium. Silicon dominates real circuits because it tolerates higher temperatures and has lower reverse leakage current."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TIP",
+          "text": "Simple diode current check with **Vk drop**",
+          "sub_points": [
+            "10 V source + 1 kΩ resistor, Si diode: I = 9.3 mA",
+            "Same circuit with Ge diode: I = 9.7 mA"
+          ],
+          "equation": "I = (10 - 0.7) / 1000 = 0.0093 A (9.3 mA)",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how that knee voltage affects a real circuit. Suppose a 10 volt DC battery feeds a 1000 ohm resistor in series with a forward-biased diode. For silicon, subtract 0.7 volts first, leaving 9.3 volts across the resistor, so current equals 9.3 milliamperes. For germanium, subtract only 0.3 volts, giving 9.7 milliamperes. On exams, always check whether the question specifies ideal, silicon, or germanium."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S1",
+      "title": "Forward Bias vs Reverse Bias Comparison",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "PN JUNCTION BIASING",
+        "left_title": "FORWARD BIAS",
+        "right_title": "REVERSE BIAS",
+        "rows": [
+          {
+            "left": "Battery + to P, - to N",
+            "right": "Battery - to P, + to N"
+          },
+          {
+            "left": "Opposes barrier -> NARROW layer",
+            "right": "Reinforces barrier -> WIDE layer"
+          },
+          {
+            "left": "Large majority current (mA)",
+            "right": "Tiny leakage current (uA / nA)"
+          },
+          {
+            "left": "Low dynamic resistance (few ohm)",
+            "right": "Very high resistance (Mohm)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "STEP 1",
+          "text": "**Forward bias:** P to +, N to -",
+          "sub_points": [
+            "External field opposes built-in barrier",
+            "Depletion layer shrinks; heavy conduction past Vk"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now apply an external battery. In forward bias, connect the positive terminal to the P-side anode and the negative terminal to the N-side cathode. The applied voltage pushes majority carriers toward the junction, opposing the built-in barrier. The depletion layer narrows dramatically. Once forward voltage exceeds the knee voltage of 0.7 volts for silicon, current surges into the milliampere range and dynamic resistance drops to just a few ohms."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "STEP 2",
+          "text": "**Reverse bias:** P to -, N to +",
+          "sub_points": [
+            "Majority carriers pulled away from junction",
+            "Depletion layer widens; blocks current"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Flip the battery and you get reverse bias: negative to P, positive to N. Now majority carriers are pulled away from the boundary, reinforcing the barrier and widening the depletion layer. Majority carriers cannot cross. Only a tiny reverse saturation leakage current — carried by thermally generated minority carriers — slips through in microamperes for germanium or nanoamperes for silicon."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "One-way electrical valve for **circuits**",
+          "sub_points": [
+            "Forward: closed switch (low drop Vk)",
+            "Reverse: open switch until breakdown VBR"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "That huge asymmetry between a few ohms in forward bias and megaohms in reverse bias makes the PN junction diode a one-way electrical valve. Below breakdown, it conducts strongly only in the forward direction. Keep raising reverse voltage past the breakdown threshold VBR, however, and reverse current suddenly shoots upward — which brings us directly to the V-I curve and Zener diodes."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S1",
+      "title": "PN & Zener Diode V-I Characteristics",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "DIODE V-I CURVE (SILICON)",
+        "x_label": "Voltage V (V)",
+        "y_label": "Current I",
+        "points": [
+          [
+            -6.0,
+            -5.0
+          ],
+          [
+            -5.8,
+            -1.5
+          ],
+          [
+            -5.6,
+            -0.2
+          ],
+          [
+            -3.0,
+            -0.1
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.1
+          ],
+          [
+            0.7,
+            0.8
+          ],
+          [
+            0.8,
+            3.5
+          ],
+          [
+            0.9,
+            6.0
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "Q1",
+          "text": "**Quadrant I (Forward):** exponential rise after Vk",
+          "sub_points": [
+            "Flat tiny current below 0.7 V (Si) / 0.3 V (Ge)",
+            "Sharp knee then rapid mA increase"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Study the V-I characteristic graph carefully — examiners award big marks in 13M questions for clean labeled axes. In Quadrant I, the forward characteristic stays almost flat along the voltage axis until it reaches the knee voltage Vk at 0.7 volts for silicon. Right after that elbow, current rises steeply and exponentially in milliamperes. Always plot forward current in mA on the positive vertical axis."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "Q3",
+          "text": "**Quadrant III (Reverse):** leakage then sharp knee",
+          "sub_points": [
+            "0 to -VZ: tiny flat leakage current (uA / nA)",
+            "At -VZ: vertical cliff locks voltage constant"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "In Quadrant III, the reverse characteristic shows negative voltage to the left and negative current downward. Between zero and minus VZ, the curve sits almost flat against the axis because only tiny leakage current flows. The moment reverse voltage hits the breakdown value minus VZ, the curve drops vertically like a cliff: current jumps wildly, yet voltage across the diode stays almost locked at minus VZ."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pause & Predict: Ordinary diode vs **Zener** in breakdown?",
+          "sub_points": [
+            "Think about doping level and heat safety"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 2.0,
+          "narration": "Quick Pause and Predict check before we flip to the next board. An ordinary PN diode and a Zener diode both show a sharp vertical current cliff in reverse breakdown. Why does an ordinary diode get destroyed there while a Zener diode works happily all day? Pause for two seconds and think about design and doping."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "ANS",
+          "text": "Zener is **engineered** for safe reverse breakdown",
+          "sub_points": [
+            "Ordinary diode: thermal damage if not current-limited",
+            "Zener: heavy doping + series Rs keeps power safe"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "The answer is construction and current limiting. An ordinary PN diode is not rated to carry sustained breakdown power, so thermal runaway destroys it. A Zener diode is heavily doped and manufactured specifically to operate continuously in reverse breakdown, always paired with a series resistor Rs that caps current below the safe thermal limit."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S1",
+      "title": "Zener vs Avalanche Breakdown & Shunt Regulator",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "BREAKDOWN MECHANISMS",
+        "left_title": "ZENER BREAKDOWN",
+        "right_title": "AVALANCHE BREAKDOWN",
+        "rows": [
+          {
+            "left": "Heavily doped, narrow junction",
+            "right": "Lightly doped, wide junction"
+          },
+          {
+            "left": "Strong E-field breaks covalent bonds",
+            "right": "Impact ionization carrier cascade"
+          },
+          {
+            "left": "Low breakdown voltage (< 5 to 6 V)",
+            "right": "Higher breakdown voltage (> 6 V)"
+          },
+          {
+            "left": "Negative temp coeff (VZ falls vs T)",
+            "right": "Positive temp coeff (VZ rises vs T)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Zener effect** (< 5-6 V) vs [[Avalanche]] (> 6 V)",
+          "sub_points": [
+            "Zener: direct covalent bond rupture (tunneling)",
+            "Avalanche: accelerated minority carriers collide"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Exams love comparing the two reverse breakdown physics. Zener breakdown happens in heavily doped junctions with a very thin depletion layer. A intense electric field directly rips electrons out of covalent bonds — tunneling — usually below 5 to 6 volts, with a negative temperature coefficient. Avalanche breakdown happens in lightly doped, wider junctions above about 6 volts. Minority carriers gain high kinetic energy, smash into lattice atoms, and trigger an impact ionization chain reaction, with a positive temperature coefficient."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Zener shunt **voltage regulator** equations",
+          "sub_points": [
+            "Connected in reverse bias parallel to load RL",
+            "Series resistor Rs absorbs input swings"
+          ],
+          "equation": "Vout = VZ   |   IZ(max) = PZM / VZ",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "To regulate voltage, place the Zener diode in reverse bias in parallel with the load resistor RL, fed through a series current-limiting resistor Rs. Whenever input voltage rises or load current drops, extra current diverts harmlessly through the Zener branch while Vout stays locked at VZ. Safe operation requires IZ to stay between IZ min and IZ max, where IZ max equals the rated power PZM divided by VZ."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Worked regulator check: **5 V, 0.5 W** Zener",
+          "sub_points": [
+            "IZ(max) = 0.5 / 5 = 0.1 A (100 mA)",
+            "Vin = 12 V, Rs = 100 ohm -> Is = 70 mA",
+            "RL = 500 ohm -> IL = 10 mA -> IZ = 60 mA (SAFE)"
+          ],
+          "equation": "Is = (12 - 5) / 100 = 0.07 A   |   IZ = 0.07 - 0.01 = 0.06 A",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Let us verify with clean numbers. Take a 5 volt, 0.5 watt Zener diode. Its maximum safe current is 0.5 divided by 5, which equals 0.1 amperes, or 100 milliamperes. Supply it with 12 volts through Rs equals 100 ohms, feeding a 500 ohm load. Total series current is 12 minus 5 divided by 100, giving 70 milliamperes. Load current is 5 divided by 500, giving 10 milliamperes. The Zener takes the difference: 60 milliamperes, comfortably below the 100 milliampere limit."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 Exam Walkthrough (2M, 4M & 13M)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CT1 2026 Set B Q3 & Set A Q4 (**2M each**)",
+          "sub_points": [
+            "U2-Q08 (2M): Define knee voltage -> 0.7 V Si, 0.3 V Ge",
+            "U2-Q02 (2M): Avalanche -> high field + impact ionization (> 6 V)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now let us drill real CT1 2026 papers. First, Set B question 3 for 2 marks: define knee voltage. Write one crisp line — the minimum forward-bias voltage where a PN junction overcomes its barrier potential and begins conducting appreciable current — then list both numbers: 0.7 volts for silicon and 0.3 volts for germanium. Second, Set A question 4 for 2 marks: brief avalanche breakdown. Mention high reverse field, kinetic energy acceleration, impact ionization chain multiplication, and breakdown above roughly 6 volts."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CT1 2026 Set B Q9 (**4M**): Zener in reverse bias",
+          "sub_points": [
+            "U2-Q11: Sketch Quadrant III curve showing -VZ knee",
+            "Region 1 (VR < VZ): tiny leakage; Region 2: locked at VZ",
+            "Cite safe window IZ(min) <= IZ <= PZM / VZ"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For 4 marks, Set B question 9 asks you to explain Zener diode operation under reverse bias. Structure your answer in three steps: initial tiny leakage below VZ, sharp breakdown tunneling at VZ locking terminal voltage constant, and the practical shunt voltage regulator window between IZ min and IZ max equals PZM divided by VZ. Also remember Set C question 8 repeats this with a Quadrant III diagram — always draw the negative axes clearly."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "13M",
+          "text": "CT1 2026 Set A Q12B (**13M**): PN diode full analysis",
+          "sub_points": [
+            "U2-Q07: Formation of depletion layer & barrier potential",
+            "Forward vs reverse bias circuit diagrams & layer widths",
+            "Full Quadrant I + III V-I curve with Vk, VBR & resistance"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Finally, the 13 mark blueprint from Set A question 12B: analyze PN junction diode operation under forward and reverse bias with its V-I characteristics. Divide your page into four neat sections: first, junction formation showing fixed negative and positive ions; second, forward bias narrowing the barrier; third, reverse bias widening the barrier with minority leakage; and fourth, the combined V-I graph labeling Vk at 0.7 volts for silicon, milliamperes versus microamperes, dynamic resistance, and reverse breakdown VBR."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet: PN & Zener Diodes",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A PN diode conducts in forward bias above knee voltage Vk; a Zener regulates in reverse breakdown.",
+        "core_formula": "Vk: 0.7 V (Si), 0.3 V (Ge)   |   IZ(max) = PZM / VZ",
+        "mini_flow": [
+          "Doping (P & N)",
+          "Depletion Layer",
+          "Fwd / Rev Bias",
+          "Zener Regulator"
+        ],
+        "top_exam_trap": "Zener (<5-6 V, heavy doping) has -TC; Avalanche (>6 V, light doping) has +TC."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "RECAP",
+          "text": "Screenshot summary: **PN & Zener essentials**",
+          "sub_points": [
+            "Depletion layer sets barrier Vk (0.7 V Si, 0.3 V Ge)",
+            "Zener (< 5-6 V, -TC) vs Avalanche (> 6 V, +TC)",
+            "Regulator: Vout = VZ, IZ(max) = PZM / VZ"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final cheat sheet. Keep four steps locked in memory: doping creates P and N regions, diffusion forms the depletion barrier with knee voltage 0.7 volts for silicon and 0.3 volts for germanium, forward bias narrows it while reverse bias widens it, and a heavily doped Zener diode regulates voltage safely in reverse breakdown with IZ max equal to PZM divided by VZ. Next up in video 2 of 6: rectifiers and wave-shaping clippers."
+        }
+      ]
+    }
+  ]
+}

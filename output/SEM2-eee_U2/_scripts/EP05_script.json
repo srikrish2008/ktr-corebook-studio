@@ -1,0 +1,526 @@
+{
+  "ep_num": 5,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 5 OF 6",
+  "title": "MOSFET Construction, Modes & JFET vs BJT Comparison",
+  "subtitle": "26EEE1001T Unit 2 (S4 part 2) · SiO2 insulated gate, D-MOSFET, E-MOSFET & JFET vs BJT",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "0.5 * (5 - 2)**2",
+      "expected": 4.5
+    },
+    {
+      "expr": "0.5 * (6 - 2)**2",
+      "expected": 8
+    },
+    {
+      "expr": "0.5 * (1 - 2)**2",
+      "expected": 0.5
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Inside Every Microchip: The Insulated-Gate MOSFET",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "MOSFET: billions fit inside a single **CPU chip**",
+          "sub_points": [
+            "26EEE1001T · R2026 · Syllabus S4 (part 2)",
+            "CT1 2026 tested MOSFET (13M) & JFET vs BJT (2M/4M)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 2, video 5 of 6, Regulation R2026. In video 4 we saw how a reverse-biased PN junction controls current in a JFET. Now we upgrade to the Metal-Oxide-Semiconductor Field-Effect Transistor, or MOSFET, finishing syllabus S4. MOSFETs sit inside every smartphone processor, CMOS logic gate, EV motor drive, and laptop charger — and appeared as 13 mark questions in CT1 2026 sets B and C."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Thin **SiO2 dielectric** isolates the Gate completely",
+          "sub_points": [
+            "Metal gate sits over silicon dioxide (glass) insulator",
+            "No PN junction at gate -> works with +VGS and -VGS",
+            "Input impedance ≈ 10¹² to 10¹⁵ Ω (IG ≈ 0 A)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "What makes a MOSFET special is one microscopic layer: silicon dioxide, SiO2 — basically ultra-thin glass — sandwiched between the metal Gate and the semiconductor substrate. Because there is no direct PN junction at the gate, DC gate current is essentially zero and input impedance rockets up to 10 to the 12 through 10 to the 15 ohms. Even better, you can drive the gate positive without forward-biasing anything."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Two MOSFET families: **Depletion (D)** & **Enhancement (E)**",
+          "sub_points": [
+            "D-MOSFET: built-in physical channel (normally ON)",
+            "E-MOSFET: NO built-in channel (normally OFF)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "There are two major MOSFET families you must compare cleanly in exams. The Depletion-mode D-MOSFET has a pre-built physical channel between Source and Drain, so it conducts even at VGS equals zero. The Enhancement-mode E-MOSFET has NO physical channel at zero bias — it stays completely OFF until you apply gate voltage above a threshold Vth to induce a brand-new conducting inversion layer."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S4",
+      "title": "n-Channel E-MOSFET Construction & Working",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "E-MOSFET LAYER STACK",
+        "segments": [
+          {
+            "label": "p-SUBSTRATE",
+            "color": "amber"
+          },
+          {
+            "label": "n+ SOURCE (S)",
+            "color": "green"
+          },
+          {
+            "label": "SiO2 + GATE (G)",
+            "color": "cyan"
+          },
+          {
+            "label": "n+ DRAIN (D)",
+            "color": "red"
+          }
+        ],
+        "result_label": "VGS > Vth induces thin n-channel"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "BUILD",
+          "text": "p-type substrate + two **n+ pockets** (S and D)",
+          "sub_points": [
+            "Insulating SiO2 layer covers gap between S and D",
+            "Gate metal sits atop SiO2 forming a tiny capacitor"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "To draw an n-channel Enhancement MOSFET cleanly, start with a lightly doped p-type silicon substrate. Diffuse two heavily doped n-plus pockets into the top surface for Source and Drain. Notice there is pure p-type silicon separating them — no channel exists yet. Cover the surface with a thin insulating layer of SiO2, then deposit the metal Gate electrode directly above the gap. Together, Gate, SiO2, and substrate form a miniature parallel-plate capacitor."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "WORK",
+          "text": "Applying **VGS > Vth** creates an **inversion channel**",
+          "sub_points": [
+            "Positive gate repels holes down into substrate",
+            "Attracts minority electrons up to SiO2 boundary",
+            "Continuous n-type bridge links Source to Drain"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Now apply a positive voltage VGS to the Gate. Its electric field penetrates right through the SiO2 glass, repelling holes downward and attracting free electrons upward toward the oxide interface. Once VGS crosses the threshold voltage Vth, enough electrons pile up to invert the surface from p-type into a conducting n-type bridge linking Source and Drain. Raising VDS then drives drain current ID through that induced channel."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "PINCH",
+          "text": "Channel pinches off when **VDS ≥ VGS - Vth**",
+          "sub_points": [
+            "Triode / Ohmic (VDS < VGS - Vth): linear resistance",
+            "Saturation (VDS ≥ VGS - Vth): constant ID"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Just like a JFET, rising VDS reduces the net gate-to-channel voltage near the Drain end. When VDS reaches VGS minus Vth, the induced channel pinches off near the Drain and drain current ID flattens out into Saturation. Below that knee, the MOSFET operates in its linear Triode or Ohmic region."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S4",
+      "title": "D-MOSFET vs E-MOSFET Comparison",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "D-MOSFET VS E-MOSFET",
+        "left_title": "D-MOSFET (DEPLETION)",
+        "right_title": "E-MOSFET (ENHANCEMENT)",
+        "rows": [
+          {
+            "left": "Physical channel built-in",
+            "right": "NO physical channel at VGS = 0"
+          },
+          {
+            "left": "Normally ON (IDSS at VGS = 0)",
+            "right": "Normally OFF (ID = 0 below Vth)"
+          },
+          {
+            "left": "Works for -VGS and +VGS",
+            "right": "Needs VGS > Vth (+ only for n-ch)"
+          },
+          {
+            "left": "Law: Shockley equation",
+            "right": "Law: ID = k(VGS - Vth)²"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "D-MODE",
+          "text": "**D-MOSFET** works in BOTH depletion & enhancement",
+          "sub_points": [
+            "Negative VGS pushes electrons out -> reduces ID",
+            "Positive VGS pulls extra electrons in -> boosts ID > IDSS"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "The Depletion-mode D-MOSFET bridges JFETs and E-MOSFETs. It has a pre-fabricated physical n-channel so it conducts IDSS right at VGS equals zero. Give it a negative VGS and it depletes the channel, lowering current just like a JFET. Give it a positive VGS and — unlike a JFET — the SiO2 insulator stops gate current, letting it enhance the channel and drive ID above IDSS."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "**E-MOSFET** square-law transfer equation",
+          "sub_points": [
+            "k depends on device geometry & oxide thickness",
+            "Check (k = 0.5 mA/V², Vth = 2 V): VGS=5 V -> 4.5 mA"
+          ],
+          "equation": "ID = k · (VGS - Vth)²   (for VGS > Vth)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For an Enhancement MOSFET, remember its own square-law equation — never use Shockley's equation here! For VGS greater than Vth, ID equals k times VGS minus Vth, all squared, where k is a device constant. Test with quick numbers: take k equals 0.5 milliamperes per volt squared and threshold Vth equals 2 volts. At VGS equals 5 volts, 5 minus 2 is 3, squared is 9, times 0.5 gives 4.5 milliamperes. At VGS equals 6 volts, 6 minus 2 is 4, squared is 16, times 0.5 gives 8.0 milliamperes."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "USE",
+          "text": "Why **E-MOSFET** dominates digital CMOS & EVs",
+          "sub_points": [
+            "Normally OFF -> safe default for power switches",
+            "Ultra-low gate drive power & tiny IC footprint"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "E-MOSFETs dominate modern engineering because they are normally OFF at zero gate voltage — safe for motor drives, switch-mode power supplies, and battery switches — and require virtually zero DC gate power, letting chipmakers pack billions of complementary CMOS transistors onto a fingernail."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S4",
+      "title": "E-MOSFET Drain & Transfer Curves",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "E-MOSFET TRANSFER (k=0.5, Vth=2 V)",
+        "x_label": "VGS (V)",
+        "y_label": "ID (mA)",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.5
+          ],
+          [
+            4.0,
+            2.0
+          ],
+          [
+            5.0,
+            4.5
+          ],
+          [
+            6.0,
+            8.0
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CURVE",
+          "text": "**Transfer curve** stays flat at 0 until VGS = Vth",
+          "sub_points": [
+            "Cutoff for VGS ≤ Vth (ID = 0 mA)",
+            "Quadratic climb above Vth (2 V on this plot)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Check the E-MOSFET transfer curve carefully. Unlike the JFET curve that lives in Quadrant II for negative VGS, the n-channel E-MOSFET transfer curve lives entirely in Quadrant I for positive VGS. It sits flat at zero current all the way from zero to Vth equals 2 volts, then rises quadratically — reaching 0.5 mA at 3 V, 2.0 mA at 4 V, 4.5 mA at 5 V, and 8.0 mA at 6 V."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pause & Predict: Which curve is **broken-line** in its symbol?",
+          "sub_points": [
+            "D-MOSFET or E-MOSFET? Think about the physical channel."
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 2.0,
+          "narration": "Quick Pause and Predict check for two seconds. Between D-MOSFET and E-MOSFET, which schematic symbol draws the vertical channel as three broken dashed segments, and why?"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "ANS",
+          "text": "**E-MOSFET** uses a **broken dashed line**",
+          "sub_points": [
+            "Dashed line = NO physical channel at VGS = 0",
+            "Solid line in D-MOSFET = built-in channel exists"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "The Enhancement E-MOSFET uses the broken dashed vertical line — literally reminding you there is NO physical channel present until VGS exceeds threshold Vth. The Depletion D-MOSFET draws a solid unbroken line because its physical channel is built right in."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "DRAIN",
+          "text": "**E-MOSFET Drain curve** (ID vs VDS for fixed VGS)",
+          "sub_points": [
+            "Triode/Ohmic: VDS < VGS - Vth (ID rises with VDS)",
+            "Saturation: VDS >= VGS - Vth (flat constant ID)",
+            "Cutoff: VGS < Vth (ID = 0 mA)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Pair that transfer curve with the E-MOSFET drain family plotting ID versus VDS for constant steps of VGS above threshold. Just like a JFET, you see three distinct zones: the linear triode or ohmic region where VDS is less than VGS minus Vth, the flat saturation region where the channel pinches off near the drain for amplification, and cutoff along the horizontal axis whenever VGS sits below Vth."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S4",
+      "title": "Complete JFET vs BJT Comparison (4M Guaranteed)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "JFET VS BJT COMPARISON",
+        "left_title": "JFET (FET)",
+        "right_title": "BJT (TRANSISTOR)",
+        "rows": [
+          {
+            "left": "Unipolar (majority carriers only)",
+            "right": "Bipolar (electrons & holes)"
+          },
+          {
+            "left": "Voltage-controlled (VGS -> ID)",
+            "right": "Current-controlled (IB -> IC)"
+          },
+          {
+            "left": "Very high Zin (MΩ range)",
+            "right": "Low to moderate Zin (Ω to kΩ)"
+          },
+          {
+            "left": "Low noise, NO thermal runaway",
+            "right": "Higher noise, thermal runaway risk"
+          },
+          {
+            "left": "Lower voltage gain | G, D, S",
+            "right": "Higher voltage gain | B, C, E"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Top 4 differences for **4M CT1 2026 questions**",
+          "sub_points": [
+            "Carrier type: unipolar vs bipolar",
+            "Control: voltage (VGS) vs current (IB)",
+            "Input impedance: megaohms vs ohms/kiloohms"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "JFET versus BJT appeared in almost every single CT1 2026 paper — Set A question 10, Set C question 9, and Set D question 4. Lock in these five crisp row pairs: first, JFET is unipolar using majority carriers only while BJT is bipolar using both electrons and holes. Second, JFET is voltage-controlled via VGS while BJT is current-controlled via IB. Third, JFET has very high megaohm input impedance while BJT is low to moderate."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Thermal stability, noise & **terminal names**",
+          "sub_points": [
+            "JFET negative temp coeff prevents thermal runaway",
+            "BJT gives higher voltage gain; JFET gives lower noise",
+            "Terminals: Gate/Drain/Source vs Base/Collector/Emitter"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Fourth, JFET produces lower noise and enjoys superior thermal stability — its negative temperature coefficient prevents thermal runaway — whereas a BJT carries higher risk of thermal runaway. Fifth, BJT provides higher voltage gain, while JFET uses Gate, Drain, and Source terminals instead of Base, Collector, and Emitter."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "NOTE",
+          "text": "When to pick **MOSFET** vs **JFET** vs **BJT**",
+          "sub_points": [
+            "BJT: highest analog voltage gain in discrete audio",
+            "JFET: ultra-low noise front-end sensor & RF input",
+            "MOSFET: high-speed digital CMOS & power switching"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Step back and see how all three three-terminal devices fit together in real engineering design. Pick a BJT when you want high discrete analog voltage gain with low cost and do not mind drawing a tiny base current. Pick a JFET for ultra-low-noise audio preamplifiers, oscilloscope probes, and high-impedance sensor front ends where thermal stability matters. And pick an enhancement MOSFET whenever you need ultra-fast switching, near-zero static gate power, high IC packing density in microprocessors, or rugged high-current power control in switch-mode chargers and electric vehicle motor drives."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 Exam Walkthrough: MOSFET & Comparisons",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CT1 2026 Set D Q4 (**2M**): Why prefer JFET over BJT?",
+          "sub_points": [
+            "U2-Q23: High Zin + nearly zero gate drive power",
+            "No thermal runaway (negative temp coeff)",
+            "Unipolar -> no minority storage delay, lower noise"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Review the real CT1 2026 questions for this episode. Set D question 4 for 2 marks asks you to justify why JFETs are preferred over BJTs in high-impedance and power electronic circuits. Give three sharp points: voltage control with negligible gate current, negative temperature coefficient preventing thermal runaway, and unipolar conduction eliminating minority-carrier storage delay."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CT1 2026 Set A Q10 & Set C Q9 (**4M**): JFET vs BJT",
+          "sub_points": [
+            "U2-Q05 / U2-Q18: Always write a neat 2-column table",
+            "Minimum 4 clear points (5 points for full safety)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both Set A question 10 and Set C question 9 ask for JFET versus BJT for 4 marks. Always present comparisons inside a clean ruled two-column table with a parameter column on the left — never as messy paragraphs. Always write at least five clean rows — carrier type, control mechanism, input impedance, noise and thermal stability, and terminal names — so even if one point feels brief you still guarantee full four out of four marks."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "13M",
+          "text": "CT1 2026 Set B & C Q12B (**13M**): Full MOSFET essay",
+          "sub_points": [
+            "U2-Q14 / U2-Q21: SiO2 cross-section + E & D modes",
+            "Working: inversion layer for VGS > Vth",
+            "Output (ID vs VDS) + Transfer (ID vs VGS) curves",
+            "Applications: CMOS, CPUs, SMPS, EV motor drives"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "And Set B question 12B plus Set C question 12B both ask the 13 mark MOSFET essay. Cover construction highlighting the insulating SiO2 layer, explain both D-MOSFET and E-MOSFET modes with their schematic symbols, trace how positive gate bias induces an inversion channel, plot both drain and transfer curves, and close with real-world CMOS, microprocessor, SMPS, and EV drive applications."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet: MOSFET & JFET vs BJT",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A MOSFET isolates its gate with thin SiO2 dielectric, delivering near-infinite input impedance (~10^12-10^15 ohm).",
+        "core_formula": "E-MOSFET: ID = k(VGS - Vth)²   |   Zin ≈ 10¹²–10¹⁵ Ω",
+        "mini_flow": [
+          "SiO2 Gate",
+          "D vs E Mode",
+          "Inversion Layer",
+          "CMOS / SMPS"
+        ],
+        "top_exam_trap": "E-MOSFET has NO physical channel (dashed symbol, normally OFF); D-MOSFET is normally ON."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "RECAP",
+          "text": "Screenshot summary: **MOSFET & JFET vs BJT**",
+          "sub_points": [
+            "SiO2 dielectric -> ultra-high Zin & IG ≈ 0",
+            "E-MOSFET: normally OFF, ID = k(VGS - Vth)²",
+            "JFET: unipolar, V-controlled, high Zin, low noise"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this cheat sheet before moving to our grand finale. Remember the SiO2 insulating gate, broken-line E-MOSFET versus solid-line D-MOSFET, the square-law equation for enhancement mode, and the five-row JFET versus BJT table. Next up in video 6 of 6: the LM741 Op-Amp, golden rules, closed-loop derivations, and linear applications. Review the drain regions once more before you close your notebook: ohmic below VGS minus Vth, saturation at or above VGS minus Vth, and cutoff below threshold."
+        }
+      ]
+    }
+  ]
+}

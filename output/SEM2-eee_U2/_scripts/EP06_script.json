@@ -1,0 +1,525 @@
+{
+  "ep_num": 6,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 6 OF 6",
+  "title": "LM741 Op-Amp: Ideal Rules, Configurations & Applications",
+  "subtitle": "26EEE1001T Unit 2 (S5, S6, S7, S8 & S9) · Ideal vs LM741, open/closed loop, follower, adder & subtractor",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "-20 / 10",
+      "expected": -2
+    },
+    {
+      "expr": "1 + 20 / 10",
+      "expected": 3
+    },
+    {
+      "expr": "-(20 / 10) * (2 + 1.5)",
+      "expected": -7
+    },
+    {
+      "expr": "(10 / 10) * (5 - 2)",
+      "expected": 3
+    },
+    {
+      "expr": "15 / 200000",
+      "expected": 7.5e-05
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Linear ICs: The Operational Amplifier (LM741)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Op-Amp: **8-pin IC** that does analog math",
+          "sub_points": [
+            "26EEE1001T · R2026 · Syllabus S5, S6, S7, S8 & S9",
+            "Standard 8-pin DIP: inverting (-, pin 2), non-inv (+, pin 3), out (pin 6)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 2, video 6 of 6, Regulation R2026 — the final episode of Unit 2 covering sessions S5, S6, S7, S8, and the Op-Amp practice in S9. An Operational Amplifier, or Op-Amp, is a high-gain direct-coupled differential amplifier inside a single 8-pin integrated circuit such as the classic LM741. It got its name because early engineers used it to perform mathematical operations — addition, subtraction, buffering, and scaling — in analog computers."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "LM741 **equivalent circuit** model",
+          "sub_points": [
+            "Input resistance Ri between V1 (+) and V2 (-)",
+            "Dependent source AOL(V1 - V2) in series with Ro",
+            "Amplifies ONLY the difference between inputs"
+          ],
+          "equation": "Vo = AOL · (V1 - V2)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always sketch the LM741 equivalent circuit cleanly when asked in session S5. Between the non-inverting terminal V1 pin 3 and the inverting terminal V2 pin 2 sits the input resistance Ri. Inside, a dependent voltage source generates AOL times V1 minus V2 in series with output resistance Ro driving output pin 6. Notice it amplifies only the difference signal between the two inputs."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "NOTE",
+          "text": "Syllabus S5–S9 **practice pattern** note",
+          "sub_points": [
+            "No direct CT1 2026 PYQ tagged for Op-Amp in vault",
+            "High priority for CLA-2 / End-Semester exams!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Quick exam honesty note: CT1 2026 papers covered sessions S1 through S4, so there are zero direct CT1 2026 Op-Amp questions in the PYQ vault. That makes these S5 through S9 practice patterns extra important for your upcoming university end-semester exam."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S5",
+      "title": "Ideal Op-Amp vs Practical LM741 Parameters",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "IDEAL OP-AMP VS PRACTICAL LM741",
+        "left_title": "IDEAL OP-AMP",
+        "right_title": "PRACTICAL LM741",
+        "rows": [
+          {
+            "left": "Open-loop gain AOL = infinity",
+            "right": "AOL ≈ 2 × 10⁵ (106 dB)"
+          },
+          {
+            "left": "Input impedance Ri = infinity",
+            "right": "Ri ≈ 2 MΩ"
+          },
+          {
+            "left": "Output impedance Ro = 0 ohm",
+            "right": "Ro ≈ 75 Ω"
+          },
+          {
+            "left": "Bandwidth BW = infinity",
+            "right": "Unity-gain BW ≈ 1 MHz"
+          },
+          {
+            "left": "CMRR = inf | Slew Rate = inf",
+            "right": "CMRR ≈ 90 dB | SR = 0.5 V/µs"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "TABLE",
+          "text": "Memorize all **6 ideal vs LM741** numbers",
+          "sub_points": [
+            "CMRR measures rejection of common-mode noise",
+            "Slew rate SR = max output voltage slope (V/µs)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize this six-row comparison table cold. An ideal Op-Amp has infinite open-loop gain AOL, infinite input impedance Ri, zero output impedance Ro, infinite bandwidth, infinite Common-Mode Rejection Ratio CMRR, and infinite slew rate. The practical LM741 delivers huge but finite numbers: AOL around 2 times 10 to the 5 or 106 dB, Ri around 2 megaohms, Ro around 75 ohms, unity-gain bandwidth around 1 megahertz, CMRR around 90 dB, and slew rate 0.5 volts per microsecond."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "RULES",
+          "text": "Two **Golden Rules** solve every Op-Amp circuit",
+          "sub_points": [
+            "Rule 1 (Zero Input Current): I+ = I- = 0 A (Ri -> inf)",
+            "Rule 2 (Virtual Short): with negative feedback, V+ = V-",
+            "If (+) pin is grounded -> (-) pin sits at virtual ground (0 V)"
+          ],
+          "equation": "Rule 1: I+ = I- = 0 A   |   Rule 2: V+ = V- (neg feedback)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Every closed-loop derivation collapses into just three lines if you use the two Golden Rules. Golden Rule 1: zero current flows into either input terminal — I plus equals I minus equals zero — because input impedance approaches infinity. Golden Rule 2: whenever negative feedback is connected, the Op-Amp drives its output so the two input pins sit at the exact same voltage — V plus equals V minus. That is called a virtual short. Ground the plus pin, and the minus pin sits at virtual ground, zero volts."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "EXTRA",
+          "text": "**CMRR** & **Slew Rate** in practical terms",
+          "sub_points": [
+            "CMRR = |Ad / Acm| (dB) -> kills 50 Hz hum pickup",
+            "Slew rate SR = max dVout / dt (0.5 V/µs in LM741)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Two practical LM741 parameters show up constantly in viva and 2 mark questions: CMRR and slew rate. Common-Mode Rejection Ratio measures how strongly the Op-Amp amplifies a true differential signal compared to identical noise landing on both pins together — such as 50 hertz mains hum. At 90 dB, the LM741 rejects common-mode interference by a factor of over thirty thousand. Slew rate is the fastest speed at which the output voltage can swing, limited to 0.5 volts per microsecond in an LM741. Drive it with a sharp high-frequency square wave and the output bends into a triangle."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S6",
+      "title": "Open-Loop Op-Amp Configurations & Limitations",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "WHY OPEN-LOOP SATURATES",
+        "nodes": [
+          {
+            "label": "Tiny Vin (75 µV)",
+            "sublabel": "",
+            "color": "cyan"
+          },
+          {
+            "label": "Gain AOL = 200,000",
+            "sublabel": "",
+            "color": "amber"
+          },
+          {
+            "label": "Vo clips at ±Vsat",
+            "sublabel": "",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "multiplied by",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "hits supply rail",
+            "color": "amber"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "OPEN",
+          "text": "Three **open-loop** modes (no feedback path)",
+          "sub_points": [
+            "Differential: Vo = AOL(V1 - V2)",
+            "Inverting open-loop: Vo = -AOL · Vin",
+            "Non-inverting open-loop: Vo = +AOL · Vin"
+          ],
+          "equation": "Saturation input: Vin(max) = 15 / 200000 = 0.000075 V (75 µV)",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "In session S6 open-loop configurations, there is NO feedback resistor linking output back to input. The Op-Amp runs at its raw open-loop gain of roughly 200,000. You can wire it as a differential amplifier, an inverting open-loop amplifier, or a non-inverting open-loop amplifier. Check the tiny math: with a 15 volt supply rail, 15 divided by 200,000 is just 0.000075 volts — only 75 microvolts!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "LIMIT",
+          "text": "Why open-loop **cannot** work as a linear amplifier",
+          "sub_points": [
+            "Even microvolt noise drives Vo into ±Vsat rails",
+            "Causes severe clipping, distortion & narrow bandwidth",
+            "Practical use: ONLY as comparators & zero-cross detectors"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Any ordinary sensor signal or tiny thermal noise larger than 75 microvolts slams the output straight against the positive or negative supply rails, causing severe clipping and distortion, with tiny bandwidth. Therefore open-loop Op-Amps are never used for linear amplification — only as voltage comparators."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "COMP",
+          "text": "Comparator action: **V1 > V2 -> +Vsat** | **V1 < V2 -> -Vsat**",
+          "sub_points": [
+            "No feedback resistor used; snaps between supply rails",
+            "Foundation for zero-crossing detectors & PWM control"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "So why keep open-loop configurations in the syllabus at all? Because that extreme saturation behavior is exactly what a voltage comparator needs. Compare an input signal against a reference voltage: the instant V1 nudges slightly above V2, output snaps cleanly to positive saturation plus Vsat; the instant V1 dips below V2, output snaps to minus Vsat. That single idea builds zero-crossing detectors, battery low-voltage alarms, and pulse-width modulation generators."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S7",
+      "title": "Closed-Loop Negative Feedback: Inverting & Non-Inverting",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "CLOSED-LOOP AMPLIFIERS (NEG FEEDBACK)",
+        "left_title": "INVERTING AMPLIFIER",
+        "right_title": "NON-INVERTING AMPLIFIER",
+        "rows": [
+          {
+            "left": "Vin via R1 to (-); (+) to GND",
+            "right": "Vin directly to (+); R1 to GND"
+          },
+          {
+            "left": "Virtual ground: V- = 0 V",
+            "right": "Virtual short: V- = Vin"
+          },
+          {
+            "left": "Gain Av = -Rf / R1 (180° shift)",
+            "right": "Gain Av = 1 + Rf / R1 (0° shift)"
+          },
+          {
+            "left": "Input Z = R1 (moderate)",
+            "right": "Input Z ≈ Ri (very high, MΩ)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "INV",
+          "text": "**Inverting Amplifier** KCL derivation (virtual ground)",
+          "sub_points": [
+            "KCL at (-) node: (Vin - 0)/R1 + (Vout - 0)/Rf = 0",
+            "Ex: R1 = 10 kΩ, Rf = 20 kΩ -> Av = -20 / 10 = -2"
+          ],
+          "equation": "Av = Vout / Vin = -Rf / R1",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Connecting a feedback resistor Rf from output back to the inverting minus pin tames that wild gain and makes gain depend ONLY on resistors — syllabus S7 and S9 practice! In the inverting amplifier, the plus pin is grounded, so by Golden Rule 2 the minus pin sits at virtual ground, zero volts. Write KCL at the minus node: Vin over R1 plus Vout over Rf equals zero. Rearranging gives Vout over Vin equals minus Rf over R1. With R1 equals 10 kiloohms and Rf equals 20 kiloohms, gain is minus 2 — a clean 180 degree phase inversion."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "NON-INV",
+          "text": "**Non-Inverting Amplifier** KCL derivation (virtual short)",
+          "sub_points": [
+            "KCL at (-) node: Vin/R1 + (Vin - Vout)/Rf = 0",
+            "Ex: R1 = 10 kΩ, Rf = 20 kΩ -> Av = 1 + 20 / 10 = 3"
+          ],
+          "equation": "Av = Vout / Vin = 1 + Rf / R1",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "In the non-inverting amplifier, Vin connects straight to the plus pin, so virtual short holds the minus pin at Vin. KCL at the minus node gives Vin over R1 plus Vin minus Vout over Rf equals zero. Solve for Vout over Vin and you get one plus Rf over R1. Using the same 10 kiloohm and 20 kiloohm resistors, gain is 1 plus 2, equal to 3, with zero phase shift and ultra-high input impedance."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pause & Predict: Can a **non-inverting** amp have gain < 1?",
+          "sub_points": [
+            "Look at Av = 1 + Rf / R1 for positive resistors."
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and Predict for two seconds. With positive resistors, can a non-inverting Op-Amp ever have a voltage gain less than 1? What happens when Rf equals zero?"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "ANS",
+          "text": "**NO!** Minimum gain is **+1** (Voltage Follower)",
+          "sub_points": [
+            "Setting Rf = 0 (short) gives Vout = Vin identically",
+            "Only inverting amp can attenuate (Rf < R1)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "No — because Rf divided by R1 is always non-negative, the minimum possible non-inverting gain is exactly plus 1. You get that special case by setting Rf equal to zero, shorting output directly to the minus pin — which creates the Voltage Follower buffer on the very next board!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S8",
+      "title": "Linear Applications: Follower, Adder & Subtractor",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "S8 OP-AMP APPLICATIONS",
+        "left_title": "CIRCUIT & TOPOLOGY",
+        "right_title": "OUTPUT EQUATION",
+        "rows": [
+          {
+            "left": "Voltage Follower (buffer)",
+            "right": "Vout = Vin (Av = 1, high Zin)"
+          },
+          {
+            "left": "Inverting Adder (summer)",
+            "right": "Vout = -Rf (V1/R1 + V2/R2)"
+          },
+          {
+            "left": "Subtractor (diff. amp)",
+            "right": "Vout = (Rf / R1)(V2 - V1)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "BUFF",
+          "text": "**Voltage Follower:** Vout = Vin (impedance matching)",
+          "sub_points": [
+            "High input Z (MΩ), very low output Z (Ω)",
+            "Isolates delicate sensors from heavy loads"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Session S8 tests three linear applications. First, the Voltage Follower or unity-gain buffer simply feeds output straight back to the minus pin while applying Vin to the plus pin. Gain is exactly 1, yet it is invaluable because it sits between a high-impedance sensor and a low-impedance load so the signal transfers with zero loading loss."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "ADD",
+          "text": "**Inverting Adder (Summer)** worked numerical",
+          "sub_points": [
+            "R1 = R2 = 10 kΩ, Rf = 20 kΩ, V1 = +2 V, V2 = +1.5 V",
+            "Vout = -(20/10) × (2 + 1.5) = -7.0 V"
+          ],
+          "equation": "Vout = -(20 / 10) * (2 + 1.5) = -7 V",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Second, the Inverting Adder sums multiple inputs fed through R1 and R2 into the virtual ground node. By KCL, Vout equals minus Rf times the sum of V1 over R1 plus V2 over R2. Plug in R1 equals R2 equals 10 kiloohms, Rf equals 20 kiloohms, V1 equals 2 volts, and V2 equals 1.5 volts. Two plus 1.5 is 3.5, times minus 2 gives minus 7.0 volts. If all three resistors are equal, it simplifies cleanly to minus V1 plus V2."
+        },
+        {
+          "beat_num": 3,
+          "kind": "formula",
+          "tag": "SUB",
+          "text": "**Subtractor (Differential Amp)** worked numerical",
+          "sub_points": [
+            "Matched resistors: Rf = R1 = 10 kΩ",
+            "V2(+) = 5 V, V1(-) = 2 V -> Vout = +3.0 V"
+          ],
+          "equation": "Vout = (10 / 10) * (5 - 2) = 3 V",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Third, the Subtractor connects V1 to the inverting branch and V2 to the non-inverting branch using matched resistors. It amplifies the difference V2 minus V1 while rejecting common-mode noise. When Rf equals R1 equals 10 kiloohms, V2 equals 5 volts, and V1 equals 2 volts, output is simply 5 minus 2, equal to plus 3.0 volts. Notice how clean that matched-resistor subtractor is for sensor bridges and biomedical instrumentation: any unwanted DC offset or 50 hertz interference shared by both wires simply cancels out, leaving only the clean voltage difference V2 minus V1."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "Practice Exam Walkthrough (2M, 4M & 12M Pattern)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**2M Practice Pattern:** Virtual ground, CMRR, Slew Rate",
+          "sub_points": [
+            "Define virtual ground (V- = 0 V when V+ = 0 V)",
+            "State LM741 SR = 0.5 V/µs and CMRR ≈ 90 dB"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us drill the exact 2M, 4M, and 12M exam practice pattern for Op-Amps — noting again that these are practice patterns since CT1 2026 stopped at session S4. For 2 marks, prepare crisp one-line definitions of virtual ground, CMRR, slew rate at 0.5 volts per microsecond for LM741, and the unity-gain voltage follower."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "4M",
+          "text": "**4M Practice Pattern:** Ideal vs LM741 or Gain Proof",
+          "sub_points": [
+            "Derive inverting (-Rf/R1) or non-inverting (1 + Rf/R1)",
+            "Always write both Golden Rules before KCL"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For 4 marks, expect either the six-row Ideal versus practical LM741 table, or a three-line KCL derivation of the inverting or non-inverting amplifier gain. Always state Golden Rule 1 and Golden Rule 2 explicitly before writing KCL."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**12M Practice Pattern:** Full Op-Amp Applications Essay",
+          "sub_points": [
+            "Draw circuit + write output formula + 1 numeric check",
+            "Cover Voltage Follower, Inverting Adder & Subtractor"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For 12 marks, draw clean labeled circuit diagrams for the Voltage Follower, Inverting Adder, and Subtractor, derive each output equation using KCL and virtual short, and verify each formula with one fast numeric example. Congratulations — you have completed all six episodes of 26EEE1001T Unit 2!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet: LM741 Op-Amp",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "With negative feedback, an ideal Op-Amp obeys I+ = I- = 0 A and virtual short V+ = V-.",
+        "core_formula": "Inv: -Rf/R1   |   Non-Inv: 1 + Rf/R1   |   Sub: (Rf/R1)(V2 - V1)",
+        "mini_flow": [
+          "Golden Rules",
+          "Open-Loop Limit",
+          "Closed-Loop Gain",
+          "Adder / Buffer"
+        ],
+        "top_exam_trap": "Virtual short applies ONLY with negative feedback — NEVER in open-loop comparator mode."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "RECAP",
+          "text": "Screenshot summary: **Unit 2 complete!**",
+          "sub_points": [
+            "Golden Rules: I+ = I- = 0 A, V+ = V- (neg feedback)",
+            "Inverting: -Rf/R1   |   Non-inverting: 1 + Rf/R1",
+            "Buffer = Vin, Adder = -Rf∑(V/R), Sub = (Rf/R1)(V2 - V1)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final Op-Amp cheat sheet. Lock in both golden rules, why open-loop saturates at 75 microvolts, closed-loop inverting and non-inverting gains, and the follower, adder, and subtractor formulas. Great work finishing 26EEE1001T Unit 2 — all nine syllabus sessions S1 through S9 are now complete."
+        }
+      ]
+    }
+  ]
+}

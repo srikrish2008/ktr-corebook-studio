@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "course_code": "26EEE1001T",
+  "course_title": "Electrical and Electronics Engineering",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U2",
+  "unit_title": "Analog Electronics & Integrated Circuits",
+  "sessions": [
+    {
+      "id": "S1",
+      "type": "L",
+      "title": "PN junction diode, Zener diode, rectifiers, and clippers",
+      "keywords": [
+        "PN junction diode",
+        "depletion region",
+        "knee voltage",
+        "Zener diode",
+        "avalanche breakdown",
+        "half-wave rectifier",
+        "bridge rectifier",
+        "clipper"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "L",
+      "title": "BJT structure, working principle, biasing techniques, and operation",
+      "keywords": [
+        "BJT",
+        "bipolar junction transistor",
+        "emitter",
+        "base",
+        "collector",
+        "NPN",
+        "PNP",
+        "biasing"
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "L",
+      "title": "Characteristics of CE (NPN) and CB (NPN) configurations",
+      "keywords": [
+        "common-emitter",
+        "common-base",
+        "CE configuration",
+        "CB configuration",
+        "input characteristics",
+        "output characteristics",
+        "Early effect"
+      ]
+    },
+    {
+      "id": "S4",
+      "type": "L",
+      "title": "Construction, operation and characteristics of JFET and MOSFET",
+      "keywords": [
+        "JFET",
+        "MOSFET",
+        "pinch-off",
+        "Shockley",
+        "D-MOSFET",
+        "E-MOSFET",
+        "SiO2",
+        "drain characteristics"
+      ]
+    },
+    {
+      "id": "S5",
+      "type": "L",
+      "title": "Linear Integrated Circuits, Ideal Op-Amp, and LM741 equivalent circuit",
+      "keywords": [
+        "operational amplifier",
+        "Op-Amp",
+        "ideal op-amp",
+        "LM741",
+        "CMRR",
+        "slew rate",
+        "virtual ground",
+        "equivalent circuit"
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "L",
+      "title": "Open-loop Op-Amp configurations",
+      "keywords": [
+        "open-loop",
+        "open-loop gain",
+        "differential amplifier",
+        "saturation",
+        "comparator"
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "L",
+      "title": "Closed-loop Op-Amp configurations",
+      "keywords": [
+        "closed-loop",
+        "negative feedback",
+        "inverting amplifier",
+        "non-inverting amplifier",
+        "virtual short"
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "L",
+      "title": "Applications of Op-Amp: Voltage follower, adder, and subtractor",
+      "keywords": [
+        "voltage follower",
+        "buffer",
+        "adder",
+        "summer",
+        "subtractor"
+      ]
+    },
+    {
+      "id": "S9",
+      "type": "L",
+      "title": "Practice: Rectifiers, clippers, and inverting/non-inverting Op-Amp amplifier",
+      "keywords": [
+        "rectifier practice",
+        "clipper practice",
+        "biased positive clipper",
+        "inverting / non-inverting",
+        "worked example"
+      ]
+    }
+  ],
+  "canonical_formulas": {
+    "pn_knee_voltage": {
+      "silicon": "0.7 V",
+      "germanium": "0.3 V"
+    },
+    "half_wave_rectifier": {
+      "Vdc": "Vm / pi (~0.318 * Vm)",
+      "Vrms": "Vm / 2 (0.500 * Vm)",
+      "max_efficiency": "40.6%",
+      "ripple_factor": "1.21",
+      "PIV": "Vm"
+    },
+    "full_wave_bridge_rectifier": {
+      "Vdc": "2 * Vm / pi (~0.637 * Vm)",
+      "Vrms": "Vm / sqrt(2) (~0.707 * Vm)",
+      "max_efficiency": "81.2%",
+      "ripple_factor": "0.482",
+      "PIV_center_tap": "2 * Vm",
+      "PIV_bridge": "Vm"
+    },
+    "zener_max_current": {
+      "formula": "IZ(max) = PZM / VZ"
+    },
+    "bjt_relations": {
+      "current": "IE = IB + IC",
+      "alpha": "IC / IE (0.95 - 0.99)",
+      "beta": "IC / IB (50 - 300)",
+      "beta_from_alpha": "alpha / (1 - alpha)",
+      "alpha_from_beta": "beta / (1 + beta)"
+    },
+    "jfet_equations": {
+      "shockley": "ID = IDSS * (1 - VGS / VGS(off))^2",
+      "amplification_factor": "mu = gm * rd"
+    },
+    "mosfet_enhancement": {
+      "current": "ID = k * (VGS - Vth)^2"
+    },
+    "opamp_closed_loop": {
+      "inverting_gain": "-Rf / R1",
+      "non_inverting_gain": "1 + Rf / R1",
+      "voltage_follower": "Vout = Vin",
+      "inverting_adder": "Vout = -Rf * (V1/R1 + V2/R2)",
+      "subtractor": "Vout = (Rf / R1) * (V2 - V1)"
+    }
+  },
+  "banned_confusions": [
+    {
+      "id": "half_wave_vs_full_wave_constants",
+      "context": "half-wave rectified sine",
+      "banned_patterns": [
+        "0.637*Vm",
+        "0.637 * Vm",
+        "2*Vm/pi",
+        "2 * Vm / pi",
+        "0.707*Vm",
+        "0.707 * Vm",
+        "1.11",
+        "1.414",
+        "0.812",
+        "81.2%",
+        "48.2%"
+      ],
+      "reason": "Full-wave constants (0.637*Vm, 2*Vm/pi, 0.707*Vm, 1.11, 1.414, 0.812, 81.2%) must NOT be used for half-wave rectified sine."
+    },
+    {
+      "id": "invalid_efficiency_constant",
+      "context": "rectifier efficiency",
+      "banned_patterns": [
+        "48.2%"
+      ],
+      "reason": "48.2% is NOT a valid rectifier efficiency constant (0.482 is full-wave ripple factor; half-wave max efficiency is 40.6%, full-wave max is 81.2%)."
+    },
+    {
+      "id": "bjt_alpha_exceeds_one",
+      "context": "common-base current gain",
+      "banned_patterns": [
+        "alpha > 1",
+        "alpha = 50",
+        "alpha = 100"
+      ],
+      "reason": "Common-base current gain alpha = IC/IE is always slightly less than 1 (0.95 to 0.99); beta = IC/IB is 50 to 300."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2025",
+    "R2024",
+    "R2021"
+  ]
+}

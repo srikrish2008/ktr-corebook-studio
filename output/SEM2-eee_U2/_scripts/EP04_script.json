@@ -1,0 +1,548 @@
+{
+  "ep_num": 4,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 4 OF 6",
+  "title": "JFET Construction, Pinch-Off & Transfer Characteristics",
+  "subtitle": "26EEE1001T Unit 2 (S4 part 1) · n-channel JFET, pinch-off VP, Shockley equation & gm/rd/µ",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "12 * (1 - (-1) / (-4))**2",
+      "expected": 6.75
+    },
+    {
+      "expr": "12 * (1 - (-2) / (-4))**2",
+      "expected": 3
+    },
+    {
+      "expr": "12 * (1 - (-4) / (-4))**2",
+      "expected": 0
+    },
+    {
+      "expr": "4 * 10",
+      "expected": 40
+    },
+    {
+      "expr": "12 * (1 - (-3) / (-4))**2",
+      "expected": 0.75
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Why Voltage-Controlled JFETs Changed Electronics",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "JFET: **unipolar, voltage-controlled** transistor",
+          "sub_points": [
+            "26EEE1001T · R2026 · Syllabus S4 (part 1)",
+            "CT1 2026 tested pinch-off (4M) & full JFET (13M)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 2, video 4 of 6, Regulation R2026. In video 3 we studied the BJT, a current-controlled bipolar device whose input draws base current. Now we enter syllabus S4 with the Junction Field-Effect Transistor, or JFET — a unipolar, voltage-controlled device where almost zero gate current flows. It appeared as both a 4M pinch-off question and a massive 13M question in CT1 2026 sets A, C, and D."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three terminals: **Source (S), Drain (D), Gate (G)**",
+          "sub_points": [
+            "Source: majority carriers enter the channel",
+            "Drain: majority carriers leave the channel",
+            "Gate: reverse-biased PN junction squeezes channel"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Think of a JFET like a flexible garden hose carrying water. The Source is where majority carriers enter the channel. The Drain is where they leave. The Gate is your hand squeezing the hose from both sides using an electric field — no direct contact, just a reverse-biased PN junction. Because the gate is reverse biased, gate current IG is practically zero, giving ultra-high input impedance in the megaohm range."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Unipolar** = majority carriers only",
+          "sub_points": [
+            "n-channel JFET: electrons flow S -> D",
+            "p-channel JFET: holes flow S -> D",
+            "No minority storage delay, low noise, thermally stable"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Unlike a BJT where both electrons and holes carry current, a JFET is unipolar: only majority carriers conduct. In an n-channel JFET, electrons carry current from Source to Drain. In a p-channel JFET, holes carry current. That single-carrier mechanism eliminates minority-carrier noise, improves thermal stability, and stops thermal runaway."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S4",
+      "title": "n-Channel JFET Construction & Depletion Control",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "n-CHANNEL JFET CROSS-SECTION",
+        "segments": [
+          {
+            "label": "SOURCE (S)",
+            "color": "green"
+          },
+          {
+            "label": "p+ GATE (top/bot)",
+            "color": "red"
+          },
+          {
+            "label": "n-CHANNEL (e-)",
+            "color": "cyan"
+          },
+          {
+            "label": "DRAIN (D)",
+            "color": "amber"
+          }
+        ],
+        "result_label": "Reverse-biased VGS squeezes channel"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "BUILD",
+          "text": "Lightly doped **n-type bar** + two **p+ gate** pockets",
+          "sub_points": [
+            "Two p-type gate regions tied together internally as G",
+            "Ohmic contacts at ends form Source (S) and Drain (D)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the classic construction for your 13M exam diagram. Start with a lightly doped n-type silicon bar that forms the conducting channel. At its ends attach ohmic contacts for Source and Drain. On opposite sides in the middle, diffuse two heavily doped p-type regions and tie them together internally as a single Gate terminal. Because the p-regions are heavily doped and the n-channel is lightly doped, the depletion layer penetrates mostly into the n-channel."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "BIAS",
+          "text": "Gate-Source junction stays **reverse biased** (VGS ≤ 0)",
+          "sub_points": [
+            "At VDS = 0: symmetrical depletion layers",
+            "At VDS > 0: reverse voltage is largest near Drain",
+            "Channel becomes wedge-shaped (narrowest at Drain)"
+          ],
+          "equation": "n-channel JFET: VGS ≤ 0 V   |   VDS ≥ 0 V",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For an n-channel JFET, always keep VGS zero or negative and VDS positive. When VDS is zero, both depletion layers are symmetrical along the channel. Once you raise VDS, voltage drops gradually along the bar from Drain down to Source. Therefore the reverse bias between Gate and channel is greatest near the Drain end. The depletion layers flare wider near the Drain, turning the open channel into a tapered wedge."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "NOTE",
+          "text": "More negative **VGS** narrows channel earlier",
+          "sub_points": [
+            "At VGS = VGS(off): depletion regions meet completely",
+            "Drain current drops to zero (cutoff)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Making VGS more negative increases the reverse bias along the entire bar right from the start. That squeezes the channel thinner, lowers the drain current at every VDS, and brings pinch-off earlier until finally at VGS equals VGS off, the two depletion regions touch and shut off drain current completely."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S4",
+      "title": "Pinch-Off Condition & Drain Characteristics (ID vs VDS)",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "JFET DRAIN CURVE (VGS = 0 V, IDSS = 12 mA)",
+        "x_label": "VDS (V)",
+        "y_label": "ID (mA)",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.5
+          ],
+          [
+            2.0,
+            9.2
+          ],
+          [
+            3.0,
+            11.2
+          ],
+          [
+            4.0,
+            12.0
+          ],
+          [
+            8.0,
+            12.0
+          ],
+          [
+            12.0,
+            12.1
+          ],
+          [
+            16.0,
+            12.1
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "OHMIC",
+          "text": "**Ohmic region** (VDS < VP): linear resistor behavior",
+          "sub_points": [
+            "ID climbs nearly linearly with VDS",
+            "Channel acts like a voltage-controlled resistor"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Look at the drain characteristic plotting ID in milliamperes against VDS in volts for VGS equals zero. At low VDS below pinch-off voltage VP, the curve rises steeply and almost linearly. This is the Ohmic region, where the JFET behaves like a simple voltage-controlled resistor whose resistance grows as VGS goes more negative."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "PINCH",
+          "text": "**Saturation / Pinch-Off** (VDS ≥ VP): constant IDSS",
+          "sub_points": [
+            "At VDS = VP (here 4 V), channel necks down near Drain",
+            "ID levels off at maximum constant IDSS (12 mA)",
+            "Used for linear amplification (high output impedance)"
+          ],
+          "equation": "Pinch-off rule for VGS < 0:   VDS(pinch) = VP - |VGS|",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "As VDS hits the pinch-off voltage VP — 4 volts on this example curve — the two depletion regions near the Drain almost touch. Beyond VP, raising VDS adds extra electric field that sweeps electrons across the thin neck at constant rate, so ID flattens horizontally at IDSS, 12 milliamperes. With negative gate bias, pinch-off happens earlier at VDS equals VP minus magnitude of VGS. Keep raising VDS past breakdown VDS max and avalanche breakdown shoots current vertically upward."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pause & Predict: At **pinch-off**, does ID drop to zero?",
+          "sub_points": [
+            "Think about a thin conducting neck vs closed gate"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 2.0,
+          "narration": "Here is the number one JFET exam trap — Pause and Predict for two seconds. When the JFET reaches pinch-off at VDS equals VP with VGS equals zero, does drain current ID drop to zero?"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "ANS",
+          "text": "**NO!** ID stays saturated at maximum **IDSS**",
+          "sub_points": [
+            "If ID dropped to 0, voltage drop across channel would vanish",
+            "A thin conducting neck always remains at VGS = 0"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Absolutely not! If drain current fell to zero, there would be zero IR drop along the channel to hold the depletion layers pinched in the first place. Instead, a narrow conducting neck always stays open, keeping ID locked at its maximum saturated value IDSS. Drain current only hits zero at cutoff when VGS reaches VGS off."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S4",
+      "title": "Transfer Curve & Shockley's Parabolic Equation",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "TRANSFER CURVE (IDSS = 12 mA, VGS(off) = -4 V)",
+        "x_label": "VGS (V)",
+        "y_label": "ID (mA)",
+        "points": [
+          [
+            -4.0,
+            0.0
+          ],
+          [
+            -3.0,
+            0.75
+          ],
+          [
+            -2.0,
+            3.0
+          ],
+          [
+            -1.0,
+            6.75
+          ],
+          [
+            0.0,
+            12.0
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "**Shockley's Equation** defines the parabolic curve",
+          "sub_points": [
+            "Plots ID (mA) against VGS (V) at constant VDS ≥ VP",
+            "VGS = 0 -> ID = IDSS   |   VGS = VGS(off) -> ID = 0"
+          ],
+          "equation": "ID = IDSS · (1 - VGS / VGS(off))²",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "The transfer characteristic plots drain current ID directly against gate-source voltage VGS inside the saturation region. Notice it is NOT a straight line — it is a smooth parabola governed by Shockley's equation: ID equals IDSS times one minus VGS divided by VGS off, all squared. Check the two endpoints: at VGS equals zero, ID equals IDSS; at VGS equals VGS off, the bracket becomes zero so ID is zero."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Worked check: **IDSS = 12 mA, VGS(off) = -4 V**",
+          "sub_points": [
+            "VGS = -1 V -> 12 × (1 - 0.25)² = 6.75 mA",
+            "VGS = -2 V -> 12 × (1 - 0.5)² = 3.0 mA (quarter rule!)",
+            "VGS = -4 V -> 12 × (1 - 1)² = 0 mA"
+          ],
+          "equation": "ID(-2 V) = 12 * (0.5)² = 3 mA   |   ID(-1 V) = 6.75 mA",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Let us verify three points numerically. Given IDSS equals 12 milliamperes and VGS off equals minus 4 volts: at VGS equals minus 1 volt, one minus 0.25 is 0.75; squared is 0.5625; times 12 gives 6.75 milliamperes. At VGS equals minus 2 volts — exactly halfway to cutoff — one minus 0.5 squared is 0.25, giving 3.0 milliamperes. Remember that handy quarter rule: at half of VGS off, ID is always one quarter of IDSS."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CHECK",
+          "text": "Self-check: **VGS = -3 V** on the same curve",
+          "sub_points": [
+            "1 - (-3)/(-4) = 0.25",
+            "0.25² = 0.0625 -> ID = 12 × 0.0625 = 0.75 mA"
+          ],
+          "equation": "ID = 12 * (1 - (-3)/(-4))² = 0.75 mA",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "One more quick point so you can sketch the whole parabola accurately in your answer sheet. At VGS equals minus 3 volts, the fraction is three quarters, so one minus 0.75 leaves 0.25. Square 0.25 to get 0.0625, multiply by 12 milliamperes, and you land at 0.75 milliamperes — proving why the curve bends sharply near cutoff."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S4",
+      "title": "Three Key JFET Parameters: rd, gm & µ",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "JFET SMALL-SIGNAL PARAMETERS",
+        "nodes": [
+          {
+            "label": "rd = ΔVDS / ΔID",
+            "sublabel": "",
+            "color": "cyan"
+          },
+          {
+            "label": "gm = ΔID / ΔVGS",
+            "sublabel": "",
+            "color": "amber"
+          },
+          {
+            "label": "µ = gm × rd",
+            "sublabel": "",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "const VGS",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "const VDS",
+            "color": "amber"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "DEF",
+          "text": "AC Drain Resistance **rd** & Transconductance **gm**",
+          "sub_points": [
+            "rd = ΔVDS / ΔID (const VGS) — tens to hundreds of kΩ",
+            "gm = ΔID / ΔVGS (const VDS) — unit: mS or S (mho)"
+          ],
+          "equation": "rd = ΔVDS / ΔID   |   gm = ΔID / ΔVGS",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Every 13 mark JFET answer must conclude with its three small-signal parameters. First, AC drain resistance rd is the ratio of small change in VDS to small change in ID at constant VGS. Because the saturation curve is nearly flat, rd is high — tens to hundreds of kiloohms. Second, transconductance gm is the ratio of small change in ID to small change in VGS at constant VDS, measured in millisiemens or siemens."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Amplification factor **µ = gm × rd**",
+          "sub_points": [
+            "µ = ΔVDS / ΔVGS (dimensionless)",
+            "Example: gm = 4 mS, rd = 10 kΩ -> µ = 4 × 10 = 40"
+          ],
+          "equation": "µ = ΔVDS / ΔVGS = gm · rd",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Third, the amplification factor mu equals the ratio of small change in VDS to small change in VGS, and algebraically links the first two parameters: mu equals gm times rd. Notice the units cancel cleanly: millisiemens times kiloohms cancels 10 to the minus 3 with 10 to the plus 3, making mu dimensionless. So if gm is 4 millisiemens and rd is 10 kiloohms, mu equals 4 times 10, which is 40."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "NOTE",
+          "text": "Note **|VGS(off)| = |VP|** in magnitude",
+          "sub_points": [
+            "VP is positive pinch-off VDS at VGS = 0",
+            "VGS(off) is negative gate voltage that stops ID"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "One quick sign sanity check for numericals: in an n-channel JFET, pinch-off voltage VP is quoted as a positive drain voltage, while VGS off is negative — and their magnitudes are equal. So if VGS off is minus 4 volts, then VP equals plus 4 volts."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 Exam Walkthrough: JFET Questions",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CT1 2026 Set C Q10 (**4M**): What is pinch-off?",
+          "sub_points": [
+            "U2-Q19: Depletion layers widen near Drain as VDS rises",
+            "Define VP at VGS = 0; state ID saturates at IDSS",
+            "Mention VDS(pinch) = VP - |VGS| for negative VGS"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the exact 4 mark question from CT1 2026 Set C question 10: what is pinch-off in a JFET? Hit four scoring bullets: explain how rising VDS widens depletion layers asymmetrically near the drain; define pinch-off voltage VP at VGS equals zero; explicitly clarify that the channel does NOT close to zero current — instead ID saturates at IDSS; and add the formula VDS equals VP minus magnitude of VGS for negative gate bias."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "13M",
+          "text": "CT1 2026 Set A Q12A & Set D Q12B (**13M**)",
+          "sub_points": [
+            "U2-Q06 / U2-Q28: Neat n-channel diagram (S, D, p+ G)",
+            "Operation + pinch-off condition + negative VGS effect",
+            "Both curves: Drain (Ohmic/Sat/Brk) + Transfer (Shockley)",
+            "Finish with rd, gm & µ = gm × rd formulas"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both Set A question 12A and Set D question 12B asked the complete 13 mark JFET essay. Write five clearly headed sections: Construction with labeled cross-section, Working principle with tapered wedge depletion layers, Pinch-off definition, both Drain and Transfer characteristic curves with labeled regions and Shockley's equation, and finally the three parameters rd, gm, and mu equals gm times rd."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TIP",
+          "text": "Two diagrams earn **easy half-marks**",
+          "sub_points": [
+            "Plot Transfer curve (left) aligned with Drain curves (right)",
+            "Label IDSS on the Y-axis and VGS(off) on the X-axis"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pro exam presentation tip: draw the transfer parabola on the left and the drain curve family on the right, sharing the exact same vertical ID axis in milliamperes. Examiners instantly spot that alignment and award full diagram marks."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet: JFET & Shockley Law",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A JFET is a unipolar, voltage-controlled device where reverse VGS squeezes a channel to regulate drain current.",
+        "core_formula": "ID = IDSS (1 - VGS / VGS(off))²   |   µ = gm · rd",
+        "mini_flow": [
+          "Reverse VGS",
+          "Channel Wedges",
+          "Pinch-Off (IDSS)",
+          "Shockley Curve"
+        ],
+        "top_exam_trap": "At pinch-off (VDS >= VP), ID does NOT fall to zero — it saturates at constant IDSS."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "RECAP",
+          "text": "Screenshot summary: **JFET essentials**",
+          "sub_points": [
+            "Unipolar, voltage-controlled, high Zin (MΩ)",
+            "Quarter rule: at VGS = VGS(off)/2, ID = IDSS/4",
+            "µ = gm × rd (dimensionless)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this JFET cheat sheet. Lock in reverse VGS control, tapered wedge depletion, constant IDSS saturation after pinch-off, Shockley's parabolic equation with the quarter rule, and mu equals gm times rd. Next up in video 5 of 6: MOSFETs and the complete JFET versus BJT comparison table."
+        }
+      ]
+    }
+  ]
+}

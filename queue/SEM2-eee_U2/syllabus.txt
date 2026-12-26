@@ -1,0 +1,9 @@
+S1 (L): Analog Electronics: Construction, operation and characteristics of PN junction diode, Zener diode. Applications of diode: Rectifiers, and clippers.
+S2 (L): Bipolar Junction Transistor (BJT): Structure and working principle, biasing techniques, BJT operation.
+S3 (L): Characteristics of CE (NPN) and CB (NPN) configurations
+S4 (L): Construction, operation and characteristics of JFET & MOSFET
+S5 (L): Linear Integrated Circuits: Basic concepts, Ideal operational amplifier, Equivalent circuit of LM741 Op-Amp.
+S6 (L): Open-loop Op-Amp configurations
+S7 (L): Closed-loop Op-Amp configurations
+S8 (L): Applications of Op-Amp: Voltage follower, adder and subtractor
+S9 (L): Practice: Study the characteristics of rectifiers, clippers circuits, Inverting / non-inverting amplifier using Op-Amp.

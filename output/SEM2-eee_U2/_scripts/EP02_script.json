@@ -1,0 +1,575 @@
+{
+  "ep_num": 2,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 2 OF 6",
+  "title": "Diode Applications: Rectifiers & Wave-Shaping Clippers",
+  "subtitle": "26EEE1001T Unit 2 (S1 & S9) · Half-wave, center-tap, bridge rectifiers & biased clippers",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "20 / pi",
+      "expected": 6.3662
+    },
+    {
+      "expr": "20 / 2",
+      "expected": 10
+    },
+    {
+      "expr": "2 * 20 / pi",
+      "expected": 12.7324
+    },
+    {
+      "expr": "20 / sqrt(2)",
+      "expected": 14.1421
+    },
+    {
+      "expr": "1 / 50",
+      "expected": 0.02
+    },
+    {
+      "expr": "2 * 50",
+      "expected": 100
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Turning AC Into DC & Shaping Waveforms",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Rectifiers & clippers: **diode power & shaping**",
+          "sub_points": [
+            "26EEE1001T · R2026 · Syllabus S1 & S9 (diode practice)",
+            "CT1 2026 tested HWR derivation, bridge & biased clipper"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 2, video 2 of 6, Regulation R2026. In video 1 we learned why a PN diode conducts in only one direction. Now we put that one-way valve to work in two classic syllabus S1 and S9 circuits: rectifiers that convert bidirectional AC into pulsating DC, and clippers that slice off unwanted peaks of an AC waveform. Both showed up heavily across CT1 2026 sets A, B, C, and D."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three **rectifier** topologies in the syllabus",
+          "sub_points": [
+            "Half-wave: 1 diode, conducts positive half only",
+            "Center-tap full-wave: 2 diodes + center-tap transformer",
+            "Bridge full-wave: 4 diodes, no center-tap needed"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep the three rectifier families straight from minute one. A half-wave rectifier uses just one diode and passes only the positive half-cycle. A center-tap full-wave rectifier uses two diodes and a special center-tapped transformer to flip the negative half upward too. A bridge full-wave rectifier uses four diodes in a closed diamond — no center-tap transformer required — and delivers full-wave DC with the lowest diode voltage stress."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why **ripple factor** & **PIV** matter",
+          "sub_points": [
+            "Ripple factor γ = Vac / Vdc (lower is smoother)",
+            "PIV = max reverse voltage a blocked diode must survive",
+            "Higher efficiency η means more usable DC power"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever you evaluate any rectifier, examiners care about five numbers: average DC voltage Vdc, RMS voltage Vrms, maximum rectification efficiency eta, ripple factor gamma which measures unwanted AC hum left inside the output, and Peak Inverse Voltage PIV — the maximum reverse voltage a non-conducting diode must block without breaking down. Lower ripple and lower PIV make a rectifier cheaper and easier to filter."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "Half-Wave Rectifier (1 Diode) — Exact Derivation",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "HALF-WAVE OUTPUT (Vm = 20 V)",
+        "x_label": "Angle (deg)",
+        "y_label": "vout (V)",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            45.0,
+            14.1
+          ],
+          [
+            90.0,
+            20.0
+          ],
+          [
+            135.0,
+            14.1
+          ],
+          [
+            180.0,
+            0.0
+          ],
+          [
+            270.0,
+            0.0
+          ],
+          [
+            360.0,
+            0.0
+          ],
+          [
+            405.0,
+            14.1
+          ],
+          [
+            450.0,
+            20.0
+          ],
+          [
+            540.0,
+            0.0
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "WORK",
+          "text": "**Positive half:** ON  |  [[Negative half:]] OFF (0 V)",
+          "sub_points": [
+            "v(θ) = Vm sin(θ) for 0 to π",
+            "v(θ) = 0 for π to 2π"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Look at the half-wave rectifier waveform for a peak input of 20 volts. During the positive half-cycle from zero to pi, the single series diode is forward biased and conducts, so the load sees Vm sine theta. During the negative half-cycle from pi to two pi, the diode is reverse biased and acts like an open switch, clamping load voltage flat at zero. Its output ripple frequency simply equals the input line frequency f, which is 50 hertz."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "DERIVE",
+          "text": "Average DC derivation over **full 2π cycle**",
+          "sub_points": [
+            "Integrate 0 to π, divide by full period 2π",
+            "Numeric check (Vm = 20 V): Vdc = 6.37 V, Vrms = 10 V"
+          ],
+          "equation": "Vdc = Vm / π = 0.318 Vm   |   Vrms = Vm / 2 = 0.500 Vm",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the exact 4 mark derivation from CT1 2026 Set D question 8. Write Vdc equals one over two pi times the integral from zero to pi of Vm sine theta d theta. The integral of sine theta from zero to pi is two. Two cancels with two in the denominator, leaving Vdc equals Vm divided by pi, or 0.318 Vm. Similarly, the half-wave RMS voltage is Vm divided by two, or 0.500 Vm. For Vm equals 20 volts, Vdc is 6.37 volts and Vrms is 10 volts."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "METRICS",
+          "text": "Half-wave key limits: **η, γ, and PIV**",
+          "sub_points": [
+            "Max efficiency η = 40.6% (nearly 60% wasted)",
+            "Ripple factor γ = 1.21 (very high AC hum)",
+            "PIV rating = Vm   |   Ripple frequency = f (50 Hz)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize the half-wave rectifier metrics as one clean cluster: maximum efficiency is only 40.6 percent, ripple factor gamma is a huge 1.21 meaning AC ripple actually exceeds the DC value itself, Peak Inverse Voltage is Vm, and ripple frequency equals f, or 50 hertz. Because of low efficiency and high ripple, half-wave circuits are used only in tiny low-cost adapters and signal detection."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S1",
+      "title": "Bridge & Center-Tap Full-Wave Rectifiers",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FULL-WAVE TOPOLOGIES",
+        "left_title": "CENTER-TAP (2 DIODES)",
+        "right_title": "BRIDGE (4 DIODES)",
+        "rows": [
+          {
+            "left": "2 diodes + center-tap transformer",
+            "right": "4 diodes, NO center-tap needed"
+          },
+          {
+            "left": "Pos: D1 ON | Neg: D2 ON",
+            "right": "Pos: D1,D2 ON | Neg: D3,D4 ON"
+          },
+          {
+            "left": "Vdc = 2Vm/pi | Vrms = Vm/sqrt(2)",
+            "right": "Vdc = 2Vm/pi | Vrms = Vm/sqrt(2)"
+          },
+          {
+            "left": "PIV = 2Vm (higher stress)",
+            "right": "PIV = Vm (half the stress)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Bridge conducts **both halves** in one direction",
+          "sub_points": [
+            "Positive half: D1 & D2 forward biased (D3, D4 OFF)",
+            "Negative half: D3 & D4 forward biased (D1, D2 OFF)",
+            "Same current direction through RL on both halves"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now flip the negative half-cycle upward with a bridge rectifier — CT1 2026 Set B question 8. Four diodes D1 through D4 form a diamond across the transformer secondary. In the positive half-cycle, D1 and D2 conduct while D3 and D4 block, pushing current left-to-right through load RL. In the negative half-cycle, D3 and D4 conduct while D1 and D2 block, still pushing current left-to-right through RL. You get a continuous train of positive pulses."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Full-wave **DC, RMS, efficiency & ripple**",
+          "sub_points": [
+            "Double the pulses -> double Vdc and 2f = 100 Hz ripple",
+            "Vm = 20 V -> Vdc = 12.73 V, Vrms = 14.14 V"
+          ],
+          "equation": "Vdc = 2Vm/π = 0.637 Vm   |   Vrms = Vm/√2 = 0.707 Vm",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Because both halves deliver power to the load, full-wave metrics double in effectiveness. Average DC voltage is two Vm over pi, or 0.637 Vm. RMS voltage is Vm over root two, or 0.707 Vm. Maximum efficiency jumps to 81.2 percent. Ripple factor drops sharply to 0.482 — note that 0.482 is the ripple factor, never efficiency! And ripple frequency doubles to 2f, or 100 hertz, making capacitor smoothing far easier."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why industry picks **Bridge over Center-Tap**",
+          "sub_points": [
+            "No bulky, expensive center-tap transformer",
+            "PIV per diode is Vm instead of 2Vm",
+            "Tradeoff: two diode drops (1.4 V Si) in series"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Compare center-tap and bridge carefully. Their output Vdc, Vrms, 81.2 percent efficiency, and 0.482 ripple factor are identical. The winner is the bridge rectifier because it eliminates the bulky center-tapped transformer and halves the diode PIV rating from 2Vm down to Vm. Its only minor penalty is having two diodes conducting in series per half-cycle, dropping roughly 1.4 volts total for silicon diodes instead of 0.7 volts."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S1",
+      "title": "Unbiased Positive & Negative Diode Clippers",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "SHUNT CLIPPER ORIENTATION",
+        "left_title": "POSITIVE CLIPPER",
+        "right_title": "NEGATIVE CLIPPER",
+        "rows": [
+          {
+            "left": "Anode to input, cathode to GND",
+            "right": "Cathode to input, anode to GND"
+          },
+          {
+            "left": "Pos half: diode ON (short -> 0 V)",
+            "right": "Pos half: diode OFF (passes Vin)"
+          },
+          {
+            "left": "Neg half: diode OFF (passes Vin)",
+            "right": "Neg half: diode ON (short -> 0 V)"
+          },
+          {
+            "left": "Removes top half of sine wave",
+            "right": "Removes bottom half of sine wave"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "DEF",
+          "text": "**Clipper (limiter):** slices above or below a level",
+          "sub_points": [
+            "Removes unwanted peaks without distorting the rest",
+            "Built from series resistor R + shunt diode D"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "A clipper, also called a limiter, is a wave-shaping circuit that chops off a selected portion of an AC waveform above or below a voltage threshold without distorting the remaining part. In a shunt clipper, a series resistor R protects the diode while output Vout is measured directly across the diode branch. Remember the golden rule: diode ON equals short circuit, diode OFF equals open circuit."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "RULE",
+          "text": "Orientation decides **which half gets clipped**",
+          "sub_points": [
+            "Anode facing input: clips positive half to 0 V",
+            "Cathode facing input: clips negative half to 0 V"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Check the diode arrow to identify any clipper in two seconds. If the anode faces the input, a positive voltage turns the diode ON, shorting Vout to zero volts — that is a positive clipper, because it clips off the positive half-cycle and passes only the negative half. Flip the diode so the cathode faces the input, and it blocks positive swings while shorting negative swings to zero — a negative clipper."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TIP",
+          "text": "Adding DC bias **±Vb** shifts the cut line",
+          "sub_points": [
+            "Biased positive: flat top at +Vb (passes below +Vb)",
+            "Biased negative: flat bottom at -Vb (passes above -Vb)",
+            "Practical Si diode shifts cut by +0.7 V"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "When you do not want to chop the entire half-cycle at zero volts, insert a DC battery Vb in series with the shunt diode. Now the diode waits until Vin crosses Vb before turning ON. When it turns ON, output locks flat to the branch battery voltage plus or minus Vb. If the exam specifies a practical silicon diode instead of an ideal diode, simply shift the clipping level by 0.7 volts."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S9",
+      "title": "Practice: Biased Positive Clipper (CT1 2026 Numerical)",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "BIASED CLIPPER OUTPUT (Vb = +10 V)",
+        "x_label": "Time (ms)",
+        "y_label": "Vout (V)",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.65,
+            10.0
+          ],
+          [
+            5.0,
+            10.0
+          ],
+          [
+            9.35,
+            10.0
+          ],
+          [
+            10.0,
+            0.0
+          ],
+          [
+            15.0,
+            -50.0
+          ],
+          [
+            20.0,
+            0.0
+          ],
+          [
+            25.0,
+            10.0
+          ],
+          [
+            30.0,
+            0.0
+          ],
+          [
+            35.0,
+            -50.0
+          ],
+          [
+            40.0,
+            0.0
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "GIVEN",
+          "text": "CT1 2026 Set A Q8: **Vin = 50 sin(100πt), Vb = 10 V**",
+          "sub_points": [
+            "Ideal shunt positive clipper, +Vb at diode cathode",
+            "ω = 100π rad/s -> f = 50 Hz -> T = 20 ms"
+          ],
+          "equation": "f = 50 Hz   |   T = 1 / 50 = 0.02 s (20 ms)",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the exact 4 mark S9 practice numerical from CT1 2026 Set A question 8. Input is Vin equals 50 sine 100 pi t volts, feeding a shunt biased positive clipper with Vb equals 10 volts and an ideal diode. First, grab the period so your time axis is exact: omega is 100 pi, so frequency f is 50 hertz, and one full period T equals 1 divided by 50, which is 20 milliseconds. Two complete cycles span 0 to 40 milliseconds."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pause & Predict: What is Vout during the **negative peak**?",
+          "sub_points": [
+            "Is the diode ON or OFF when Vin = -50 V?"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and Predict for two seconds. When Vin drops to minus 50 volts, is the positive clipper diode ON or OFF, and what voltage appears at Vout?"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "ANS",
+          "text": "Diode OFF for Vin ≤ +10 V -> **Vout = -50 V**",
+          "sub_points": [
+            "Vin > +10 V: diode ON -> flat top at Vout = +10 V",
+            "Vin ≤ +10 V: diode OFF -> full wave down to -50 V",
+            "Negative troughs at t = 15 ms and t = 35 ms"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Because the diode anode is at Vin and cathode is held at plus 10 volts, the diode turns ON only when Vin exceeds plus 10 volts. At minus 50 volts it is strongly reverse biased — completely OFF — so zero current flows in R and Vout follows Vin all the way down to minus 50 volts. On your sketch, draw flat tops clamped at plus 10 volts on both positive peaks, and full rounded negative troughs hitting minus 50 volts at 15 milliseconds and 35 milliseconds."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 Exam Walkthrough: Rectifiers & Clippers",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CT1 2026 **2M quick sketches** (Set A, B, C)",
+          "sub_points": [
+            "U2-Q01 (2M): Half-wave circuit + input/output waves",
+            "U2-Q09 (2M): Biased negative clipper clipped at -VR",
+            "U2-Q16 (2M): Biased positive clipper clipped at +VR"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us wrap up the real CT1 2026 questions for this episode. Three 2 mark questions asked purely for clean circuit and waveform sketches: Set A question 3 for the half-wave rectifier, Set B question 4 for the biased negative clipper clamping below minus VR, and Set C question 4 for the biased positive clipper clamping above plus VR. Always align input and output waveforms vertically on the same time axis."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CT1 2026 **4M high-scoring derivations**",
+          "sub_points": [
+            "U2-Q24 (4M, Set D Q8): Half-wave Vdc integral proof",
+            "U2-Q10 (4M, Set B Q8): Bridge rectifier D1-D2 / D3-D4",
+            "U2-Q25 (4M, Set D Q9): Pos vs neg clipper working"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For 4 marks, master three guaranteed patterns: Set D question 8 derives the half-wave average voltage Vdc equals Vm divided by pi from the integral over two pi. Set B question 8 asks for the bridge rectifier working — clearly state D1 and D2 conduct on positive, D3 and D4 conduct on negative, and quote 0.637 Vm, 81.2 percent efficiency, 0.482 ripple factor, and PIV equal to Vm. Set D question 9 compares positive and negative clippers side by side."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Final exam trap check: **Half-wave vs Full-wave**",
+          "sub_points": [
+            "Never mix ripple factor 0.482 with efficiency",
+            "Never put full-wave PIV = 2Vm on a bridge circuit"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before closing your notebook, avoid the two classic rectifier mark-losers. First, never call 0.482 an efficiency — it is the full-wave ripple factor, while full-wave efficiency is 81.2 percent and half-wave efficiency is 40.6 percent. Second, remember a bridge rectifier uses four diodes with PIV equal to Vm, whereas only the two-diode center-tap rectifier needs PIV equal to 2Vm."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CHECK",
+          "text": "Quick sketch check before turning the page",
+          "sub_points": [
+            "Label +Vm, -Vm, +Vb, and period T = 20 ms on axes",
+            "State diode model explicitly (ideal vs Si 0.7 V)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before you move to the next exam question, do a five-second sketch audit. Confirm you labeled peak input amplitude, the clipping threshold voltage, the exact time period T equals 20 milliseconds for a 50 hertz supply, and whether the diode is treated as ideal or practical silicon with a 0.7 volt offset."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet: Rectifiers & Clippers",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Rectifiers convert AC to pulsating DC; clippers slice unwanted waveform peaks at 0 V or ±Vb.",
+        "core_formula": "Bridge: Vdc = 2Vm/pi, Vrms = Vm/sqrt(2), gamma = 0.482, PIV = Vm",
+        "mini_flow": [
+          "AC Input",
+          "Half-Wave (1D)",
+          "Bridge (4D)",
+          "Biased Clipper"
+        ],
+        "top_exam_trap": "Never swap ripple factor 0.482 with efficiency, or assign 2Vm PIV to a bridge rectifier."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "RECAP",
+          "text": "Screenshot summary: **Rectifiers & clippers**",
+          "sub_points": [
+            "Single-diode rectifier: Vm/pi, Vm/2, eta = 40.6%, gamma = 1.21",
+            "Bridge (4-diode): 2Vm/pi, Vm/sqrt(2), gamma = 0.482, PIV = Vm",
+            "Clipper ON -> flat at ±Vb; OFF -> Vout = Vin"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this cheat sheet for instant exam revision. Half-wave uses one diode with 40.6 percent efficiency and 1.21 ripple. Bridge uses four diodes with 81.2 percent efficiency, 0.482 ripple factor, and PIV equal to Vm. And for any clipper, diode ON locks output to the branch battery voltage while diode OFF passes input untouched. Next up in video 3 of 6: BJT structure, biasing, and CE/CB characteristics."
+        }
+      ]
+    }
+  ]
+}

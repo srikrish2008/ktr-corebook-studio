@@ -1,0 +1,220 @@
+{
+  "unit": "SEM2-eee_U2",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 6,
+  "expected_count": 6,
+  "total_words": 7864,
+  "est_duration_min": 56.99,
+  "session_coverage": {
+    "S1": {
+      "title": "PN junction diode, Zener diode, rectifiers, and clippers",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "PN junction diode",
+        "Zener diode",
+        "avalanche breakdown",
+        "bridge rectifier",
+        "clipper",
+        "depletion region",
+        "half-wave rectifier",
+        "knee voltage"
+      ]
+    },
+    "S2": {
+      "title": "BJT structure, working principle, biasing techniques, and operation",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "BJT",
+        "NPN",
+        "PNP",
+        "base",
+        "biasing",
+        "bipolar junction transistor",
+        "collector",
+        "emitter"
+      ]
+    },
+    "S3": {
+      "title": "Characteristics of CE (NPN) and CB (NPN) configurations",
+      "covered_by": [
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Early effect",
+        "common-base",
+        "common-emitter",
+        "output characteristics"
+      ]
+    },
+    "S4": {
+      "title": "Construction, operation and characteristics of JFET and MOSFET",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "D-MOSFET",
+        "E-MOSFET",
+        "JFET",
+        "MOSFET",
+        "Shockley",
+        "SiO2",
+        "drain characteristics",
+        "pinch-off"
+      ]
+    },
+    "S5": {
+      "title": "Linear Integrated Circuits, Ideal Op-Amp, and LM741 equivalent circuit",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "CMRR",
+        "LM741",
+        "Op-Amp",
+        "equivalent circuit",
+        "ideal op-amp",
+        "operational amplifier",
+        "slew rate",
+        "virtual ground"
+      ]
+    },
+    "S6": {
+      "title": "Open-loop Op-Amp configurations",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "comparator",
+        "differential amplifier",
+        "open-loop",
+        "open-loop gain",
+        "saturation"
+      ]
+    },
+    "S7": {
+      "title": "Closed-loop Op-Amp configurations",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "closed-loop",
+        "inverting amplifier",
+        "negative feedback",
+        "non-inverting amplifier",
+        "virtual short"
+      ]
+    },
+    "S8": {
+      "title": "Applications of Op-Amp: Voltage follower, adder, and subtractor",
+      "covered_by": [
+        "EP03",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "adder",
+        "buffer",
+        "subtractor",
+        "summer",
+        "voltage follower"
+      ]
+    },
+    "S9": {
+      "title": "Practice: Rectifiers, clippers, and inverting/non-inverting Op-Amp amplifier",
+      "covered_by": [
+        "EP02"
+      ],
+      "matched_keywords": [
+        "biased positive clipper"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1393,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 10.09,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1385,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 10.04,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1297,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.4,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1225,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 8.88,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1276,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.25,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP06",
+      "ep_num": 6,
+      "status": "PASS",
+      "word_count": 1288,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.33,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

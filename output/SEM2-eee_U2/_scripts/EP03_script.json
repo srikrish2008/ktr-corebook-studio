@@ -1,0 +1,540 @@
+{
+  "ep_num": 3,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 3 OF 6",
+  "title": "BJT Structure, Biasing & CE / CB Characteristics",
+  "subtitle": "26EEE1001T Unit 2 (S2 & S3) · NPN/PNP, IE=IB+IC, modes, CE vs CB curves & α/β relations",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "0.98 / (1 - 0.98)",
+      "expected": 49
+    },
+    {
+      "expr": "100 / (1 + 100)",
+      "expected": 0.9901
+    },
+    {
+      "expr": "100 * 0.04",
+      "expected": 4
+    },
+    {
+      "expr": "4 + 0.04",
+      "expected": 4.04
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Bipolar Junction Transistor: Current Amplifier & Switch",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "BJT: tiny **base current** controls huge collector current",
+          "sub_points": [
+            "26EEE1001T · R2026 · Syllabus S2 & S3",
+            "CT1 2026 tested CE & CB curves as 13M questions"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 2, video 3 of 6, Regulation R2026. We now step from two-terminal diodes to our first three-terminal active device: the Bipolar Junction Transistor, or BJT, covering sessions S2 and S3. It is called bipolar because both electrons and holes participate in conduction. A BJT lets a tiny microampere base current control a large milliampere collector current — acting either as an amplifier or an electronic switch."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three doped regions: **Emitter, Base, Collector**",
+          "sub_points": [
+            "Emitter (E): heavily doped, injects majority carriers",
+            "Base (B): lightly doped, very thin (95-99% pass through)",
+            "Collector (C): moderately doped, widest (heat dissipation)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize the physical proportions of all three regions because viva and 2M questions ask this directly. The Emitter is heavily doped with moderate width so it injects a dense stream of majority carriers. The Base is lightly doped and very thin — deliberately starved of carriers so 95 to 99 percent of emitter carriers shoot straight across without recombining. The Collector is moderately doped and the widest region so it collects carriers safely and dissipates heat."
+        },
+        {
+          "beat_num": 3,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Fundamental BJT **current law & arrow rule**",
+          "sub_points": [
+            "NPN: emitter arrow points OUT (Not Pointing iN)",
+            "PNP: emitter arrow points IN toward base",
+            "Base current IB is tiny (~1% of emitter current IE)"
+          ],
+          "equation": "IE = IB + IC   (always true for NPN & PNP)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "By Kirchhoff's current law around the entire transistor, emitter current always equals base current plus collector current: IE equals IB plus IC. To tell NPN and PNP symbols apart instantly, remember the classic mnemonic: NPN means Not Pointing iN, so the emitter arrow points outward away from the base. In PNP, the emitter arrow points inward toward the base. Arrows always indicate conventional current direction."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "BJT Biasing & Four Operating Modes",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "JUNCTION BIASING TABLE",
+        "left_title": "MODE & EB JUNCTION",
+        "right_title": "CB JUNCTION & USE",
+        "rows": [
+          {
+            "left": "Active: EB Forward biased",
+            "right": "CB Reverse -> Linear amplifier"
+          },
+          {
+            "left": "Saturation: EB Forward biased",
+            "right": "CB Forward -> Closed switch (ON)"
+          },
+          {
+            "left": "Cutoff: EB Reverse biased",
+            "right": "CB Reverse -> Open switch (OFF)"
+          },
+          {
+            "left": "Reverse Active: EB Reverse",
+            "right": "CB Forward -> Rarely used"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "ACTIVE",
+          "text": "**Active mode** = linear amplifier operation",
+          "sub_points": [
+            "NPN active bias: B+ E- (VBE ≈ 0.7 V) and C+ B-",
+            "PNP active bias: E+ B- and B+ C-"
+          ],
+          "equation": "IC ≈ β · IB   (VCE > 0.2 V for Si NPN)",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "A BJT has two PN junctions: Emitter-Base and Collector-Base. How you bias them sets its operating mode — the exact 4 mark question from CT1 2026 Set B question 10. For linear amplification, place the transistor in Active mode: Emitter-Base forward biased and Collector-Base reverse biased. In an NPN transistor, make Base positive relative to Emitter at about 0.7 volts, and Collector positive relative to Base. In Active mode, collector current tracks base current linearly as IC equals beta times IB."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "SWITCH",
+          "text": "**Saturation (ON)** vs [[Cutoff (OFF)]] switch modes",
+          "sub_points": [
+            "Saturation: both forward, VCE ≈ 0.2 V (closed switch)",
+            "Cutoff: both reverse, IB = 0, IC ≈ 0 (open switch)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Digital logic and switching circuits bounce the BJT between two extremes. In Saturation, both junctions are forward biased, pulling VCE down near 0.2 volts — the transistor acts like a closed ON switch carrying maximum current. In Cutoff, both junctions are reverse biased, base current is zero, and collector current drops to tiny leakage — acting like an open OFF switch. Reverse Active flips Active mode upside down and is rarely used because its gain is poor."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TIP",
+          "text": "Quick DC bias check: **β = 100, IB = 40 µA**",
+          "sub_points": [
+            "IC = 100 × 0.04 mA = 4.0 mA",
+            "IE = IB + IC = 0.04 + 4.0 = 4.04 mA"
+          ],
+          "equation": "IC = 100 * 0.04 = 4 mA   |   IE = 4 + 0.04 = 4.04 mA",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Check the numbers on a typical active-mode NPN transistor with beta equals 100 and base current IB equals 40 microamperes, which is 0.04 milliamperes. Collector current is 100 times 0.04, giving 4.0 milliamperes. Emitter current is simply 4.0 plus 0.04, giving 4.04 milliamperes. Notice how closely IC matches IE in practice — almost 99 percent of the emitter current reaches the collector."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S3",
+      "title": "Common-Emitter (CE) Input & Output Characteristics",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "CE OUTPUT CURVE (SINGLE IB = 40 uA)",
+        "x_label": "VCE (V)",
+        "y_label": "IC (mA)",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.1,
+            1.8
+          ],
+          [
+            0.2,
+            3.5
+          ],
+          [
+            0.5,
+            3.9
+          ],
+          [
+            2.0,
+            4.0
+          ],
+          [
+            5.0,
+            4.1
+          ],
+          [
+            8.0,
+            4.2
+          ],
+          [
+            10.0,
+            4.3
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "INPUT",
+          "text": "**CE Input curve:** IB (µA) vs VBE (V) at const VCE",
+          "sub_points": [
+            "Looks like a forward silicon diode (turns on ~0.7 V)",
+            "Shifts slightly right as VCE rises (Early effect)",
+            "Input resistance ri = ΔVBE / ΔIB (~1 kΩ)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Common-Emitter, or CE, is the workhorse amplifier configuration because the emitter is grounded and shared by both loops. Its input characteristic plots base current IB in microamperes against VBE in volts at constant VCE. It looks just like a forward-biased silicon diode turning on around 0.6 to 0.7 volts. Increasing VCE widens the collector-base depletion layer, narrowing the effective base width — the Early effect — which shifts the curve slightly to the right. Dynamic input resistance is moderate, around 1 kiloohm."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "OUTPUT",
+          "text": "**CE Output curve:** IC (mA) vs VCE (V) at const IB",
+          "sub_points": [
+            "Saturation (VCE < 0.2 V): steep rise, closed switch",
+            "Active (VCE > 0.2 V): nearly flat, IC ≈ β·IB",
+            "Cutoff (IB = 0): lies on X-axis (tiny leakage ICEO)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "The CE output characteristic plots collector current IC in milliamperes against VCE in volts for constant steps of base current IB. Mark all three regions clearly for 13 marks. Below VCE equals 0.2 volts is Saturation, where IC climbs steeply. Beyond 0.2 volts is the nearly flat Active region used for amplification, where IC stays close to beta times IB with dynamic output resistance in the tens of kiloohms. Along the bottom at IB equals zero lies Cutoff, with only tiny leakage current ICEO."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pause & Predict: Which region gives **undistorted audio gain**?",
+          "sub_points": [
+            "Active, Saturation, or Cutoff — and what phase shift?"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and Predict for two seconds. To amplify a speech signal with zero clipping in a CE stage, which operating region holds the Q-point, and what phase shift does CE produce between input and output?"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "ANS",
+          "text": "**Center of Active region** + **180° phase inversion**",
+          "sub_points": [
+            "Center Q-point allows maximum symmetric AC swing",
+            "CE delivers the highest power gain among CB, CE, CC"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Place the Q-point right near the center of the Active region so the output can swing up and down symmetrically without hitting Saturation or Cutoff. And remember: a Common-Emitter amplifier produces a 180 degree phase inversion between input and output, while giving the highest power gain of all three BJT configurations because both voltage gain and current gain are high."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S3",
+      "title": "Common-Base (CB) Characteristics & Axes",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "CB OUTPUT CURVE (IE = 4 mA)",
+        "x_label": "VCB (V)",
+        "y_label": "IC (mA)",
+        "points": [
+          [
+            -0.7,
+            0.0
+          ],
+          [
+            -0.4,
+            2.1
+          ],
+          [
+            0.0,
+            3.8
+          ],
+          [
+            2.0,
+            3.92
+          ],
+          [
+            5.0,
+            3.92
+          ],
+          [
+            8.0,
+            3.93
+          ],
+          [
+            10.0,
+            3.93
+          ]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "INPUT",
+          "text": "**CB Input curve:** IE (mA) vs VEB (V) at const VCB",
+          "sub_points": [
+            "Base is common (grounded); input at emitter",
+            "Very low input resistance ri = ΔVEB / ΔIE (20-50 Ω)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "In Common-Base, or CB, the base terminal is grounded and shared. Input current is emitter current IE in milliamperes plotted against VEB at constant VCB. Because the input junction is forward biased with full emitter current, dynamic input resistance is very low — roughly 20 to 50 ohms. Higher reverse VCB slightly increases IE for the same VEB because of base-width modulation."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "OUTPUT",
+          "text": "**CB Output curve:** IC (mA) vs VCB (V) at const IE",
+          "sub_points": [
+            "Active (VCB > 0): almost flat horizontal lines (IC ≈ α·IE)",
+            "Saturation (VCB < 0): IC collapses near VCB ≈ -0.7 V",
+            "Cutoff (IE = 0): tiny leakage ICBO along X-axis"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Look at the CB output curve — CT1 2026 Set A question 9 for 4 marks and Set D question 12A for 13 marks. Collector current IC plots against VCB for constant IE steps. Notice the flat horizontal active region for VCB greater than zero, where IC is almost equal to alpha times IE and barely changes with VCB. In Saturation where VCB goes negative around minus 0.7 volts, collector current collapses abruptly to zero. Output resistance is very high, in the megaohm range."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "USE",
+          "text": "Why use CB when **current gain α < 1**?",
+          "sub_points": [
+            "No phase shift (0° non-inverting)",
+            "Low Zin to high Zout: RF & impedance buffer"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Students often ask why engineers bother with Common-Base if its current gain alpha is slightly less than 1. The answer is high-frequency RF amplification and impedance matching. With 20 to 50 ohms at the input and megaohms at the output, plus zero degree non-inverting phase shift, CB excels at high-frequency buffer stages."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S3",
+      "title": "CE vs CB Comparison & α / β Gain Conversions",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "CE VS CB SUMMARY",
+        "left_title": "COMMON-BASE (CB)",
+        "right_title": "COMMON-EMITTER (CE)",
+        "rows": [
+          {
+            "left": "Input: IE vs VEB | Out: IC vs VCB",
+            "right": "Input: IB vs VBE | Out: IC vs VCE"
+          },
+          {
+            "left": "Gain: α = IC/IE (0.95-0.99)",
+            "right": "Gain: β = IC/IB (50-300)"
+          },
+          {
+            "left": "Zin: ~30 ohm | Zout: Mohm",
+            "right": "Zin: ~1 kohm | Zout: tens of kohm"
+          },
+          {
+            "left": "Phase shift: 0 deg (RF/buffer)",
+            "right": "Phase shift: 180 deg (highest power)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Exact **α and β** conversion formulas",
+          "sub_points": [
+            "α is always less than 1 (0.95 to 0.99)",
+            "β is high (50 to 300); leakage: IC = β·IB + (1+β)ICBO"
+          ],
+          "equation": "β = α / (1 - α)   |   α = β / (1 + β)",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Keep these two conversions ready for every BJT numerical. Starting from IE equals IB plus IC, divide through by IC to prove beta equals alpha divided by one minus alpha, and inversely alpha equals beta divided by one plus beta. Check the sanity rule: alpha is strictly less than one, typically 0.95 to 0.99, while beta lies between 50 and 300."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick numeric check: **α = 0.98** and **β = 100**",
+          "sub_points": [
+            "If α = 0.98 -> β = 0.98 / (1 - 0.98) = 49",
+            "If β = 100 -> α = 100 / (1 + 100) = 0.9901"
+          ],
+          "equation": "β = 0.98 / 0.02 = 49   |   α = 100 / 101 = 0.9901",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Plug in quick numbers so the algebra sticks. If alpha equals 0.98, then one minus alpha is 0.02, so beta equals 0.98 divided by 0.02, giving 49. Going the other way, if beta equals 100, then alpha equals 100 divided by 101, which is 0.9901 — right below 1, just as expected."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Leakage check: **ICEO = (1 + β) · ICBO**",
+          "sub_points": [
+            "CE leakage is amplified by (1 + β) over CB leakage",
+            "Higher temperature doubles ICBO roughly every 10 °C"
+          ],
+          "equation": "IC = β·IB + (1 + β)·ICBO",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Watch this classic numerical nuance in CE mode. Even when base current IB is zero, a small thermally generated collector-base leakage current ICBO gets multiplied by one plus beta, producing a much larger CE leakage current ICEO. That is why BJT circuits need proper biasing stabilization so rising temperature does not push the transistor into thermal runaway."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 Exam Walkthrough: BJT Questions",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CT1 2026 **4M questions** (Set B Q10 & Set A Q9)",
+          "sub_points": [
+            "U2-Q12 (4M): NPN (out) & PNP (in) symbols + active bias",
+            "U2-Q04 (4M): CB IC vs VCB curves for fixed IE steps"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Review the exact CT1 2026 questions for BJT. For 4 marks, Set B question 10 wants both NPN and PNP symbols with emitter arrows clearly marked, plus active-region biasing circuits. Set A question 9 wants the CB output family IC versus VCB for constant IE steps of 0, 2, 4, 6, and 8 milliamperes, explicitly shading Active, Saturation around minus 0.7 volts, and Cutoff."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "13M",
+          "text": "CT1 2026 **13M CE blueprint** (Set B & C Q12A)",
+          "sub_points": [
+            "U2-Q13 / U2-Q20: Test circuit with µA meter & mA meter",
+            "Input curve (IB vs VBE) + Early effect explanation",
+            "Output curve (IC vs VCE) + 3 regions + β = IC/IB"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Common-Emitter characteristics was a 13 mark giant in both Set B and Set C question 12A. Lock full marks with five checklist items: test circuit labeling VBB, VCC, microammeter, and milliammeter; input curve with units and Early effect note; output curve labeling Active, Saturation below 0.2 volts, and Cutoff; dynamic resistances ri and ro; and the beta formula plus 180 degree phase shift note."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "13M",
+          "text": "CT1 2026 **13M CB blueprint** (Set D Q12A)",
+          "sub_points": [
+            "U2-Q27: Grounded base test circuit, VEE & VCC supplies",
+            "Low ri (20-50 Ω), high ro (MΩ), α = IC/IE < 1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "And Set D question 12A asked the mirror 13 mark question for Common-Base. Keep your input and output units crisp: mA for both IE and IC, VEB versus VCB on the horizontal axes, low 20 to 50 ohm input resistance, megaohm output resistance, and alpha slightly under 1."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet: BJT, CE & CB",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A BJT is a current-controlled bipolar device with IE = IB + IC; active mode uses EB forward and CB reverse.",
+        "core_formula": "IE = IB + IC   |   β = α / (1 - α)   |   α = β / (1 + β)",
+        "mini_flow": [
+          "E-B-C Doping",
+          "Active Bias",
+          "CE Curves (180°)",
+          "CB Curves (0°)"
+        ],
+        "top_exam_trap": "Alpha = IC/IE is always < 1 (0.95-0.99); Beta = IC/IB is high (50-300)."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "RECAP",
+          "text": "Screenshot summary: **BJT, CE & CB**",
+          "sub_points": [
+            "NPN arrow OUT; PNP arrow IN; IE = IB + IC",
+            "CE: high power gain, 180° shift, IB in µA",
+            "CB: α < 1, low Zin, high Zout, 0° RF buffer"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this final BJT cheat sheet. Remember IE equals IB plus IC, active mode keeps Emitter-Base forward and Collector-Base reverse biased, CE gives maximum power gain with 180 degree phase inversion, and CB gives low input impedance, megaohm output impedance, and zero degree phase shift. Next up in video 4 of 6: JFET construction, pinch-off, and Shockley transfer characteristics."
+        }
+      ]
+    }
+  ]
+}
