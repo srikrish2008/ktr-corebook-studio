@@ -1890,12 +1890,13 @@ def run_unit_video_only(
     retry_passes: int = 2,
     retry_sleep_sec: float = 30.0,
     sleep_fn: Callable[[float], None] = time.sleep,
+    render_only: bool = False,
+    allow_unverified: bool = False,
 ) -> Dict[str, Any]:
     unit_dir = queue_root / unit_id
     if not unit_dir.is_dir():
         raise FileNotFoundError(f"Queued unit folder not found: {unit_dir}")
 
-    inputs = resolve_four_file_unit_inputs(unit_dir, output_root)
     sem_def, subj_def, unit_def = parse_unit_dir_meta(unit_dir)
     semester = sanitize_semester(sem_def)
     subject_code = sanitize_code(subj_def)
@@ -1904,7 +1905,49 @@ def run_unit_video_only(
     unit_backup_dir = output_root / unit_id
     unit_backup_dir.mkdir(parents=True, exist_ok=True)
 
-    if force_redo:
+    if render_only:
+        qa_report_path = unit_backup_dir / "qa_report.json"
+        if not allow_unverified:
+            if not qa_report_path.exists():
+                raise RuntimeError(
+                    f"[RENDER-ONLY GATE] Missing {qa_report_path}. "
+                    "Run script_batch.py (QA PASS) first or pass --allow-unverified."
+                )
+            qa_data = json.loads(qa_report_path.read_text(encoding="utf-8"))
+            if qa_data.get("status") != "PASS":
+                raise RuntimeError(
+                    f"[RENDER-ONLY GATE] {qa_report_path} status is '{qa_data.get('status')}' "
+                    "(must be 'PASS'). Fix scripts or pass --allow-unverified."
+                )
+            _log(f"[RENDER-ONLY] QA Gate verified PASS: {qa_report_path}")
+        else:
+            _log(f"[RENDER-ONLY WARN] --allow-unverified active; bypassing qa_report.json gate for {unit_id}.")
+
+        # Zero-LLM render-only mode does not need PDF extraction
+        pyq_path = unit_dir / "pyq_bank.json"
+        pyq_entries: List[Dict[str, Any]] = []
+        if pyq_path.exists():
+            try:
+                raw_pyq = json.loads(pyq_path.read_text(encoding="utf-8"))
+                pyq_entries = raw_pyq.get("questions", []) if isinstance(raw_pyq, dict) else (raw_pyq if isinstance(raw_pyq, list) else [])
+            except Exception:
+                pyq_entries = []
+        inputs = {
+            "syllabus_path": unit_dir / "syllabus.txt" if (unit_dir / "syllabus.txt").exists() else None,
+            "syllabus_text": "",
+            "ppt_path": unit_dir / "unit_ppt.pdf",
+            "ppt_text": "",
+            "ppt_pages": 0,
+            "mastery_path": None,
+            "mastery_text": "",
+            "pyq_path": pyq_path if pyq_path.exists() else None,
+            "pyq_entries": pyq_entries,
+            "existing_spine_path": unit_backup_dir / "unit_spine.json",
+        }
+    else:
+        inputs = resolve_four_file_unit_inputs(unit_dir, output_root)
+
+    if force_redo and not render_only:
         _archive_video_checkpoints(unit_backup_dir, unit_id)
 
     (unit_backup_dir / "videos").mkdir(parents=True, exist_ok=True)
@@ -1912,7 +1955,13 @@ def run_unit_video_only(
 
     spine_out = unit_backup_dir / "unit_spine.json"
     spine: Optional[UnitSpine] = None
-    if not force_redo and spine_out.exists():
+    if render_only:
+        if not spine_out.exists():
+            raise FileNotFoundError(f"[RENDER-ONLY] Missing prebuilt spine: {spine_out}")
+        spine = UnitSpine.load(spine_out)
+        validate_unit_spine(spine, min_episodes=3)
+        _log(f"[RENDER-ONLY] Loaded prebuilt {spine_out} ({spine.total_episodes} episodes).")
+    elif not force_redo and spine_out.exists():
         loaded_spine = UnitSpine.load(spine_out)
         try:
             validate_unit_spine(loaded_spine, min_episodes=3)
@@ -2038,59 +2087,72 @@ def run_unit_video_only(
                 pre_script = None
 
         try:
-            ppt_slice = get_episode_sliced_text(inputs["ppt_text"], s_ep, spine)
-            grounded_slice = _build_grounded_episode_slice(
-                inputs["mastery_text"], ppt_slice, s_ep.title, key_terms=s_ep.key_terms
-            )
-            pyq_ctx, matched_pyqs = build_pyq_context_for_episode(
-                inputs["pyq_entries"], s_ep.title, s_ep.scope_summary, s_ep.key_terms
-            )
-
-            # Generate script first & run FREE automatic Python QA Gate BEFORE TTS/FFmpeg!
-            qa_issues: List[str] = []
-            validated_script = pre_script
-            for qa_attempt in range(1, 3):
-                if validated_script is None:
-                    extra_pyq_ctx = pyq_ctx
-                    if qa_issues:
-                        extra_pyq_ctx += (
-                            "\n\nCRITICAL QA FIXES REQUIRED (previous draft rejected BEFORE render):\n"
-                            + "\n".join(f"- {iss}" for iss in qa_issues)
-                        )
-                    validated_script = llm_planner.generate_episode_script(
-                        pdf_text=inputs["ppt_text"],
-                        semester=semester,
-                        subject_code=subject_code,
-                        unit_tag=unit_tag,
-                        episode=p_ep,
-                        all_episodes=plan_items,
-                        api_key="",
-                        model=groq_model,
-                        unit_title=spine.unit_title,
-                        key_label="Groq",
-                        use_strict_tier=True,
-                        gap_topics=s_ep.gap_topics,
-                        sliced_text_override=grounded_slice,
-                        pyq_context_text=extra_pyq_ctx,
-                        status_cb=_log,
+            if render_only:
+                if not final_script.exists():
+                    raise FileNotFoundError(
+                        f"[RENDER-ONLY] Missing pre-generated script: {final_script}"
                     )
-                _repair_generic_mini_flow(validated_script, key_terms=s_ep.key_terms)
-                qa_issues = run_episode_qa_gate(
-                    validated_script,
-                    ep_title=s_ep.title,
-                    ep_scope=s_ep.scope_summary,
-                    key_terms=s_ep.key_terms,
-                    all_episodes=plan_items,
-                    matched_pyqs=matched_pyqs,
+                raw_s = json.loads(final_script.read_text(encoding="utf-8"))
+                coerced_s = coerce_payload_for_schema(raw_s, llm_planner.EpisodeScript)
+                validated_script = llm_planner.EpisodeScript.model_validate(coerced_s)
+                grounded_slice = ""
+                pyq_ctx = ""
+                matched_pyqs = []
+                _log(f"[RENDER-ONLY] Loaded verified script {final_script.name} ({validated_script.total_words} words).")
+            else:
+                ppt_slice = get_episode_sliced_text(inputs["ppt_text"], s_ep, spine)
+                grounded_slice = _build_grounded_episode_slice(
+                    inputs["mastery_text"], ppt_slice, s_ep.title, key_terms=s_ep.key_terms
                 )
-                if not qa_issues:
-                    _log(f"[QA PASS] {unit_id}/{ep_name} passed all pre-render QA checks!")
-                    break
-                _log(f"[QA FAIL] {unit_id}/{ep_name} attempt {qa_attempt}/2:\n  " + "\n  ".join(qa_issues))
-                if qa_attempt < 2:
-                    validated_script = None
-                else:
-                    raise RuntimeError(f"Pre-render QA Gate failed: {'; '.join(qa_issues[:4])}")
+                pyq_ctx, matched_pyqs = build_pyq_context_for_episode(
+                    inputs["pyq_entries"], s_ep.title, s_ep.scope_summary, s_ep.key_terms
+                )
+
+                # Generate script first & run FREE automatic Python QA Gate BEFORE TTS/FFmpeg!
+                qa_issues: List[str] = []
+                validated_script = pre_script
+                for qa_attempt in range(1, 3):
+                    if validated_script is None:
+                        extra_pyq_ctx = pyq_ctx
+                        if qa_issues:
+                            extra_pyq_ctx += (
+                                "\n\nCRITICAL QA FIXES REQUIRED (previous draft rejected BEFORE render):\n"
+                                + "\n".join(f"- {iss}" for iss in qa_issues)
+                            )
+                        validated_script = llm_planner.generate_episode_script(
+                            pdf_text=inputs["ppt_text"],
+                            semester=semester,
+                            subject_code=subject_code,
+                            unit_tag=unit_tag,
+                            episode=p_ep,
+                            all_episodes=plan_items,
+                            api_key="",
+                            model=groq_model,
+                            unit_title=spine.unit_title,
+                            key_label="Groq",
+                            use_strict_tier=True,
+                            gap_topics=s_ep.gap_topics,
+                            sliced_text_override=grounded_slice,
+                            pyq_context_text=extra_pyq_ctx,
+                            status_cb=_log,
+                        )
+                    _repair_generic_mini_flow(validated_script, key_terms=s_ep.key_terms)
+                    qa_issues = run_episode_qa_gate(
+                        validated_script,
+                        ep_title=s_ep.title,
+                        ep_scope=s_ep.scope_summary,
+                        key_terms=s_ep.key_terms,
+                        all_episodes=plan_items,
+                        matched_pyqs=matched_pyqs,
+                    )
+                    if not qa_issues:
+                        _log(f"[QA PASS] {unit_id}/{ep_name} passed all pre-render QA checks!")
+                        break
+                    _log(f"[QA FAIL] {unit_id}/{ep_name} attempt {qa_attempt}/2:\n  " + "\n  ".join(qa_issues))
+                    if qa_attempt < 2:
+                        validated_script = None
+                    else:
+                        raise RuntimeError(f"Pre-render QA Gate failed: {'; '.join(qa_issues[:4])}")
 
             _log(
                 f"[BUILD] {unit_id}/{ep_name} ({s_ep.ep_num}/{spine.total_episodes}) "
@@ -2299,6 +2361,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--redo-units", nargs="*", default=[], help="Specific unit IDs to force redo fresh (e.g. SEM2-bio_U1 SEM2-bio_U2)")
     p.add_argument("--only-eps", nargs="*", type=int, default=[], help="Optional episode numbers to re-run ONLY (e.g. --only-eps 2 3 6 7)")
     p.add_argument("--video-only", action="store_true", default=VIDEO_ONLY, help="Video-only mode (default: True)")
+    p.add_argument(
+        "--render-only",
+        action="store_true",
+        default=os.getenv("RENDER_ONLY", "").strip().lower() in ("1", "true", "yes"),
+        help="Zero-LLM render-only mode: consumes pre-verified unit_spine.json + _scripts/EPXX_script.json + qa_report.json (or env RENDER_ONLY=1)",
+    )
+    p.add_argument(
+        "--allow-unverified",
+        action="store_true",
+        default=os.getenv("ALLOW_UNVERIFIED", "").strip().lower() in ("1", "true", "yes"),
+        help="Bypass qa_report.json PASS gate in --render-only mode (or env ALLOW_UNVERIFIED=1)",
+    )
     return p
 
 
@@ -2312,21 +2386,26 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     try:
         secrets = load_secrets()
-        groq_key = secrets["GROQ_API_KEY"]
-        if not groq_key:
-            raise RuntimeError("GROQ_API_KEY is missing. Add it to Kaggle Secrets before running.")
+        if not args.render_only:
+            groq_key = secrets["GROQ_API_KEY"]
+            if not groq_key:
+                raise RuntimeError("GROQ_API_KEY is missing. Add it to Kaggle Secrets before running.")
+        else:
+            groq_key = ""
+            _log("[RENDER-ONLY] Skipping GROQ_API_KEY check and LLM router setup (zero-LLM render mode).")
 
         ff_ok, _, _, ff_msg = check_ffmpeg()
         if not ff_ok:
             raise RuntimeError(ff_msg)
 
         install_kokoro_tts(Path(args.models_dir), default_kokoro_voice=args.kokoro_voice)
-        install_groq_only_router(
-            groq_api_key=groq_key,
-            groq_model=args.groq_model,
-            min_interval_sec=args.llm_pause,
-            max_tpm=GROQ_MAX_TPM,
-        )
+        if not args.render_only:
+            install_groq_only_router(
+                groq_api_key=groq_key,
+                groq_model=args.groq_model,
+                min_interval_sec=args.llm_pause,
+                max_tpm=GROQ_MAX_TPM,
+            )
 
         target_units = resolve_target_units(args.units, queue_root, max_units=args.max_units)
         if not target_units:
@@ -2349,6 +2428,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     rate_pct=args.rate,
                     force_redo=unit_force_redo,
                     only_eps=only_eps_set,
+                    render_only=args.render_only,
+                    allow_unverified=args.allow_unverified,
                 )
                 all_reports.append(rep)
                 if rep["failed"]:
