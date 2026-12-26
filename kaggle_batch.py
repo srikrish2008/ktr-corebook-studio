@@ -57,6 +57,7 @@ from engine.config import (
     sanitize_semester,
 )
 from engine.manifest_r2 import load_or_init_manifest, update_manifest_video
+from engine.media_check import run_media_audit
 from engine.pdf_extractor import extract_pdf_bytes
 from engine.syllabus_gate import (
     UnitSpine,
@@ -2269,7 +2270,33 @@ def run_unit_video_only(
             })
 
     shutil.rmtree(work_base, ignore_errors=True)
-    upload_to_r2_if_configured(unit_backup_dir, unit_id)
+
+    # Local MP4 audit BEFORE R2 upload so broken/silent/oversized files are flagged loudly
+    media_report_path = unit_backup_dir / "media_report.json"
+    expected_ep_nums = [int(ep.ep_num) for ep in spine.episodes]
+    local_media_report = run_media_audit(
+        unit=unit_id,
+        videos_dir=unit_backup_dir / "videos",
+        expected_eps=expected_ep_nums,
+        manifest=None,
+        out_path=media_report_path,
+        skip_r2=True,
+    )
+
+    r2_uploaded = upload_to_r2_if_configured(unit_backup_dir, unit_id)
+    if r2_uploaded:
+        manifest_path = unit_backup_dir / "manifest.json"
+        manifest_obj = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        media_report = run_media_audit(
+            unit=unit_id,
+            videos_dir=unit_backup_dir / "videos",
+            expected_eps=expected_ep_nums,
+            manifest=manifest_obj,
+            out_path=media_report_path,
+            skip_r2=False,
+        )
+    else:
+        media_report = local_media_report
 
     rendered_eps = built_count + skipped_count
     unit_report = {
@@ -2282,6 +2309,8 @@ def run_unit_video_only(
         "built_count": built_count,
         "skipped_count": skipped_count,
         "failed_count": len(failed),
+        "media_status": media_report["status"],
+        "media_report": media_report,
         "episodes": episode_reports,
         "failed": failed,
         "sources": {
@@ -2307,6 +2336,20 @@ def run_unit_video_only(
             _log(f"  [{ep['status'].upper():7s}] {ep['file']} | {ep['size_mb']:.2f} MB | {ep['duration_mmss']} | {tag}")
         else:
             _log(f"  [FAILED ] {ep['episode']} (after {ep.get('attempts', 1)} attempt(s)) -> {ep['error']}")
+    _log(
+        f"  MEDIA AUDIT: {media_report['status']} | {media_report['episode_count']}/{media_report['expected_count']} "
+        f"| skip_r2={media_report['skip_r2']} | errors={len(media_report['errors'])} "
+        f"| warnings={len(media_report['warnings'])} | report={media_report_path}"
+    )
+    for me in media_report["episodes"]:
+        _log(
+            f"    [MEDIA {me['status']:4s}] {me['episode']} | {me['size_mb']:.2f} MB | "
+            f"{me['duration_s']:.1f}s | v={me['has_video']} a={me['has_audio']}"
+        )
+    for mw in media_report["warnings"]:
+        _log(f"    [MEDIA WARN] {mw}")
+    for merr in media_report["errors"]:
+        _log(f"    [MEDIA ERR ] {merr}")
     _log(f"  Saved: {unit_summary_path}")
     if failed:
         _log(f"  [FAILURE SUMMARY] {len(failed)} episode(s) FAILED after all retries:")
@@ -2432,7 +2475,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     allow_unverified=args.allow_unverified,
                 )
                 all_reports.append(rep)
-                if rep["failed"]:
+                if rep["failed"] or rep.get("media_status") != "PASS":
                     exit_code = 1
             except Exception as exc:
                 err_msg = f"{type(exc).__name__}: {exc}"

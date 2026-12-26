@@ -257,6 +257,7 @@ class TestScriptBatch(unittest.TestCase):
                  patch.object(kb, "install_kokoro_tts", return_value=None), \
                  patch.object(kb, "install_groq_only_router", side_effect=AssertionError("Must NOT install LLM router!")), \
                  patch.object(kb, "upload_to_r2_if_configured", return_value=False), \
+                 patch.object(kb, "run_media_audit", return_value={"status": "PASS", "episode_count": 5, "expected_count": 5, "skip_r2": True, "warnings": [], "errors": [], "episodes": []}), \
                  patch.object(kb.pipeline, "run_episode_pipeline", side_effect=fake_pipeline):
                 rc_pass = kb.main([
                     "--units", "SEM2-eee_U1", "--queue-dir", str(q_root),
