@@ -1,0 +1,247 @@
+{
+  "unit": "SEM2-phy_U2",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 6,
+  "expected_count": 6,
+  "total_words": 7714,
+  "est_duration_min": 55.9,
+  "session_coverage": {
+    "S1": {
+      "title": "Fundamental laws of electromagnetism - Gauss's law, Faraday's law, Ampère's circuital law, and Biot-Savart law",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Ampere",
+        "Biot-Savart",
+        "Faraday",
+        "Gauss",
+        "Lenz",
+        "electromagnetic induction"
+      ]
+    },
+    "S2": {
+      "title": "Maxwell's first and second equations in differential and integral forms",
+      "covered_by": [
+        "EP02"
+      ],
+      "matched_keywords": [
+        "Gauss divergence theorem",
+        "Maxwell's first",
+        "Maxwell's second",
+        "magnetic monopoles",
+        "solenoidal"
+      ]
+    },
+    "S3": {
+      "title": "Maxwell's third and fourth equations in differential and integral forms",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "Maxwell's fourth",
+        "Maxwell's third",
+        "Stokes",
+        "displacement current"
+      ]
+    },
+    "S4-S5": {
+      "title": "Determination of paramagnetic susceptibility using Quincke's method",
+      "covered_by": [
+        "EP01",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Quincke",
+        "paramagnetic susceptibility"
+      ]
+    },
+    "S6": {
+      "title": "Applications of Maxwell's equations - EM wave equation in free space",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "EM wave equation",
+        "free space",
+        "speed of light",
+        "transverse",
+        "wave equation"
+      ]
+    },
+    "S7": {
+      "title": "Application of Maxwell's equations - characteristic impedance",
+      "covered_by": [
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "377",
+        "characteristic impedance",
+        "intrinsic impedance"
+      ]
+    },
+    "S8": {
+      "title": "Classification and properties of magnetic materials, hard and soft magnetic materials",
+      "covered_by": [
+        "EP01",
+        "EP04",
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "coercivity",
+        "diamagnetic",
+        "ferromagnetic",
+        "hard magnetic",
+        "hysteresis",
+        "paramagnetic",
+        "retentivity",
+        "soft magnetic"
+      ]
+    },
+    "S9-S10": {
+      "title": "Determination of particle size using lycopodium slide",
+      "covered_by": [
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "lycopodium",
+        "particle size"
+      ]
+    },
+    "S11": {
+      "title": "Introduction to spintronics - magnetoresistance",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "MR ratio",
+        "OMR",
+        "magnetoresistance",
+        "spintronics"
+      ]
+    },
+    "S12": {
+      "title": "Principle and working of giant and tunnel magnetoresistance",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "GMR",
+        "Julliere",
+        "TMR",
+        "magnetic tunnel junction",
+        "spin valve"
+      ]
+    },
+    "S13": {
+      "title": "Applications of GMR and TMR - hard disk drive (HDD) and biosensor",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "HDD",
+        "MRAM",
+        "biosensor",
+        "hard disk drive"
+      ]
+    },
+    "S14-S15": {
+      "title": "AI generated virtual lab simulation of resistance-distance plot of LDR and experimental verification",
+      "covered_by": [
+        "EP05",
+        "EP06"
+      ],
+      "matched_keywords": [
+        "LDR",
+        "resistance-distance"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1365,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.89,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1227,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 8.89,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1359,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.85,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1236,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 8.96,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1262,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.14,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP06",
+      "ep_num": 6,
+      "status": "PASS",
+      "word_count": 1265,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.17,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

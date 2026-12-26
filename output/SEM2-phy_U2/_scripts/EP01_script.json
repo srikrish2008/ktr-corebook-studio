@@ -1,0 +1,485 @@
+{
+  "ep_num": 1,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 1 OF 6",
+  "title": "Fundamental Laws of Electromagnetism",
+  "subtitle": "26PYB1002J Unit 2 (S1 & S4-S5) · Gauss, Faraday-Lenz, Ampere, Biot-Savart & Quincke's Lab",
+  "course_code": "26PYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "12 * 2 + 7",
+      "expected": 31.0
+    },
+    {
+      "expr": "6 * 2**2 + 7 * 2",
+      "expected": 38.0
+    },
+    {
+      "expr": "10**-7 * 5 / 0.05",
+      "expected": 1e-05
+    },
+    {
+      "expr": "2 * 10**-7 * 10 / 0.1",
+      "expected": 2e-05
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Four Experimental Pillars of Electromagnetism",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Unit 2 begins with **4 Fundamental Laws**",
+          "sub_points": [
+            "26PYB1002J · R2026 · Syllabus S1 & S4-S5",
+            "High weight in CA1 2026: 2M & 4M staples"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26PYB1002J Unit 2, Magnetostatics and Electromagnetism, video 1 of 6, Regulation R2026. Every wireless charger, MRI scanner, transformer, and optical link rests on four simple experimental laws discovered in the nineteenth century. In this opening lecture we cover syllabus session S1 completely — Gauss's law, Faraday-Lenz law, Ampere's circuital law, and Biot-Savart law — along with a quick practical bridge to Quincke's method from sessions S4 to S5."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two universal **vacuum constants** govern all fields",
+          "sub_points": [
+            "Permeability: mu0 = 4 pi x 10^-7 H/m",
+            "Permittivity: eps0 = 8.854 x 10^-12 F/m"
+          ],
+          "equation": "mu0 = 4*pi*10^-7 H/m   |   eps0 = 8.854*10^-12 F/m",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before writing a single law, lock two constants firmly in memory. First, the permeability of free space, mu zero, equals four pi times ten to the minus seven henry per meter. It measures how easily vacuum supports a magnetic field. Second, the permittivity of free space, epsilon zero, equals eight point eight five four times ten to the minus twelve farad per meter. It measures how easily vacuum supports an electric field. Both constants return in Maxwell's equations, wave speed, and free-space impedance."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Every law links a **field** to its physical **source**",
+          "sub_points": [
+            "Static charge -> Electric flux (Gauss)",
+            "Steady current -> Magnetic field (Ampere, Biot-Savart)",
+            "Changing magnetic flux -> Induced EMF (Faraday-Lenz)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice the clean pattern connecting all four laws. Stationary electric charges produce electric flux, captured by Gauss's law. Steady electric currents produce magnetic fields, captured by Ampere's circuital law and the Biot-Savart law. And a time-varying magnetic flux induces an electromotive force, captured by Faraday's law together with Lenz's negative sign. Keep that source-to-field map in your head as we unpack each law individually."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "Gauss's Law & Faraday-Lenz Law of Induction",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "FLUX TO INDUCED EMF FLOW",
+        "nodes": [
+          {
+            "label": "Magnetic Flux",
+            "sublabel": "Phi_B(t)",
+            "color": "cyan"
+          },
+          {
+            "label": "Time Change",
+            "sublabel": "dPhi_B / dt",
+            "color": "amber"
+          },
+          {
+            "label": "Induced EMF",
+            "sublabel": "e = -dPhi_B/dt",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "varies",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "Lenz (-)",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Gauss's Law** (Electrostatics): closed surface flux",
+          "sub_points": [
+            "Total outward electric flux = enclosed charge / eps0",
+            "Depends only on net charge inside the surface"
+          ],
+          "equation": "oint E . dS = q / eps0",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First, Gauss's law for electrostatics states that the total electric flux emerging from any closed hypothetical surface equals the net charge enclosed divided by epsilon zero. Mathematically, the closed surface integral of E dot dS equals q over epsilon zero. The shape and size of the Gaussian surface do not change the total flux at all — only the enclosed charge matters. Charges sitting outside the surface contribute equal entering and leaving flux, summing to zero."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Faraday-Lenz Law** of Electromagnetic Induction",
+          "sub_points": [
+            "Magnitude proportional to rate of flux change",
+            "Minus sign (Lenz): opposes the cause producing it",
+            "For N tightly wound turns: e = -N dPhi_B / dt"
+          ],
+          "equation": "e = -dPhi_B / dt",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Second, Faraday's law of electromagnetic induction states that whenever the magnetic flux linked with a closed loop changes with time, an electromotive force is induced around that loop. Its magnitude equals the time rate of change of magnetic flux, d Phi B by dt. Lenz's law supplies the crucial minus sign: the induced current always flows in a direction that opposes the change in magnetic flux that produced it, which directly enforces conservation of energy."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Three ways to change **Phi_B = B A cos(theta)**",
+          "sub_points": [
+            "Change magnetic field strength B(t)",
+            "Change loop area A(t) inside the field",
+            "Rotate the loop angle theta(t) (generators)"
+          ],
+          "equation": "Phi_B = B * A * cos(theta)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that magnetic flux is B times A times cosine theta. So an induced EMF appears whenever any of those three quantities changes: the field strength B, the loop area A, or the angle theta between the field and the normal to the loop. Rotating a coil in a steady magnetic field changes theta continuously, which is the operating principle of every AC generator."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S1",
+      "title": "Ampere's Circuital Law & Biot-Savart Law",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Ampere's Circuital Law**: closed-loop circulation",
+          "sub_points": [
+            "Line integral of B around closed loop = mu0 I",
+            "Radius-independent for a long straight wire",
+            "Best when high symmetry exists (solenoid, toroid)"
+          ],
+          "equation": "oint B . dl = mu0 * I",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Third, Ampere's circuital law states that the closed line integral of the magnetic flux density B around any closed Amperian loop equals mu zero times the net steady current I threading through that loop. For a long straight wire carrying current I, the field magnitude drops as one over r while the circumference grows as two pi r, so the product is independent of radius. In exams, always mention that the law applies directly to steady currents and shines in symmetric geometries like solenoids and long straight wires."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Biot-Savart Law**: field from a tiny current element",
+          "sub_points": [
+            "I = steady current (A), dl = element length (m)",
+            "r = distance from element to field point (m)",
+            "theta = angle between dl and position vector r"
+          ],
+          "equation": "dB = (mu0 / 4*pi) * (I * dl * sin(theta) / r^2)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Fourth, the Biot-Savart law gives the infinitesimal magnetic field dB created by a small current element I dl at a distance r. Read every symbol carefully because CA1 2026 asked for the exact meaning of every letter. Here mu zero over four pi equals ten to the minus seven tesla meter per ampere, I is the steady current in amperes, dl is the length of the tiny conductor element, theta is the angle between the direction of current flow and the line joining the element to the observation point, and r is that distance squared in the denominator."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **sin(theta)** and **inverse-square r^2**",
+          "sub_points": [
+            "Along wire axis (theta = 0 or 180 deg): dB = 0",
+            "Perpendicular to element (theta = 90 deg): dB is max",
+            "Never drop r^2 or confuse it with r"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch two classic exam traps in Biot-Savart questions. First, along the straight axis of the current element, theta is zero or one hundred eighty degrees, so sine theta vanishes and the magnetic field contribution is zero. It reaches its maximum at ninety degrees. Second, never accidentally write r instead of r squared in the denominator, and never forget that dB points perpendicular to both dl and r by the right-hand thumb rule."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S1",
+      "title": "Comparison Table: The Four Laws & EM Wave Preview",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "SUMMARY OF FUNDAMENTAL LAWS",
+        "left_title": "Law & Integral Type",
+        "right_title": "Mathematical Form",
+        "rows": [
+          {
+            "left": "Gauss (Elec., closed surface)",
+            "right": "oint E.dS = q / eps0"
+          },
+          {
+            "left": "Faraday-Lenz (flux rate)",
+            "right": "e = -dPhi_B / dt"
+          },
+          {
+            "left": "Ampere (closed loop)",
+            "right": "oint B.dl = mu0 * I"
+          },
+          {
+            "left": "Biot-Savart (element I dl)",
+            "right": "(mu0/4pi) I dl sin(t)/r^2"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Compare **surface** vs **line** vs **differential** laws",
+          "sub_points": [
+            "Gauss integrates over a closed surface (dS)",
+            "Ampere & Faraday trace a closed loop (dl)",
+            "Biot-Savart adds tiny element contributions (dB)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Scan this summary table carefully. Gauss's law uses a closed surface integral over area dS. Ampere's circuital law uses a closed line integral around a loop dl. Faraday-Lenz connects a time derivative of magnetic flux to induced EMF. And Biot-Savart builds the total field by summing tiny element contributions dB. Whenever you face a 2M question, writing both the concise one-line physical statement and the clean mathematical formula guarantees full credit."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Preview: How changing fields launch **EM waves**",
+          "sub_points": [
+            "Mutual sustain: changing E <-> changing B",
+            "Transverse geometry: E, H, propagation k at 90 deg",
+            "Right-hand rule: E x H points along wave travel"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Together, these laws reveal the big picture of Unit 2. Changing electric and magnetic fields sustain each other and propagate outward as an electromagnetic wave. In a plane wave, the electric field E, magnetic field H, and direction of propagation k are all mutually perpendicular at ninety degrees. Point your fingers along E, curl toward H, and your thumb shows the travel direction E cross H."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED",
+      "title": "Worked Numerical: Induced EMF from Time-Varying Flux",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "CA1 2026 B11 Q06 (4M): **Phi_B = 6t^2 + 7t** mWb",
+          "sub_points": [
+            "Given flux in milliwebers (mWb), t in seconds",
+            "Find magnitude of induced EMF at t = 2.0 s"
+          ],
+          "equation": "e = -dPhi_B / dt = -(12t + 7) mV",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us solve the exact 4M numerical asked in CA1 2026 Batch 11, Question 6. The magnetic flux through a loop is Phi B equals 6 t squared plus 7 t, measured in milliwebers, with t in seconds. We must find the magnitude of the induced EMF at t equals 2 point 0 seconds. First differentiate Phi B with respect to t: the derivative of 6 t squared is 12 t, and the derivative of 7 t is 7. So e equals minus quantity 12 t plus 7 millivolts."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Substitute **t = 2.0 s** — watch the unit!",
+          "sub_points": [
+            "Compute |12(2) + 7| carefully",
+            "Convert mV to V if asked in SI volts"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and compute the value at t equals 2 point 0 seconds before I reveal it. Watch the milliweber unit carefully."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **|e| = 31 mV = 0.031 V**",
+          "sub_points": [
+            "At t = 2 s: 12(2) + 7 = 24 + 7 = 31 mV",
+            "Flux value at t = 2 s is 38 mWb (not the EMF!)",
+            "Magnitude drops the minus sign from Lenz's law"
+          ],
+          "equation": "|e(2)| = 12*2 + 7 = 31 mV = 0.031 V",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "At t equals 2 seconds, 12 times 2 is 24, plus 7 gives 31 millivolts, or 0 point 0 3 1 volts. Notice two classic mistakes students make: first, plugging t equals 2 directly into Phi B to get 38 milliwebers without differentiating; and second, forgetting the milli prefix and writing 31 volts instead of 31 millivolts. Because the question asks for magnitude, drop the minus sign and state 31 mV clearly."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "S4-S5 & PYQ",
+      "title": "Lab Bridge (Quincke's Method) & CA1 2026 Walkthrough",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "LAB",
+          "text": "Sessions **S4-S5 (P)**: **Quincke's Method** Lab Bridge",
+          "sub_points": [
+            "Measures paramagnetic susceptibility chi of liquid solution",
+            "U-tube column rises by h when strong field H is applied",
+            "Tracks field-induced force on magnetic liquid meniscus"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Briefly touching your practical syllabus sessions S4 to S5: Quincke's method determines the paramagnetic susceptibility of a liquid sample such as ferric chloride or manganese sulphate. A vertical U-tube holds the solution with one narrow limb positioned between the poles of a strong electromagnet. When the magnetic field is switched on, the paramagnetic liquid is drawn slightly into the region of stronger field, producing a measurable rise h in the meniscus observed through a travelling microscope. Plotting rise h against H squared gives a straight line from which susceptibility is computed."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CA1 2026 **2M** Trio (B11-Q03, B21-Q03, B22-Q03)",
+          "sub_points": [
+            "B11-Q03: State Biot-Savart law & define every symbol",
+            "B21-Q03: State Ampere's circuital law with formula",
+            "B22-Q03: State Faraday's law of electromagnetic induction"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look at how predictable the real CA1 2026 two-mark questions are for session S1. Batch 11 Question 3 asked for Biot-Savart law plus the physical meaning of every letter. Batch 21 Question 3 asked for Ampere's circuital law. Batch 22 Question 3 asked for Faraday's law of electromagnetic induction. For every 2M answer, write one crisp definition sentence, one clean box equation, and define each variable with its SI unit."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CA1 2026 **4M** Checkpoint (B11-Q06)",
+          "sub_points": [
+            "Differentiate Phi_B(t) first — never substitute t before d/dt",
+            "Preserve milliwebers -> millivolts -> volts conversion",
+            "Include Lenz's minus sign, then take magnitude"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For the 4M Faraday numerical pattern seen in Batch 11 Question 6, show three neat steps to secure full marks: write Faraday-Lenz law symbolically, compute the derivative with respect to time, then substitute t equals 2 point 0 seconds and convert millivolts to volts cleanly. No direct standalone 12M question belongs purely to S1 — these four laws feed straight into the 12M Maxwell derivations in video 2."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Fundamental Laws of EM",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Four experimental pillars linking static charges (Gauss), steady currents (Ampere, Biot-Savart), and changing magnetic flux (Faraday-Lenz).",
+        "core_formula": "oint E.dS=q/eps0 | e=-dPhi_B/dt | oint B.dl=mu0 I | dB=(mu0/4pi)(I dl sin theta/r^2)",
+        "mini_flow": [
+          "Static Charge",
+          "Steady Current",
+          "Changing Flux",
+          "Maxwell Eqs"
+        ],
+        "top_exam_trap": "In Faraday numericals, always differentiate Phi_B(t) before substituting t, and convert mWb to mV (x10^-3 V)."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Fundamental Laws** cheat sheet",
+          "sub_points": [
+            "Gauss: oint E . dS = q / eps0",
+            "Faraday-Lenz: e = -dPhi_B / dt",
+            "Ampere: oint B . dl = mu0 I"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for Fundamental Laws of Electromagnetism. You now have all four core laws side by side: Gauss's law for electrostatics, Faraday-Lenz law for induction, Ampere's circuital law for symmetric steady currents, and the Biot-Savart law for current elements."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **mu0, eps0** & **Quincke's method**",
+          "sub_points": [
+            "mu0 = 4 pi x 10^-7 H/m | eps0 = 8.854 x 10^-12 F/m",
+            "Biot-Savart denominator is r^2, zero along axis",
+            "Quincke's U-tube measures paramagnetic susceptibility"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down mu zero and epsilon zero, keep r squared in the Biot-Savart denominator, and remember that Quincke's method measures paramagnetic susceptibility by observing the meniscus rise of a liquid inside a strong magnetic field."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 2 of 6**: Maxwell's Four Equations",
+          "sub_points": [
+            "Never plug t into Phi_B(t) before differentiating",
+            "Next: Gauss divergence, Stokes & displacement current"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the number one exam trap: differentiate Phi B with respect to t before substituting the time value, and convert milliwebers carefully. In video 2 of 6, we turn these four laws directly into Maxwell's four equations in both integral and differential forms."
+        }
+      ]
+    }
+  ]
+}

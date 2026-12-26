@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "course_code": "26PYB1002J",
+  "course_title": "Electromagnetism, Quantum Physics and Optics for Engineers",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U2",
+  "unit_title": "Magnetostatics and Electromagnetism",
+  "sessions": [
+    {
+      "id": "S1",
+      "type": "L",
+      "title": "Fundamental laws of electromagnetism - Gauss's law, Faraday's law, Ampère's circuital law, and Biot-Savart law",
+      "keywords": [
+        "Gauss",
+        "Faraday",
+        "Ampere",
+        "Biot-Savart",
+        "Lenz",
+        "electromagnetic induction"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "L",
+      "title": "Maxwell's first and second equations in differential and integral forms",
+      "keywords": [
+        "Maxwell's first",
+        "Maxwell's second",
+        "Gauss divergence theorem",
+        "solenoidal",
+        "magnetic monopoles"
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "L",
+      "title": "Maxwell's third and fourth equations in differential and integral forms",
+      "keywords": [
+        "Maxwell's third",
+        "Maxwell's fourth",
+        "Stokes",
+        "displacement current"
+      ]
+    },
+    {
+      "id": "S4-S5",
+      "type": "P",
+      "title": "Determination of paramagnetic susceptibility using Quincke's method",
+      "keywords": [
+        "Quincke",
+        "paramagnetic susceptibility"
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "L",
+      "title": "Applications of Maxwell's equations - EM wave equation in free space",
+      "keywords": [
+        "EM wave equation",
+        "wave equation",
+        "free space",
+        "speed of light",
+        "transverse"
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "L",
+      "title": "Application of Maxwell's equations - characteristic impedance",
+      "keywords": [
+        "characteristic impedance",
+        "intrinsic impedance",
+        "377"
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "L",
+      "title": "Classification and properties of magnetic materials, hard and soft magnetic materials",
+      "keywords": [
+        "diamagnetic",
+        "paramagnetic",
+        "ferromagnetic",
+        "hysteresis",
+        "soft magnetic",
+        "hard magnetic",
+        "coercivity",
+        "retentivity"
+      ]
+    },
+    {
+      "id": "S9-S10",
+      "type": "P",
+      "title": "Determination of particle size using lycopodium slide",
+      "keywords": [
+        "lycopodium",
+        "particle size"
+      ]
+    },
+    {
+      "id": "S11",
+      "type": "L",
+      "title": "Introduction to spintronics - magnetoresistance",
+      "keywords": [
+        "spintronics",
+        "magnetoresistance",
+        "MR ratio",
+        "OMR"
+      ]
+    },
+    {
+      "id": "S12",
+      "type": "L",
+      "title": "Principle and working of giant and tunnel magnetoresistance",
+      "keywords": [
+        "GMR",
+        "TMR",
+        "Julliere",
+        "spin valve",
+        "magnetic tunnel junction"
+      ]
+    },
+    {
+      "id": "S13",
+      "type": "L",
+      "title": "Applications of GMR and TMR - hard disk drive (HDD) and biosensor",
+      "keywords": [
+        "hard disk drive",
+        "HDD",
+        "biosensor",
+        "MRAM"
+      ]
+    },
+    {
+      "id": "S14-S15",
+      "type": "P",
+      "title": "AI generated virtual lab simulation of resistance-distance plot of LDR and experimental verification",
+      "keywords": [
+        "LDR",
+        "resistance-distance"
+      ]
+    }
+  ],
+  "canonical_formulas": {
+    "gauss_electrostatics": {
+      "integral": "oint D . dS = q_enc",
+      "differential": "del . D = rho"
+    },
+    "gauss_magnetism": {
+      "integral": "oint B . dS = 0",
+      "differential": "del . B = 0"
+    },
+    "faraday_lenz": {
+      "emf": "e = -dPhi_B / dt",
+      "differential": "del x E = -dB / dt"
+    },
+    "ampere_maxwell": {
+      "biot_savart": "dB = (mu0 / 4*pi) * (I * dl * sin(theta) / r^2)",
+      "static_ampere": "oint B . dl = mu0 * I",
+      "maxwell_iv_diff": "del x H = J + dD / dt"
+    },
+    "em_wave": {
+      "free_space_eq": "del^2 E = mu0 * eps0 * d^2 E / dt^2",
+      "free_space_speed": "c = 1 / sqrt(mu0 * eps0) = 3 * 10^8 m/s",
+      "medium_speed": "v = c / sqrt(mu_r * eps_r)",
+      "amplitude_relation": "E0 = c * B0"
+    },
+    "characteristic_impedance": {
+      "free_space": "Z0 = E0 / H0 = sqrt(mu0 / eps0) = 376.73 ohm (~377 ohm = 120*pi ohm)",
+      "medium": "Z = Z0 * sqrt(mu_r / eps_r)"
+    },
+    "magnetic_relations": {
+      "susceptibility": "chi = M / H",
+      "permeability": "mu = mu0 * (1 + chi) = mu0 * mu_r",
+      "energy_product": "Br * Hc"
+    },
+    "magnetoresistance": {
+      "mr_ratio": "(R - R0) / R0"
+    }
+  },
+  "banned_confusions": [
+    {
+      "id": "diamagnetic_positive_chi",
+      "context": "diamagnetic",
+      "banned_patterns": [
+        "diamagnetic materials have positive susceptibility",
+        "diamagnetic material has positive susceptibility",
+        "diamagnetic susceptibility is positive",
+        "diamagnetic materials are strongly attracted"
+      ],
+      "reason": "Diamagnetic materials have small and negative magnetic susceptibility (chi < 0) and are weakly repelled by a magnet."
+    },
+    {
+      "id": "magnetic_monopole_exists",
+      "context": "Maxwell's second equation",
+      "banned_patterns": [
+        "isolated magnetic monopole exists",
+        "div B = rho",
+        "nabla . B = rho"
+      ],
+      "reason": "Isolated magnetic monopoles do not exist; Maxwell's second equation is always del . B = 0."
+    },
+    {
+      "id": "gmr_vs_tmr_spacer",
+      "context": "TMR",
+      "banned_patterns": [
+        "Fe/Cr metallic spacer",
+        "Cu non-magnetic metal spacer"
+      ],
+      "reason": "GMR uses a non-magnetic metal spacer (e.g. Fe/Cr, Co/Cu); TMR uses an ultra-thin insulating barrier in an MTJ."
+    },
+    {
+      "id": "soft_vs_hard_swap",
+      "context": "soft magnetic",
+      "banned_patterns": [
+        "soft magnetic materials have large coercivity",
+        "soft magnetic materials have a wide hysteresis loop",
+        "soft magnetic materials have a broad hysteresis loop",
+        "soft magnetic materials have large hysteresis loss"
+      ],
+      "reason": "Soft magnetic materials have a narrow steep hysteresis loop, low coercivity, low retentivity, and low hysteresis loss."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2025",
+    "R2024",
+    "R2021"
+  ]
+}

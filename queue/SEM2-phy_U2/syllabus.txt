@@ -1,0 +1,17 @@
+Course Code: 26PYB1002J
+Course Title: Electromagnetism, Quantum Physics and Optics for Engineers
+Regulation: R2026
+Unit 2: Magnetostatics and Electromagnetism
+
+S1 (L): Fundamental laws of electromagnetism - Gauss's law, Faraday's law, Ampère's circuital law, and Biot-Savart law
+S2 (L): Maxwell's first and second equations in differential and integral forms
+S3 (L): Maxwell's third and fourth equations in differential and integral forms
+S4 to S5 (P): Determination of paramagnetic susceptibility using Quincke's method
+S6 (L): Applications of Maxwell's equations - EM wave equation in free space
+S7 (L): Application of Maxwell's equations - characteristic impedance
+S8 (L): Classification and properties of magnetic materials, hard and soft magnetic materials
+S9 to S10 (P): Determination of particle size using lycopodium slide
+S11 (L): Introduction to spintronics - magnetoresistance
+S12 (L): Principle and working of giant and tunnel magnetoresistance
+S13 (L): Applications of GMR and TMR - hard disk drive (HDD) and biosensor
+S14 to S15 (P): AI generated virtual lab simulation of resistance-distance plot of LDR and experimental verification

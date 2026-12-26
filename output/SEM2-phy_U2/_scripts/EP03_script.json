@@ -1,0 +1,437 @@
+{
+  "ep_num": 3,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 3 OF 6",
+  "title": "EM Wave Equation in Free Space & Media",
+  "subtitle": "26PYB1002J Unit 2 (S6) · Curl-of-Curl Derivation, Speed of Light c, Transverse Nature & Numericals",
+  "course_code": "26PYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "3e8 / sqrt(1.0 * 2.25)",
+      "expected": 200000000.0
+    },
+    {
+      "expr": "3e8 / sqrt(9 * 4)",
+      "expected": 50000000.0
+    },
+    {
+      "expr": "(3e8 / 1.5e8)**2",
+      "expected": 4.0
+    },
+    {
+      "expr": "3e8 * 2e-6",
+      "expected": 600.0
+    },
+    {
+      "expr": "1 / sqrt(4 * pi * 1e-7 * 8.854e-12)",
+      "expected": 299796138.6
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Proving Light Is an Electromagnetic Wave",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Maxwell's equations predict **light speed c**!",
+          "sub_points": [
+            "26PYB1002J · R2026 · Syllabus S6",
+            "Repeated 12M, 4M & 2M across CA1 2026 papers"
+          ],
+          "equation": "c = 1 / sqrt(mu0 * eps0) = 2.998 x 10^8 m/s",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26PYB1002J Unit 2, Magnetostatics and Electromagnetism, video 3 of 6, Regulation R2026. One of the greatest moments in the history of science happened when Maxwell combined his four equations in empty space and discovered a wave equation whose speed matched the measured speed of light. In this episode we cover syllabus session S6 completely — deriving the electromagnetic wave equation in free space and in any dielectric medium, checking its transverse geometry, and solving every CA1 2026 numerical."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Simplify Maxwell I-IV in **source-free free space**",
+          "sub_points": [
+            "No free charges (rho = 0) and no conduction current (J = 0)",
+            "D = eps0 * E  and  B = mu0 * H"
+          ],
+          "equation": "del.E = 0  |  del.H = 0  |  del x E = -mu0 dH/dt  |  del x H = eps0 dE/dt",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Begin in homogeneous, linear, isotropic, source-free free space. That means free charge density rho is zero, conduction current density J is zero, D equals epsilon zero E, and B equals mu zero H. Under these conditions, Maxwell's four differential equations simplify cleanly into four symmetrical statements: del dot E equals zero, del dot H equals zero, curl of E equals minus mu zero partial H by partial t, and curl of H equals epsilon zero partial E by partial t."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Transverse Wave Geometry: **E, H, k** all at **90 deg**",
+          "sub_points": [
+            "CA1 2026 B12-Q03 (2M): E perpendicular to H and k",
+            "Direction of propagation given by right-hand rule E x H",
+            "Amplitude ratio in vacuum: E0 = c * B0"
+          ],
+          "equation": "E _|_ H _|_ k   |   Direction: E x H",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In a uniform plane electromagnetic wave, the electric field vector E, the magnetic field vector H, and the direction of propagation k are all mutually perpendicular at ninety degrees. Notice that Batch 12 Question 3 in CA1 2026 asked for this exact two-mark relationship. The wave is strictly transverse, and the cross product E cross H always points along the direction in which the wave travels and carries energy."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S6",
+      "title": "Step-by-Step Derivation: EM Wave Equation in Free Space",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "CURL-OF-CURL DERIVATION FLOW",
+        "nodes": [
+          {"label": "Curl of III", "sublabel": "del x (del x E)", "color": "cyan"},
+          {"label": "Sub Max IV", "sublabel": "-mu0 eps0 d2E/dt2", "color": "amber"},
+          {"label": "Wave Eq.", "sublabel": "del^2 E = mu0 eps0 d2E/dt2", "color": "green"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "sub", "color": "amber"},
+          {"from_idx": 1, "to_idx": 2, "label": "del.E=0", "color": "green"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 1 & 2: Take **curl of Maxwell III**, substitute **IV**",
+          "sub_points": [
+            "del x (del x E) = -mu0 d/dt (del x H)",
+            "Since del x H = eps0 dE/dt, space & time derivatives commute"
+          ],
+          "equation": "del x (del x E) = -mu0 * eps0 * (d^2 E / dt^2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Follow this four-step derivation carefully — it wins twelve marks every single time. Step one: take the curl of both sides of Maxwell's third equation, giving del cross of del cross E equals minus mu zero partial by partial t of del cross H. Because spatial and temporal partial derivatives commute for smooth fields, we can swap curl and partial by partial t on the right. Step two: substitute Maxwell's fourth equation in free space, del cross H equals epsilon zero partial E by partial t. That gives minus mu zero epsilon zero times the second partial derivative of E with respect to time."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 3 & 4: Apply **vector triple product identity**",
+          "sub_points": [
+            "Identity: del x (del x E) = del(del . E) - del^2 E",
+            "In source-free vacuum, del . E = 0 -> -del^2 E remains",
+            "Cancel minus signs on both sides!"
+          ],
+          "equation": "del^2 E = mu0 * eps0 * (d^2 E / dt^2)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Step three: expand the left-hand side using the standard vector identity: del cross of del cross E equals gradient of divergence of E minus the Laplacian del squared E. Step four: because rho is zero in free space, divergence of E equals zero, so the first term vanishes cleanly. We are left with minus del squared E equals minus mu zero epsilon zero d squared E by dt squared. Cancel both minus signs and box the electric field wave equation: del squared E equals mu zero epsilon zero d squared E by dt squared."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Symmetry gives the **H-field Wave Equation** too",
+          "sub_points": [
+            "Take curl of Maxwell IV, substitute Maxwell III",
+            "Use del . H = 0 -> identical wave form for H",
+            "Both E and H travel together at the exact same speed c"
+          ],
+          "equation": "del^2 H = mu0 * eps0 * (d^2 H / dt^2)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Repeat the exact same four steps starting with the curl of Maxwell's fourth equation, substituting Maxwell's third equation, and using del dot H equals zero. By pure symmetry you obtain the magnetic field wave equation: del squared H equals mu zero epsilon zero d squared H by dt squared. Both fields satisfy the identical three-dimensional wave equation and propagate together."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S6",
+      "title": "Speed of Light in Vacuum from Electrical Constants",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Compare with standard **3D wave equation**",
+          "sub_points": [
+            "General wave: del^2 psi = (1 / c^2) * d^2 psi / dt^2",
+            "Match coefficient: 1 / c^2 = mu0 * eps0",
+            "Take square root -> c = 1 / sqrt(mu0 * eps0)"
+          ],
+          "equation": "c = 1 / sqrt(mu0 * eps0)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now compare our derived wave equation with the universal three-dimensional wave equation, del squared psi equals one over c squared times d squared psi by dt squared. Matching the coefficient in front of the second time derivative immediately gives one over c squared equals mu zero epsilon zero, so the propagation speed in free space is c equals one over the square root of mu zero epsilon zero."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Substitute **mu0 = 4 pi x 10^-7** & **eps0 = 8.854 x 10^-12**",
+          "sub_points": [
+            "Product mu0 * eps0 = 1.1126 x 10^-17 s^2 / m^2",
+            "Exact: 2.998 x 10^8 m/s  (exam value: 3 x 10^8 m/s)",
+            "Proves visible light is an electromagnetic wave!"
+          ],
+          "equation": "c = 1 / sqrt(4*pi*10^-7 * 8.854*10^-12) = 2.998 x 10^8 m/s",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Substitute mu zero equals four pi times ten to the minus seven and epsilon zero equals eight point eight five four times ten to the minus twelve. Taking the inverse square root yields two point nine nine eight times ten to the eight meters per second, which we round to three times ten to the eight meters per second in numericals. This matched optical measurements of the speed of light, uniting optics with electromagnetism."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S6",
+      "title": "EM Wave Equation in Dielectrics & Conducting Media",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "In any **linear isotropic dielectric** (sigma = 0, rho = 0)",
+          "sub_points": [
+            "Replace mu0 -> mu = mu0 * mu_r",
+            "Replace eps0 -> eps = eps0 * eps_r",
+            "Refractive index: n = c / v = sqrt(mu_r * eps_r)"
+          ],
+          "equation": "del^2 E = mu*eps * d^2 E/dt^2   |   v = c / sqrt(mu_r * eps_r)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "What happens inside glass, water, or any homogeneous linear isotropic dielectric where conductivity sigma and free charge density rho are both zero? Simply replace mu zero with mu equal to mu zero mu r, and epsilon zero with epsilon equal to epsilon zero epsilon r. The wave equation becomes del squared E equals mu epsilon d squared E by dt squared. The wave speed slows down to v equals one over square root of mu epsilon, which equals c divided by square root of mu r epsilon r. Notice that the refractive index n equals c over v equals square root of mu r epsilon r."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "In a **conducting medium** (J = sigma * E): damping term!",
+          "sub_points": [
+            "Maxwell IV becomes: del x H = sigma E + eps dE/dt",
+            "Adds first-order time derivative mu*sigma dE/dt",
+            "Causes exponential attenuation of the wave inside metals"
+          ],
+          "equation": "del^2 E = mu*sigma * (dE/dt) + mu*eps * (d^2 E/dt^2)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Inside a conducting medium where Ohm's law J equals sigma E applies, Maxwell's fourth equation keeps the conduction term: del cross H equals sigma E plus epsilon partial E by partial t. Carrying through the same curl-of-curl steps adds a damping term mu sigma partial E by partial t right beside the wave term. Physically, that damping term drains energy through Joule heating, explaining why electromagnetic waves attenuate rapidly inside metals."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **sqrt(mu_r * eps_r)** — do NOT forget the root!",
+          "sub_points": [
+            "Speed scales as 1 / sqrt(mu_r * eps_r), NOT 1 / (mu_r * eps_r)",
+            "Inside any medium, v is ALWAYS less than or equal to c"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch this super common calculation trap: wave speed inside a medium scales inversely with the square root of mu r times epsilon r, never directly with mu r times epsilon r. And if your answer ever gives a speed greater than three times ten to the eight meters per second inside a dielectric, you accidentally multiplied instead of dividing."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED",
+      "title": "Worked Numericals: Medium Speed & Field Amplitude",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Problem 1 (PPT Ex 1): **mu_r = 1.0, eps_r = 2.25** -> Find v",
+          "sub_points": [
+            "sqrt(1.0 x 2.25) = sqrt(2.25) = 1.5",
+            "v = (3 x 10^8) / 1.5 = 2.0 x 10^8 m/s"
+          ],
+          "equation": "v = 3e8 / 1.5 = 2.0 x 10^8 m/s",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us work four authentic Unit 2 numericals. First, from the Unit 2 PPT: a non-magnetic dielectric has relative permeability mu r equals 1 point 0 and relative permittivity epsilon r equals 2 point 2 5. The square root of 1 point 0 times 2 point 2 5 is 1 point 5. Dividing c by 1 point 5 gives wave speed v equals 2 point 0 times 10 to the 8 meters per second."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (CA1 B12-Q07, 4M): **mu = 9 mu0, eps = 4 eps0**",
+          "sub_points": [
+            "Compute sqrt(mu_r * eps_r) first",
+            "Divide c = 3 x 10^8 m/s by that square root"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Now try the exact four-mark question from CA1 2026 Batch 12 Question 7: given mu equals 9 mu zero and epsilon equals 4 epsilon zero, find the speed of the electromagnetic wave in that medium. Pause for two seconds and calculate it mentally."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **v = 5.0 x 10^7 m/s**  (+ Ex 4 & X-Q09a ii)",
+          "sub_points": [
+            "B12-Q07: sqrt(9 x 4) = 6 -> 3e8 / 6 = 5.0 x 10^7 m/s",
+            "PPT Ex 4: v = 1.5e8, mu = mu0 -> sqrt(eps_r) = 2 -> eps_r = 4",
+            "X-Q09a ii (4M): B0 = 2e-6 T -> E0 = c*B0 = 600 V/m"
+          ],
+          "equation": "v = 3e8 / 6 = 5.0e7 m/s   |   E0 = 3e8 * 2e-6 = 600 V/m",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Square root of 9 times 4 is square root of 36, which is 6. Dividing 3 times 10 to the 8 by 6 gives 5 point 0 times 10 to the 7 meters per second — notice the exponent drops from 8 to 7. In PPT Example 4, given v equals 1 point 5 times 10 to the 8 and mu equals mu zero, c over v equals 2, so squaring gives epsilon r equals 4. And in CA1 2026 Extra Set Question 9a part two, a free-space wave with B zero equals 2 times 10 to the minus 6 tesla has electric field amplitude E zero equals c times B zero equals 600 volts per meter."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CA1 2026 Exam Walkthrough: 2M / 4M / 12M",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CA1 2026 **2M** — B12-Q03: Directions of **E, H, k**",
+          "sub_points": [
+            "Mutually perpendicular (90 deg) transverse wave",
+            "Propagation vector k follows right-hand rule E x H",
+            "Include a tiny 3-axis orthogonal sketch"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Reviewing real CA1 2026 marks for session S6: for the 2M question Batch 12 Question 3, state that E, H, and propagation direction k are mutually perpendicular at ninety degrees, mention that E cross H gives the propagation direction, and draw a neat three-axis sketch."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CA1 2026 **4M** — B12-Q07 & X-Q09a(ii)",
+          "sub_points": [
+            "State formula v = c / sqrt(mu_r * eps_r) with units",
+            "Show exact substitution (sqrt(36)=6 -> 5.0 x 10^7 m/s)",
+            "Box E0 = c * B0 = 600 V/m with proper V/m unit"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For four-mark numericals like Batch 12 Question 7 and Extra Set Question 9a part two, write the symbolic formula first, list given data in SI units, show the intermediate square root step, and box the final answer with proper units."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "CA1 2026 **12M** — B12-Q09a, B21-Q09b, X-Q09a(i)",
+          "sub_points": [
+            "List source-free Maxwell equations (rho = 0, J = 0)",
+            "Derive both E & H wave equations using curl-of-curl",
+            "Compute c = 1/sqrt(mu0*eps0) = 3e8 m/s & medium v = c/n"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For the heavyweight 12M derivation asked across Batch 12, Batch 21, and the Extra Set, structure your answer in four clean headings: source-free assumptions, electric field wave equation derivation, magnetic field wave equation by symmetry, and velocity of light in free space plus dielectric medium. That rubric captures every single mark."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: EM Wave Equation & Speed",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Combining Maxwell III & IV in source-free space yields coupled transverse wave equations for E and H propagating at the speed of light c.",
+        "core_formula": "del^2 E = mu0*eps0*d^2E/dt^2 | c = 1/sqrt(mu0*eps0) = 3e8 m/s | v = c/sqrt(mu_r*eps_r) | E0 = c*B0",
+        "mini_flow": ["Curl of Max III", "Sub Max IV", "Vector Identity", "Speed c = 3e8"],
+        "top_exam_trap": "Medium wave speed scales as 1 / sqrt(mu_r * eps_r) — never forget the square root or drop the minus sign in del x (del x E) = -del^2 E."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **EM Wave Equation** cheat sheet",
+          "sub_points": [
+            "Vacuum: del^2 E = mu0*eps0 * d^2E/dt^2",
+            "Speed: c = 1 / sqrt(mu0*eps0) = 3 x 10^8 m/s",
+            "Dielectric: v = c / sqrt(mu_r * eps_r) = c / n"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet for the electromagnetic wave equation. You have the free-space wave equation, speed of light formula, dielectric medium relation, and amplitude link E zero equals c B zero all in one glance."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **E _|_ H _|_ k** and **damping term** ready",
+          "sub_points": [
+            "Propagation direction: right-hand rule E x H",
+            "Conducting medium adds mu*sigma * dE/dt damping"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the transverse right-hand rule E cross H for direction of propagation, and add the damping term mu sigma partial E by partial t whenever an exam question specifies a conducting medium."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 6**: Characteristic Impedance Z0",
+          "sub_points": [
+            "Never forget sqrt in v = c / sqrt(mu_r * eps_r)",
+            "Next: Z0 = E0 / H0 = sqrt(mu0 / eps0) = 377 ohm"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never forget the square root in v equals c over square root of mu r epsilon r. In video 4 of 6, we use Maxwell's third equation on a plane wave to derive the characteristic impedance of free space, Z zero equals 377 ohms, plus medium impedance numericals and the lycopodium slide practical."
+        }
+      ]
+    }
+  ]
+}

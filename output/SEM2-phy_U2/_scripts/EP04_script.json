@@ -1,0 +1,429 @@
+{
+  "ep_num": 4,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 4 OF 6",
+  "title": "Characteristic Impedance of Free Space & Media",
+  "subtitle": "26PYB1002J Unit 2 (S7 & S9-S10) · Z0 = sqrt(mu0/eps0) = 377 ohm, Numericals & Lycopodium Lab",
+  "course_code": "26PYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "sqrt(4 * pi * 1e-7 / 8.854e-12)",
+      "expected": 376.73
+    },
+    {
+      "expr": "120 * pi",
+      "expected": 376.99
+    },
+    {
+      "expr": "376.7 * sqrt(1 / 4)",
+      "expected": 188.35
+    },
+    {
+      "expr": "(754 / 377)**2",
+      "expected": 4.0
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Why Does Empty Space Have a 377 Ohm Impedance?",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Vacuum itself has **Z0 = 377 ohms**!",
+          "sub_points": [
+            "26PYB1002J · R2026 · Syllabus S7 & S9-S10",
+            "CA1 2026 12M favorite: B11-Q09a & B22-Q09b"
+          ],
+          "equation": "Z0 = E0 / H0   (SI Unit: Ohm)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26PYB1002J Unit 2, Magnetostatics and Electromagnetism, video 4 of 6, Regulation R2026. It sounds surprising that empty vacuum can have an electrical impedance measured in ohms, yet antenna engineers design every transmitter and receiver around that exact number: 377 ohms. In this episode we master syllabus session S7 — the characteristic impedance of free space and dielectric media — plus a crisp practical bridge to the lycopodium slide particle-size experiment from sessions S9 to S10."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Physical definition of **Intrinsic Impedance Z0**",
+          "sub_points": [
+            "Ratio of E-field intensity (V/m) to H-field intensity (A/m)",
+            "Units check: (V/m) / (A/m) = V / A = Ohm",
+            "Measures how free space opposes a propagating EM wave"
+          ],
+          "equation": "[E / H] = (V/m) / (A/m) = Ohm",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Characteristic impedance, also called intrinsic impedance and denoted Z zero, is defined as the ratio of the electric field intensity E zero to the magnetic field intensity H zero of a uniform plane electromagnetic wave. Check the dimensions right away: electric field is in volts per meter and magnetic field intensity H is in amperes per meter. Dividing them cancels meters and leaves volts per ampere, which is ohms. It is NOT a dissipative resistance turning energy into heat — it sets the exact balance between electric and magnetic field strengths in a travelling wave."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Setup: **Uniform plane wave** travelling along **+z axis**",
+          "sub_points": [
+            "E lies purely along +x direction (Ex)",
+            "H lies purely along +y direction (Hy)",
+            "Phase factor: e^(j*(omega*t - beta*z))"
+          ],
+          "equation": "Ex = E0 * e^(j(wt - bz))   |   Hy = H0 * e^(j(wt - bz))",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "To derive Z zero cleanly using Maxwell's equations, pick a uniform plane wave propagating along the positive z axis. Since E, H, and propagation direction are mutually perpendicular, align the electric field purely along x as E x, and the magnetic field intensity purely along y as H y. Both share the travelling-wave phase factor e to the power j times omega t minus beta z, where omega is angular frequency and beta is the phase constant."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S7",
+      "title": "Step-by-Step Derivation of Z0 from Maxwell III",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "DERIVING Z0 FROM MAXWELL III",
+        "nodes": [
+          {"label": "Maxwell III", "sublabel": "dEx/dz = -mu0 dHy/dt", "color": "cyan"},
+          {"label": "Differentiate", "sublabel": "-jb Ex = -jw mu0 Hy", "color": "amber"},
+          {"label": "Z0 Result", "sublabel": "sqrt(mu0/eps0) = 377 Ohm", "color": "green"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "plane wave", "color": "amber"},
+          {"from_idx": 1, "to_idx": 2, "label": "c = w/b", "color": "green"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 1: Expand **del x E = -mu0 * dH / dt** in components",
+          "sub_points": [
+            "Only Ex exists, varying only with z (d/dx = d/dy = 0)",
+            "y-component of curl E reduces to dEx / dz",
+            "Matches y-component of RHS: -mu0 * dHy / dt"
+          ],
+          "equation": "dEx / dz = -mu0 * (dHy / dt)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Start from Maxwell's third equation in free space: curl of E equals minus mu zero partial H by partial t. Write out the determinant form of curl E. Since only E x is non-zero and it depends solely on z and t, every partial derivative with respect to x and y vanishes. The sole surviving component is the y-component: partial E x by partial z equals minus mu zero partial H y by partial t."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 2: Differentiate **e^(j*(omega*t - beta*z))**",
+          "sub_points": [
+            "d/dz brings down factor -j * beta",
+            "d/dt brings down factor +j * omega",
+            "Cancel -j from both sides -> ratio Ex / Hy = omega*mu0 / beta"
+          ],
+          "equation": "-j*beta * Ex = -j*omega*mu0 * Hy   ->   Ex / Hy = omega*mu0 / beta",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Substitute our plane-wave expressions and differentiate. Taking partial by partial z pulls down minus j beta, while taking partial by partial t pulls down plus j omega. That produces minus j beta E x equals minus j omega mu zero H y. Cancel minus j from both sides and rearrange to isolate the ratio E x over H y, which equals omega mu zero over beta."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Step 3: Substitute **phase velocity c = omega / beta**",
+          "sub_points": [
+            "From wave eq: c = 1 / sqrt(mu0 * eps0)",
+            "Z0 = mu0 * c = mu0 / sqrt(mu0 * eps0) = sqrt(mu0 / eps0)"
+          ],
+          "equation": "Z0 = mu0 * c = sqrt(mu0 / eps0)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Recall that the phase velocity of the wave is c equals omega over beta, and from video 3 we know c equals one over square root of mu zero epsilon zero. Replacing omega over beta by c gives Z zero equals mu zero times c, which equals mu zero over square root of mu zero epsilon zero. Bringing mu zero inside the radical as mu zero squared and cancelling one power leaves the iconic expression: Z zero equals square root of mu zero over epsilon zero."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "Exact Numerical Value of Z0 & Symmetry Check",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Compute **Z0 = 376.73 Ohm ≈ 377 Ohm ≈ 120*pi Ohm**",
+          "sub_points": [
+            "mu0 = 4 pi x 10^-7 H/m  |  eps0 = 8.854 x 10^-12 F/m",
+            "Ratio mu0 / eps0 = 1.419 x 10^5",
+            "Quick mental check: 120 x 3.1416 = 376.99 Ohm"
+          ],
+          "equation": "Z0 = sqrt(4*pi*10^-7 / 8.854*10^-12) = 376.73 Ohm",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Plug in the vacuum constants: four pi times ten to the minus seven divided by eight point eight five four times ten to the minus twelve equals approximately one point four one nine times ten to the five. Taking its square root gives 376 point 7 3 ohms, universally rounded to 377 ohms, or 120 pi ohms. Checking 120 times pi gives 376 point 9 9 ohms — a super fast exam sanity check."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Cross-check via **Maxwell IV** (del x H = eps0 dE/dt)",
+          "sub_points": [
+            "Gives -dHy/dz = eps0 dEx/dt -> j*beta*Hy = j*omega*eps0*Ex",
+            "So Ex / Hy = beta / (omega * eps0) = 1 / (c * eps0)",
+            "Matches sqrt(mu0 / eps0) identically!"
+          ],
+          "equation": "Z0 = 1 / (c * eps0) = sqrt(mu0 / eps0)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how you can also verify the exact same answer using Maxwell's fourth equation. Its x-component gives minus partial H y by partial z equals epsilon zero partial E x by partial t. Differentiating brings out j beta H y equals j omega epsilon zero E x, so E x over H y equals beta over omega epsilon zero, which is one over c epsilon zero. Substituting c gives square root of mu zero over epsilon zero again. Writing this quick cross-check in a 12M answer earns top marks."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S7",
+      "title": "Impedance in Any Linear Dielectric Medium",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Replace **mu0 -> mu0*mu_r** and **eps0 -> eps0*eps_r**",
+          "sub_points": [
+            "Medium impedance: Z = sqrt(mu / eps)",
+            "Factor out Z0 = sqrt(mu0 / eps0) for fast calculations"
+          ],
+          "equation": "Z = Z0 * sqrt(mu_r / eps_r) = 377 * sqrt(mu_r / eps_r)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Inside any lossless linear isotropic dielectric medium, replace mu zero with mu zero mu r and epsilon zero with epsilon zero epsilon r. Factoring out Z zero gives the super handy formula: Z equals Z zero times the square root of mu r divided by epsilon r. In non-magnetic dielectrics where mu r equals 1, higher permittivity lowers the wave impedance."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **sqrt(mu_r / eps_r)** NOT **sqrt(mu_r * eps_r)**!",
+          "sub_points": [
+            "Velocity v multiplies mu_r & eps_r in denominator: c / sqrt(mu_r*eps_r)",
+            "Impedance Z takes their RATIO: Z0 * sqrt(mu_r / eps_r)"
+          ],
+          "equation": "v = c / sqrt(mu_r * eps_r)   vs   Z = Z0 * sqrt(mu_r / eps_r)",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch out for the number one formula swap between video 3 and video 4. Wave speed multiplies mu r and epsilon r inside the square root in the denominator. Characteristic impedance takes the ratio mu r over epsilon r inside the square root. Never swap a ratio for a product under exam pressure."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Practical role: **Impedance Matching** & reflections",
+          "sub_points": [
+            "Mismatched Z between two media reflects EM wave energy",
+            "Used in antenna design, waveguides & microwave engineering"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever an electromagnetic wave hits a boundary between two media with different intrinsic impedances, part of the wave reflects and part transmits. Engineers match impedances between antennas, transmission lines, and free space to maximize power transfer and minimize unwanted signal reflection."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED",
+      "title": "Worked Numericals: Medium Intrinsic Impedance",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PPT Ex 3: Medium has **mu_r = 1, eps_r = 4** -> Find Z",
+          "sub_points": [
+            "Apply Z = Z0 * sqrt(mu_r / eps_r)",
+            "sqrt(1 / 4) = 0.5"
+          ],
+          "equation": "Z = 376.7 * sqrt(1 / 4) = 188.4 Ohm",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us work the two exact intrinsic impedance numericals from your Unit 2 PPT. First, Example 3: a non-magnetic dielectric has mu r equals 1 and epsilon r equals 4. Compute Z equals 376 point 7 times square root of 1 over 4. Since square root of one quarter is 0 point 5, half of 376 point 7 is 188 point 4 ohms. Higher permittivity cuts the impedance in half."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (PPT Ex 4): **Z = 754 Ohm, eps_r = 1** -> mu_r?",
+          "sub_points": [
+            "First compute ratio Z / Z0 = 754 / 377",
+            "Square both sides to isolate mu_r!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve Example 4: a medium with epsilon r equals 1 has intrinsic impedance Z equals 754 ohms. What is its relative permeability mu r?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **mu_r = 4** (do NOT stop at sqrt(mu_r) = 2!)",
+          "sub_points": [
+            "sqrt(mu_r) = Z / Z0 = 754 / 377 = 2",
+            "Square both sides -> mu_r = 2^2 = 4"
+          ],
+          "equation": "mu_r = (754 / 377)^2 = 2^2 = 4",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Divide 754 by 377 to get exactly 2. That equals the square root of mu r — so squaring both sides yields mu r equals 4. Always double-check whether you solved for the square root or for mu r itself."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "S9-S10 & PYQ",
+      "title": "Lab Bridge (Lycopodium Slide) & CA1 2026 Walkthrough",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "LAB",
+          "text": "Sessions **S9-S10 (P)**: **Lycopodium Slide** Particle Size",
+          "sub_points": [
+            "Monochromatic laser illuminates fine lycopodium powder",
+            "Produces circular Fraunhofer diffraction halo on screen",
+            "Measures particle diameter from ring radius & distance"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Covering your practical syllabus sessions S9 to S10 briefly: the lycopodium slide experiment determines average particle size of fine spherical spores using diffraction. When a monochromatic laser beam passes through a thin dusting of lycopodium powder on a glass slide, it forms concentric bright and dark circular diffraction rings on a distant screen. By measuring the ring diameter and screen distance with the known laser wavelength, students calculate the microscopic particle diameter accurately."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "12M",
+          "text": "CA1 2026 **12M** — B11-Q09a & B22-Q09b",
+          "sub_points": [
+            "1. Define Z0 = E0/H0 & prove unit is Ohm (2M)",
+            "2. Plane-wave setup Ex, Hy travelling along +z (2M)",
+            "3. Derive from Maxwell III -> sqrt(mu0/eps0) = 377 Ohm (8M)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both Batch 11 Question 9a and Batch 22 Question 9b in CA1 2026 asked this exact twelve-mark question: explain the characteristic impedance of free space and derive its expression using Maxwell's equations. Split your answer cleanly into definition and units, plane-wave field setup, step-by-step differentiation inside Maxwell III, substitution of c equals omega over beta, and final numerical value 376 point 7 3 ohms, approximately 377 ohms."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Quick 2M/4M Note: **No standalone 2M/4M PYQ tagged for S7**",
+          "sub_points": [
+            "S7 appeared exclusively as 12M in CA1 2026 (B11 & B22)",
+            "Practice PPT Ex 3 & Ex 4 as 4M numerical prep"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Note for honest exam tracking: in CA1 2026 there were no separate 2M or 4M questions tagged purely for S7 — it came exclusively as full 12M derivations. Still, practise the two PPT medium-impedance numericals we just solved so you are completely ready if a 4M sub-part shows up in the semester exam."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Characteristic Impedance Z0",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Characteristic (intrinsic) impedance Z0 is the ratio E0 / H0 of a uniform plane EM wave, measuring how a medium relates electric and magnetic field amplitudes.",
+        "core_formula": "Z0 = E0/H0 = sqrt(mu0/eps0) = 376.73 Ohm (~377 Ohm = 120*pi) | Z = Z0*sqrt(mu_r/eps_r)",
+        "mini_flow": ["Plane Wave Ex, Hy", "Maxwell III", "Sub c = w/b", "Z0 = 377 Ohm"],
+        "top_exam_trap": "Impedance uses the RATIO sqrt(mu_r / eps_r), NOT the product sqrt(mu_r * eps_r). Always square Z/Z0 when solving for mu_r."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Characteristic Impedance** cheat sheet",
+          "sub_points": [
+            "Z0 = E0 / H0 = sqrt(mu0 / eps0) = 376.73 Ohm (~377 Ohm)",
+            "Equivalent: 120 * pi Ohm (unit: Ohm)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for characteristic impedance. Remember Z zero equals E zero over H zero equals square root of mu zero over epsilon zero, equal to 376 point 7 3 ohms, or 120 pi ohms."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **medium Z** & **lycopodium lab** handy",
+          "sub_points": [
+            "Medium: Z = Z0 * sqrt(mu_r / eps_r)",
+            "Lycopodium slide (S9-S10): diffraction ring particle size"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For dielectric media scale Z zero by square root of mu r over epsilon r, and remember that the lycopodium slide practical measures particle size from laser diffraction rings."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 5 of 6**: Magnetic Materials & Hysteresis",
+          "sub_points": [
+            "Never swap ratio sqrt(mu_r/eps_r) with product",
+            "Next: dia, para, ferro, B-H loop & soft vs hard magnets"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always double-check ratio versus product under the square root. In video 5 of 6, we switch from vacuum waves into matter — classifying all five types of magnetic materials, reading B-H hysteresis loops, and comparing soft versus hard magnetic materials."
+        }
+      ]
+    }
+  ]
+}

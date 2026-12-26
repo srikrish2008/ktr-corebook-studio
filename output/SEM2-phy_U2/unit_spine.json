@@ -1,0 +1,186 @@
+{
+  "unit_title": "Magnetostatics and Electromagnetism",
+  "semester": "SEM2",
+  "subject_code": "phy",
+  "unit_tag": "U2",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1 (L): Fundamental laws of electromagnetism - Gauss's law, Faraday's law, Ampère's circuital law, and Biot-Savart law\nS2 (L): Maxwell's first and second equations in differential and integral forms\nS3 (L): Maxwell's third and fourth equations in differential and integral forms\nS4 to S5 (P): Determination of paramagnetic susceptibility using Quincke's method\nS6 (L): Applications of Maxwell's equations - EM wave equation in free space\nS7 (L): Application of Maxwell's equations - characteristic impedance\nS8 (L): Classification and properties of magnetic materials, hard and soft magnetic materials\nS9 to S10 (P): Determination of particle size using lycopodium slide\nS11 (L): Introduction to spintronics - magnetoresistance\nS12 (L): Principle and working of giant and tunnel magnetoresistance\nS13 (L): Applications of GMR and TMR - hard disk drive (HDD) and biosensor\nS14 to S15 (P): AI generated virtual lab simulation of resistance-distance plot of LDR and experimental verification",
+  "base_material_name": "unit_ppt.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+    21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+    41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+    61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+    81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+    101, 102, 103, 104, 105, 106
+  ],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "Fundamental Laws of Electromagnetism",
+      "pdf_pages": "Pages 1-14",
+      "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "scope_summary": "S1 & S4-S5 (practical bridge): Gauss's law, Faraday-Lenz law, Ampere's circuital law, Biot-Savart law, EM wave overview, worked flux numerical, and Quincke's method lab note.",
+      "key_terms": [
+        "Gauss",
+        "Faraday",
+        "Ampere",
+        "Biot-Savart",
+        "Lenz",
+        "electromagnetic induction",
+        "Quincke",
+        "paramagnetic susceptibility"
+      ],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: Maxwell's Four Equations — Gauss divergence theorem, Stokes' theorem, displacement current derivations",
+        "EP 03: EM Wave Equation — Wave equation in free space and media, speed of light derivations",
+        "EP 04: Characteristic Impedance — Z0 = 377 ohm derivation and lycopodium slide practical",
+        "EP 05: Magnetic Materials & Hysteresis — Dia/para/ferro classes, B-H loop, soft vs hard magnets",
+        "EP 06: Spintronics, GMR, TMR & HDD — Spin valves, Julliere model, HDD readout, biosensors, LDR"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "Maxwell's Four Equations (Integral & Differential Forms)",
+      "pdf_pages": "Pages 15-30",
+      "in_syllabus_pages": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+      "scope_summary": "S2 & S3: Full differential and integral derivations of Maxwell I, II, III, and IV using Gauss divergence theorem, Stokes' theorem, and displacement current density Jd.",
+      "key_terms": [
+        "Maxwell's first",
+        "Maxwell's second",
+        "Maxwell's third",
+        "Maxwell's fourth",
+        "Gauss divergence theorem",
+        "Stokes",
+        "displacement current",
+        "solenoidal",
+        "magnetic monopoles"
+      ],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Fundamental Laws — Standalone statements of Biot-Savart and Quincke's method",
+        "EP 03: EM Wave Equation — Curl-of-curl wave equation and dielectric speed numericals",
+        "EP 04: Characteristic Impedance — Z0 = 377 ohm derivation and lycopodium slide practical",
+        "EP 05: Magnetic Materials & Hysteresis — Dia/para/ferro classes, B-H loop, soft vs hard magnets",
+        "EP 06: Spintronics, GMR, TMR & HDD — Spin valves, Julliere model, HDD readout, biosensors, LDR"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "EM Wave Equation in Free Space & Media",
+      "pdf_pages": "Pages 31-44",
+      "in_syllabus_pages": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+      "scope_summary": "S6: Curl-of-curl derivation of EM wave equation in free space and linear isotropic dielectrics, speed of light c, transverse E-H-k geometry, and worked CA1 numericals.",
+      "key_terms": [
+        "EM wave equation",
+        "wave equation",
+        "free space",
+        "speed of light",
+        "transverse",
+        "refractive index",
+        "conducting medium"
+      ],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Fundamental Laws — Standalone Biot-Savart and Quincke's method",
+        "EP 02: Maxwell's Four Equations — Individual derivations of Maxwell I-IV from static laws",
+        "EP 04: Characteristic Impedance — Z0 = 377 ohm derivation and lycopodium slide practical",
+        "EP 05: Magnetic Materials & Hysteresis — Dia/para/ferro classes, B-H loop, soft vs hard magnets",
+        "EP 06: Spintronics, GMR, TMR & HDD — Spin valves, Julliere model, HDD readout, biosensors, LDR"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "Characteristic Impedance of Free Space & Media",
+      "pdf_pages": "Pages 45-52",
+      "in_syllabus_pages": [45, 46, 47, 48, 49, 50, 51, 52],
+      "scope_summary": "S7 & S9-S10 (practical bridge): Derivation of Z0 = E0/H0 = sqrt(mu0/eps0) = 377 ohm, medium impedance Z, worked numericals, and lycopodium slide particle size lab note.",
+      "key_terms": [
+        "characteristic impedance",
+        "intrinsic impedance",
+        "377",
+        "120 pi",
+        "lycopodium",
+        "particle size"
+      ],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Fundamental Laws — Standalone Biot-Savart and Quincke's method",
+        "EP 02: Maxwell's Four Equations — Individual derivations of Maxwell I-IV from static laws",
+        "EP 03: EM Wave Equation — Full wave equation derivation in free space and media",
+        "EP 05: Magnetic Materials & Hysteresis — Dia/para/ferro classes, B-H loop, soft vs hard magnets",
+        "EP 06: Spintronics, GMR, TMR & HDD — Spin valves, Julliere model, HDD readout, biosensors, LDR"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "Magnetic Materials, Hysteresis & Soft vs Hard Magnets",
+      "pdf_pages": "Pages 53-70",
+      "in_syllabus_pages": [53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70],
+      "scope_summary": "S8: Susceptibility and permeability relations, 5 classes of magnetic materials, B-H hysteresis loop, retentivity, coercivity, energy product, and soft vs hard comparison.",
+      "key_terms": [
+        "diamagnetic",
+        "paramagnetic",
+        "ferromagnetic",
+        "antiferromagnetic",
+        "ferrimagnetic",
+        "hysteresis",
+        "soft magnetic",
+        "hard magnetic",
+        "coercivity",
+        "retentivity"
+      ],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Fundamental Laws — Standalone Biot-Savart and Quincke's method",
+        "EP 02: Maxwell's Four Equations — Individual derivations of Maxwell I-IV from static laws",
+        "EP 03: EM Wave Equation — Wave equation derivation and speed of light numericals",
+        "EP 04: Characteristic Impedance — Z0 = 377 ohm derivation and lycopodium slide practical",
+        "EP 06: Spintronics, GMR, TMR & HDD — Spin valves, Julliere model, HDD readout, biosensors, LDR"
+      ]
+    },
+    {
+      "ep_num": 6,
+      "title": "Spintronics, GMR, TMR & HDD / Biosensor Applications",
+      "pdf_pages": "Pages 71-106",
+      "in_syllabus_pages": [71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106],
+      "scope_summary": "S11, S12, S13 & S14-S15 (practical bridge): Spintronics, MR ratio, OMR, GMR (Fe/Cr 7 nm, Co/Cu), TMR (MTJ & Julliere model), HDD write/read heads, biosensors, MRAM, and LDR virtual lab note.",
+      "key_terms": [
+        "spintronics",
+        "magnetoresistance",
+        "MR ratio",
+        "OMR",
+        "GMR",
+        "TMR",
+        "Julliere",
+        "spin valve",
+        "magnetic tunnel junction",
+        "hard disk drive",
+        "HDD",
+        "biosensor",
+        "MRAM",
+        "LDR",
+        "resistance-distance"
+      ],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Fundamental Laws — Standalone Biot-Savart and Quincke's method",
+        "EP 02: Maxwell's Four Equations — Individual derivations of Maxwell I-IV from static laws",
+        "EP 03: EM Wave Equation — Wave equation derivation and speed of light numericals",
+        "EP 04: Characteristic Impedance — Z0 = 377 ohm derivation and lycopodium slide practical",
+        "EP 05: Magnetic Materials & Hysteresis — Dia/para/ferro classes, B-H loop, soft vs hard magnets"
+      ]
+    }
+  ]
+}

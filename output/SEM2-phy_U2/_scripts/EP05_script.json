@@ -1,0 +1,514 @@
+{
+  "ep_num": 5,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 5 OF 6",
+  "title": "Magnetic Materials, Hysteresis & Soft vs Hard Magnets",
+  "subtitle": "26PYB1002J Unit 2 (S8) · Susceptibility, 5 Classes, B-H Loop, Energy Product & CA1 2026 PYQs",
+  "course_code": "26PYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 + 999",
+      "expected": 1000.0
+    },
+    {
+      "expr": "4 * pi * 1e-7 * 1000",
+      "expected": 0.0012566
+    },
+    {
+      "expr": "1.2 * 50000",
+      "expected": 60000.0
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Why Some Materials Stick to Magnets & Others Repel",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Every magnet starts with **electron spin**",
+          "sub_points": [
+            "26PYB1002J · R2026 · Syllabus S8",
+            "8 real CA1 2026 questions (2M & 4M across all batches!)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26PYB1002J Unit 2, Magnetostatics and Electromagnetism, video 5 of 6, Regulation R2026. Why does iron snap onto a fridge magnet, copper barely push away, and silicon steel run inside every power transformer? Everything comes down to how atomic electron spins line up inside a crystal. Session S8 is the single highest-frequency short-question topic in CA1 2026, generating eight distinct two-mark and four-mark questions across every batch."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two core definitions: **Susceptibility (chi)** & **Permeability (mu)**",
+          "sub_points": [
+            "chi = M / H (dimensionless measure of ease of magnetization)",
+            "mu = B / H (SI unit: H/m or T m/A)",
+            "Link: B = mu0 * (H + M) -> mu = mu0 * (1 + chi) = mu0 * mu_r"
+          ],
+          "equation": "chi = M / H   |   mu = mu0 * (1 + chi) = mu0 * mu_r",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down the two-mark definitions asked in Batch 11 Question 4. Magnetic susceptibility chi equals magnetization M divided by magnetizing field intensity H. It is dimensionless and tells us how strongly a material responds to an applied magnetic field. Magnetic permeability mu equals magnetic flux density B divided by magnetizing field H, measured in henry per meter. Since B equals mu zero times H plus M, we obtain mu equals mu zero times quantity one plus chi, equal to mu zero times relative permeability mu r."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Paired vs **Unpaired electrons** decide the dipole",
+          "sub_points": [
+            "Paired spins cancel -> zero permanent dipole moment",
+            "Unpaired spins survive -> permanent atomic dipole",
+            "Exchange coupling aligns dipoles into macroscopic domains"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "At the atomic scale, magnetic moments arise chiefly from electron spin. When electrons sit in opposite-spin pairs inside filled orbitals, their moments cancel to zero. When atoms carry unpaired electrons, each atom acts as a tiny permanent magnet whose collective alignment defines all five classes of magnetic materials."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S8",
+      "title": "Classification of Magnetic Materials (5 Classes)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "5 CLASSES OF MAGNETIC MATERIALS",
+        "left_title": "Class & Spin Order",
+        "right_title": "Susceptibility & Examples",
+        "rows": [
+          {
+            "left": "Diamagnetic (paired e-)",
+            "right": "Small negative | Cu, Bi, H2O"
+          },
+          {
+            "left": "Paramagnetic (random dipoles)",
+            "right": "Small positive | Al, O2, Pt"
+          },
+          {
+            "left": "Ferromagnetic (parallel domains)",
+            "right": "Very large + | Fe, Co, Ni"
+          },
+          {
+            "left": "Antiferro (equal antiparallel)",
+            "right": "Small positive | MnO, Cr, FeO"
+          },
+          {
+            "left": "Ferrimagnetic (unequal antiparallel)",
+            "right": "Large positive | Ferrites"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Diamagnetic** & **Paramagnetic**: weak field responses",
+          "sub_points": [
+            "Diamagnetic: paired e-, chi < 0, weakly repelled (Cu, Bi, H2O)",
+            "Paramagnetic: random dipoles, small +chi, weakly attracted (Al, O2, Pt)",
+            "Paramagnetic loses magnetism once external field B = 0"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First compare the two weak non-cooperative classes. Diamagnetic materials have only paired electrons and no permanent atomic dipole; when placed in a field, tiny induced opposing currents create a small and negative susceptibility, so copper, bismuth, and water are weakly repelled. Paramagnetic materials have permanent dipoles oriented randomly by thermal agitation; an external field partially aligns them, producing a small and positive susceptibility in aluminum, oxygen, and platinum. Remove the field, and their magnetism disappears immediately. Notice how temperature also distinguishes these classes: diamagnetic susceptibility stays nearly independent of temperature because paired electrons simply oppose the applied field weakly, whereas paramagnetic susceptibility falls smoothly as rising thermal energy scrambles the weak dipoles."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Ferromagnetic**: strong parallel magnetic domains",
+          "sub_points": [
+            "Exchange interaction aligns spins parallel inside domains",
+            "Very large positive chi -> strongly attracted (Fe, Co, Ni)",
+            "Retains significant magnetism after field removal"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In ferromagnetic materials such as iron, cobalt, and nickel, strong quantum exchange forces lock neighboring atomic spins parallel inside microscopic regions called magnetic domains. Applying an external field aligns these domains, producing very large and positive susceptibility, strong attraction, and the ability to retain magnetization even after the field is switched off."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Antiferromagnetic** vs **Ferrimagnetic** (antiparallel!)",
+          "sub_points": [
+            "Antiferromagnetic: equal opposite spins cancel -> zero net moment (MnO, Cr, FeO)",
+            "Ferrimagnetic: unequal opposite spins leave net moment (ferrites)",
+            "Ferrites have high resistivity -> ideal at high frequencies"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both antiferromagnetic and ferrimagnetic materials align adjacent spins antiparallel. In antiferromagnetic solids like manganese oxide, chromium, and iron oxide, opposing spins are equal in magnitude, so they cancel cleanly to zero net spontaneous magnetization. In ferrimagnetic materials — especially ferrites — opposing sub-lattice spins are unequal in magnitude, leaving a large net magnetic moment combined with high electrical resistivity, which makes ferrites priceless in high-frequency transformer cores and antennas."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S8",
+      "title": "The B-H Hysteresis Loop: Key Landmarks",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "TRACING ONE HYSTERESIS CYCLE",
+        "nodes": [
+          {
+            "label": "Saturation",
+            "sublabel": "+B_max at +H",
+            "color": "cyan"
+          },
+          {
+            "label": "Retentivity",
+            "sublabel": "B_r at H = 0",
+            "color": "amber"
+          },
+          {
+            "label": "Coercivity",
+            "sublabel": "H_c to reach B = 0",
+            "color": "red"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "H -> 0",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "reverse H",
+            "color": "red"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "What is **Hysteresis**? Lagging of **B** behind **H**",
+          "sub_points": [
+            "Cycling H forward & back traces a closed B-H loop",
+            "Loop area = hysteresis energy loss per unit volume per cycle",
+            "Saturation (+B_max): all magnetic domains fully aligned"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Hysteresis means lagging behind: when you magnetize a ferromagnetic sample and then reduce H back to zero, the flux density B does not retrace its original curve — it lags behind H, enclosing a closed B-H loop. The total area enclosed by that hysteresis loop equals the energy lost as heat per unit volume during each magnetization cycle. Walk through the loop step by step on your notepad: start unmagnetized at the origin, raise H until domains saturate at plus B max, reduce H to zero where the curve intercepts the vertical axis at retentivity B r, and then reverse H until flux density hits zero at coercivity minus H c. Completing the negative half-cycle closes the symmetrical hysteresis curve."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Retentivity (B_r)**, **Coercivity (H_c)** & **Energy Product**",
+          "sub_points": [
+            "Retentivity B_r: residual B remaining when H = 0",
+            "Coercivity H_c: reverse H required to drop B back to 0",
+            "Energy product = B_r x H_c (permanent magnet strength)"
+          ],
+          "equation": "Energy Product = B_r * H_c",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Three numbers define every B-H loop. Retentivity B r is the residual flux density remaining inside the material after the magnetizing field H is turned off completely. Coercivity H c is the reverse magnetizing field needed to wipe that residual magnetism back to zero. And the product B r times H c is the energy product — higher energy product means a stronger, tougher permanent magnet. For example, if B r is 1 point 2 tesla and H c is 50 thousand ampere per meter, the energy product is 60 thousand joules per cubic meter."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S8",
+      "title": "Soft vs Hard Magnetic Materials (Master Table)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "SOFT VS HARD MAGNETIC MATERIALS",
+        "left_title": "Soft Magnetic (AC Cores)",
+        "right_title": "Hard Magnetic (Permanent)",
+        "rows": [
+          {
+            "left": "Steep, narrow loop (low loss)",
+            "right": "Broad, wide loop (high loss)"
+          },
+          {
+            "left": "Easy mag/demag (free walls)",
+            "right": "Hard mag/demag (pinned walls)"
+          },
+          {
+            "left": "Small Hc and small Br",
+            "right": "Large Hc and large Br"
+          },
+          {
+            "left": "High chi, mu, rho (low eddy)",
+            "right": "Low chi, mu, rho (high eddy)"
+          },
+          {
+            "left": "Pure + slow cooling",
+            "right": "Quenched + impurities"
+          },
+          {
+            "left": "Si-steel, Ni-Fe, Fe-Co",
+            "right": "Alnico, Cr/W/C steel"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Soft Magnetic**: easy to magnetize & demagnetize",
+          "sub_points": [
+            "Steep narrow loop -> small hysteresis loss",
+            "Low coercivity H_c, high chi & high mu",
+            "High resistivity rho -> low eddy-current loss"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Soft magnetic materials are made pure and cooled slowly so crystal defects are rare and domain walls glide freely. As a result, they magnetize and demagnetize effortlessly with a steep, narrow hysteresis loop, small coercivity, small hysteresis loss, very high susceptibility and permeability, and high electrical resistivity to minimize eddy-current heating. Classic examples are silicon steel, nickel-iron alloys like permalloy, and iron-cobalt alloys — ideal for transformer cores, electromagnets, inductors, and relays. In engineering practice, we also laminate silicon steel transformer cores into thin insulated sheets so eddy currents cannot build up across the core volume, cutting heating loss even further."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Hard Magnetic**: retains permanent magnetism strongly",
+          "sub_points": [
+            "Broad wide loop -> high hysteresis loss & energy product",
+            "Large coercivity H_c and large retentivity B_r",
+            "Quenched with impurities that pin domain walls"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Hard magnetic materials are deliberately quenched and doped with impurities so domain walls stay pinned in place. They resist both magnetization and demagnetization, producing a broad, wide hysteresis loop with large retentivity, large coercivity, and high energy product. Examples include Alnico, carbon steel, tungsten steel, and chromium steel — used in permanent magnets, loudspeakers, DC motor stators, compass needles, and magnetic latches."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Mechanical hardness != Magnetic hardness**",
+          "sub_points": [
+            "Never call a soft magnet 'weak' — it has HIGH mu & chi",
+            "Choose soft for AC cores (transformers); hard for permanent"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch this exam trap: do not confuse soft magnetic material with physically soft putty, or write that soft magnets have weak permeability. Soft magnetic materials actually have very high permeability and very high susceptibility — 'soft' refers strictly to low coercivity and easy reversal of magnetization."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED",
+      "title": "Quick Numerical & Pause-and-Predict Checkpoint",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Check: If **chi = 999**, find **mu_r** and **mu**",
+          "sub_points": [
+            "mu_r = 1 + chi = 1 + 999 = 1000",
+            "mu = mu0 * mu_r = 4 pi x 10^-7 x 1000 = 1.257 x 10^-3 H/m"
+          ],
+          "equation": "mu_r = 1 + 999 = 1000   |   mu = 1.257e-3 H/m",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us run a quick sanity check linking susceptibility and permeability. If a soft ferromagnetic core has susceptibility chi equals 999, then relative permeability mu r equals 1 plus 999 equals 1000. Multiplying by mu zero gives total permeability mu equals 1 point 2 5 7 times 10 to the minus 3 henry per meter. Remember that relative permeability is dimensionless while total permeability mu carries units of henry per meter, so always double-check your units after multiplying by four pi times ten to the minus seven."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Which material fits a **50 Hz transformer core**?",
+          "sub_points": [
+            "Option A: Silicon steel (narrow loop, low loss, high rho)",
+            "Option B: Alnico (wide loop, high Hc, high Br)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds: a 50 hertz transformer core reverses magnetization 100 times every second. Should we build it from silicon steel or from Alnico?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **Silicon steel** (soft magnetic material!)",
+          "sub_points": [
+            "Narrow B-H loop cuts hysteresis heat loss every cycle",
+            "High resistivity cuts eddy-current loss in AC fields",
+            "Alnico is for permanent magnets that must stay magnetized"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always choose silicon steel — a soft magnetic material. Because its hysteresis loop is steep and narrow, energy lost per cycle stays tiny even at 50 or 60 hertz. Alnico would burn up energy on every reversal because its wide loop traps huge coercivity and hysteresis loss."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CA1 2026 Exam Walkthrough: 8 Real S8 Questions!",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CA1 2026 **2M** Questions (B11, B12, X, B21, B22)",
+          "sub_points": [
+            "B11-Q04: Define susceptibility chi & permeability mu",
+            "B12-Q04 / B22-Q04: Soft magnetic examples & uses",
+            "B21-Q04: Hard magnetic uses | X-Q03: 4 differences"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look at how heavily session S8 appeared as two-mark questions in CA1 2026: Batch 11 asked definitions of susceptibility and permeability. Batch 12 and Batch 22 asked examples and applications of soft magnetic materials. Batch 21 asked applications of hard magnetic materials. And the Extra Set asked four crisp differences between soft and hard magnets."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CA1 2026 **4M** Questions (B11-Q07, B21-Q07, B22-Q07)",
+          "sub_points": [
+            "B11-Q07: Compare hard vs soft (hysteresis + 3 points)",
+            "B21-Q07: Define soft magnetic & list properties",
+            "B22-Q07: Define hard magnetic & list properties"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single 4M question in those three batches came straight from our soft-versus-hard comparison table. Always sketch the narrow versus wide B-H loop side by side next to your four-point table — examiners immediately spot the correct loop shape and award full 4 out of 4 marks."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "12M Note: **No standalone 12M PYQ tagged for S8 in CA1 2026**",
+          "sub_points": [
+            "All 8 real S8 PYQs were 2M or 4M high-scoring items",
+            "Can combine into 12M with 5 classes + hysteresis sketch"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Being transparent with your PYQ data: no standalone 12M question was tagged for S8 in CA1 2026 — all eight questions were 2M and 4M. Still, if a semester paper ever asks a 12M question on magnetic materials, combining the five-class table, B-H hysteresis sketch, and soft-versus-hard comparison covers 100 percent of it."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Magnetic Materials & Hysteresis",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Materials respond to magnetic fields via paired or unpaired electron spins, forming 5 magnetic classes characterized by susceptibility chi and B-H hysteresis loops.",
+        "core_formula": "chi = M / H | mu = mu0*(1 + chi) = mu0*mu_r | Energy Product = B_r * H_c",
+        "mini_flow": [
+          "Electron Spin",
+          "5 Classes",
+          "B-H Loop",
+          "Soft vs Hard"
+        ],
+        "top_exam_trap": "Soft magnetic materials have HIGH chi and HIGH mu with a NARROW loop (low coercivity & low loss) — never confuse them with weak magnets."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Magnetic Materials** cheat sheet",
+          "sub_points": [
+            "chi = M / H  |  mu = mu0 * (1 + chi) = mu0 * mu_r",
+            "Dia (-chi) | Para (+chi) | Ferro (huge +chi)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for magnetic materials and hysteresis. Remember the exact susceptibility signs for all five classes, especially diamagnetic negative and ferromagnetic very large positive."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Soft (AC cores) vs Hard (permanent magnets)",
+          "sub_points": [
+            "Soft: narrow loop, low Hc, Si-steel / Ni-Fe",
+            "Hard: wide loop, high Br & Hc, Alnico / Cr-steel"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Use silicon steel and permalloy for narrow-loop AC cores, and Alnico or chromium steel for wide-loop permanent magnets."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 6 of 6**: Spintronics, GMR, TMR & HDD",
+          "sub_points": [
+            "Never claim diamagnetic has positive susceptibility",
+            "Next: final Unit 2 video — spin valves, Julliere & HDDs!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that diamagnetic susceptibility is strictly small and negative. In video 6 of 6 — our final episode of Unit 2 — we enter modern spintronics: magnetoresistance, GMR, TMR, hard disk drive read heads, biosensors, and the LDR practical lab."
+        }
+      ]
+    }
+  ]
+}

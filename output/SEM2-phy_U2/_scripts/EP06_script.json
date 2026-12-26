@@ -1,0 +1,471 @@
+{
+  "ep_num": 6,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 6 OF 6",
+  "title": "Spintronics, GMR, TMR & HDD / Biosensor Applications",
+  "subtitle": "26PYB1002J Unit 2 (S11-S13 & S14-S15) · MR Ratio, Fe/Cr 7 nm, Julliere TMR, HDD & LDR Lab",
+  "course_code": "26PYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "(120 - 100) / 100",
+      "expected": 0.2
+    },
+    {
+      "expr": "(150 - 100) / 100 * 100",
+      "expected": 50.0
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Spintronics: Computing with Electron Spin, Not Just Charge",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "2007 Nobel Prize physics powers **your hard drive!**",
+          "sub_points": [
+            "26PYB1002J · R2026 · Syllabus S11, S12, S13 & S14-S15",
+            "CA1 2026 Extra Set: 2M (X-Q04) & 12M (X-Q09b)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26PYB1002J Unit 2, Magnetostatics and Electromagnetism, video 6 of 6, Regulation R2026. Conventional electronics pushes electric charge around inside silicon chips. Spintronics goes one step further — it harnesses the electron's intrinsic quantum spin alongside charge to build ultra-fast, low-power, non-volatile memory and magnetic sensors. The discovery of Giant Magnetoresistance won the 2007 Nobel Prize in Physics and unlocked terabyte-per-square-inch hard disk drives."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Spintronics**: 7 key advantages over charge-only chips",
+          "sub_points": [
+            "Higher speed & lower power; non-volatile binary spin states",
+            "Long spin lifetime (~nanoseconds); controllable spin currents",
+            "Merges logic + storage; stable with power OFF; qubit-ready"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize these crisp advantages for the two-mark question from CA1 2026 Extra Set Question 4: spintronics delivers higher processing speed, lower power consumption, non-volatile binary data storage using up and down spin states, relatively long spin lifetimes on the order of nanoseconds, controllable spin currents, combined logic and memory on one chip, magnetic data stability even with power switched off, and natural spin polarization for quantum-computing qubits."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Magnetoresistance (MR)** & **Ordinary MR (OMR)**",
+          "sub_points": [
+            "MR = change in electrical resistance under external B-field",
+            "OMR: Lorentz force bends paths -> shorter mean free path",
+            "Types: OMR, AMR, GMR, TMR, CMR, SMR, NMR, HMR"
+          ],
+          "equation": "MR ratio = (R - R0) / R0",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Magnetoresistance is simply the change in a material's electrical resistance when an external magnetic field is applied. We quantify it with the magnetoresistive ratio: MR ratio equals R minus R zero divided by R zero, where R is resistance with the field on and R zero is resistance with zero field. In ordinary magnetoresistance, seen in non-magnetic metals, the Lorentz force bends electron trajectories into tighter curves, shortening their mean free path and increasing resistivity — with transverse field effect stronger than longitudinal. Other named types in your syllabus PPT are AMR, GMR, TMR, CMR, SMR, NMR, and HMR."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S12",
+      "title": "Giant Magnetoresistance (GMR): Spin-Valve Physics",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "GMR MULTILAYER STACK (FE / CR ~7 NM)",
+        "segments": [
+          {
+            "label": "FM Layer 1",
+            "color": "cyan"
+          },
+          {
+            "label": "NM Metal (Cr/Cu)",
+            "color": "amber"
+          },
+          {
+            "label": "FM Layer 2",
+            "color": "green"
+          }
+        ],
+        "result_label": "Field OFF: Antiparallel = HIGH R  |  Field ON: Parallel = LOW R"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**GMR Structure**: alternating **FM / NM metal / FM**",
+          "sub_points": [
+            "First observed in Fe/Cr thin films (peak effect at ~7 nm)",
+            "Even stronger GMR observed in Co/Cu multilayers",
+            "Quantum spin-dependent scattering across thin layers"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Giant Magnetoresistance is a quantum-mechanical effect occurring in nanometer-thin stacks of alternating ferromagnetic and non-magnetic metallic layers. It was first discovered in iron-chromium multilayers peaking at roughly 7 nanometers thickness, and later observed even more strongly in cobalt-copper stacks. Because the spacer layer is a thin non-magnetic metal, electrons scatter strongly or glide freely depending on how their spin lines up with each ferromagnetic layer."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two states: **Antiparallel (HIGH R)** vs **Parallel (LOW R)**",
+          "sub_points": [
+            "Field OFF: weak AF coupling aligns FM layers antiparallel",
+            "Both spin channels scatter heavily -> HIGH resistance",
+            "Field ON: FM layers align parallel -> 1 channel glides -> LOW R"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Picture the classic two-channel spin valve mechanism. With no external magnetic field applied, weak antiferromagnetic coupling forces adjacent ferromagnetic layers to point antiparallel. Spin-up electrons pass one layer but scatter heavily in the next, and spin-down electrons suffer the reverse — so both channels face high resistance. Turn an external magnetic field on, and both ferromagnetic layers snap parallel. Now one spin channel glides straight through both layers with minimal scattering, short-circuiting the current and producing a dramatic drop in resistance. That steep resistance contrast between parallel and antiparallel alignments is why the effect earned the name Giant Magnetoresistance — it is far larger than the tiny one-percent shift observed in ordinary metals."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Optical analogy: **Crossed vs Aligned Polarizers**",
+          "sub_points": [
+            "Crossed polarizers block light <-> Antiparallel (HIGH R)",
+            "Aligned polarizers transmit light <-> Parallel (LOW R)",
+            "Great 1-line diagram helper in 12M answers!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Examiners love this simple optical analogy: antiparallel magnetic layers behave like crossed polarizers that block light — giving high resistance. Parallel magnetic layers behave like aligned polarizers that transmit light — giving low resistance."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S12",
+      "title": "Tunnel Magnetoresistance (TMR) & Julliere Model",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**TMR** happens inside a **Magnetic Tunnel Junction (MTJ)**",
+          "sub_points": [
+            "Two FM electrodes separated by ultra-thin INSULATOR barrier",
+            "Barrier is only a few atomic layers thick -> quantum tunnelling",
+            "Exchange pinning fixes 1 FM layer; free soft-FM switches"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Tunnel Magnetoresistance replaces the non-magnetic metal spacer of GMR with an ultra-thin insulating barrier just a few atomic layers thick, creating a Magnetic Tunnel Junction, or MTJ. Electrons cannot flow classically through an insulator, so they cross by quantum-mechanical tunnelling. One ferromagnetic layer is pinned firmly using an adjacent antiferromagnetic layer via exchange pinning, while the second free soft ferromagnetic layer rotates easily under a tiny external magnetic field."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two assumptions of **Julliere's TMR Model**",
+          "sub_points": [
+            "1. Spin conservation: spin stays fixed during tunnelling",
+            "2. Conductance proportional to product of electrode DOS",
+            "Parallel: majority->majority (HIGH I, LOW R) | AP: LOW I, HIGH R"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Explain TMR quantitatively using Julliere's two assumptions. First, spin conservation: electron spin is preserved during tunnelling, so spin-up and spin-down electrons tunnel in two independent channels. Second, the tunnelling conductance of each spin channel is proportional to the product of the effective density of states of both ferromagnetic electrodes. In the parallel state, majority states tunnel into majority states yielding a large current and low resistance. In the antiparallel state, majority states meet scarce minority states, yielding small current and high resistance."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **GMR vs TMR spacer** — never mix them!",
+          "sub_points": [
+            "GMR = non-magnetic METAL spacer (Fe/Cr, Co/Cu)",
+            "TMR = ultra-thin INSULATING barrier (MTJ quantum tunnelling)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the single sharpest exam distinction between GMR and TMR: GMR uses a conducting non-magnetic metal spacer like chromium or copper and relies on spin-dependent scattering. TMR uses an ultra-thin insulating barrier inside a Magnetic Tunnel Junction and relies on quantum tunnelling."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S13",
+      "title": "Hard Disk Drive (HDD) Write & GMR/TMR Read Head",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "HDD WRITE & READ LOGIC FLOW",
+        "nodes": [
+          {
+            "label": "Inductive Write",
+            "sublabel": "Reverse I -> S/N switch",
+            "color": "cyan"
+          },
+          {
+            "label": "Platter Bit",
+            "sublabel": "Transition=1 | None=0",
+            "color": "amber"
+          },
+          {
+            "label": "GMR/TMR Read",
+            "sublabel": "Low R='1' | High R='0'",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "field > Hc",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "delta R",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Inductive **Write** + **GMR/TMR Read** (~1 TB/inch^2)",
+          "sub_points": [
+            "First commercialized by IBM -> huge density leap",
+            "Write: current pulse exceeds platter coercivity Hc",
+            "Magnetic transition = bit 1  |  Uniform domain = bit 0"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First commercialized by IBM, GMR and later TMR read heads pushed hard disk drive areal density past roughly one terabyte per square inch. During writing, an inductive write head reverses its electrical current to generate a field stronger than the platter's coercivity, flipping microscopic magnetic domains. A magnetic transition marks digital bit 1, while no transition with a uniform domain marks bit 0. Because the read and write heads sit side by side on a tiny aerodynamic slider flying only nanometers above the platter, each track can pack bits closer together without losing signal-to-noise ratio."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "How the spinning platter reads **bits 1 and 0**",
+          "sub_points": [
+            "Parallel free-layer alignment -> LOW R -> max I -> bit 1",
+            "Antiparallel alignment -> HIGH R -> min I -> bit 0",
+            "Beyond HDD: biosensors, MRAM, speed sensors, compasses"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "During reading, the GMR or TMR spin-valve head glides nanometers above the spinning platter. Where the platter field aligns the free layer parallel to the pinned layer, resistance drops to a minimum, current spikes high, and electronics decode bit 1. Where the field forces antiparallel alignment, resistance stays high, current drops, and electronics decode bit 0. Beyond hard drives, these tiny ΔR signals drive magnetic biosensors that detect biomolecule-tagged magnetic nanoparticles, non-volatile MRAM chips, automotive wheel-speed sensors, and solid-state compasses."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED & LAB",
+      "title": "MR Ratio Check & LDR Virtual Lab Bridge (S14-S15)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: If **R0 = 100 Ohm** and **R = 120 Ohm**",
+          "sub_points": [
+            "MR ratio = (120 - 100) / 100 = 0.20 (20%)",
+            "If R rises to 150 Ohm -> MR ratio = 0.50 (50%)"
+          ],
+          "equation": "MR = (120 - 100) / 100 = 0.20 (20%)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us verify the magnetoresistive ratio with a quick numerical. If a sensor has zero-field resistance R zero equals 100 ohms and jumps to 120 ohms in a magnetic field, its MR ratio is 120 minus 100 divided by 100, equal to 0 point 20, or 20 percent. If a stronger TMR junction reaches 150 ohms, the MR ratio rises to 50 percent."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Which stack gives **LOW resistance**?",
+          "sub_points": [
+            "State A: Adjacent FM layers antiparallel (field OFF)",
+            "State B: Adjacent FM layers parallel (field ON)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds: in both a GMR spin valve and a TMR tunnel junction, does low resistance happen when the ferromagnetic layers are antiparallel or parallel?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "LAB",
+          "text": "Answer: **Parallel = LOW R** | Lab **S14-S15**: **LDR** plot",
+          "sub_points": [
+            "Parallel FM layers -> minimum scattering/tunnelling R",
+            "S14-S15 (P): AI virtual lab resistance-distance plot of LDR",
+            "Inverse-square illumination -> R rises sharply with distance d"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Parallel alignment always gives low resistance in both GMR and TMR. Finally, bridging your last practical sessions S14 to S15: the AI-generated virtual lab simulates the resistance-distance plot of a Light Dependent Resistor, or LDR, and verifies it experimentally. As a light source moves farther from the LDR, illumination intensity drops roughly as one over distance squared, causing the LDR's semiconductor resistance to climb steeply. Plotting resistance versus distance clearly illustrates that optical-electrical link, bridging your experimental lab work directly with semiconductor sensor physics."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CA1 2026 Exam Walkthrough: Spintronics, GMR & TMR",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "CA1 2026 **2M** — X-Q04: What is **spintronics** & uses?",
+          "sub_points": [
+            "Define spin-based electronics (uses electron spin + charge)",
+            "List 3 crisp uses: HDD read heads, MRAM, biosensors",
+            "Bonus keyword: 2007 Nobel Prize (GMR)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Checking real CA1 2026 questions for S11 to S13: Extra Set Question 4 asked for two marks: what is meant by spintronics and mention its applications. Write the one-sentence spin-plus-charge definition and cite three crisp applications — HDD read heads, non-volatile MRAM, and magnetic biosensors."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "12M",
+          "text": "CA1 2026 **12M** — X-Q09b: **GMR + HDD Applications**",
+          "sub_points": [
+            "Part (i) 6M: GMR concept, Fe/Cr 7 nm, parallel/AP spin diagram",
+            "Part (ii) 6M: Inductive write + GMR/TMR read logic in HDDs",
+            "Mention biosensors, MRAM & 1 Tbyte/inch^2 density"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Extra Set Question 9b is a classic two-part twelve-mark blueprint. Part one for six marks asks GMR working mechanism with a neat diagram: draw the FM, non-magnetic metal, FM stack for both parallel and antiparallel states, mention iron-chromium at 7 nanometers, and note the crossed-versus-aligned polarizer analogy. Part two for six marks asks GMR and TMR applications in hard disk drives: explain inductive writing with transition equals 1 and uniform equals 0, GMR/TMR readout with low R equals 1 and high R equals 0, and close with magnetic biosensors and MRAM."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "4M",
+          "text": "4M Note: **No standalone 4M PYQ tagged for S11-S13**",
+          "sub_points": [
+            "Prepare MR ratio formula & Julliere 2 assumptions",
+            "Unit 2 Complete! 26/26 CA1 2026 PYQs mapped across EP01-EP06"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "No standalone 4M question was tagged for S11 to S13 in CA1 2026, though Julliere's two assumptions or the MR ratio formula make prime 4M questions in semester exams. With that, you have completed all six episodes and all twenty-six authentic CA1 2026 questions of Physics Unit 2!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Spintronics, GMR, TMR & HDD",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Spintronics exploits electron spin alongside charge for GMR (metal spacer) and TMR (thin insulator barrier) devices powering HDD read heads, MRAM, and biosensors.",
+        "core_formula": "MR ratio = (R - R0) / R0 | Parallel = LOW R ('1') | Antiparallel = HIGH R ('0')",
+        "mini_flow": [
+          "Spin + Charge",
+          "GMR Metal",
+          "TMR Insulator",
+          "HDD Readout"
+        ],
+        "top_exam_trap": "GMR uses a non-magnetic METAL spacer (Fe/Cr 7 nm, Co/Cu); TMR uses an ultra-thin INSULATING barrier (MTJ, Julliere model). Never swap them."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Spintronics & GMR/TMR** cheat sheet",
+          "sub_points": [
+            "MR ratio = (R - R0) / R0  |  Parallel = LOW R",
+            "GMR: FM / NM metal / FM  |  TMR: FM / insulator / FM"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final one-page cheat sheet for Unit 2: spintronics, magnetoresistance ratio, GMR metallic stack, TMR insulating barrier, and HDD read logic."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "HDD **Write/Read**, **Biosensors** & **LDR Lab**",
+          "sub_points": [
+            "HDD: ~1 TB/inch^2 (transition = 1, none = 0)",
+            "Biosensors detect tagged magnetic nanoparticles",
+            "LDR lab (S14-S15): resistance rises as distance grows"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep those key numbers crisp: iron-chromium GMR peaks around 7 nanometers, HDD density crosses 1 terabyte per square inch, and biosensors read tiny delta-R shifts from magnetic nanoparticles."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**26PYB1002J Unit 2 Complete** — All 6 Videos Done!",
+          "sub_points": [
+            "Never put a metallic spacer inside a TMR junction",
+            "All syllabus sessions S1-S15 & 26 CA1 PYQs covered"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Final reminder: never put a metallic spacer inside a TMR description. Congratulations on finishing 26PYB1002J Unit 2 Magnetostatics and Electromagnetism across all six videos and syllabus sessions S1 through S15. Review your six cheat sheets before the exam and score full marks!"
+        }
+      ]
+    }
+  ]
+}

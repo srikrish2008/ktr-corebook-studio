@@ -1,0 +1,471 @@
+{
+  "ep_num": 2,
+  "total_episodes": 6,
+  "episode_label": "VIDEO 2 OF 6",
+  "title": "Maxwell's Four Equations (Integral & Differential Forms)",
+  "subtitle": "26PYB1002J Unit 2 (S2 & S3) · Gauss Divergence, Stokes' Theorem & Displacement Current",
+  "course_code": "26PYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "8.854 * 10**-12 * 10**6",
+      "expected": 8.854e-06
+    },
+    {
+      "expr": "10**-5 / (8.854 * 10**-12)",
+      "expected": 1129433.02
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Unifying Electricity & Magnetism into Four Equations",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**Maxwell's 4 Equations** — guaranteed 12M core!",
+          "sub_points": [
+            "26PYB1002J · R2026 · Syllabus S2 & S3",
+            "Appeared in 4 out of 5 CA1 2026 exam papers"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26PYB1002J Unit 2, Magnetostatics and Electromagnetism, video 2 of 6, Regulation R2026. If you master just one derivation episode in Unit 2, make it this one. Maxwell's four equations in both integral and differential forms appeared as twelve-mark questions across nearly every CA1 2026 paper, covering Batch 11, Batch 12, Batch 21, Batch 22, and the Extra set."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two vector calculus tools convert **Integral -> Differential**",
+          "sub_points": [
+            "Gauss Divergence Theorem: surface -> volume (Maxwell I & II)",
+            "Stokes' Theorem: closed loop -> open surface (Maxwell III & IV)"
+          ],
+          "equation": "oint F.dS = int (del.F) dtau   |   oint F.dl = int (del x F).dS",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "You do not have to memorize four unrelated tricks. Every single derivation follows one identical blueprint using two vector theorems. For Maxwell's first and second equations, we apply Gauss's divergence theorem to convert a closed surface integral into a volume integral involving divergence. For Maxwell's third and fourth equations, we apply Stokes' theorem to convert a closed line integral into an open surface integral involving curl."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Constitutive links between **D, E** and **B, H**",
+          "sub_points": [
+            "Displacement vector: D = eps0 * E (in vacuum) or eps * E",
+            "Magnetic flux density: B = mu0 * H (in vacuum) or mu * H",
+            "Free charge density: rho = dq / dtau  |  Current density: J"
+          ],
+          "equation": "D = eps * E   |   B = mu * H   |   q_enc = int rho dtau",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep these clean field symbols ready: D is the electric displacement vector equal to epsilon E, B is magnetic flux density equal to mu H, rho is the volume free charge density in coulombs per cubic meter, and J is the conduction current density in amperes per square meter. Using D and H keeps Maxwell's equations valid in both vacuum and linear media."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Maxwell's First Equation (Gauss's Law for Electrostatics)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "DERIVING MAXWELL I",
+        "nodes": [
+          {
+            "label": "Gauss Law",
+            "sublabel": "oint D.dS = q",
+            "color": "cyan"
+          },
+          {
+            "label": "Divergence Thm",
+            "sublabel": "int (del.D) dtau",
+            "color": "amber"
+          },
+          {
+            "label": "Maxwell I",
+            "sublabel": "del . D = rho",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "convert",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "equate",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Start from **integral form** over closed surface S",
+          "sub_points": [
+            "Total electric displacement flux = enclosed free charge",
+            "Replace discrete charge q with volume integral of rho"
+          ],
+          "equation": "oint_S D . dS = int_tau rho dtau",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Start Maxwell's first equation with Gauss's law for electrostatics. The total displacement flux leaving any closed surface S equals the net free charge enclosed inside the bounded volume tau. Writing the enclosed charge as the volume integral of charge density rho gives the integral form: closed surface integral of D dot dS equals volume integral of rho d tau."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Apply **Gauss Divergence Theorem** to left-hand side",
+          "sub_points": [
+            "int_tau (del . D) dtau = int_tau rho dtau",
+            "Valid for ANY arbitrary volume tau -> equate integrands"
+          ],
+          "equation": "del . D = rho   (vacuum: del . E = rho / eps0)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now apply Gauss's divergence theorem to transform the left-hand closed surface integral into the volume integral of del dot D over the same volume tau. Rearranging gives the volume integral of del dot D minus rho equals zero. Because the chosen volume tau is completely arbitrary, the integrand itself must vanish everywhere, yielding Maxwell's first equation in differential form: del dot D equals rho. In free space where D equals epsilon zero E, this becomes del dot E equals rho over epsilon zero."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Physical meaning: **sources (+rho)** & **sinks (-rho)**",
+          "sub_points": [
+            "Electric flux lines originate on + charges",
+            "Electric flux lines terminate on - charges",
+            "Static E-field has non-zero divergence wherever rho != 0"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Physically, Maxwell's first equation tells us that stationary electric charges act as sources and sinks of electric flux lines. Positive charge creates outward divergence, negative charge creates inward divergence, and in charge-free vacuum del dot E equals zero."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S2",
+      "title": "Maxwell's Second Equation (Gauss's Law for Magnetism)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "No isolated **magnetic monopoles** exist in nature",
+          "sub_points": [
+            "Magnetic field lines always form closed continuous loops",
+            "Flux entering a closed surface = flux leaving it"
+          ],
+          "equation": "oint_S B . dS = 0",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Moving to Maxwell's second equation, Gauss's law for magnetism captures one of the deepest facts in physics: isolated magnetic monopoles do not exist. Cut a bar magnet in half and you always get a new north-south dipole pair. Consequently, magnetic field lines never begin or end on isolated poles — they always form closed continuous loops. The net magnetic flux passing out through any closed surface S is therefore strictly zero."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Apply **Gauss Divergence Theorem** (or Biot-Savart)",
+          "sub_points": [
+            "oint_S B . dS = int_tau (del . B) dtau = 0",
+            "Arbitrary volume tau forces del . B = 0 everywhere",
+            "Vector field with zero divergence is called solenoidal"
+          ],
+          "equation": "del . B = 0   (B is always solenoidal)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Applying Gauss's divergence theorem converts the closed surface integral of B dot dS into the volume integral of del dot B equals zero. Since volume tau is arbitrary, del dot B equals zero at every point in space. You can also obtain this directly by taking the divergence of the Biot-Savart law. In vector language, any field whose divergence is identically zero is called a solenoidal field."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: Never write **del . B = rho_m**!",
+          "sub_points": [
+            "Static E has sources (rho), so del . D = rho",
+            "B has NO magnetic charge source, so RHS is strictly 0"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Avoid the classic symmetry trap. Students sometimes assume Maxwell's second equation has a charge term on the right-hand side. Never do that — isolated magnetic monopoles do not exist in classical electromagnetism, so the right-hand side of both the integral and differential forms is always identically zero."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S3",
+      "title": "Maxwell's Third Equation (Faraday-Lenz Law)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Write induced EMF as closed **line integral** of E",
+          "sub_points": [
+            "e = oint_C E . dl = -dPhi_B / dt",
+            "Fixed contour C -> bring d/dt inside as partial d/dt"
+          ],
+          "equation": "oint_C E . dl = -int_S (dB / dt) . dS",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Maxwell's third equation comes directly from Faraday-Lenz law, and notice it was even asked alone as a 4M question in CA1 2026 Extra Set Question 7. Write the induced EMF around a stationary closed loop C as the closed line integral of E dot dl. Equate it to minus d by dt of the surface integral of B dot dS. Because the loop is stationary, move the time derivative inside the integral as a partial derivative with respect to t."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Apply **Stokes' Theorem** to left-hand side",
+          "sub_points": [
+            "oint_C E . dl = int_S (del x E) . dS",
+            "Equate surface integrands for arbitrary surface S"
+          ],
+          "equation": "del x E = -dB / dt",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now apply Stokes' theorem to rewrite the closed line integral of E dot dl as the open surface integral of the curl of E dot dS. Comparing the two open surface integrals over the same arbitrary surface S gives Maxwell's third equation in differential form: curl of E equals minus partial B by partial t. Physically, a time-varying magnetic field creates a circulating, non-conservative electric field — the exact mechanism behind transformers and induction cooktops."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S3",
+      "title": "Maxwell's Fourth Equation & Displacement Current Fix",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why **static Ampere's law** failed on a charging capacitor",
+          "sub_points": [
+            "Static law: del x H = J -> take divergence of both sides",
+            "Vector identity: del . (del x H) = 0, but del . J = -d(rho)/dt != 0!",
+            "Gap between capacitor plates has J = 0 yet B != 0"
+          ],
+          "equation": "del . J = -d(rho)/dt != 0",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Maxwell's greatest stroke of genius fixed a fatal contradiction in static Ampere's law, del cross H equals J. Take the divergence of both sides: the divergence of any curl is always identically zero, yet by the continuity equation, the divergence of conduction current J equals minus partial rho by partial t, which is non-zero whenever charge accumulates on a capacitor plate. Inside the air gap of a charging capacitor, no conduction current flows, yet a changing electric field still produces a magnetic field."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Which extra term restores **del . (del x H) = 0**?",
+          "sub_points": [
+            "Use Maxwell I: rho = del . D",
+            "Substitute into continuity equation: del . (J + ?) = 0"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and substitute rho equals del dot D into the continuity equation. What displacement current density J d must be added to J?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Add **Displacement Current J_d = dD / dt** & apply Stokes",
+          "sub_points": [
+            "Integral: oint_C H . dl = int_S (J + dD/dt) . dS",
+            "Apply Stokes' theorem -> equate integrands",
+            "Now del . (J + dD/dt) = 0 strictly holds!"
+          ],
+          "equation": "del x H = J + dD / dt   (where J_d = dD / dt)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Since rho equals del dot D, the continuity equation becomes del dot of J plus partial D by partial t equals zero. Maxwell named partial D by partial t the displacement current density J d. Adding it to Ampere's law gives the integral form: closed line integral of H dot dl equals open surface integral of J plus partial D by partial t dot dS. Applying Stokes' theorem yields Maxwell's fourth equation in differential form: curl of H equals J plus partial D by partial t."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "TABLE & PYQ",
+      "title": "Master Summary Table & CA1 2026 12M Walkthrough",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ALL 4 MAXWELL EQUATIONS",
+        "left_title": "Integral Form (Origin)",
+        "right_title": "Differential Form",
+        "rows": [
+          {
+            "left": "I: oint D.dS = int rho dtau (Gauss)",
+            "right": "del . D = rho"
+          },
+          {
+            "left": "II: oint B.dS = 0 (Gauss Mag.)",
+            "right": "del . B = 0"
+          },
+          {
+            "left": "III: oint E.dl = -int (dB/dt).dS",
+            "right": "del x E = -dB/dt"
+          },
+          {
+            "left": "IV: oint H.dl = int (J+dD/dt).dS",
+            "right": "del x H = J + dD/dt"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "4M",
+          "text": "CA1 2026 **4M** (X-Q07) & **12M** (B12-Q09b i)",
+          "sub_points": [
+            "Write Faraday's law in integral form with minus sign",
+            "Move d/dt inside as partial derivative (fixed loop)",
+            "Apply Stokes' theorem -> del x E = -dB/dt"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep this master table imprinted for every exam paper. For CA1 2026 Extra Set Question 7 (4M) and Batch 12 Question 9b part one (6M), examiners specifically ask you to derive Maxwell's third equation from Faraday's law. Always include the minus sign, state that the loop is stationary when moving the derivative inside, explicitly name Stokes' theorem, and box the final equation."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "12M",
+          "text": "CA1 2026 **12M** (B11-Q09b, B21-Q09a, B22-Q09a)",
+          "sub_points": [
+            "B11-Q09b: Derive from Gauss, Biot-Savart & Ampere",
+            "B21-Q09a: Maxwell I, II, III (both forms)",
+            "B22-Q09a: Maxwell II, III, IV (both forms)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how three separate 12M CA1 2026 questions mix and match the same four derivations: Batch 11 Question 9b, Batch 21 Question 9a for equations one, two, and three, and Batch 22 Question 9a for equations two, three, and four. Always end any 12M Maxwell answer with this neat four-row summary table showing both integral and differential forms plus the physical origin law."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick J_d check: if **dE/dt = 10^6 V/(m s)** in vacuum",
+          "sub_points": [
+            "J_d = eps0 * dE/dt = 8.854 x 10^-12 x 10^6",
+            "Result: J_d = 8.854 x 10^-6 A/m^2 = 8.854 uA/m^2"
+          ],
+          "equation": "J_d = 8.854e-12 * 1e6 = 8.854e-6 A/m^2",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us verify the displacement current magnitude with a crisp numeric check. If the electric field inside a vacuum capacitor gap rises at ten to the six volts per meter per second, then J d equals epsilon zero times dE by dt, which is 8 point 8 5 4 times ten to the minus 12 times ten to the 6, equal to 8 point 8 5 4 microamperes per square meter. That tiny displacement current seamlessly bridges the capacitor gap."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Maxwell's Four Equations",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Four coupled vector equations unifying static charges, magnetism, electromagnetic induction, and displacement current in integral and differential forms.",
+        "core_formula": "I: del.D=rho | II: del.B=0 | III: del x E=-dB/dt | IV: del x H=J+dD/dt",
+        "mini_flow": [
+          "Gauss Law",
+          "Divergence Thm",
+          "Stokes Thm",
+          "Displacement Jd"
+        ],
+        "top_exam_trap": "Always name the theorem (Divergence for I & II, Stokes for III & IV), and never drop J_d = dD/dt from Maxwell IV."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Maxwell I-IV** cheat sheet",
+          "sub_points": [
+            "I: del . D = rho   (Gauss divergence theorem)",
+            "II: del . B = 0    (No magnetic monopoles)",
+            "III: del x E = -dB/dt  |  IV: del x H = J + dD/dt"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this one-page cheat sheet for Maxwell's four equations. Equations one and two use divergence and Gauss's divergence theorem. Equations three and four use curl and Stokes' theorem."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Displacement current **J_d = dD / dt** fixes Ampere",
+          "sub_points": [
+            "Satisfies continuity equation del . (J + dD/dt) = 0",
+            "Explains magnetic field in a charging capacitor gap"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the golden link between Maxwell I and IV: substituting rho equals del dot D into the continuity equation proves that J d equals partial D by partial t must sit beside J so that the divergence of curl H stays zero."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 6**: EM Wave Equation & Speed c",
+          "sub_points": [
+            "Never forget both Integral & Differential forms in 12M",
+            "Next: curl-of-curl derivation -> c = 1 / sqrt(mu0 eps0)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In exams, always write both the integral and differential forms and explicitly name the divergence or Stokes' theorem step. In video 3 of 6, we combine Maxwell's third and fourth equations in free space to derive the electromagnetic wave equation and calculate the speed of light."
+        }
+      ]
+    }
+  ]
+}
