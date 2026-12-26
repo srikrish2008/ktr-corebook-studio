@@ -2,18 +2,29 @@
   "ep_num": 3,
   "total_episodes": 6,
   "episode_label": "VIDEO 3 OF 6",
-  "title": "Mesh and Nodal Analysis of DC Circuits",
-  "subtitle": "Formulating and solving mesh and nodal equations for DC networks",
-  "used_model": "openai/gpt-oss-120b",
-  "models_used": [
-    "openai/gpt-oss-120b"
-  ],
+  "title": "Mesh Current & Nodal Voltage Analysis (DC Practice)",
+  "subtitle": "26EEE1001T Unit 1 (S4 & S9 DC) · Matrix inspection, supermesh, supernode & 13M PYQs",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": ["direct-author"],
   "isolation_warnings": [],
+  "calculations": [
+    {"expr": "20 / 3", "expected": 6.6667},
+    {"expr": "6.6667 / 4", "expected": 1.6667},
+    {"expr": "1/20 + 1/30 + 1/65", "expected": 0.0987},
+    {"expr": "5 / 0.09872", "expected": 50.6483},
+    {"expr": "1.0833 - 0.4167", "expected": 0.6666},
+    {"expr": "3 * 1.5 - 0.4167 - 1.0833", "expected": 3.0},
+    {"expr": "-0.1111 - (-0.3889)", "expected": 0.2778},
+    {"expr": "(45.45 - 72.73) / 5", "expected": -5.456},
+    {"expr": "(72.73 - 45.45)/5 + (72.73 - 27.27)/10", "expected": 10.002}
+  ],
   "boards": [
     {
       "board_num": 1,
-      "section_tag": "CORE",
-      "title": "Mesh Analysis Basics",
+      "section_tag": "HOOK",
+      "title": "When Network Reduction Stops Working — Enter Mesh & Nodal",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -21,72 +32,388 @@
         {
           "beat_num": 1,
           "kind": "line",
-          "tag": "KEY",
-          "text": "Assume clockwise mesh currents for simplicity",
-          "sub_points": [],
+          "tag": "HOOK",
+          "text": "Unit 1 Electric Circuit: **S4 & S9 DC practice**",
+          "sub_points": [
+            "Guaranteed 13M long-answer question in CT1 2026",
+            "Works on bridges & multi-source networks"
+          ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
-          "pause_after_sec": 0.5,
-          "narration": "We start by assigning a clockwise direction to each mesh current, which streamlines the sign convention."
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to video 3 of 6, 26EEE1001T Unit 1, Regulation R2026: syllabus session S4 mesh and nodal analysis, plus S9 DC practice. CT1 2026 sets put a 13-mark choice between multi-mesh and multi-node circuits — master the inspection matrix rules and those marks are locked."
         },
         {
           "beat_num": 2,
-          "kind": "formula",
-          "tag": "2M",
-          "text": "KVL for Mesh1: R1*I1+R3*(I1-I2)=V1",
-          "sub_points": [],
-          "equation": "R1*I1+R3*(I1-I2)=V1",
-          "accent": "cyan",
-          "diagram_stage": 1,
-          "pause_after_sec": 0.7,
-          "narration": "Apply KVL around Mesh 1, accounting for the shared resistor with Mesh 2."
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Pick the method with **fewer equations**",
+          "sub_points": [
+            "Count independent window-pane loops -> meshes",
+            "Count principal junctions minus 1 -> nodes"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before jumping into algebra, ask one smart question: which method gives fewer equations? Mesh analysis solves for loop currents inside each independent window pane of a planar circuit. Nodal analysis solves for voltages at every principal junction relative to one chosen reference node, ground at 0 volts. If a circuit has two meshes and three non-reference nodes, pick mesh! If it has two non-reference nodes and four loops, pick nodal!"
         },
         {
           "beat_num": 3,
-          "kind": "formula",
-          "tag": "2M",
-          "text": "KVL for Mesh2: R2*I2+R3*(I2-I1)=V2",
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Zero calculator bugs: **symmetric matrix check**",
+          "sub_points": [
+            "Purely resistive [R] and [G] matrices are symmetric",
+            "Diagonal terms always positive; off-diagonals negative"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the exam secret that saves 10 minutes and eliminates sign errors: for any purely resistive linear circuit, both the mesh resistance matrix R and the nodal conductance matrix G are perfectly symmetric across the main diagonal. Every diagonal entry is strictly positive, and every off-diagonal entry is negative or zero. Checking R12 equals R21 takes two seconds and catches sign errors before you touch your scientific calculator."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S4",
+      "title": "Mesh Current Analysis — Inspection Matrix [R][I] = [V]",
+      "diagram": {
+        "diagram_type": "matrix",
+        "title": "3-MESH SYMMETRIC [R] MATRIX",
+        "matrix_rows": [
+          ["+R11", "-R12", "-R13"],
+          ["-R21", "+R22", "-R23"],
+          ["-R31", "-R32", "+R33"]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "Assume **all mesh currents clockwise (CW)**",
           "sub_points": [],
-          "equation": "R2*I2+R3*(I2-I1)=V2",
+          "equation": "[R] [I] = [V]",
           "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "In mesh analysis, we apply KVL around each closed mesh. Always assume every mesh current — I1, I2, I3 — circulates clockwise. Look at the first row of the matrix. Diagonal entry R11 is the positive sum of every resistor bordering mesh 1. Off-diagonal entry minus R12 is the negative of the resistance shared between mesh 1 and mesh 2, negative precisely because clockwise I1 and clockwise I2 oppose each other inside that shared wall."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "RHS **Vk** = net CW **voltage rises** in mesh k",
+          "sub_points": [
+            "Battery - to + going CW -> positive (+V)",
+            "Battery + to - going CW -> negative (-V)"
+          ],
+          "equation": "",
+          "accent": "amber",
           "diagram_stage": 2,
-          "pause_after_sec": 0.7,
-          "narration": "Similarly, write KVL for Mesh 2, noting the opposite polarity on the shared element."
+          "pause_after_sec": 0.0,
+          "narration": "What goes on the right-hand side vector V? Trace around mesh k clockwise and record every voltage source you pass: stepping from minus to plus is a rise, so add it as positive; stepping from plus to minus is a drop, so subtract it. Notice that a single battery shared between two meshes enters one mesh with a plus sign and the neighboring mesh with a minus sign."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "TRAP",
+          "text": "Shared branch current = **I1 - I2**, plus **supermesh**",
+          "sub_points": [
+            "Power in shared R: (I1 - I2)² * R  (never I1²R + I2²R!)",
+            "Shared I-source -> form a supermesh + KCL constraint"
+          ],
+          "equation": "Pshared = (Ik - Ij)² · R",
+          "accent": "red",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "Keep minus signs on negative mesh currents when finding shared branch current, and compute shared resistor power as I1 minus I2 squared times R — never I1 squared R plus I2 squared R. If a current source sits on an outer edge it fixes that mesh current; if shared between two meshes, form a supermesh plus a KCL constraint."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S4",
+      "title": "Nodal Voltage Analysis & Mesh vs Nodal T-Chart",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "MESH VS NODAL ANALYSIS",
+        "left_title": "MESH (KVL)",
+        "right_title": "NODAL (KCL)",
+        "rows": [
+          {"left": "Solves loop currents (I1, I2)", "right": "Solves node voltages (V1, V2)"},
+          {"left": "Best for voltage sources", "right": "Best for current sources"},
+          {"left": "Planar networks ONLY", "right": "Works on non-planar too"},
+          {"left": "Special case: supermesh", "right": "Special case: supernode"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "Pick **reference node (0 V)**, write KCL leaving",
+          "sub_points": [],
+          "equation": "∑ (Vk - Vadj)/R + ∑ Iout = ∑ Iin",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now flip to nodal voltage analysis. Step one: pick the reference node — usually the bottom rail with the most connected wires — and define it as 0 volts ground. Step two: label the remaining n minus 1 principal nodes as V1, V2, up to V n minus 1. Step three: at each node, write KCL assuming every resistor branch current leaves that node: V k minus V adjacent divided by the branch resistance, summed equal to the net current injected into that node by current sources."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Group into **[G][V] = [I]** conductance matrix",
+          "sub_points": [
+            "Branch current: I12 = (V1 - V2) / R12",
+            "Negative I12 means actual flow is V2 -> V1"
+          ],
+          "equation": "[G] [V] = [I]",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Step four: collect coefficients into matrix form G times V equals I, where G is the symmetric conductance matrix in siemens. Again, diagonals are positive sums of conductances meeting that node, and off-diagonals are negative shared conductances. Step five: once you solve for node voltages, every branch current is a one-liner: I from node 1 to node 2 equals V1 minus V2 divided by R12. A negative answer simply tells you the real current runs from the higher-potential node to the lower-potential node."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Special case: **supernode** for floating V-source",
+          "sub_points": [
+            "V-source to ground -> fixes node voltage directly",
+            "V-source between V1 & V2 -> enclose in supernode"
+          ],
+          "equation": "V+ - V- = Vs  +  1 KCL equation",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "What if a pure voltage source connects directly between node 1 and ground? Then V1 is instantly known — one fewer equation! What if a pure voltage source floats between two non-reference nodes V1 and V2 with no series resistor? Enclose both nodes inside a single supernode boundary, write one KCL equation for all wires exiting that boundary, and pair it with the voltage constraint V plus minus V minus equals Vs. Also remember from our comparison table: mesh works only on planar circuits, while nodal handles non-planar networks too."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S9",
+      "title": "DC Nodal Practice: CT1 2026 Set C (Q6) & Set B (Q6)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set C (Q6): **Single node V**",
+          "sub_points": [
+            "10 V via 2 Ω to V; 4 Ω from V to GND",
+            "KCL: (V - 10)/2 + V/4 = 0  ->  3V = 20"
+          ],
+          "equation": "V = 20/3 = 6.667 V   |   I4Ω = 1.667 A",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Set C Q6, KCL at node V gives V minus 10 over 2 plus V over 4 equals 0. Multiply by 4: 3 V equals 20, so V equals 6.667 V, and I through 4 ohms is 6.667 over 4 equals 1.667 A."
+        },
+        {
+          "beat_num": 2,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set B (Q6): **Find node voltage Va**",
+          "sub_points": [
+            "100 V via 20 Ω to Va; 30 Ω to GND; 50+15=65 Ω to GND",
+            "Va(1/20 + 1/30 + 1/65) = 100/20 = 5"
+          ],
+          "equation": "Va = 5 / 0.09872 = 50.65 V",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Set B Q6, combine the right branch 50 plus 15 equals 65 ohms. KCL at Va gives Va times 1 over 20 plus 1 over 30 plus 1 over 65 equals 5. Conductance sum is 0.09872 siemens, so Va equals 5 over 0.09872 equals 50.65 volts."
+        },
+        {
+          "beat_num": 3,
+          "kind": "trap",
+          "tag": "WAIT",
+          "text": "Pause & Predict: **Shared 2 Ω branch** direction",
+          "sub_points": [
+            "Suppose I2 = 0.417 A (CW) & I3 = 1.083 A (CW)",
+            "What is |I3 - I2| and which way does it flow?"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Quick pause and predict before our 13-mark mesh problem! Suppose mesh 2 carries 0.417 amperes clockwise and mesh 3 carries 1.083 amperes clockwise, sharing a 2 ohm middle resistor. Pause two seconds: what is the net current through that 2 ohm resistor, and which mesh wins the direction?"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S9",
+      "title": "DC Mesh Practice: CT1 2026 Set A (Q11A) & Set D (Q11A)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "13M",
+          "text": "CT1 2026 Set A (Q11A): **3-mesh matrix [R][I] = [V]**",
+          "sub_points": [
+            "Mesh 1: 3I1 - I2 - I3 = 3",
+            "Mesh 2: -I1 + 4I2 - 2I3 = -2",
+            "Mesh 3: -I1 - 2I2 + 4I3 = +2"
+          ],
+          "equation": "I1 = 1.500 A,  I2 = 0.4167 A,  I3 = 1.0833 A",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In CT1 2026 Set A Q11A, assign clockwise I1, I2, I3. Mesh 1: 3 I1 minus I2 minus I3 equals 3. Mesh 2: minus I1 plus 4 I2 minus 2 I3 equals minus 2. Mesh 3: minus I1 minus 2 I2 plus 4 I3 equals plus 2. Matrix symmetry holds! Solving gives I1 equals 1.500 A, I2 equals 0.4167 A, and I3 equals 1.0833 A."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Shared **2 Ω current = 0.6667 A** & KVL check",
+          "sub_points": [
+            "I_2Ω = |I3 - I2| = 1.0833 - 0.4167 = 0.6667 A",
+            "Direction follows larger current (I3, right -> left)",
+            "Verify M1: 3(1.5) - 0.4167 - 1.0833 = 3.0 V OK"
+          ],
+          "equation": "I2Ω = 0.6667 A",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Subtracting gives I through the shared 2 ohm resistor: 1.0833 minus 0.4167 equals 0.6667 amperes, flowing in the direction of I3 because I3 is larger. Always spend ten seconds verifying one equation: in Mesh 1, 3 times 1.5 is 4.5, minus 0.4167 minus 1.0833 equals exactly 3.0 volts. Confirmed!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "question",
+          "tag": "13M",
+          "text": "CT1 2026 Set D (Q11A): **2-mesh with negative currents**",
+          "sub_points": [
+            "M1: 28i1 - 8i2 = 0  ->  i1 = (2/7)i2",
+            "M2: -8i1 + 28i2 = -10  ->  i2 = -0.3889 A, i1 = -0.1111 A",
+            "I_8Ω = i1 - i2 = -0.1111 - (-0.3889) = +0.2778 A"
+          ],
+          "equation": "I8Ω = +0.2778 A (downward B -> E)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Set D Q11A, Mesh 1 gives 28 i1 minus 8 i2 equals 0, so i1 equals two-sevenths i2. Mesh 2 gives minus 8 i1 plus 28 i2 equals minus 10. Solving yields i2 equals minus 0.3889 A and i1 equals minus 0.1111 A — both counter-clockwise. Keeping both signs, the central 8 ohm current is i1 minus i2 equals plus 0.2778 A downward."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "S9",
+      "title": "3-Node Nodal Practice: CT1 2026 Set A (Q11B)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "13M",
+          "text": "CT1 2026 Set A (Q11B): **3-node KCL equations**",
+          "sub_points": [
+            "N1: 0.35V1 - 0.20V2 - 0.05V3 = 0  (7V1 - 4V2 - V3 = 0)",
+            "N2: -0.20V1 + 0.30V2 - 0.10V3 = 10  (-2V1 + 3V2 - V3 = 100)",
+            "N3: -0.05V1 - 0.10V2 + 0.35V3 = 0  (-V1 - 2V2 + 7V3 = 0)"
+          ],
+          "equation": "V1 = 45.45 V,  V2 = 72.73 V,  V3 = 27.27 V",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In CT1 2026 Set A Q11B, ground the bottom rail. KCL gives Node 1: 7 V1 minus 4 V2 minus V3 equals 0; Node 2: minus 2 V1 plus 3 V2 minus V3 equals 100; Node 3: minus V1 minus 2 V2 plus 7 V3 equals 0. Off-diagonal symmetry checks out! Solving gives V1 equals 45.45 V, V2 equals 72.73 V, and V3 equals 27.27 V."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Branch current **ix (V1 -> V2)** & KCL verify",
+          "sub_points": [
+            "ix = (45.45 - 72.73) / 5 = -5.455 A",
+            "Minus sign: actual flow is V2 -> V1 (5.455 A)",
+            "N2 check: (72.73-45.45)/5 + (72.73-27.27)/10 = 10.00 A"
+          ],
+          "equation": "ix = -5.455 A",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The question asks for branch current ix directed from V1 to V2 through the 5 ohm resistor. Subtract start minus end divided by resistance: 45.45 minus 72.73 divided by 5 equals minus 5.455 amperes. The negative sign confirms actual current flows from the higher-potential node V2 down to V1 at 5.455 amperes. Verify Node 2 outflow: 5.456 plus 4.546 equals 10.00 amperes — matching the injected 10 ampere source exactly! That single verification guarantees full marks."
+        },
+        {
+          "beat_num": 3,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Don't Lose Easy Marks on **12M/13M Circuits**",
+          "sub_points": [
+            "Check R12=R21 & G12=G21 before pressing calculator",
+            "Keep minus signs when computing shared branch currents",
+            "Label arrow direction for every final branch current"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock in these three habits before moving to AC circuits. First, always verify matrix symmetry before entering numbers into your calculator. Second, never drop negative signs on solved mesh currents before computing shared resistor currents or power. Third, always state the actual physical arrow direction alongside your numerical answer."
         },
         {
           "beat_num": 4,
-          "kind": "result",
+          "kind": "line",
           "tag": "KEY",
-          "text": "Solve simultaneous equations to find I1 and I2",
-          "sub_points": [],
-          "equation": "I1=0.25A, I2=4.125A",
+          "text": "10-second **exam speed check** after solving",
+          "sub_points": [
+            "Plug I1, I2, I3 back into ONE unused KVL loop",
+            "Plug V1, V2, V3 back into ONE KCL node equation"
+          ],
+          "equation": "∑ Iout = ∑ Iin   |   ∑ Vloop = 0",
           "accent": "cyan",
-          "diagram_stage": 3,
-          "pause_after_sec": 1.0,
-          "narration": "Solving the two equations yields I1 equal to 0.25 A clockwise and I2 equal to 4.125 A anticlockwise, confirming the direction assumption for I2 was opposite."
-        },
-        {
-          "beat_num": 5,
-          "kind": "question",
-          "tag": "TRAP",
-          "text": "What sign does an off‑diagonal matrix element take if mesh currents flow opposite in a common resistor?",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 4,
+          "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Remember, opposite directions make the off‑diagonal entry negative."
+          "narration": "And make this ten-second verification a permanent habit in every CT1 and semester exam. Once your calculator outputs the mesh currents or node voltages, plug them back into just one equation you did not use as a shortcut check. If both sides agree to two decimal places, you walk away knowing all 13 marks are locked in."
         }
       ]
-    }
-  ],
-  "course_code": "26EEE1001T",
-  "regulation": "R2026",
-  "calculations": [
+    },
     {
-      "expr": "2+2",
-      "expected": 4
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "Mesh & Nodal Analysis (DC Practice)",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Mesh applies KVL for CW loop currents; Nodal applies KCL at non-reference nodes relative to 0 V ground.",
+        "core_formula": "[R][I] = [V]   |   [G][V] = [I]   |   Pshared = (I1 - I2)² · R",
+        "mini_flow": ["Pick Fewer Eqns", "Matrix + Symmetry", "Solve Unknowns", "Back-Check 1 Eqn"],
+        "top_exam_trap": "Power in a shared mesh resistor is (I1 - I2)²R — never I1²R + I2²R!"
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "result",
+          "tag": "RECAP",
+          "text": "Screenshot this **Mesh & Nodal cheat sheet**!",
+          "sub_points": [
+            "Purely resistive matrices are ALWAYS symmetric",
+            "Supermesh for shared I-source | Supernode for floating V-source"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this cheat sheet! You now have every DC method in Unit 1 — from source transformation through 3-mesh and 3-node systems. Next in video 4 of 6, we switch gears into AC circuits: sine waves, RMS, average, form factor, peak factor, and rectified waveforms."
+        }
+      ]
     }
   ]
 }

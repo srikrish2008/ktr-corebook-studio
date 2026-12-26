@@ -2,91 +2,441 @@
   "ep_num": 2,
   "total_episodes": 6,
   "episode_label": "VIDEO 2 OF 6",
-  "title": "Kirchhoff Laws and Network Reduction",
-  "subtitle": "KCL, KVL, series‑parallel simplification",
-  "used_model": "openai/gpt-oss-120b",
-  "models_used": [
-    "openai/gpt-oss-120b"
-  ],
+  "title": "Network Reduction: Series, Parallel & Series-Parallel Circuits",
+  "subtitle": "26EEE1001T Unit 1 (S3) · Systematic Req reduction & CT1 2026 solved PYQs",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": ["direct-author"],
   "isolation_warnings": [],
+  "calculations": [
+    {"expr": "12 + 6", "expected": 18},
+    {"expr": "parallel(12, 6)", "expected": 4},
+    {"expr": "parallel(12, 8)", "expected": 4.8},
+    {"expr": "2 + 4.8", "expected": 6.8},
+    {"expr": "10 + 20 + 30", "expected": 60},
+    {"expr": "60 / 3", "expected": 20},
+    {"expr": "80 + 20 + 40", "expected": 140},
+    {"expr": "parallel(10, 4)", "expected": 2.8571},
+    {"expr": "parallel(8, 1)", "expected": 0.8889},
+    {"expr": "2.8571 + 3 + 0.8889", "expected": 6.746},
+    {"expr": "25 / 6.746", "expected": 3.7059},
+    {"expr": "parallel(15, 10)", "expected": 6},
+    {"expr": "parallel(13, 3)", "expected": 2.4375},
+    {"expr": "parallel(8, 4)", "expected": 2.6667},
+    {"expr": "10 / 10.6667", "expected": 0.9375},
+    {"expr": "0.9375 * 8 / 12", "expected": 0.625},
+    {"expr": "(0.625 ** 2) * 4", "expected": 1.5625}
+  ],
   "boards": [
     {
       "board_num": 1,
-      "section_tag": "CORE",
-      "title": "Kirchhoff Fundamentals",
+      "section_tag": "HOOK",
+      "title": "Shrinking Any Resistor Web Into One Equivalent Req",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
       "beats": [
         {
           "beat_num": 1,
-          "kind": "formula",
-          "tag": "KEY",
-          "text": "KCL: ΣI_in = ΣI_out",
-          "sub_points": [],
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Unit 1 Electric Circuit: **Syllabus S3**",
+          "sub_points": [
+            "Series, parallel & series-parallel reduction",
+            "Appears in almost every CT1 2026 paper (2M & 4M)"
+          ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "At any node, the sum of currents entering equals the sum leaving."
+          "narration": "Welcome to video 2 of 6 in KTR Corebook, 26EEE1001T Unit 1, Regulation R2026. Today we master syllabus session S3: network reduction techniques covering series circuits, parallel circuits, and combined series-parallel networks. Every single CT1 2026 question paper set carried a direct 2-mark or 4-mark network reduction numerical, because reducing a tangled resistor web down to one single equivalent resistance Req lets you compute total current and total power in seconds."
         },
         {
           "beat_num": 2,
-          "kind": "formula",
+          "kind": "line",
           "tag": "KEY",
-          "text": "KVL: ΣV_drop = ΣV_rise",
-          "sub_points": [],
+          "text": "Golden sanity check: **Req rules**",
+          "sub_points": [
+            "Series Req > largest single resistor",
+            "Parallel Req < smallest single resistor"
+          ],
           "equation": "",
-          "accent": "cyan",
+          "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Around a closed loop, voltage drops equal voltage rises."
+          "narration": "Memorize this sanity check: series Req is always greater than the largest resistor; parallel Req is always strictly smaller than the smallest resistor. If 20 parallel 5 ever gives more than 5 ohms, stop immediately and recalculate."
         },
         {
           "beat_num": 3,
-          "kind": "line",
-          "tag": "2M",
-          "text": "Series resistors add: R_eq = R1+R2+...",
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Fast special case: **n identical resistors**",
+          "sub_points": [
+            "Series: n identical R  ->  Req = n * R",
+            "Parallel: n identical R  ->  Req = R / n"
+          ],
+          "equation": "Series: Req = nR   |   Parallel: Req = R / n",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "And memorize the identical-resistor shortcut, because university papers love dropping three equal 60 ohm resistors in parallel just to reward students who recognize it instantly. For n identical resistors of value R in series, Req equals n times R. For n identical resistors in parallel, Req equals R divided by n. Three 60 ohm resistors in parallel immediately collapse to 60 over 3 equals 20 ohms with zero fraction errors."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S3",
+      "title": "Series vs Parallel Connections Side by Side",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "SERIES VS PARALLEL EQUIVALENTS",
+        "left_title": "SERIES CIRCUIT",
+        "right_title": "PARALLEL CIRCUIT",
+        "rows": [
+          {"left": "Req = R1 + R2 + ... + Rn", "right": "1/Req = 1/R1 + 1/R2 + ..."},
+          {"left": "Two only: sum directly", "right": "Two only: (R1 * R2) / (R1 + R2)"},
+          {"left": "Current SAME in every element", "right": "Voltage SAME across every branch"},
+          {"left": "Voltage divides: V = V1 + V2", "right": "Current divides: I = I1 + I2"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Series: **one path**, no branch tap",
           "sub_points": [],
+          "equation": "Req = R1 + R2 + ... + Rn",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Two resistors are genuinely in series only if the node joining them has no third wire tapping off anywhere. That guarantees the exact same current flows through both. Add their resistances directly to get Req. Meanwhile, two or more resistors are genuinely in parallel only if both ends connect to the exact same pair of nodes, guaranteeing the exact same voltage across every branch."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "Product-over-sum rule for **two parallel R**",
+          "sub_points": [],
+          "equation": "Req = (R1 · R2) / (R1 + R2)",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For two parallel resistors, use product over sum: R1 R2 over R1 plus R2. So 20 parallel 5 equals 100 over 25 equals 4 ohms, smaller than 5. Warning: product over sum fails for three resistors! For three or more, use reciprocals or collapse two at a time."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Total power & **current/voltage behavior**",
+          "sub_points": [],
+          "equation": "Ptotal = V² / Req = I² · Req",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Once you collapse the entire passive resistor network into one single Req across the supply voltage V, finding total current is just I equals V over Req, and total power absorbed is V squared over Req or I squared times Req. Notice a subtle truth: power dissipated adds up regardless of whether resistors are in series or parallel. Only resistance, voltage, and current follow different combination rules."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S3",
+      "title": "The 5-Step Network Reduction Strategy",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "FAIL-SAFE REDUCTION WORKFLOW",
+        "direction": "horizontal",
+        "nodes": [
+          {"label": "1. Mark Terminals", "sublabel": "Label A, B, nodes", "color": "cyan"},
+          {"label": "2. Spot Shorts", "sublabel": "Merge jumper nodes", "color": "red"},
+          {"label": "3. Fold Inner Pairs", "sublabel": "Series then parallel", "color": "amber"},
+          {"label": "4. Back-Substitute", "sublabel": "Branch I & P", "color": "green"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "redraw", "color": "cyan"},
+          {"from_idx": 1, "to_idx": 2, "label": "peel", "color": "amber"},
+          {"from_idx": 2, "to_idx": 3, "label": "expand", "color": "green"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "CORE",
+          "text": "Always **work inward from the far end**",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Follow this four-stage workflow on every exam diagram so you never get stuck staring at slanted wires. Step one: clearly circle the two target terminals, usually labeled A and B, and assign distinct letters to every principal node. Step two: look for zero-resistance jumper wires or open dangling branches. A zero-ohm wire merges two nodes into one single electrical point, which often shorts out a parallel resistor completely. An open dangling resistor carries zero current and drops out of Req."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Step 3: **Peel layer by layer** to single Req",
+          "sub_points": [
+            "Never collapse a resistor connected to a mid-tap",
+            "Redraw mini schematic after every reduction step"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "Step three: start at the side farthest away from terminals A and B and peel inward one layer at a time. Collapse obvious series chains first, then parallel pairs sharing the exact same two labeled nodes. Redrawing the simplified circuit after each fold takes only five seconds and almost completely eliminates careless mistakes in 4-mark and 12-mark exam questions."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "EX",
+          "text": "Classic two-coil puzzle: **18 Ω series, 4 Ω parallel**",
+          "sub_points": [
+            "R1 + R2 = 18  and  (R1 * R2) / 18 = 4 -> R1 * R2 = 72",
+            "R² - 18R + 72 = 0  ->  (R - 12)(R - 6) = 0",
+            "Answer: R1 = 12 Ω, R2 = 6 Ω  (check: 12||6 = 4 Ω)"
+          ],
+          "equation": "R1 = 12 Ω,   R2 = 6 Ω",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Classic Mastery Notes puzzle: two coils give 18 ohms in series and 4 ohms in parallel. So R1 plus R2 equals 18, and R1 R2 over 18 equals 4, giving R1 R2 equals 72. The quadratic R squared minus 18 R plus 72 equals 0 factors into R minus 12 times R minus 6 equals 0. Answers: 12 ohms and 6 ohms."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 PYQs: Set B (Q1) & Set A (Q5)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "2M",
+          "text": "CT1 2026 Set B (Q1): **2 Ω + (12 Ω || 8 Ω)**",
+          "sub_points": [
+            "Parallel pair: 12 || 8 = (12 × 8) / 20 = 4.8 ohm",
+            "Series add: Req = 2 + 4.8 = 6.8 ohm"
+          ],
+          "equation": "Req = 2 + 4.8 = 6.8 Ω",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now let us work straight through four genuine CT1 2026 exam problems. First, Set B question 1 for 2 marks: find Req for R1 equals 2 ohms in series with the parallel pair R2 equals 12 ohms and R3 equals 8 ohms. Step one: 12 times 8 is 96, divided by 12 plus 8 equals 20, giving 4.8 ohms. Sanity check: 4.8 is less than 8. Step two: add the series 2 ohm resistor to get 6.8 ohms."
+        },
+        {
+          "beat_num": 2,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set A (Q5): Equivalent **Rab** step by step",
+          "sub_points": [
+            "Terminal a has 80 Ω; terminal b has 40 Ω",
+            "Middle: (10 + 20 + 30) Ω branch and two 60 Ω branches"
+          ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "When resistors share the same current, simply sum them."
+          "narration": "Next, Set A question 5 for 4 marks. We have terminals a and b with an 80 ohm resistor connected at terminal a, a 40 ohm resistor at terminal b, and between the two inner nodes sit three parallel paths: one outer series path of 10, 20, and 30 ohms, plus two 60 ohm resistors. Look how symmetrical this becomes the moment you follow step three."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Collapse outer series, then **three 60 Ω in parallel**",
+          "sub_points": [
+            "Step 1 (Series): Rs = 10 + 20 + 30 = 60 ohm",
+            "Step 2 (Parallel): Rp = 60 / 3 = 20 ohm",
+            "Step 3 (Series): Rab = 80 + 20 + 40 = 140 ohm"
+          ],
+          "equation": "Rab = 80 + 20 + 40 = 140 Ω",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Step one: collapse the series outer branch: 10 plus 20 plus 30 equals 60 ohms. Step two: now we have three identical 60 ohm resistors in parallel between the same two inner nodes! Using our identical-resistor shortcut, Rp equals 60 divided by 3 equals 20 ohms. Step three: add the terminal resistors in series: 80 plus 20 plus 40 gives Rab equals 140 ohms. Show each intermediate resistance clearly on your answer sheet so the examiner awards full step marks."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 PYQs: Set C (Q5) & Set D (Q5)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set C (Q5): **Total power at V = 5 V**",
+          "sub_points": [
+            "A-B: 10 || 4 = 2.857 ohm | B-C: 3 ohm",
+            "C-D: 8 || 1 = 0.889 ohm"
+          ],
+          "equation": "Req = 2.857 + 3 + 0.889 = 6.746 Ω",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us solve CT1 2026 Set C question 5 for 4 marks. A 5 volt source feeds three series blocks between A and D: between A and B are 10 ohms in parallel with 4 ohms; between B and C is 3 ohms; between C and D are 8 ohms in parallel with 1 ohm. Collapse A-B: 10 times 4 over 14 equals 2.857 ohms. Collapse C-D: 8 times 1 over 9 equals 0.889 ohms. Sum all three blocks in series: 2.857 plus 3 plus 0.889 equals 6.746 ohms."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Power consumed: **P = V² / Req = 3.706 W**",
+          "sub_points": [
+            "I = V / Req = 5 / 6.746 = 0.741 A",
+            "P = 25 / 6.746 = 3.706 W"
+          ],
+          "equation": "P = 5² / 6.746 = 3.706 W",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now compute total power consumed using P equals V squared divided by Req: 5 squared is 25, divided by 6.746 equals 3.706 watts. You can double-check by finding total current I equals 5 divided by 6.746 equals 0.741 amperes, then multiplying V times I: 5 times 0.741 gives 3.705 watts. Exact agreement to three decimals!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set D (Q5): **Diagonal network A–D**",
+          "sub_points": [
+            "A-B = 10 Ω, B-C = 5 Ω, diagonal A-C = 10 Ω",
+            "C-D = 7 Ω, direct A-D = 3 Ω"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now look at Set D question 5, which tricks students who forget to trace node letters. We have nodes A, B, C, and D with A to B equals 10 ohms, B to C equals 5 ohms, a diagonal A to C equals 10 ohms, C to D equals 7 ohms, and a direct A to D resistor of 3 ohms. Peel strictly from node B toward terminals A and D."
         },
         {
           "beat_num": 4,
-          "kind": "line",
-          "tag": "4M",
-          "text": "Parallel: R_eq = (R1*R2)/(R1+R2)",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
+          "kind": "result",
+          "tag": "CALC",
+          "text": "4 clean folds give **RAD = 2.4375 Ω**",
+          "sub_points": [
+            "1. A-B-C series: 10 + 5 = 15 Ω | 2. 15 || 10 = 6 Ω",
+            "3. + C-D series: 6 + 7 = 13 Ω",
+            "4. || A-D: 13 || 3 = 2.4375 Ω  (39 / 16)"
+          ],
+          "equation": "RAD = 13 || 3 = 2.4375 Ω  (39 / 16)",
+          "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "For two parallel branches, use the product over sum formula."
-        },
-        {
-          "beat_num": 5,
-          "kind": "question",
-          "tag": "TRAP",
-          "text": "If a node has three branches with 2A, 3A entering, what leaves?",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Apply KCL to find the missing current direction."
+          "narration": "Four clean folds: node B joins only 10 and 5 in series, giving 15 ohms A-to-C. Parallel with the 10 ohm diagonal gives 150 over 25 equals 6 ohms. Series with C-D 7 ohms gives 13 ohms. Finally 13 parallel 3 gives 39 over 16 equals 2.4375 ohms, smaller than 3!"
         }
       ]
-    }
-  ],
-  "course_code": "26EEE1001T",
-  "regulation": "R2026",
-  "calculations": [
+    },
     {
-      "expr": "5*0.25",
-      "expected": 1.25
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "Pause & Predict + Full Back-Substitution PYQ (Set D Q7)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "trap",
+          "tag": "WAIT",
+          "text": "Pause & Predict: **8 Ω || 4 Ω**, plus **8 Ω return**",
+          "sub_points": [
+            "Before calculating, is Req < 4 Ω or > 8 Ω?",
+            "Supply is 10 V across the whole circuit"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and predict time! In CT1 2026 Set D question 7, a 10 volt source feeds a parallel pair of 8 ohms and 4 ohms, in series with an 8 ohm return resistor. Pause for two seconds: is the total Req smaller than 4 ohms, or greater than 8 ohms?"
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "4M",
+          "text": "Req = **10.667 Ω** (must be > 8 Ω!), **I = 0.9375 A**",
+          "sub_points": [
+            "Parallel pair: 8 || 4 = 2.667 Ω  (32 / 12, < 4 Ω)",
+            "Add 8 Ω series: Req = 2.667 + 8 = 10.667 Ω (> 8 Ω)",
+            "Total current: I = 10 / 10.667 = 0.9375 A"
+          ],
+          "equation": "Req = 10.667 Ω   |   I = 0.9375 A",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "It is greater than 8 ohms! The parallel pair 8 and 4 collapses to 32 over 12 equals 2.667 ohms, which is indeed less than 4 ohms. Adding the 8 ohm series return resistor lifts total Req to 10.667 ohms. Therefore total source current is 10 divided by 10.667 equals 0.9375 amperes."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Back-substitute to find **I_4Ω & P_4Ω**",
+          "sub_points": [
+            "I_4Ω = 0.9375 × 8 / (8 + 4) = 0.625 A",
+            "P_4Ω = (0.625)² × 4 = 1.5625 W"
+          ],
+          "equation": "I4Ω = 0.625 A   |   P4Ω = 1.5625 W",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now work backward to find current and power in the 4 ohm branch. The total current 0.9375 amperes enters the parallel 8 and 4 ohm pair. Using the opposite-resistor rule, I through 4 ohms equals 0.9375 times 8 divided by 12, which is exactly 0.625 amperes. Notice that is twice the current through the 8 ohm branch, 0.3125 amperes, because 4 ohms is half the resistance. Finally, power dissipated in the 4 ohm resistor is I squared times R equals 0.625 squared times 4 equals 1.5625 watts."
+        },
+        {
+          "beat_num": 4,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Avoid These **3 Reduction Mistakes**",
+          "sub_points": [
+            "Never apply (R1*R2)/(R1+R2) to 3 resistors at once",
+            "Never treat a mid-tapped branch as pure series",
+            "Always check P = Ibranch² * R, never Itotal² * R"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember these three exam traps. One, never try product-over-sum on three resistors simultaneously. Two, never add resistors in series if there is a branch wire tapping the node between them. Three, when finding power in one branch resistor, always use that branch's own current squared times R, never total source current."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "Network Reduction: Series-Parallel Req",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Collapse inward from far end using node letters: series adds R, parallel shrinks below min R.",
+        "core_formula": "Series: R1 + R2   |   Two Parallel: (R1·R2)/(R1+R2)   |   n Equal ||: R/n",
+        "mini_flow": ["Label Nodes", "Spot Shorts", "Fold Inward", "Back-Substitute"],
+        "top_exam_trap": "Product-over-sum works for TWO parallel resistors only — never three!"
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "result",
+          "tag": "RECAP",
+          "text": "Screenshot & lock in **S3 reduction**!",
+          "sub_points": [
+            "Parallel Req < min(R1, R2)",
+            "Show every intermediate fold for 4M/12M step marks"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Take a screenshot of this cheat sheet. Remember: label nodes, spot shorts, fold inward one layer at a time, and back-substitute for branch current and power. In video 3 of 6, we move to the heavyweight 13-mark questions of CT1: Mesh Current Analysis and Nodal Voltage Analysis."
+        }
+      ]
     }
   ]
 }

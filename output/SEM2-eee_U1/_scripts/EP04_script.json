@@ -2,83 +2,436 @@
   "ep_num": 4,
   "total_episodes": 6,
   "episode_label": "VIDEO 4 OF 6",
-  "title": "Fundamentals of AC Waveforms",
-  "subtitle": "Sine wave properties, RMS, average, form & peak factors, rectified waves",
-  "used_model": "openai/gpt-oss-120b",
-  "models_used": [
-    "openai/gpt-oss-120b"
-  ],
+  "title": "AC Waveforms: RMS, Average, Form & Peak Factors",
+  "subtitle": "26EEE1001T Unit 1 (S5) · Sine wave, half-wave & full-wave derivations + CT1 2026 PYQs",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": ["direct-author"],
   "isolation_warnings": [],
+  "calculations": [
+    {"expr": "1 / 50", "expected": 0.02},
+    {"expr": "2 * pi * 50", "expected": 314.1593},
+    {"expr": "325 / sqrt(2)", "expected": 229.8097},
+    {"expr": "2 * 325 / pi", "expected": 206.9014},
+    {"expr": "pi / (2 * sqrt(2))", "expected": 1.1107},
+    {"expr": "sqrt(2)", "expected": 1.4142},
+    {"expr": "10 / pi", "expected": 3.1831},
+    {"expr": "10 / 2", "expected": 5.0},
+    {"expr": "pi / 2", "expected": 1.5708},
+    {"expr": "4 / (pi ** 2)", "expected": 0.4053},
+    {"expr": "8 / (pi ** 2)", "expected": 0.8106}
+  ],
   "boards": [
     {
       "board_num": 1,
-      "section_tag": "CORE",
-      "title": "Pure sine and rectified wave fundamentals",
+      "section_tag": "HOOK",
+      "title": "Why 230 V AC Really Peaks at 325 V!",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
       "beats": [
         {
           "beat_num": 1,
-          "kind": "formula",
-          "tag": "KEY",
-          "text": "Vrms = Vm/√2 for pure sine",
-          "sub_points": [],
-          "equation": "Vrms = Vm/√2",
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Unit 1 Electric Circuit: **Syllabus S5 (AC basics)**",
+          "sub_points": [
+            "Pure sine wave RMS, average, form & peak factors",
+            "Half-wave & full-wave rectified sine waveforms"
+          ],
+          "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "The RMS value of a pure sine wave equals its peak divided by the square root of two."
+          "narration": "Welcome to video 4 of 6 in KTR Corebook, 26EEE1001T Unit 1, Regulation R2026. Today we cross from DC into AC with syllabus session S5: sine wave basics, RMS value, average value, form factor, peak factor, and rectified sine waves. Here is a great reality check to start: your Indian wall socket says 230 volts, 50 hertz — yet the actual peak voltage swings all the way up to plus 325 volts and down to minus 325 volts every 20 milliseconds! Why? Because every voltmeter displays RMS, not peak."
         },
         {
           "beat_num": 2,
           "kind": "formula",
-          "tag": "KEY",
-          "text": "Vavg (half‑cycle) = 2Vm/π",
-          "sub_points": [],
-          "equation": "Vavg = 2*Vm/π",
-          "accent": "cyan",
+          "tag": "LAW",
+          "text": "Sinusoidal equation & **50 Hz India mains**",
+          "sub_points": [
+            "f = 50 Hz  ->  T = 1/f = 0.02 s = 20 ms",
+            "Angular frequency omega = 2 * pi * f = 314.16 rad/s"
+          ],
+          "equation": "v(t) = Vm · sin(ωt)   |   ω = 2πf = 2π / T",
+          "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "The average value over a half‑cycle is two times the peak over pi."
+          "narration": "Standard sine wave: v of t equals V m sine omega t, where omega equals 2 pi f. In India, f is 50 hertz, period T is 20 milliseconds, and omega is 314.16 rad per second — so sin 314t always means 50 hertz!"
         },
         {
           "beat_num": 3,
-          "kind": "formula",
+          "kind": "line",
           "tag": "KEY",
-          "text": "Form factor Kf = Vrms/Vavg = 1.11",
-          "sub_points": [],
-          "equation": "Kf = Vrms/Vavg",
+          "text": "4 core AC definitions every exam asks",
+          "sub_points": [
+            "RMS: equivalent DC for same heating effect",
+            "Average: mean over half-cycle (full sine avg = 0)",
+            "Form factor = RMS / Avg  |  Peak (crest) factor = Peak / RMS"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four definitions: RMS is the equivalent DC value giving the same heating effect. Average is the half-cycle mean, since full-cycle pure sine average is zero. Form factor equals RMS over average. Peak, or crest, factor equals maximum peak over RMS."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S5",
+      "title": "Pure Sine Wave — Waveform & Factors",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "PURE SINE WAVE: v(θ) = Vm sin θ (Vm = 1)",
+        "x_label": "Angle θ (deg)",
+        "y_label": "v / Vm",
+        "curve_label": "sin(θ)",
+        "points": [
+          [0, 0.0], [30, 0.5], [60, 0.866], [90, 1.0], [120, 0.866], [150, 0.5],
+          [180, 0.0], [210, -0.5], [240, -0.866], [270, -1.0], [300, -0.866], [330, -0.5], [360, 0.0]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "CORE",
+          "text": "Positive half **(0 to π)** & negative half **(π to 2π)**",
+          "sub_points": [
+            "Peak occurs at 90 deg (+Vm) and 270 deg (-Vm)",
+            "Zero crossings at 0, 180, and 360 deg"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Look at the pure sine wave plotting one full cycle from 0 to 360 degrees, or 0 to 2 pi radians. It starts at zero, rises smoothly to plus V m at 90 degrees, returns to zero at 180 degrees, dips to minus V m at 270 degrees, and finishes at zero at 360 degrees. Because the negative half mirrors the positive half identically, squaring the waveform makes both halves positive — which is why RMS never cancels to zero."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "CALC",
+          "text": "Pure sine ratios (using **Vm = 325 V** mains check)",
+          "sub_points": [
+            "Vrms = Vm / √2 = 0.707 Vm  (≈ 229.8 V)",
+            "Vavg (half-cycle) = 2Vm / π = 0.637 Vm  (≈ 206.9 V)"
+          ],
+          "equation": "FF = 1.11   |   KF = 1.414",
+          "accent": "green",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "For a pure sine wave, RMS equals V m divided by root 2, which is 0.707 times V m. Check our mains example: 325 divided by root 2 gives 229.8 volts — right at 230 volts! The half-cycle average equals 2 V m divided by pi, which is 0.637 times V m, around 206.9 volts for 325 volt peak. Dividing RMS by average gives form factor FF equals pi divided by 2 root 2, which is 1.11. Dividing peak by RMS gives crest factor KF equals root 2, which is 1.414."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember: **RMS > half-cycle Avg** (FF > 1)",
+          "sub_points": [
+            "Pure DC has FF = 1.00 and KF = 1.00",
+            "Peakier wave -> higher KF & FF"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Here is an instant sanity check for any waveform: RMS is always greater than or equal to average, so form factor is always 1 or higher. A flat DC line has form factor 1.0 and peak factor 1.0. A smooth pure sine wave sits at 1.11 and 1.414. And a choppy wave with blank zero intervals jumps even higher — watch what happens when we block the negative cycle next!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S5",
+      "title": "CT1 2026 PYQ: Pure Sine RMS Derivation (Set A Q7)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set A (Q7): **Derive RMS of sine wave**",
+          "sub_points": [
+            "Start: i(θ) = Im sin θ over 0 to 2π",
+            "RMS definition: Irms = √[ (1/2π) ∫ i² dθ ]"
+          ],
+          "equation": "Irms² = (1 / 2π) ∫₀²π Im² sin²θ dθ",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us write out the exact 4-mark derivation from CT1 2026 Set A question 7: derive the RMS value of a sinusoidal waveform. Begin with instantaneous current i of theta equals I m sine theta over one full cycle from 0 to 2 pi. Write the formal RMS definition: square the current, take its mean over 2 pi, and take the square root."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "STEP",
+          "text": "Apply trig identity **sin²θ = (1 - cos 2θ) / 2**",
+          "sub_points": [
+            "Mean square = (Im² / 4π) ∫₀²π (1 - cos 2θ) dθ",
+            "Integrate: [θ - (sin 2θ)/2] from 0 to 2π = 2π"
+          ],
+          "equation": "Irms² = (Im² / 4π) · (2π) = Im² / 2",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Form factor is the ratio of RMS to average, about 1.11 for a pure sine."
+          "narration": "Substitute the trig identity sine squared theta equals 1 minus cosine 2 theta, all divided by 2. Pull the constant I m squared over 4 pi outside the integral. Integrating 1 minus cosine 2 theta gives theta minus sine 2 theta divided by 2, evaluated from 0 to 2 pi. Because sine 4 pi and sine 0 are both zero, the entire bracket collapses cleanly to just 2 pi! Multiply I m squared over 4 pi by 2 pi, and the pi cancels out leaving I m squared over 2."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "KEY",
+          "text": "Final sine RMS & **half-cycle average**",
+          "sub_points": [
+            "Irms = Im / √2 = 0.707 Im   |   Vrms = Vm / √2",
+            "Half-cycle Iavg = (1/π) ∫₀π Im sin θ dθ = 2Im / π = 0.637 Im"
+          ],
+          "equation": "Irms = Im / √2 = 0.707 Im   |   Iavg = 2Im / π = 0.637 Im",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Take the square root to finish your 4-mark proof: I rms equals I m over root 2, which equals 0.707 I m. Same exact steps give V rms equals V m over root 2 for voltage. And right below it, remember the 3-line half-cycle average derivation: integrate I m sine theta from 0 to pi, divide by pi. Minus cosine theta from 0 to pi gives 1 minus negative 1 equals 2, so I average equals 2 I m over pi, or 0.637 I m."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S5",
+      "title": "Half-Wave Rectified Sine Wave & Set C (Q7) Proof",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "HALF-WAVE RECTIFIED SINE (ZERO FROM π TO 2π)",
+        "x_label": "Angle θ (deg)",
+        "y_label": "v / Vm",
+        "curve_label": "half-wave",
+        "points": [
+          [0, 0.0], [30, 0.5], [60, 0.866], [90, 1.0], [120, 0.866], [150, 0.5],
+          [180, 0.0], [210, 0.0], [240, 0.0], [270, 0.0], [300, 0.0], [330, 0.0], [360, 0.0]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "4M",
+          "text": "CT1 2026 Set C (Q7): **0 to π conducts, π to 2π = 0**",
+          "sub_points": [
+            "Period is still FULL 2π cycle!",
+            "Average: Vavg = (1/2π) ∫₀π Vm sin θ dθ = Vm / π"
+          ],
+          "equation": "Vavg = Vm / π  (≈ 0.318 Vm)",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Now look closely at the half-wave rectified sine graph — and notice the flat zero stretch from 180 to 360 degrees. Because the negative half-cycle is blocked by the single diode, v of theta equals V m sine theta from 0 to pi, and zero from pi to 2 pi. Here is the golden rule for CT1 2026 Set C question 7: the upper limit of integration shrinks to pi, but the period divisor stays 2 pi! So average value is 1 over 2 pi times 2 V m, giving V m over pi, about 0.318 times V m."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "CALC",
+          "text": "Half-wave RMS derivation (**period = 2π**)",
+          "sub_points": [
+            "Vrms² = (1/2π) ∫₀π Vm² sin²θ dθ = (Vm²/4π) · π = Vm² / 4",
+            "Square root: Vrms = Vm / 2 = 0.500 Vm"
+          ],
+          "equation": "Vrms = Vm / 2 = 0.5 Vm",
+          "accent": "green",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "Now derive half-wave RMS step by step. Put V m squared sine squared theta inside the integral from 0 to pi, still divided by 2 pi. Using sine squared theta equals 1 minus cosine 2 theta over 2, we pull out V m squared over 4 pi. Integrating from 0 to pi leaves simply pi inside the brackets. Divide pi by 4 pi to get V m squared over 4. Taking the square root gives V rms equals V m divided by 2, exactly 0.5 times V m!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "KEY",
+          "text": "Half-wave **Kf = 1.57, Kp = 2, max η = 40.6%**",
+          "sub_points": [
+            "Form factor Kf = (Vm/2) / (Vm/π) = π / 2 = 1.57",
+            "Peak factor Kp = Vm / (Vm/2) = 2.00",
+            "Max rectifier efficiency = 4 / π² ≈ 40.6%"
+          ],
+          "equation": "Kf = 1.57  |  Kp = 2.00  |  ηmax = 40.6%",
+          "accent": "amber",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Divide to finish: half-wave form factor equals pi over 2 equals 1.57, peak factor equals 2, and maximum rectifier efficiency is 4 over pi squared, about 40.6 percent. For V m equals 10 V, V avg is 3.18 V and V rms is 5 V."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S5",
+      "title": "Full-Wave Rectified Sine Wave (Double the DC Average!)",
+      "diagram": {
+        "diagram_type": "graph",
+        "title": "FULL-WAVE RECTIFIED SINE: |sin θ|",
+        "x_label": "Angle θ (deg)",
+        "y_label": "v / Vm",
+        "curve_label": "|sin(θ)|",
+        "points": [
+          [0, 0.0], [30, 0.5], [60, 0.866], [90, 1.0], [120, 0.866], [150, 0.5],
+          [180, 0.0], [210, 0.5], [240, 0.866], [270, 1.0], [300, 0.866], [330, 0.5], [360, 0.0]
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "CORE",
+          "text": "Both halves conduct: **repeats every π radians**",
+          "sub_points": [
+            "Negative half flips upright into positive bump",
+            "New period is π — twice the ripple frequency"
+          ],
+          "equation": "v(θ) = Vm |sin θ|",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Now look at a full-wave rectified sine wave. Instead of throwing away the negative half-cycle, a bridge or center-tapped rectifier flips it upright! So the output repeats identically every pi radians, not 2 pi radians, delivering twice the output ripple frequency and eliminating the dead zero gap."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "CALC",
+          "text": "Full-wave **Vavg = 2Vm/π, Vrms = Vm/√2**",
+          "sub_points": [
+            "Vavg = 2Vm / π ≈ 0.637 Vm  (doubles DC output!)",
+            "Vrms = Vm / √2 ≈ 0.707 Vm  (heating matches sine)"
+          ],
+          "equation": "Vavg = 0.637 Vm   |   Vrms = 0.707 Vm",
+          "accent": "green",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "Because every bump has the exact same shape as the positive half of a pure sine wave, integrating over the new period pi yields V avg equals 2 V m over pi, about 0.637 times V m — double the average DC value! Meanwhile, squaring flips negative bumps upward anyway, so RMS equals V m over root 2, about 0.707 times V m."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "KEY",
+          "text": "Full-wave **Kf = 1.11, Kp = 1.414, max η = 81.2%**",
+          "sub_points": [
+            "Form factor Kf = π / (2√2) = 1.11",
+            "Peak factor Kp = √2 = 1.414",
+            "Max rectifier efficiency = 8 / π² ≈ 81.2%"
+          ],
+          "equation": "Kf = 1.11  |  Kp = 1.414  |  ηmax = 81.2%",
+          "accent": "amber",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Divide them cleanly: for a full-wave rectified sine wave, form factor equals 1.11, peak factor equals 1.414, and maximum theoretical efficiency equals 8 divided by pi squared, roughly 81.2 percent — exactly twice the efficiency of the single-diode circuit!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "Pause & Predict + Classic S5 Numerical Check",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "trap",
+          "tag": "WAIT",
+          "text": "Pause & Predict: **Half-wave with Vm = 10 V**",
+          "sub_points": [
+            "Do NOT use 0.707 or 0.637 here!",
+            "Compute Vavg and Vrms mentally"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Two-second pause and predict trap! Suppose a half-wave rectifier receives a sinusoidal input with peak voltage V m equals 10 volts. Pause right now and state both its DC average voltage V avg and its RMS voltage V rms."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Half-wave answer: **Vavg = 3.18 V, Vrms = 5 V**",
+          "sub_points": [
+            "Vavg = Vm / π = 3.183 V  (Vm = 10 V)",
+            "Vrms = Vm / 2 = 5.00 V  (period divisor 2π kept!)",
+            "Check Kf = 5 / 3.183 = 1.57, Kp = 10 / 5 = 2"
+          ],
+          "equation": "Vavg = 3.18 V   |   Vrms = 5.0 V",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check your answer! Because this is half-wave, V avg equals 10 divided by pi, which is 3.18 volts, and V rms equals 10 divided by 2, which is 5 volts. Divide 5 by 3.183 and you land right back on form factor 1.57. Divide 10 by 5 and you get peak factor 2. Every number locks together!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Top 3 S5 Exam Mistakes to Block",
+          "sub_points": [
+            "Full-cycle pure sine average = 0 (use half-cycle!)",
+            "Half-wave integral limit = π, period divisor = 2π",
+            "Always convert Vm from sin(ωt) to Vrms before P = V²/R"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never fall for these three classic S5 blunders. First, the average of a pure sine wave over a complete 2 pi cycle is zero — only the half-cycle average is nonzero. Second, in the half-wave derivation, integrate from 0 to pi because the second half is zero, but ALWAYS keep 1 over 2 pi outside! Third, whenever a question prints v of t equals V m sine omega t, remember the number in front is peak V m, never RMS."
         },
         {
           "beat_num": 4,
-          "kind": "formula",
+          "kind": "line",
           "tag": "KEY",
-          "text": "Peak factor Kp = Vm/Vrms = 1.414",
-          "sub_points": [],
-          "equation": "Kp = Vm/Vrms",
+          "text": "Instant **peak-to-RMS check** for 230 V India mains",
+          "sub_points": [
+            "Pure sine mains: 230 V RMS  ->  peak 325.3 V (× √2)",
+            "Frequency f = 50 Hz  ->  T = 20 ms, ω = 314.16 rad/s"
+          ],
+          "equation": "v(t) = 325.3 · sin(314.16t) V",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Peak factor is the ratio of peak to RMS, approximately 1.414."
+          "narration": "Let us tie back to our opening hook so it sticks forever. Indian domestic mains is rated at 230 volts RMS, 50 hertz. Multiply 230 by square root of 2 and you get peak voltage 325.3 volts. So the instantaneous voltage equation at your wall socket is v of t equals 325.3 sine 314.16 t volts."
         }
       ]
-    }
-  ],
-  "course_code": "26EEE1001T",
-  "regulation": "R2026",
-  "calculations": [
-    {
-      "expr": "10/sqrt(2)",
-      "expected": 7.07
     },
     {
-      "expr": "2*10/3.14159",
-      "expected": 6.37
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "AC Waveforms, RMS, Average & Factors",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "RMS gives DC-equivalent heating; Form Factor = RMS/Avg; Peak (Crest) Factor = Peak/RMS.",
+        "core_formula": "Pure Sine: Vrms = Vm/√2   |   Half-Wave: Vrms = Vm/2, Vavg = Vm/π",
+        "mini_flow": ["v=Vm sin(ωt)", "Square & Mean", "Divide Ratios", "Check Limits"],
+        "top_exam_trap": "In half-wave proofs, integrate 0 to π while keeping period divisor 2π (max η = 40.6%)."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "result",
+          "tag": "RECAP",
+          "text": "Screenshot this **AC Waveform cheat sheet**!",
+          "sub_points": [
+            "Half-wave: Vrms = 0.5 Vm, Vavg = 0.318 Vm, ηmax = 40.6%",
+            "Full-wave: double the DC average and double efficiency"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet! You now own both the 4-mark pure sine RMS derivation and the half-wave RMS derivation from CT1 2026. In video 5 of 6, we wire resistors, inductors, and capacitors into single-phase AC circuits: pure R, L, C plus series RL, RC, RLC, phasors, and the power triangle."
+        }
+      ]
     }
   ]
 }

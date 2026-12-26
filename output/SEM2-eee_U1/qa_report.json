@@ -4,11 +4,14 @@
   "status": "PASS",
   "episode_count": 6,
   "expected_count": 6,
+  "total_words": 7891,
+  "est_duration_min": 57.18,
   "session_coverage": {
     "S1": {
       "title": "DC circuits: Types, transformation, and combination of DC sources",
       "covered_by": [
-        "EP01"
+        "EP01",
+        "EP03"
       ],
       "matched_keywords": [
         "DC source",
@@ -22,13 +25,18 @@
     "S2": {
       "title": "Kirchhoff's current law and Kirchhoff's voltage law",
       "covered_by": [
+        "EP01",
         "EP02",
         "EP03",
+        "EP05",
         "EP06"
       ],
       "matched_keywords": [
         "KCL",
         "KVL",
+        "Kirchhoff's current law",
+        "Kirchhoff's voltage law",
+        "current division",
         "loop",
         "node"
       ]
@@ -37,83 +45,119 @@
       "title": "Network reduction technique: Series, parallel, and series-parallel circuits",
       "covered_by": [
         "EP01",
-        "EP02"
+        "EP02",
+        "EP03",
+        "EP05",
+        "EP06"
       ],
       "matched_keywords": [
+        "Req",
+        "equivalent resistance",
         "network reduction",
+        "parallel circuit",
+        "series circuit",
         "series-parallel"
       ]
     },
     "S4": {
       "title": "Mesh current analysis and Nodal voltage analysis",
       "covered_by": [
-        "EP03",
-        "EP06"
+        "EP02",
+        "EP03"
       ],
       "matched_keywords": [
         "mesh analysis",
-        "nodal analysis"
+        "mesh current analysis",
+        "nodal analysis",
+        "nodal voltage analysis",
+        "reference node",
+        "supermesh",
+        "supernode"
       ]
     },
     "S5": {
       "title": "AC circuits: Sine wave, RMS, average, form factor, peak factor, and rectified sine wave",
       "covered_by": [
-        "EP04"
+        "EP03",
+        "EP04",
+        "EP06"
       ],
       "matched_keywords": [
         "RMS value",
         "average value",
+        "crest factor",
         "form factor",
+        "half-wave rectifier",
         "peak factor",
+        "rectified sine wave",
         "sine wave"
       ]
     },
     "S6": {
       "title": "Single-phase AC circuits: Analysis of pure R, L, and C circuits",
       "covered_by": [
-        "EP05"
+        "EP04",
+        "EP05",
+        "EP06"
       ],
       "matched_keywords": [
         "XC",
         "XL",
-        "phase angle"
+        "capacitive reactance",
+        "phase angle",
+        "pure C",
+        "pure L",
+        "pure R"
       ]
     },
     "S7": {
       "title": "Analysis of RL, RC, RLC series circuits, power, power factor, and phasor diagram",
       "covered_by": [
+        "EP04",
         "EP05",
         "EP06"
       ],
       "matched_keywords": [
-        "RLC series",
+        "RC series",
+        "apparent power",
         "impedance",
+        "phasor diagram",
         "power factor",
+        "power triangle",
+        "reactive power",
         "real power"
       ]
     },
     "S8": {
       "title": "Three-phase AC system: Star and delta winding connections, line vs phase quantities",
       "covered_by": [
-        "EP05"
+        "EP05",
+        "EP06"
       ],
       "matched_keywords": [
+        "balanced three-phase power",
         "delta",
         "line current",
         "line voltage",
         "phase current",
         "phase voltage",
         "star",
-        "three phase"
+        "three phase",
+        "winding connections"
       ]
     },
     "S9": {
       "title": "Practice: Mesh and nodal analysis in DC circuits; power and power factor measurement in single-phase AC circuits",
       "covered_by": [
+        "EP04",
+        "EP05",
         "EP06"
       ],
       "matched_keywords": [
-        "single phase AC"
+        "measurement of power",
+        "power factor measurement",
+        "single phase AC",
+        "wattmeter"
       ]
     }
   },
@@ -124,6 +168,10 @@
       "episode": "EP01",
       "ep_num": 1,
       "status": "PASS",
+      "word_count": 1384,
+      "board_count": 7,
+      "beat_count": 22,
+      "est_duration_min": 10.03,
       "errors": [],
       "warnings": []
     },
@@ -131,6 +179,10 @@
       "episode": "EP02",
       "ep_num": 2,
       "status": "PASS",
+      "word_count": 1335,
+      "board_count": 7,
+      "beat_count": 21,
+      "est_duration_min": 9.67,
       "errors": [],
       "warnings": []
     },
@@ -138,6 +190,10 @@
       "episode": "EP03",
       "ep_num": 3,
       "status": "PASS",
+      "word_count": 1256,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.1,
       "errors": [],
       "warnings": []
     },
@@ -145,6 +201,10 @@
       "episode": "EP04",
       "ep_num": 4,
       "status": "PASS",
+      "word_count": 1318,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.55,
       "errors": [],
       "warnings": []
     },
@@ -152,6 +212,10 @@
       "episode": "EP05",
       "ep_num": 5,
       "status": "PASS",
+      "word_count": 1288,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.33,
       "errors": [],
       "warnings": []
     },
@@ -159,6 +223,10 @@
       "episode": "EP06",
       "ep_num": 6,
       "status": "PASS",
+      "word_count": 1310,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.49,
       "errors": [],
       "warnings": []
     }

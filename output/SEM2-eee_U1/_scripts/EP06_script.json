@@ -2,18 +2,36 @@
   "ep_num": 6,
   "total_episodes": 6,
   "episode_label": "VIDEO 6 OF 6",
-  "title": "Practice: DC Mesh/Nodal & Single-Phase AC Power Measurement",
-  "subtitle": "Mesh/Nodal analysis and AC power factor practice",
-  "used_model": "openai/gpt-oss-120b",
-  "models_used": [
-    "openai/gpt-oss-120b"
-  ],
+  "title": "Three-Phase Star/Delta & Single-Phase AC Power Measurement",
+  "subtitle": "26EEE1001T Unit 1 (S8 & S9 AC) · Balanced 3-φ winding connections, wattmeter & 13M PYQs",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": ["direct-author"],
   "isolation_warnings": [],
+  "calculations": [
+    {"expr": "415 / sqrt(3)", "expected": 239.6004},
+    {"expr": "400 / sqrt(3)", "expected": 230.9401},
+    {"expr": "sqrt(3) * 400 * 10 * 0.8", "expected": 5542.5626},
+    {"expr": "3 * (400 / sqrt(3)) * 10 * 0.8", "expected": 5542.5626},
+    {"expr": "20000 / (400 * 0.8)", "expected": 62.5},
+    {"expr": "400 / 62.5", "expected": 6.4},
+    {"expr": "6.4 * 0.8", "expected": 5.12},
+    {"expr": "6.4 * 0.6", "expected": 3.84},
+    {"expr": "sqrt(2) * 400", "expected": 565.6854},
+    {"expr": "sqrt(2) * 62.5", "expected": 88.3883},
+    {"expr": "141.4 / sqrt(2)", "expected": 99.9849},
+    {"expr": "700 / (100 * 0.707)", "expected": 9.901},
+    {"expr": "100 / 9.901", "expected": 10.1},
+    {"expr": "10.1 * 0.707", "expected": 7.1407},
+    {"expr": "1 / (314 * 7.14)", "expected": 0.000446},
+    {"expr": "1600 / (230 * 8)", "expected": 0.8696}
+  ],
   "boards": [
     {
       "board_num": 1,
-      "section_tag": "CORE",
-      "title": "Mesh/Nodal & Power Measurement Overview",
+      "section_tag": "HOOK",
+      "title": "Why Three-Phase AC Powers Every Factory & Grid",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -21,72 +39,389 @@
         {
           "beat_num": 1,
           "kind": "line",
-          "tag": "KEY",
-          "text": "Mesh analysis solves loop currents via KVL",
-          "sub_points": [],
+          "tag": "HOOK",
+          "text": "Video 6 of 6 · **S8 (3-phase) & S9 (AC measurement)**",
+          "sub_points": [
+            "Balanced three-phase winding connections (R, Y, B)",
+            "Single-phase AC wattmeter & power factor measurement"
+          ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "We write KVL around each independent loop to form simultaneous equations."
+          "narration": "Welcome to video 6 of 6 — the finale of KTR Corebook 26EEE1001T Unit 1, Electric Circuit, Regulation R2026! Today we complete syllabus session S8 on balanced three-phase AC systems, winding connections, and line versus phase quantities, AND we complete the AC half of syllabus session S9: measurement of power and power factor in single phase AC circuits using a wattmeter. Three-phase questions were free 2-mark points in three out of four CT1 2026 sets, and instant AC power equations appeared as a full 13-mark problem!"
         },
         {
           "beat_num": 2,
-          "kind": "formula",
-          "tag": "2M",
-          "text": "I1*R1+I2*R2=Vsource",
-          "sub_points": [],
-          "equation": "I1*R1+I2*R2=Vsource",
-          "accent": "cyan",
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three equal sine waves **displaced by 120°**",
+          "sub_points": [
+            "Standard phase sequence: R, Y, B (120° apart)",
+            "Benefits: smoother torque, less copper, higher power"
+          ],
+          "equation": "",
+          "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Example: two-loop circuit with shared resistor."
+          "narration": "What exactly is a balanced three-phase AC system? It consists of three equal-magnitude sinusoidal voltages generated with an exact phase displacement of 120 electrical degrees between consecutive phases, labeled R, Y, and B — Red, Yellow, Blue. Compared with single-phase supply, a balanced three-phase system delivers smoother non-pulsating torque to motors, transmits more power with significantly less conductor copper, and gives engineers two standard winding connections: Star and Delta."
         },
         {
           "beat_num": 3,
           "kind": "line",
-          "tag": "TRAP",
-          "text": "Nodal analysis uses KCL at each node",
-          "sub_points": [],
+          "tag": "KEY",
+          "text": "One-line memory anchor for **3-phase exams**",
+          "sub_points": [
+            "Star (Y): divides voltage (Vph = VL / √3)",
+            "Delta (Δ): divides current (Iph = IL / √3)"
+          ],
           "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Burn this single memory sentence into your brain and you will never swap Star and Delta in an exam: Star divides voltage; Delta divides current. Now let us inspect Star on its own board first, and Delta on its own board right after, so both formulas stay crystal clear with zero mix-ups."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S8",
+      "title": "Balanced Star (Y) Winding Connection & CT1 2M PYQs",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Star (Y) connection: **4-wire system with Neutral (N)**",
+          "sub_points": [
+            "Common neutral point ties R, Y, B tails together",
+            "Used in Indian distribution: 400-415 V line / 230-240 V phase"
+          ],
+          "equation": "VL = √3 · Vph   |   IL = Iph",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Sum of currents leaving a node equals zero, giving node voltage equations."
+          "narration": "In a Star, or Wye, winding connection, the finishing ends of all three coils join together at one common neutral point N, giving a 3-phase 4-wire supply: R, Y, B, and N. Each line wire connects straight through one winding coil, so line current equals phase current: IL equals Iph. Meanwhile, the line voltage measured between any two outer lines is the vector difference of two phase voltages separated by 120 degrees, giving line voltage VL equals square root of 3 times Vph — equivalently Vph equals VL divided by root 3."
+        },
+        {
+          "beat_num": 2,
+          "kind": "question",
+          "tag": "2M",
+          "text": "CT1 2026 Set A (Q1) & Set D (Q2): **VL = 415 V**",
+          "sub_points": [
+            "Set A (Q1): VL = 415 V, IL = 5 A  ->  find Vph & Iph",
+            "Vph = 415 / √3 = 239.6 V  (√3 ≈ 1.732)",
+            "Iph = IL = 5 A  (same winding current!)"
+          ],
+          "equation": "415 / √3 = 239.6 V   |   Iph = 5 A",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch how effortless the actual CT1 2026 questions are! Set A question 1 gives a balanced star-connected load with line voltage VL equals 415 volts and line current IL equals 5 amperes. Dividing 415 by square root of 3, about 1.732, gives phase voltage Vph equals 239.6 volts. And because it is a star connection, phase current equals line current: Iph equals 5 amperes. Notice Set D question 2 asks the exact same 415 volt star voltage calculation — another guaranteed 2 marks!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "2M",
+          "text": "CT1 2026 Set C (Q2): **VL = 400 V, IL = 2 A**",
+          "sub_points": [
+            "Vph = 400 / √3 = 230.94 V",
+            "Iph = IL = 2 A"
+          ],
+          "equation": "400 / √3 = 230.94 V   |   Iph = 2 A",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "And look at Set C question 2: balanced star-connected load with line voltage 400 volts RMS and line current 2 amperes. Divide 400 by root 3 to get phase voltage 230.94 volts — that is where India's familiar 230 volt single-phase household socket comes from, tapping one line and neutral! And phase current equals 2 amperes."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S8",
+      "title": "Balanced Delta (Δ) Winding Connection & 3-Phase Power",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Delta (Δ) connection: **3-wire closed loop, no Neutral**",
+          "sub_points": [
+            "Each winding sits directly across two line wires",
+            "Used for 3-phase induction motor windings & HV lines"
+          ],
+          "equation": "VL = Vph   |   IL = √3 · Iph",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now look at a Delta winding connection. The three coils link head-to-tail forming a closed triangle with NO neutral wire — a 3-phase 3-wire system commonly used in induction motor windings and high-voltage transmission lines. Because every coil sits directly across two outer line terminals, line voltage equals phase voltage: VL equals Vph. At each corner node, two phase currents displaced by 120 degrees combine to feed one line wire, giving line current IL equals square root of 3 times Iph — equivalently Iph equals IL divided by root 3."
+        },
+        {
+          "beat_num": 2,
+          "kind": "formula",
+          "tag": "KEY",
+          "text": "Balanced **three-phase power** (same formula!)",
+          "sub_points": [
+            "True power: P = √3 VL IL cos φ = 3 Vph Iph cos φ",
+            "Example (400 V, 10 A, 0.8 pf): P = 5542.6 W ≈ 5.54 kW"
+          ],
+          "equation": "P = √3 · VL · IL · cos φ = 3 · Vph · Iph · cos φ",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the best bonus in three-phase AC: the balanced three-phase power formula is IDENTICAL for both connection types! In phase quantities, total power equals 3 times Vph times Iph times cosine phi. Substitute the root 3 relation and you get P equals square root of 3 times VL times IL times cosine phi. Check a quick example: 400 volts line, 10 amperes line, 0.8 power factor gives root 3 times 400 times 10 times 0.8 equals 5542.6 watts, about 5.54 kilowatts!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Crucial **cos φ angle definition** in 3-phase!",
+          "sub_points": [
+            "φ is ALWAYS angle between Vph and Iph",
+            "NEVER the angle between VL and IL!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch out for this sneaky conceptual trap in viva and 2-mark questions: in P equals root 3 VL IL cosine phi, what angle is phi? It is ALWAYS the load impedance phase angle between phase voltage Vph and phase current Iph — NOT the angle between line voltage and line current!"
         },
         {
           "beat_num": 4,
-          "kind": "formula",
-          "tag": "4M",
-          "text": "P=V*I*cos(phi) for AC power",
-          "sub_points": [],
-          "equation": "P=V*I*cos(phi)",
-          "accent": "cyan",
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Same **balanced load** in Delta vs Star",
+          "sub_points": [
+            "Delta sees higher coil voltage (VL = Vph) & draws higher IL",
+            "Always verify with P = √3·VL·IL·cos φ"
+          ],
+          "equation": "IDelta = 3 × IStar   |   PDelta = 3 × PStar",
+          "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Real power equals voltage times current times power factor."
-        },
-        {
-          "beat_num": 5,
-          "kind": "question",
-          "tag": "12M",
-          "text": "Calculate power if V=120V, I=5A, pf=0.8",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Plug values into P=V*I*cos(phi) to find real power."
+          "narration": "And remember this classic viva question: if you take three identical load coils and reconnect them from Star to Delta on the same three-phase supply, each coil now sees full line voltage instead of line voltage over root 3. As a result, a Delta-connected load draws three times the line current and consumes three times the real power of the same coils in Star!"
         }
       ]
-    }
-  ],
-  "course_code": "26EEE1001T",
-  "regulation": "R2026",
-  "calculations": [
+    },
     {
-      "expr": "12*5",
-      "expected": 60
+      "board_num": 4,
+      "section_tag": "S9",
+      "title": "Single-Phase AC Power & Power Factor Measurement",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "SINGLE-PHASE AC WATTMETER TEST BENCH",
+        "direction": "horizontal",
+        "nodes": [
+          {"label": "1φ AC Supply", "sublabel": "230 V, 50 Hz", "color": "cyan"},
+          {"label": "Ammeter & CC", "sublabel": "In SERIES (I)", "color": "amber"},
+          {"label": "PC & Voltmeter", "sublabel": "In PARALLEL (V)", "color": "green"},
+          {"label": "Load & Calc PF", "sublabel": "cos φ = P/(V·I)", "color": "cyan"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "current", "color": "amber"},
+          {"from_idx": 1, "to_idx": 2, "label": "voltage", "color": "green"},
+          {"from_idx": 2, "to_idx": 3, "label": "P, V, I", "color": "cyan"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "S9",
+          "text": "Measurement of power using a **single-phase wattmeter**",
+          "sub_points": [
+            "Current coil (CC): low R, connected in SERIES with load",
+            "Pressure coil (PC): high R, connected in PARALLEL across load"
+          ],
+          "equation": "P = V · I · cos φ   (read directly in Watts)",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For session S9 single phase AC power measurement, V times I gives apparent power, not real power. Use a wattmeter: thick low-resistance current coil CC in series with the load, fine high-resistance pressure coil PC in parallel across the load, reading real power P directly in watts."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Power factor measurement: **V, I, and W readings**",
+          "sub_points": [
+            "Ammeter reads I (A), Voltmeter reads V (V), Wattmeter reads P (W)",
+            "Apparent power S = V * I (VA)"
+          ],
+          "equation": "cos φ = P / (V · I)",
+          "accent": "amber",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "With ammeter, voltmeter, and wattmeter connected, power factor equals P divided by V times I. For example, 8 A at 230 V reading 1600 W gives cosine phi equals 1600 over 1840, which is 0.87 lagging!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "From **meter readings** to full load parameters",
+          "sub_points": [
+            "Z = V / I  |  R = Z cos φ  |  X = Z sin φ",
+            "Find lagging/leading nature from known load (RL vs RC)"
+          ],
+          "equation": "P = 1600 W, V = 230 V, I = 8 A  ->  cos φ = 0.87",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how neatly your lab measurement bridges straight into 12-mark and 13-mark theory problems: from P, V, I, and power factor, you can immediately compute phase angle phi using inverse cosine, impedance Z equals V over I, resistance R equals Z cosine phi, and reactance X equals Z sine phi. Note one practical reminder: wattmeter readings always give a positive number between 0 and 1 for cosine phi, so you identify lagging versus leading from whether the load is inductive or capacitive."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 13M Blueprint: Set D (Q11B) — Full AC Load",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "13M",
+          "text": "Set D (Q11B): **20 kW load, 0.8 lag, 400 V, 50 Hz**",
+          "sub_points": [
+            "(a) I = P / (V cos φ) = 20000 / (400 × 0.8) = 62.50 A",
+            "(b) φ = cos⁻¹(0.8) = 36.87° lagging  (sin φ = 0.6)",
+            "(c) |Z| = V / I = 400 / 62.50 = 6.40 Ω"
+          ],
+          "equation": "I = 62.50 A  |  φ = 36.87°  |  |Z| = 6.40 Ω",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Set D Q11B, 20 kW at 0.8 lagging on 400 V, 50 Hz: I equals 20,000 over 320 equals 62.50 A. Phase angle phi equals 36.87 degrees lagging, with sine phi 0.6. Impedance Z equals 400 over 62.50 equals 6.40 ohms."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Resistance, reactance & **instantaneous v(t), i(t)**",
+          "sub_points": [
+            "(d) R = 6.40 × 0.8 = 5.12 Ω  |  (e) XL = 6.40 × 0.6 = 3.84 Ω",
+            "(f) Vm = √2 × 400 = 565.7 V  |  Im = √2 × 62.5 = 88.4 A",
+            "ω = 2π(50) = 314.16 rad/s; lagging -> subtract 36.87°!"
+          ],
+          "equation": "v(t)=565.7 sin(314.16t) V  |  i(t)=88.4 sin(314.16t-36.87°) A",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Part d: R equals 6.40 times 0.8 equals 5.12 ohms. Part e: X L equals 6.40 times 0.6 equals 3.84 ohms. Part f: convert RMS to peaks by multiplying by root 2 — V m is 565.7 V, I m is 88.4 A, omega is 314.16 rad per second. Lagging means subtract 36.87 degrees in i of t!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CHECK",
+          "text": "Quick check: **I²R & S² = P² + Q²**",
+          "sub_points": [
+            "P = (62.50)² × 5.12 = 20,000 W = 20 kW!",
+            "S = 400 × 62.5 = 25000 VA (25 kVA) | Q = 15 kVAR"
+          ],
+          "equation": "√(20² + 15²) = 25 kVA  (3-4-5 triangle!)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Do a five-second 3-4-5 triangle sanity check: apparent power S is 400 times 62.5 equals 25 kVA, real power P is 20 kW, and reactive power Q is 15 kVAR. Check Pythagoras: 20 squared plus 15 squared equals 625, square root is 25 kVA. And 62.5 squared times 5.12 ohms equals exactly 20,000 watts!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "Pause & Predict + Two-Element AC Identification (6M)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "trap",
+          "tag": "WAIT",
+          "text": "Pause & Predict: **v = 141.4 sin(314t), 0.707 lead**",
+          "sub_points": [
+            "What is Vrms? What two elements are inside?",
+            "Given P = 700 W"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and predict from Mastery Notes section 12.1! A two-element series circuit consumes 700 watts at 0.707 leading power factor with v equals 141.4 sine 314 t volts. Pause two seconds: what is the RMS supply voltage, and which two elements sit inside that box?"
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "RC circuit: **Vrms = 100 V, R = 7.14 Ω, C = 446 µF**",
+          "sub_points": [
+            "Vrms = 141.4 / √2 = 100 V; ω = 314 rad/s (f = 50 Hz)",
+            "I = 700 / (100 × 0.707) = 9.90 A  |  |Z| = 10.10 Ω",
+            "R = 7.14 Ω, XC = 7.14 Ω  ->  C = 1/(314 × 7.14) = 446 µF"
+          ],
+          "equation": "R = 7.14 Ω   |   C = 446 µF  (RC series)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Spot on! Leading power factor immediately identifies a series RC circuit. Peak voltage 141.4 divided by root 2 gives V rms equals 100 volts, and omega equals 314 rad per second means f is 50 hertz. Current I equals 700 divided by 100 times 0.707 equals 9.90 amperes, so impedance Z equals 100 over 9.90 equals 10.10 ohms. Multiplying Z by cosine 45 degrees equals 0.707 gives R equals 7.14 ohms, and multiplying by sine 45 gives X C equals 7.14 ohms. Solving C equals 1 over omega X C yields 446 microfarads!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Final Unit 1 Check — **Don't Drop Marks Here!**",
+          "sub_points": [
+            "Never confuse Star (divides V) with Delta (divides I)",
+            "Forgetting to multiply RMS by √2 in v(t), i(t) equations",
+            "Wiring wattmeter CC in parallel (CC is ALWAYS series!)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Three final reminders as we complete Unit 1. One: Star divides voltage; Delta divides current — always double-check before touching your calculator. Two: when writing instantaneous v of t and i of t, multiply RMS values by root 2 to get peaks. Three: on a wattmeter, the current coil goes in series and the pressure coil goes in parallel, and power factor equals P divided by V times I."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "3-Phase Star/Delta & 1φ Power Measurement",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Balanced 3-φ has 3 equal waves 120° apart; single-phase wattmeter reads real power P = V·I·cos φ.",
+        "core_formula": "P3φ = √3·VL·IL·cos φ = 3·Vph·Iph·cos φ   |   cos φ = P / (V·I)",
+        "mini_flow": ["Star: Vph=VL/√3", "Delta: Iph=IL/√3", "3φ Real Power", "Wattmeter PF"],
+        "top_exam_trap": "Star divides V, Delta divides I; φ is between Vph & Iph, never VL & IL."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "result",
+          "tag": "RECAP",
+          "text": "Unit 1 Complete! **Screenshot this final cheat sheet**",
+          "sub_points": [
+            "S1–S9 fully covered across Videos 1 to 6",
+            "Review all 6 cheat sheets before CT1 & Sem exams!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this final cheat sheet! Congratulations — you just completed the entire Unit 1 Electric Circuit series across all six videos, covering every single syllabus session from S1 through S9, grounded in real CT1 2026 solved papers and Python-verified numericals. Pause each cheat sheet for a quick revision lap before your exam, and best of luck from KTR Corebook!"
+        }
+      ]
     }
   ]
 }

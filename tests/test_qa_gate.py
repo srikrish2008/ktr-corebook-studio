@@ -7,7 +7,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from engine.qa_gate import audit_episode, audit_unit
+from functools import partial
+
+from engine.qa_gate import audit_episode as _raw_audit_episode, audit_unit as _raw_audit_unit
+
+audit_episode = partial(_raw_audit_episode, strict_length=False)
+audit_unit = partial(_raw_audit_unit, strict_length=False)
 
 INVARIANTS_PATH = Path(__file__).resolve().parent.parent / "queue" / "SEM2-eee_U1" / "invariants.json"
 PYQ_PATH = Path(__file__).resolve().parent.parent / "queue" / "SEM2-eee_U1" / "pyq_bank.json"
@@ -250,6 +255,28 @@ class TestQAGate(unittest.TestCase):
             self.assertEqual(rep["status"], "FAIL")
             self.assertTrue(
                 any(e["check"] == "episode_sequence" and "contiguous" in e["message"].lower() for e in rep["errors"]),
+                rep["errors"],
+            )
+
+    def test_fail_short_episode_and_short_unit_when_strict_length_enabled(self) -> None:
+        ep = _make_ep(1, 6, "Too Short Episode", [{
+            "beat_num": 1,
+            "text": "Short bullet.",
+            "narration": "This narration is far too short for a paid lecture episode.",
+        }])
+        res = _raw_audit_episode(ep, invariants=self.invariants, pyq_bank=self.pyq_bank)
+        self.assertEqual(res["status"], "FAIL")
+        fields = {e["field"] for e in res["errors"] if e["check"] == "episode_length"}
+        self.assertIn("narration_words", fields, res["errors"])
+        self.assertIn("boards", fields, res["errors"])
+        self.assertIn("beats", fields, res["errors"])
+
+        with tempfile.TemporaryDirectory() as td:
+            sdir = self._write_unit(td, _valid_6ep_unit())
+            rep = _raw_audit_unit("SEM2-eee_U1", sdir)
+            self.assertEqual(rep["status"], "FAIL")
+            self.assertTrue(
+                any(e["check"] == "episode_length" and e["field"] == "unit_total_words" for e in rep["errors"]),
                 rep["errors"],
             )
 

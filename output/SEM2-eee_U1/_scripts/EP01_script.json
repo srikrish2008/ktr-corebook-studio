@@ -2,18 +2,30 @@
   "ep_num": 1,
   "total_episodes": 6,
   "episode_label": "VIDEO 1 OF 6",
-  "title": "DC Sources: Types, Transformation, Combination",
-  "subtitle": "Classify ideal/practical sources, convert between voltage and current, series‑parallel connections",
-  "used_model": "openai/gpt-oss-120b",
-  "models_used": [
-    "openai/gpt-oss-120b"
-  ],
+  "title": "DC Sources, Source Transformation & Kirchhoff's Laws",
+  "subtitle": "26EEE1001T Unit 1 (S1 & S2) · Ideal vs practical sources, combinations, KCL, KVL & dividers",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": ["direct-author"],
   "isolation_warnings": [],
+  "calculations": [
+    {"expr": "100 + 50 - 60", "expected": 90},
+    {"expr": "1 + 0.5 + 0.8", "expected": 2.3},
+    {"expr": "parallel(6, 3)", "expected": 2},
+    {"expr": "8 * 2", "expected": 16},
+    {"expr": "12 / 6", "expected": 2},
+    {"expr": "parallel(6, parallel(3, 9))", "expected": 1.6364},
+    {"expr": "10 * 220 / (220 + 480)", "expected": 3.1429},
+    {"expr": "10 * 4 / (12 + 4)", "expected": 2.5},
+    {"expr": "7.5 * 3", "expected": 22.5},
+    {"expr": "4 * 12", "expected": 48}
+  ],
   "boards": [
     {
       "board_num": 1,
-      "section_tag": "CORE",
-      "title": "DC Source Foundations",
+      "section_tag": "HOOK",
+      "title": "Why Every Circuit Exam Starts With Sources & KCL/KVL",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -21,96 +33,415 @@
         {
           "beat_num": 1,
           "kind": "line",
-          "tag": "KEY",
-          "text": "Ideal voltage source: zero internal resistance",
-          "sub_points": [],
+          "tag": "HOOK",
+          "text": "Unit 1 Electric Circuit: **DC foundations first**",
+          "sub_points": [
+            "Syllabus S1: DC sources, transform, combine",
+            "Syllabus S2: KCL, KVL, voltage & current dividers"
+          ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "An ideal voltage source maintains a constant voltage regardless of current drawn."
+          "narration": "Welcome to KTR Corebook, 26EEE1001T Unit 1, video 1 of 6, Regulation R2026, covering sessions S1 and S2. Almost every 2M and 4M CT1 question tests DC sources, source transformation, and Kirchhoff's laws without sign errors. Grab your notebook — we go straight from fundamentals into solved 2026 exam papers."
         },
         {
           "beat_num": 2,
           "kind": "line",
-          "tag": "KEY",
-          "text": "Practical voltage source: series resistance",
-          "sub_points": [],
+          "tag": "CORE",
+          "text": "**Active** vs [[Passive]] circuit elements",
+          "sub_points": [
+            "Active: supply energy (batteries, sources, op-amps)",
+            "Passive: absorb/store energy (R, L, C)"
+          ],
           "equation": "",
-          "accent": "cyan",
+          "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Real sources include a small series resistance causing voltage drop under load."
+          "narration": "Active elements generate or supply electrical energy and can control power flow — batteries, DC generators, voltage or current sources, transistors, and op-amps. Passive elements only absorb, store, or dissipate energy: resistors as heat, inductors in magnetic fields, capacitors in electric fields."
         },
         {
           "beat_num": 3,
-          "kind": "line",
+          "kind": "formula",
+          "tag": "LAW",
+          "text": "Ohm's Law & DC power identities",
+          "sub_points": [
+            "V in volts, I in amps, R in ohms",
+            "Energy W = P * t (joules or kWh)"
+          ],
+          "equation": "V = I · R   |   P = V · I = I²R = V² / R",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep Ohm's law pinned to the top of your memory: V equals I times R. From that single equation come all three DC power forms: P equals V times I, which also equals I squared times R, and V squared divided by R. Remember the units carefully. Voltage is in volts, current in amperes, resistance in ohms, power in watts, and electrical energy W equals power multiplied by time in joules or kilowatt-hours."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "Ideal vs Practical DC Sources",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "DC SOURCE COMPARISON",
+        "left_title": "VOLTAGE SOURCE",
+        "right_title": "CURRENT SOURCE",
+        "rows": [
+          {"left": "Ideal: constant V, Rint = 0 ohm", "right": "Ideal: constant I, Rint = infinity"},
+          {"left": "Practical: Vs in SERIES with Rs", "right": "Practical: Is in PARALLEL with Rp"},
+          {"left": "Load drop: VL = Vs - IL * Rs", "right": "Current splits: IL = Is - VL / Rp"},
+          {"left": "Never short-circuit ideal V source", "right": "Never open-circuit ideal I source"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
           "tag": "KEY",
-          "text": "Ideal current source: infinite internal resistance",
+          "text": "Ideal voltage source: **Rint = 0 ohm**",
           "sub_points": [],
           "equation": "",
           "accent": "cyan",
-          "diagram_stage": 0,
+          "diagram_stage": 1,
           "pause_after_sec": 0.0,
-          "narration": "An ideal current source delivers constant current irrespective of voltage across it."
+          "narration": "Look at row one of our comparison chart. An ideal voltage source maintains a perfectly constant terminal voltage regardless of how much load current you draw from it. Why? Because its internal resistance is zero ohms, so there is zero internal voltage drop. Compare that to an ideal current source: it forces a perfectly constant current through the load no matter what voltage appears across its terminals, because its internal resistance is infinite ohms."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Practical voltage source: **series Rs**",
+          "sub_points": [],
+          "equation": "VL = Vs - IL · Rs",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Real batteries and power supplies are practical, not ideal. A practical voltage source is modeled as an ideal voltage source Vs in series with a small internal resistance Rs. As soon as you connect a load and draw current IL, some voltage gets wasted inside the battery as IL times Rs. So the terminal voltage drops to VL equals Vs minus IL times Rs. That is why a car battery voltage dips briefly when you crank the starter motor."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Practical current source: **parallel Rp**",
+          "sub_points": [],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "Now look at a practical current source. It is modeled as an ideal current source Is in parallel with a large internal resistance Rp. Notice the difference in topology: voltage source has series resistance, while current source has parallel resistance. As terminal voltage rises, a small portion of Is leaks down through Rp, so the load gets Is minus VL divided by Rp."
         },
         {
           "beat_num": 4,
-          "kind": "formula",
+          "kind": "diagram_step",
           "tag": "TRAP",
-          "text": "Source transformation formula",
-          "sub_points": [],
-          "equation": "Vs = Is * R (series) <-> Is = Vs / R (parallel)",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Convert a voltage source with series resistance to an equivalent current source in parallel, and vice‑versa."
-        },
-        {
-          "beat_num": 5,
-          "kind": "line",
-          "tag": "2M",
-          "text": "Series voltage sources add algebraically",
+          "text": "Parallel **ideal V** & series **ideal I** rules",
           "sub_points": [],
           "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
+          "accent": "red",
+          "diagram_stage": 4,
           "pause_after_sec": 0.0,
-          "narration": "When connecting voltage sources in series, total voltage is the sum of individual voltages."
-        },
-        {
-          "beat_num": 6,
-          "kind": "line",
-          "tag": "4M",
-          "text": "Parallel current sources add currents",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Parallel current sources deliver a combined current equal to the sum of each source's current."
-        },
-        {
-          "beat_num": 7,
-          "kind": "question",
-          "tag": "12M",
-          "text": "What is the equivalent current of a 12 V source with 4 Ω series resistance?",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Apply the transformation formula: Is = Vs / R, so Is = 12 V / 4 Ω = 3 A."
+          "narration": "One quick restriction examiners love testing: you can only place ideal voltage sources in parallel if they have identical values and matching polarities, because two different ideal voltages would fight each other with infinite circulating current. Similarly, you can only place ideal current sources in series if they push the exact same current in the same direction. Also, never short-circuit an ideal voltage source and never open-circuit an ideal current source."
         }
       ]
-    }
-  ],
-  "course_code": "26EEE1001T",
-  "regulation": "R2026",
-  "calculations": [
+    },
     {
-      "expr": "5*2",
-      "expected": 10
+      "board_num": 3,
+      "section_tag": "S1",
+      "title": "Source Transformation & DC Source Combinations",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "EQUIVALENT SOURCE TRANSFORMATION",
+        "direction": "horizontal",
+        "nodes": [
+          {"label": "V-Source + Series R", "sublabel": "Vs, R", "color": "cyan"},
+          {"label": "Apply Ohm's Law", "sublabel": "Is = Vs / R", "color": "amber"},
+          {"label": "I-Source || Same R", "sublabel": "Is, R", "color": "green"},
+          {"label": "Reverse Check", "sublabel": "Vs = Is * R", "color": "cyan"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "convert", "color": "amber"},
+          {"from_idx": 1, "to_idx": 2, "label": "same R", "color": "green"},
+          {"from_idx": 2, "to_idx": 3, "label": "verify", "color": "cyan"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "Keep **R identical** during transformation",
+          "sub_points": [],
+          "equation": "Vs = Is · R  (series)   <->   Is = Vs / R  (parallel)",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Source transformation simplifies DC circuits fast. Replace a voltage source Vs in series with resistor R by a current source Is equals Vs over R in parallel with the exact same R. Going back, a current source Is in parallel with R becomes Vs equals Is times R in series with that same R."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Arrow points **toward the positive (+) terminal**",
+          "sub_points": [
+            "Upward arrow <-> + terminal on top",
+            "Downward arrow <-> + terminal on bottom"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "Do not mess up the polarity! The arrow head of the equivalent current source always points toward the positive terminal of the voltage source. If the plus sign of the battery is at the top, the current arrow points upward. If the current source points downward, then when you convert back, the bottom terminal becomes positive and the top terminal becomes negative. Always check this arrow-to-plus rule before moving to the next step."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Combining DC sources in **series & parallel**",
+          "sub_points": [
+            "Series V: Veq = V1 +/- V2, Req = R1 + R2",
+            "Parallel I: Ieq = I1 +/- I2, Req = R1 || R2"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Voltage sources in series add algebraically: add aiding polarities, subtract opposing ones, and sum series resistances. Current sources in parallel also add algebraically: add same-direction arrows, subtract opposing ones, and combine parallel resistors. Quick check: 4 amperes in parallel with 12 ohms becomes 48 volts in series with 12 ohms."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "PYQ",
+      "title": "Worked 2026 PYQs: Source Combination & Transformation",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "2M",
+          "text": "CT1 2026 Set D (Q1): Series DC sources **B to A**",
+          "sub_points": [
+            "E1 = 100 V (+left), E2 = 50 V (+up), E3 = 60 V (+left)",
+            "R1 = 1 ohm, R2 = 0.5 ohm, R3 = 0.8 ohm"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us solve three authentic 2-mark questions from CT1 2026. First, Set D question 1 asks us to combine an open series branch between terminals B and A into one voltage source and one resistance. Moving from B to A we cross E1 equals 100 volts aiding, R1 equals 1 ohm, E2 equals 50 volts aiding, R2 equals 0.5 ohm, E3 equals 60 volts opposing, and R3 equals 0.8 ohm."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Algebraic sum: **VAB = 90 V, Req = 2.3 ohm**",
+          "sub_points": [
+            "VAB = +100 + 50 - 60 = 90 V (A positive)",
+            "Req = 1 + 0.5 + 0.8 = 2.3 ohm"
+          ],
+          "equation": "Veq = 90 V   in series with   Req = 2.3 Ω",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Because every element is in series, the resistances simply add up: 1 plus 0.5 plus 0.8 equals 2.3 ohms. For voltage, we trace potential rises from B to A: plus 100, plus 50, minus 60 gives 90 volts, with terminal A positive relative to B. One clean sentence and a labeled sketch lock in the full 2 marks."
+        },
+        {
+          "beat_num": 3,
+          "kind": "question",
+          "tag": "2M",
+          "text": "CT1 2026 Set B (Q2): **10 A up, 6 Ω, 18 A down, 3 Ω**",
+          "sub_points": [
+            "Combine parallel resistors: 6 || 3 = 2 ohm",
+            "Net current: 10 - 18 = -8 A (8 A downward)"
+          ],
+          "equation": "Veq = 8 × 2 = 16 V  (B +, A -),  Req = 2 Ω",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Next, CT1 2026 Set B question 2: 10 A upward, 6 ohms, 18 A downward, and 3 ohms are all parallel across A-B. Parallel resistance is 6 times 3 over 9, equals 2 ohms. Net current is 10 minus 18 equals 8 A downward. Transform to V equivalent equals 8 times 2 equals 16 volts in series with 2 ohms, with B positive."
+        },
+        {
+          "beat_num": 4,
+          "kind": "result",
+          "tag": "2M",
+          "text": "CT1 2026 Set C (Q1): **12 V + 6 Ω** feeding **3 Ω || 9 Ω**",
+          "sub_points": [
+            "Transform: Is = 12 / 6 = 2 A (upward) || 6 ohm",
+            "Req of 6, 3, and 9 ohm in parallel = 1.636 ohm  (18 / 11)"
+          ],
+          "equation": "Is = 2 A (up)   ||   Req = 1.636 Ω",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Set C question 1, convert a 12 V source in series with 6 ohms feeding parallel 3 ohm and 9 ohm branches into a current source. First transform: 12 over 6 gives 2 A upward in parallel with 6 ohms. Now 6, 3, and 9 ohms are all parallel: Req equals 18 over 11, or 1.636 ohms, parallel with 2 A upward."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S2",
+      "title": "Kirchhoff's Current Law (KCL), KVL & Divider Rules",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "KCL VS KVL & DIVIDERS",
+        "left_title": "KCL & CURRENT DIVIDER",
+        "right_title": "KVL & VOLTAGE DIVIDER",
+        "rows": [
+          {"left": "Junction / node: sum(Iin) = sum(Iout)", "right": "Closed loop: sum(V) = 0"},
+          {"left": "Basis: Conservation of charge", "right": "Basis: Conservation of energy"},
+          {"left": "Current divider (parallel): opposite R", "right": "Voltage divider (series): same R"},
+          {"left": "I1 = IT * R2 / (R1 + R2)", "right": "V1 = VT * R1 / (R1 + R2)"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "KCL: **sum of currents entering = leaving**",
+          "sub_points": [],
+          "equation": "∑ Iin = ∑ Iout   (or ∑ I = 0 at a node)",
+          "accent": "cyan",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now we enter syllabus session S2: Kirchhoff's laws. Kirchhoff's current law, KCL, states that at any electrical junction or node, the algebraic sum of all currents meeting there is zero. Equivalently, total current entering equals total current leaving. Take entering currents as positive and leaving currents as negative. KCL rests on the conservation of electric charge, because charge cannot pile up or vanish at a wire junction."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "KVL: **algebraic sum of loop voltages = 0**",
+          "sub_points": [],
+          "equation": "∑ Vrise + ∑ Vdrop = 0",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Kirchhoff's voltage law, KVL, applies to any closed loop. The algebraic sum of all voltage rises and voltage drops around a closed path equals zero, based on conservation of energy. Use one consistent sign convention every single time: stepping through a battery from minus to plus is a voltage rise, written positive; stepping from plus to minus is a drop, written negative; and crossing a resistor in the same direction as the assumed current is always a voltage drop, minus I times R."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Divider cue: **opposite R** vs **same R**",
+          "sub_points": [],
+          "equation": "I1 = IT · R2/(R1+R2)   |   V1 = VT · R1/(R1+R2)",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "For series resistors, voltage divider gives V1 equals V total times R1 over R1 plus R2 — same resistor on top. For parallel resistors, current divider gives I1 equals I total times R2 over R1 plus R2 — opposite resistor on top, since more current chooses the smaller-resistance path. Always check I1 plus I2 equals I total."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "Pause & Predict + 2026 Divider PYQs (2M & 4M)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "trap",
+          "tag": "WAIT",
+          "text": "Pause & Predict: **10 A splits into 12 Ω || 4 Ω**",
+          "sub_points": [
+            "Which branch gets more current?",
+            "Compute I through 12 Ω mentally!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Quick pause and predict challenge from CT1 2026 Set B question 5. A 10 ampere source feeds a 12 ohm branch in parallel with a 4 ohm branch. Pause for two seconds and predict which branch carries more current, and what value goes through 12 ohms. Do not put 12 on top by mistake!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "4M",
+          "text": "CT1 2026 Set B (Q5): **I_12Ω = 2.5 A, V_3Ω = 22.5 V**",
+          "sub_points": [
+            "Right branch series: Rright = 3 + 1 = 4 ohm",
+            "I_12Ω = 10 × 4 / (12 + 4) = 2.5 A",
+            "I_4Ω = 7.5 A  ->  V_3Ω = 7.5 × 3 = 22.5 V"
+          ],
+          "equation": "I12Ω = 2.5 A   |   V3Ω = 22.5 V",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Correct! In Set B question 5, the right branch sums 3 plus 1 equals 4 ohms. Current through 12 ohms puts the opposite resistor 4 on top: 10 times 4 over 16 equals 2.5 A. The remaining 7.5 A flows through 3 and 1 ohms, so V across 3 ohms is 7.5 times 3 equals 22.5 volts. Check: 2.5 plus 7.5 equals 10 A!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "question",
+          "tag": "2M",
+          "text": "CT1 2026 Set A (Q2): **10 A || 220 Ω || 480 Ω**",
+          "sub_points": [
+            "KCL at top node: I_R1 + I_R2 = 10 A",
+            "I_R2 = 10 × 220 / (220 + 480) = 3.143 A",
+            "Check: I_R1 = 6.857 A  (sum = 10.00 A)"
+          ],
+          "equation": "IR2 = 2200 / 700 = 3.143 A",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Wrap up with CT1 2026 Set A question 2: 10 A feeds parallel 220 and 480 ohms, while the top 1 kilo-ohm is shorted in the official key. By current division, I R2 puts R1 equals 220 on top: 10 times 220 over 700 equals 3.143 A, leaving 6.857 A through R1."
+        },
+        {
+          "beat_num": 4,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Top 3 S1–S2 Exam Traps to Avoid",
+          "sub_points": [
+            "Swapping R during source transform (keep R equal!)",
+            "Putting same R on top in current divider (use opposite!)",
+            "Ignoring polarity direction when summing DC sources"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before we snapshot our cheat sheet, lock in the three mistakes that cost easy marks in S1 and S2. First, never change the resistance value when transforming a source; series R becomes parallel R with the exact same ohms. Second, never put the target resistor in the numerator of a current divider; always use the opposite branch resistor. Third, always trace source arrows and battery polarities explicitly before adding or subtracting."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "DC Sources, Transformation & KCL/KVL",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Ideal V has Rint = 0, ideal I has Rint = ∞; KCL conserves charge, KVL conserves energy.",
+        "core_formula": "Vs = Is·R (series)  <->  Is = Vs/R (parallel)  |  I1 = IT·R2/(R1+R2)",
+        "mini_flow": ["Ideal vs Practical", "Source Transform", "KCL / KVL Signs", "Divider Check"],
+        "top_exam_trap": "Current divider puts OPPOSITE R on top; arrow points to + terminal."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "result",
+          "tag": "RECAP",
+          "text": "Screenshot this **1-page cheat sheet**!",
+          "sub_points": [
+            "Ideal V: Rint = 0 | Ideal I: Rint = infinity",
+            "Source arrow points to + terminal of V-source"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause here and screenshot this one-page cheat sheet for fast revision right before CT1. Remember the four anchors: ideal versus practical source resistance, source transformation with unchanged R, KCL and KVL sign conventions, and verifying every current divider sum. Next in video 2 of 6, we tackle series, parallel, and combined network reduction."
+        }
+      ]
     }
   ]
 }

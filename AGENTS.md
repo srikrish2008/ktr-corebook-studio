@@ -38,6 +38,7 @@ Whenever Krish says **`"make <UNIT_ID> videos"`** or casually names a unit (e.g.
    - `output/<UNIT_ID>/_scripts/EP01_script.json` … `EP<N>_script.json`
 2. Strictly match the existing `UnitSpine` (`engine/syllabus_gate.py`) and `EpisodeScript` (`engine/llm_planner.py`) schemas so `kaggle_batch.py --render-only` loads them with zero adapter glue.
 3. Enforce **before saving**:
+   - **Paid-subscription depth standard (MANDATORY):** Every episode must be **≥ 8 minutes** (`1,150–1,350` spoken words, hard floor `1,100` words; `6–8` boards; `20–28` progressive beats) and every unit must total **≥ 40 minutes** (`≥ 5,500` total spoken words across `EP01..EPN`).
    - Episodes strictly contiguous `EP01..EPN` within `MIN_EPISODES..MAX_EPISODES` (`5..9`), with zero gaps.
    - Every single syllabus session (`S1..SN`) is explicitly covered in at least one episode.
    - `total_episodes` and `"VIDEO X OF N"` self-references match the final episode count `N` exactly across ALL episodes.

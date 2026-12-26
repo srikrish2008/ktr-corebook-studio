@@ -1,7 +1,7 @@
 """Post-render media & Cloudflare R2 sanity checker (0 LLM calls).
 
 Provides:
-  - check_mp4(path, max_mb=8.0, min_duration_s=15.0)
+  - check_mp4(path, max_mb=8.0, min_duration_s=480.0)
   - verify_r2_urls(manifest, timeout_s=10.0)
   - run_media_audit(unit, videos_dir, expected_eps, manifest=None, out_path=None, skip_r2=False)
 """
@@ -50,7 +50,7 @@ def _ffprobe_info(path: Path) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
 def check_mp4(
     path: Path | str,
     max_mb: float = 8.0,
-    min_duration_s: float = 15.0,
+    min_duration_s: float = 480.0,
 ) -> Dict[str, Any]:
     """
     Validate one MP4 file using ffprobe:
@@ -214,7 +214,8 @@ def run_media_audit(
     out_path: Optional[Path | str] = None,
     skip_r2: bool = False,
     max_mb: float = 8.0,
-    min_duration_s: float = 15.0,
+    min_duration_s: float = 480.0,
+    min_unit_duration_s: float = 2400.0,
     timeout_s: float = 10.0,
 ) -> Dict[str, Any]:
     """Audit rendered MP4s (contiguous EP01..EPN + ffprobe) and optionally verify R2 URLs."""
@@ -256,11 +257,21 @@ def run_media_audit(
                     if uinfo["status"] != "PASS":
                         er["status"] = "FAIL"
 
+    total_duration_s = round(sum(float(er.get("duration_s", 0.0)) for er in ep_results), 2)
+    probed_any = any(bool(er.get("has_video") or er.get("has_audio")) for er in ep_results)
+    if min_unit_duration_s > 0 and probed_any and total_duration_s < min_unit_duration_s:
+        errors.append(
+            f"{unit}: Total unit duration {total_duration_s / 60.0:.2f} min below minimum "
+            f"{min_unit_duration_s / 60.0:.2f} min ({total_duration_s:.1f}s < {min_unit_duration_s:.1f}s)."
+        )
+
     report: Dict[str, Any] = {
         "unit": unit,
         "status": "PASS" if not errors else "FAIL",
         "episode_count": present_count,
         "expected_count": len(exp_list),
+        "total_duration_s": total_duration_s,
+        "total_duration_min": round(total_duration_s / 60.0, 2),
         "skip_r2": skip_r2,
         "warnings": warnings,
         "errors": errors,

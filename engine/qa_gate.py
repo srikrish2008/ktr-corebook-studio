@@ -784,16 +784,75 @@ def _check_tts_and_glitches(ep: Dict[str, Any], ep_id: str, fields: Sequence[Tup
 # Public API: audit_episode() & audit_unit()
 # ---------------------------------------------------------------------------
 
+# Paid-subscription depth & duration floors (calibrated for Kokoro bm_george 1.15x ~138 wpm)
+MIN_EPISODE_WORDS = 1100
+MIN_EPISODE_BOARDS = 6
+MIN_EPISODE_BEATS = 20
+MIN_UNIT_TOTAL_WORDS = 5500
+EST_WPM = 138.0
+
+
+def _measure_episode_depth(ep: Dict[str, Any]) -> Tuple[int, int, int]:
+    """Return (word_count, board_count, beat_count) from spoken narrations and boards."""
+    boards = [b for b in (ep.get("boards") or []) if isinstance(b, dict)]
+    board_count = len(boards)
+    beat_count = 0
+    word_count = 0
+    for b in boards:
+        for bt in (b.get("beats") or []):
+            if not isinstance(bt, dict):
+                continue
+            beat_count += 1
+            narr = str(bt.get("narration") or "").strip()
+            if narr:
+                word_count += len(narr.split())
+    return word_count, board_count, beat_count
+
+
+def _check_episode_length(
+    ep_id: str,
+    word_count: int,
+    board_count: int,
+    beat_count: int,
+    *,
+    min_words: int = MIN_EPISODE_WORDS,
+    min_boards: int = MIN_EPISODE_BOARDS,
+    min_beats: int = MIN_EPISODE_BEATS,
+) -> List[Dict[str, str]]:
+    issues: List[Dict[str, str]] = []
+    if word_count < min_words:
+        issues.append(_make_issue(
+            "episode_length", ep_id, "narration_words",
+            f"Spoken word count {word_count} below minimum {min_words} (~{word_count / EST_WPM:.1f} min vs >=8.0 min).",
+        ))
+    if board_count < min_boards:
+        issues.append(_make_issue(
+            "episode_length", ep_id, "boards",
+            f"Board count {board_count} below minimum {min_boards}.",
+        ))
+    if beat_count < min_beats:
+        issues.append(_make_issue(
+            "episode_length", ep_id, "beats",
+            f"Beat count {beat_count} below minimum {min_beats}.",
+        ))
+    return issues
+
+
 def audit_episode(
     episode: Dict[str, Any],
     *,
     invariants: Optional[Dict[str, Any]] = None,
     pyq_bank: Optional[Dict[str, Any]] = None,
     fallback_ep_num: Optional[int] = None,
+    strict_length: bool = True,
+    min_words: int = MIN_EPISODE_WORDS,
+    min_boards: int = MIN_EPISODE_BOARDS,
+    min_beats: int = MIN_EPISODE_BEATS,
 ) -> Dict[str, Any]:
     """Run all per-episode deterministic QA checks on a single EpisodeScript dict."""
     ep_id, ep_num = _extract_ep_id(episode, fallback_num=fallback_ep_num)
     fields = _iter_episode_fields(episode)
+    word_count, board_count, beat_count = _measure_episode_depth(episode)
 
     errors: List[Dict[str, str]] = []
     warnings: List[Dict[str, str]] = []
@@ -809,11 +868,20 @@ def audit_episode(
     errors.extend(_check_structured_calculations(episode, ep_id))
     errors.extend(_check_inline_math(ep_id, fields))
     errors.extend(_check_tts_and_glitches(episode, ep_id, fields))
+    if strict_length:
+        errors.extend(_check_episode_length(
+            ep_id, word_count, board_count, beat_count,
+            min_words=min_words, min_boards=min_boards, min_beats=min_beats,
+        ))
 
     return {
         "episode": ep_id,
         "ep_num": ep_num,
         "status": "PASS" if not errors else "FAIL",
+        "word_count": word_count,
+        "board_count": board_count,
+        "beat_count": beat_count,
+        "est_duration_min": round(word_count / EST_WPM, 2),
         "errors": errors,
         "warnings": warnings,
     }
@@ -872,6 +940,11 @@ def audit_unit(
     invariants_path: Optional[Path | str] = None,
     pyq_bank_path: Optional[Path | str] = None,
     out_path: Optional[Path | str] = None,
+    strict_length: bool = True,
+    min_words: int = MIN_EPISODE_WORDS,
+    min_boards: int = MIN_EPISODE_BOARDS,
+    min_beats: int = MIN_EPISODE_BEATS,
+    min_unit_words: int = MIN_UNIT_TOTAL_WORDS,
 ) -> Dict[str, Any]:
     """Run deterministic unit-level QA audit across EP01..EPN scripts."""
     scripts_p = Path(scripts_dir)
@@ -941,7 +1014,16 @@ def audit_unit(
     ref_total = expected_count if expected_count is not None else ep_count
 
     for p, data, num in loaded_eps:
-        ep_res = audit_episode(data, invariants=invariants, pyq_bank=pyq_bank, fallback_ep_num=num)
+        ep_res = audit_episode(
+            data,
+            invariants=invariants,
+            pyq_bank=pyq_bank,
+            fallback_ep_num=num,
+            strict_length=strict_length,
+            min_words=min_words,
+            min_boards=min_boards,
+            min_beats=min_beats,
+        )
         ep_id = ep_res["episode"]
         ep_texts[ep_id] = _all_episode_text(data).lower()
 
@@ -1003,12 +1085,21 @@ def audit_unit(
                     f"Missing syllabus session {sid}: '{stitle}' — no episode matched keywords {kws}",
                 ))
 
+    total_words = sum(int(ep.get("word_count", 0)) for ep in ep_breakdowns)
+    if strict_length and ep_count > 0 and total_words < min_unit_words:
+        errors.append(_make_issue(
+            "episode_length", unit, "unit_total_words",
+            f"Unit total spoken words {total_words} below minimum {min_unit_words} (~{total_words / EST_WPM:.1f} min vs >=40.0 min).",
+        ))
+
     report: Dict[str, Any] = {
         "unit": unit,
         "mode": mode,
         "status": "PASS" if not errors else "FAIL",
         "episode_count": ep_count,
         "expected_count": ref_total,
+        "total_words": total_words,
+        "est_duration_min": round(total_words / EST_WPM, 2),
         "session_coverage": session_coverage,
         "errors": errors,
         "warnings": warnings,
@@ -1030,6 +1121,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--spine", default=None, help="Optional path to unit_spine.json")
     parser.add_argument("--out", default=None, help="Optional path to write qa_report.json")
     parser.add_argument("--queue-root", default=None, help="Optional override for queue/ directory")
+    parser.add_argument("--no-length-check", action="store_true", help="Disable >=8 min/ep and >=40 min/unit word/board/beat floors")
     args = parser.parse_args(argv)
 
     report = audit_unit(
@@ -1038,10 +1130,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         queue_root=args.queue_root,
         spine_path=args.spine,
         out_path=args.out,
+        strict_length=not args.no_length_check,
     )
     print(
         f"[QA GATE] {report['unit']} | mode={report['mode']} | status={report['status']} | "
         f"episodes={report['episode_count']}/{report['expected_count']} | "
+        f"words={report['total_words']} (~{report['est_duration_min']:.1f} min) | "
         f"errors={len(report['errors'])} | warnings={len(report['warnings'])}"
     )
     for err in report["errors"]:

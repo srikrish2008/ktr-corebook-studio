@@ -11,8 +11,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from functools import partial
+
 import kaggle_batch as kb
 import script_batch as sb
+from engine.qa_gate import audit_episode as _raw_audit_episode, audit_unit as _raw_audit_unit
 from engine.syllabus_gate import SpineEpisode, UnitSpine
 
 
@@ -164,7 +167,9 @@ class TestScriptBatch(unittest.TestCase):
 
             router = sb.SingleKeyGroqRouter(api_key="fake", min_interval_sec=0.0, sleep_fn=lambda _: None)
             with patch.dict(sys.modules, {"openai": _make_fake_openai(handler)}), \
-                 patch.dict("os.environ", {"OPENROUTER_API_KEY": ""}, clear=False):
+                 patch.dict("os.environ", {"OPENROUTER_API_KEY": ""}, clear=False), \
+                 patch.object(sb, "audit_episode", partial(_raw_audit_episode, strict_length=False)), \
+                 patch.object(sb, "audit_unit", partial(_raw_audit_unit, strict_length=False)):
                 sb.run_script_batch("SEM2-eee_U1", out_dir=out_dir, only_eps={1}, router=router)
             self.assertEqual(call_n["n"], 2)
             self.assertIn("R2027", prompts_seen[1])
@@ -184,7 +189,9 @@ class TestScriptBatch(unittest.TestCase):
 
             router = sb.SingleKeyGroqRouter(api_key="fake", min_interval_sec=0.0, sleep_fn=lambda _: None)
             with patch.dict(sys.modules, {"openai": _make_fake_openai(always_bad)}), \
-                 patch.dict("os.environ", {"OPENROUTER_API_KEY": ""}, clear=False):
+                 patch.dict("os.environ", {"OPENROUTER_API_KEY": ""}, clear=False), \
+                 patch.object(sb, "audit_episode", partial(_raw_audit_episode, strict_length=False)), \
+                 patch.object(sb, "audit_unit", partial(_raw_audit_unit, strict_length=False)):
                 rep = sb.run_script_batch("SEM2-eee_U1", out_dir=out_dir, only_eps={1}, router=router)
             self.assertEqual(call_n["n"], 3)
             self.assertEqual(rep["status"], "FAIL")

@@ -2,127 +2,449 @@
   "ep_num": 5,
   "total_episodes": 6,
   "episode_label": "VIDEO 5 OF 6",
-  "title": "Single‑Phase and Three‑Phase AC Circuits",
-  "subtitle": "RLC analysis, power factor, star‑delta connections",
-  "used_model": "openai/gpt-oss-120b",
-  "models_used": [
-    "openai/gpt-oss-120b"
-  ],
+  "title": "Pure R, L, C & Series RL, RC, RLC AC Circuits",
+  "subtitle": "26EEE1001T Unit 1 (S6 & S7) · Reactance, impedance, phasor diagram, power triangle & 13M PYQs",
+  "course_code": "26EEE1001T",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": ["direct-author"],
   "isolation_warnings": [],
+  "calculations": [
+    {"expr": "2 * pi * 50 * 0.1", "expected": 31.4159},
+    {"expr": "sqrt(20**2 + 31.42**2)", "expected": 37.243},
+    {"expr": "230 / 37.24", "expected": 6.1762},
+    {"expr": "1 / (2 * pi * 50 * 0.05)", "expected": 0.0637},
+    {"expr": "1 / (2 * pi * 50 * 50e-6)", "expected": 63.662},
+    {"expr": "sqrt(100**2 + 63.66**2)", "expected": 118.5436},
+    {"expr": "2 * pi * 50 * 0.01", "expected": 3.1416},
+    {"expr": "1 / (2 * pi * 50 * 150e-6)", "expected": 21.2207},
+    {"expr": "sqrt(50**2 + (3.14 - 21.22)**2)", "expected": 53.1685},
+    {"expr": "200 / 53.17", "expected": 3.7615},
+    {"expr": "50 / 53.17", "expected": 0.9404},
+    {"expr": "(3.762**2) * 50", "expected": 707.6322},
+    {"expr": "2 * pi * 50 * 0.15", "expected": 47.1239},
+    {"expr": "1 / (2 * pi * 50 * 100e-6)", "expected": 31.831},
+    {"expr": "sqrt(12**2 + (47.12 - 31.83)**2)", "expected": 19.4367},
+    {"expr": "100 / 19.44", "expected": 5.144},
+    {"expr": "12 / 19.44", "expected": 0.6173},
+    {"expr": "(5.144**2) * 12", "expected": 317.5288}
+  ],
   "boards": [
     {
       "board_num": 1,
-      "section_tag": "CORE",
-      "title": "RLC Series Power and Star‑Delta Relations",
-      "diagram": null,
+      "section_tag": "S6",
+      "title": "Pure R, Pure L & Pure C Under Sinusoidal AC",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "PURE R, L, C BEHAVIOR (v = Vm sin ωt)",
+        "left_title": "PURE L (INDUCTOR)",
+        "right_title": "PURE C (CAPACITOR)",
+        "rows": [
+          {"left": "Reactance: XL = 2πfL (Ω)", "right": "Reactance: XC = 1 / (2πfC) (Ω)"},
+          {"left": "i = Im sin(ωt - 90°)  (I lags V)", "right": "i = Im sin(ωt + 90°)  (I leads V)"},
+          {"left": "Phase = 90°, pf = cos 90° = 0", "right": "Phase = -90°, pf = cos 90° = 0"},
+          {"left": "Avg power P = 0 W (magnetic)", "right": "Avg power P = 0 W (electric)"}
+        ]
+      },
       "is_cheat_sheet": false,
       "cheat_sheet": null,
       "beats": [
         {
           "beat_num": 1,
           "kind": "line",
-          "tag": "KEY",
-          "text": "RLC series impedance combines R, XL and XC",
-          "sub_points": [],
+          "tag": "HOOK",
+          "text": "Video 5 of 6 · **Pure R, L, C & Series RLC**",
+          "sub_points": [
+            "Pure R: 0 deg phase, pf = 1, P = I²R",
+            "Pure L & Pure C: 90 deg shift, avg power = 0 W"
+          ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "The total impedance Z equals sqrt(R^2 plus (XL minus XC) squared."
+          "narration": "Welcome to video 5 of 6 in KTR Corebook, 26EEE1001T Unit 1, Regulation R2026. Today covers syllabus sessions S6 and S7: pure R, pure L, and pure C single-phase AC circuits, followed by series RL, RC, and RLC circuits, impedance, phasor diagrams, resonance, and the AC power triangle. Start with a pure resistor R: voltage and current stay strictly in phase, phase angle is 0 degrees, opposition R is independent of frequency, power factor is unity, and average power equals V times I or I squared R."
         },
         {
           "beat_num": 2,
-          "kind": "formula",
-          "tag": "2M",
-          "text": "Z = sqrt(R^2 + (XL - XC)^2)",
+          "kind": "diagram_step",
+          "tag": "4M",
+          "text": "CT1 2026 Set B (Q7): **Pure L — I lags V by 90°**",
+          "sub_points": [
+            "v = L(di/dt) -> i = (Vm/XL) sin(ωt - π/2)",
+            "Phasor: V horizontal (0°), I downward (-90°)"
+          ],
+          "equation": "XL = ωL = 2πfL   |   Pavg = VI cos 90° = 0 W",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "In CT1 2026 Set B Q7, pure inductor L gives v equals L di by dt, so i equals I m sine of omega t minus pi over 2, where X L equals 2 pi f L. Current lags voltage by 90 degrees! Draw V horizontal at 0 degrees and I downward at minus 90 degrees."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Pure C: **I leads V by 90°** & zero net power",
+          "sub_points": [
+            "At DC (f = 0): L is short (XL = 0), C is open (XC = ∞)",
+            "Both L and C bounce stored energy back every quarter-cycle"
+          ],
+          "equation": "XC = 1 / (ωC) = 1 / (2πfC)   |   Pavg = 0 W",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "In a pure capacitor C, X C equals 1 over 2 pi f C and current leads voltage by 90 degrees. Remember CIVIL: in C, I leads V; in L, V leads I. Pure L and C consume zero real power because magnetic and electric fields return stored energy every quarter-cycle. At DC, L is a short and C is an open."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S7",
+      "title": "Series RL, RC & RLC Impedance & Phasor Rules",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "SERIES AC VECTOR SUM (I IS THE REFERENCE)",
+        "direction": "horizontal",
+        "nodes": [
+          {"label": "Find XL & XC", "sublabel": "2πfL  |  1/(2πfC)", "color": "cyan"},
+          {"label": "Net X = XL - XC", "sublabel": "+ lag | - lead", "color": "amber"},
+          {"label": "Impedance |Z|", "sublabel": "√(R² + X²)", "color": "green"},
+          {"label": "Solve I, pf, P", "sublabel": "I=V/|Z|, R/|Z|", "color": "cyan"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "subtract", "color": "amber"},
+          {"from_idx": 1, "to_idx": 2, "label": "Pythag.", "color": "green"},
+          {"from_idx": 2, "to_idx": 3, "label": "apply V", "color": "cyan"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "Series RLC: **vector sum, never scalar sum!**",
+          "sub_points": [
+            "Series RL: Z = R + jXL  (lagging, +tan⁻¹(XL/R))",
+            "Series RC: Z = R - jXC  (leading, -tan⁻¹(XC/R))"
+          ],
+          "equation": "Z = R + j(XL - XC)   |   |Z| = √(R² + (XL - XC)²)",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Follow this four-step pipeline on every series AC numerical. Step one: calculate X L equals 2 pi f L and X C equals 1 over 2 pi f C. Double-check microfarad versus millifarad right here! Step two: subtract X equals X L minus X C. If positive, the circuit is net inductive and power factor is lagging. If negative, it is net capacitive and power factor is leading. Step three: combine resistance and net reactance at 90 degrees using Pythagoras: magnitude Z equals square root of R squared plus X L minus X C, quantity squared."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Voltage phasor diagram (**I horizontal reference**)",
+          "sub_points": [
+            "VR = I*R (0°)  |  VL = I*XL (+90°)  |  VC = I*XC (-90°)",
+            "Supply voltage: V = √[ VR² + (VL - VC)² ]"
+          ],
+          "equation": "cos φ = R / |Z|   |   φ = tan⁻¹((XL - XC) / R)",
+          "accent": "amber",
+          "diagram_stage": 3,
+          "pause_after_sec": 0.0,
+          "narration": "In any series circuit, current I is shared, so place I on the horizontal reference axis. VR lies along I, VL points up at plus 90 degrees, and VC points down at minus 90 degrees. Supply voltage V equals square root of VR squared plus VL minus VC squared."
+        },
+        {
+          "beat_num": 3,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Series **resonance (XL = XC)**: minimum Z, max I!",
+          "sub_points": [
+            "At XL = XC: |Z| = R (min), I = V/R (max), pf = 1",
+            "Resonant frequency: f0 = 1 / (2π√(LC))"
+          ],
+          "equation": "f0 = 1 / (2π√(LC))",
+          "accent": "green",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "One special case examiners love asking for 2 marks: series resonance. When X L equals X C, the inductive and capacitive reactances cancel completely! Impedance drops to its minimum possible value, just R; current hits its maximum peak, V over R; phase angle becomes zero; and power factor becomes unity. Setting 2 pi f0 L equal to 1 over 2 pi f0 C gives resonant frequency f0 equals 1 divided by 2 pi root LC."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "AC Power Triangle: Real, Reactive & Apparent Power",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "THE THREE AC POWERS",
+        "left_title": "POWER & FORMULA",
+        "right_title": "UNIT & MEANING",
+        "rows": [
+          {"left": "Real P = V·I·cos φ = I²R", "right": "Watt (W) — useful work/heat"},
+          {"left": "Reactive Q = V·I·sin φ = I²X", "right": "VAR — exchanged by L & C"},
+          {"left": "Apparent S = V·I = I²|Z|", "right": "VA — generator/xfmr rating"},
+          {"left": "Identity: S² = P² + Q²", "right": "Power factor: cos φ = P / S"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "diagram_step",
+          "tag": "LAW",
+          "text": "Power triangle connects **P, Q, S** orthogonally",
           "sub_points": [],
-          "equation": "Z = sqrt(R**2 + (XL - XC)**2)",
+          "equation": "S² = P² + Q²   |   pf = cos φ = P / S = R / |Z|",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Every reactive AC circuit forms a right power triangle: Real power P equals V I cosine phi in watts does useful work. Reactive power Q equals V I sine phi in VAR bounces between L and C. Apparent power S equals V times I in VA rates generators and transformers, with S squared equals P squared plus Q squared."
+        },
+        {
+          "beat_num": 2,
+          "kind": "diagram_step",
+          "tag": "KEY",
+          "text": "Why **low power factor** hurts engineers",
+          "sub_points": [
+            "Same P & V -> I = P / (V cos φ)",
+            "Lower cos φ -> higher current -> higher I²R line losses"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 4,
+          "pause_after_sec": 0.0,
+          "narration": "Power factor cos phi always lies between 0 and 1. Why do utilities penalize factories for low lagging power factor? Look at the formula I equals P divided by V times cosine phi. To deliver the exact same useful power P at fixed supply voltage V, a low power factor forces the line to carry much more current, driving up I squared R heating losses and forcing thicker cables. That is why industrial plants add capacitor banks to bring power factor closer to unity!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 PYQs: Series RL (Set D Q6) & Series RC (Set A Q6)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "4M",
+          "text": "CT1 2026 Set D (Q6): **RL — 20 Ω, 0.1 H, 230 V, 50 Hz**",
+          "sub_points": [
+            "XL = 2πfL = 31.42 Ω  (f = 50 Hz, L = 0.1 H)",
+            "|Z| = √(20² + 31.42²) = 37.24 Ω",
+            "I = 230 / 37.24 = 6.18 A lagging (φ = +57.52°)"
+          ],
+          "equation": "Z = 20 + j31.42 Ω   |   |Z| = 37.24 Ω",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now let us crush the authentic CT1 2026 series AC questions. First, Set D question 6 for 4 marks: a series RL circuit has R equals 20 ohms and L equals 0.1 henry on a 230 volt, 50 hertz supply. Compute X L equals 2 pi times 50 times 0.1 equals 31.42 ohms. Impedance magnitude is square root of 20 squared plus 31.42 squared equals square root of 1387.22 equals 37.24 ohms. In rectangular form Z is 20 plus j 31.42 ohms, and current is 230 divided by 37.24 equals 6.18 amperes lagging at plus 57.52 degrees."
+        },
+        {
+          "beat_num": 2,
+          "kind": "trap",
+          "tag": "WAIT",
+          "text": "Pause & Predict: **50 mF vs 50 µF** unit trap!",
+          "sub_points": [
+            "CT1 2026 Set A (Q6) printed C = 50 mF!",
+            "By how many times do XC values differ?"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Watch out for the nastiest printing trap in CT1 2026 Set A question 6! The paper printed a 50 millifarad capacitor — m F, NOT microfarad! Pause for two seconds: by what factor does capacitive reactance change between millifarad and microfarad?"
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "4M",
+          "text": "Set A (Q6) **strictly for 50 mF** (plus 50 µF note)",
+          "sub_points": [
+            "50 mF = 0.05 F: XC = 0.0637 Ω, |Z| = 100.0 Ω, I = 2.00 A, pf ≈ 1",
+            "Branch drops: VR = 200 V, VC = 0.127 V",
+            "If paper meant 50 µF: XC = 63.66 Ω, |Z| = 118.54 Ω, I = 1.687 A"
+          ],
+          "equation": "1 mF = 10⁻³ F   vs   1 µF = 10⁻⁶ F  (factor 1000!)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "A factor of 1000! Strictly for 50 millifarad equals 0.05 F, X C is 0.0637 ohms, Z is 100.0 ohms, I is 2.00 A, pf is about 1.0 leading, VR is 200 V, and VC is 0.127 V. If a paper prints 50 microfarad instead, X C jumps to 63.66 ohms, Z is 118.54 ohms, I is 1.687 A, and pf is 0.844 leading."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Vector check: **VR + VC vs supply V**",
+          "sub_points": [
+            "50 µF case: √(168.7² + 107.4²) = 200.0 V!",
+            "Scalar sum 168.7 + 107.4 = 276.1 V (WRONG!)"
+          ],
+          "equation": "V = √(VR² + VC²) = 200 V",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Use this formula to compute magnitude of impedance."
+          "narration": "Look at that quick check for the 50 microfarad case: scalar addition gives 168.7 plus 107.4 equals 276.1 volts, completely violating KVL! Vector addition gives square root of 168.7 squared plus 107.4 squared, right back at exactly 200 volts."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 13M RLC: Set B (Q11B) — Capacitive Case",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "13M",
+          "text": "Set B (Q11B): **R=50 Ω, L=10 mH, C=150 µF, 200 V, 50 Hz**",
+          "sub_points": [
+            "XL = 2πfL = 3.14 Ω  (f = 50 Hz, L = 0.01 H)",
+            "XC = 1 / (2πfC) = 21.22 Ω  (C = 150 µF)",
+            "Net X = XL - XC = 3.14 - 21.22 = -18.08 Ω (capacitive!)"
+          ],
+          "equation": "Z = 50 - j18.08 Ω",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "CT1 2026 Set B Q11B: R is 50 ohms, L is 10 mH, C is 150 microfarad, 200 V, 50 Hz. X L is 3.14 ohms and X C is 21.22 ohms. Since X C exceeds X L, net reactance is minus 18.08 ohms — net capacitive."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Impedance, current, **leading pf & real power**",
+          "sub_points": [
+            "|Z| = √(50² + 18.08²) = 53.17 Ω",
+            "I = 200 / 53.17 = 3.762 A",
+            "pf = R / |Z| = 50 / 53.17 = 0.940 LEADING"
+          ],
+          "equation": "P = I²R = (3.762)² × 50 = 707.5 W",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Step three: impedance magnitude equals square root of 50 squared plus 18.08 squared equals 53.17 ohms. Step four: current I equals 200 divided by 53.17 equals 3.762 amperes. Step five: power factor equals R over Z equals 50 divided by 53.17 equals 0.940 leading — write the word LEADING explicitly or you drop a mark! Step six: real power P equals I squared R equals 3.762 squared times 50 equals 707.5 watts. Cross-check with V I cosine phi: 200 times 3.762 times 0.940 equals 707.3 watts — verified!"
         },
         {
           "beat_num": 3,
           "kind": "line",
-          "tag": "KEY",
-          "text": "Real power uses cosine of phase angle",
-          "sub_points": [],
-          "equation": "",
+          "tag": "CHECK",
+          "text": "Cross-check: **P = V·I·cos φ = I²R**",
+          "sub_points": [
+            "S = V × I = 200 × 3.762 = 752.4 VA",
+            "P = 752.4 × 0.940 = 707.3 W  (matches I²R!)"
+          ],
+          "equation": "φ = -tan⁻¹(18.08 / 50) = -19.88° (I leads V)",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Real power P equals V times I times cos(phi)."
+          "narration": "Notice how fast the apparent power cross-check is: S equals 200 times 3.762 equals 752.4 VA, and multiplying by power factor 0.940 brings you straight back to 707.3 watts — matching I squared R within rounding!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "PYQ",
+      "title": "CT1 2026 13M RLC: Set C (Q11B) — Inductive Case",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "13M",
+          "text": "Set C (Q11B): **R=12 Ω, L=150 mH, C=100 µF, 100 V, 50 Hz**",
+          "sub_points": [
+            "XL = 2πfL = 47.12 Ω  (f = 50 Hz, L = 0.15 H)",
+            "XC = 1 / (2πfC) = 31.83 Ω  (C = 100 µF)",
+            "Net X = XL - XC = +15.29 Ω (inductive!)"
+          ],
+          "equation": "Z = 12 + j15.29 Ω",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now compare Set C question 11B for 13 marks — the inductive twin! Given R equals 12 ohms, L equals 150 millihenry equals 0.15 henry, C equals 100 microfarad across 100 volts, 50 hertz. X L equals 2 pi times 50 times 0.15 equals 47.12 ohms. X C equals 1 over 2 pi times 50 times 100 times 10 to the minus 6 equals 31.83 ohms. Here X L beats X C, so net reactance is plus 15.29 ohms — net inductive."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "CALC",
+          "text": "Final answers: **|Z| = 19.44 Ω, I = 5.144 A, P = 317.6 W**",
+          "sub_points": [
+            "|Z| = √(12² + 15.29²) = 19.44 Ω",
+            "I = 100 / 19.44 = 5.144 A",
+            "pf = 12 / 19.44 = 0.6173 LAGGING (φ = +51.88°)"
+          ],
+          "equation": "P = I²R = (5.144)² × 12 = 317.6 W",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Compute impedance: square root of 12 squared plus 15.29 squared equals 19.44 ohms. Current equals 100 divided by 19.44 equals 5.144 amperes. Power factor equals 12 divided by 19.44 equals 0.6173 lagging, with phase angle plus 51.88 degrees. Real power equals 5.144 squared times 12 equals 317.6 watts. Notice the exact same 6-step blueprint solves every single 12-mark and 13-mark series RLC exam question effortlessly!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "trap",
+          "tag": "TRAP",
+          "text": "Top 3 Series RLC Exam Traps",
+          "sub_points": [
+            "Mixing mF (10⁻³ F) with µF (10⁻⁶ F) or mH with H",
+            "Adding VR + VL + VC directly instead of √(VR² + (VL-VC)²)",
+            "Forgetting to write 'lagging' or 'leading' after pf value"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock in three traps before our cheat sheet. One: always convert millihenry, millifarad, and microfarad cleanly before computing X L and X C. Two: never add R, X L, and X C straight across, and never add V R, V L, and V C straight across — combine vectorially! Three: always label power factor explicitly as lagging when X L exceeds X C, or leading when X C exceeds X L."
         },
         {
           "beat_num": 4,
-          "kind": "formula",
-          "tag": "4M",
-          "text": "P = V * I * cos(phi)",
-          "sub_points": [],
-          "equation": "P = V * I * cos(phi)",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Calculate active power with voltage, current and power factor."
-        },
-        {
-          "beat_num": 5,
-          "kind": "line",
-          "tag": "TRAP",
-          "text": "Star connection: line voltage is sqrt(3) times phase voltage",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "In a Y‑connected system, VL = sqrt(3)*Vph."
-        },
-        {
-          "beat_num": 6,
-          "kind": "formula",
-          "tag": "12M",
-          "text": "VL = sqrt(3) * Vph",
-          "sub_points": [],
-          "equation": "VL = sqrt(3) * Vph",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Use this relation for star connections."
-        },
-        {
-          "beat_num": 7,
           "kind": "line",
           "tag": "KEY",
-          "text": "Delta connection: line current is sqrt(3) times phase current",
-          "sub_points": [],
-          "equation": "",
-          "accent": "cyan",
+          "text": "Quick comparison: **Set B vs Set C** RLC",
+          "sub_points": [
+            "Set B: XC > XL  ->  capacitive, pf = 0.940 leading",
+            "Set C: XL > XC  ->  inductive, pf = 0.6173 lagging"
+          ],
+          "equation": "Lagging: XL > XC   |   Leading: XC > XL",
+          "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "In a Δ‑connected system, IL = sqrt(3)*Iph."
-        },
-        {
-          "beat_num": 8,
-          "kind": "formula",
-          "tag": "4M",
-          "text": "IL = sqrt(3) * Iph",
-          "sub_points": [],
-          "equation": "IL = sqrt(3) * Iph",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Apply this for delta connections."
+          "narration": "Put both 13-mark papers side by side: Set B had X C bigger than X L, giving a leading power factor of 0.940; Set C had X L bigger than X C, giving a lagging power factor of 0.6173. Knowing that sign check in advance guarantees you never flip leading and lagging!"
         }
       ]
-    }
-  ],
-  "course_code": "26EEE1001T",
-  "regulation": "R2026",
-  "calculations": [
+    },
     {
-      "expr": "4*12",
-      "expected": 48
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "Pure R/L/C & Series RLC AC Circuits",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Pure L lags 90° and pure C leads 90° (P = 0); series RLC combines R and (XL - XC) vectorially.",
+        "core_formula": "|Z| = √(R² + (XL-XC)²)   |   pf = R/|Z|   |   S² = P² + Q²",
+        "mini_flow": ["XL & XC", "Net X = XL-XC", "|Z| & I", "pf & Power"],
+        "top_exam_trap": "Always label pf lagging/leading and check mF (10⁻³) vs µF (10⁻⁶)!"
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "result",
+          "tag": "RECAP",
+          "text": "Screenshot this **Series RLC cheat sheet**!",
+          "sub_points": [
+            "CIVIL: C -> I leads V | L -> V leads I",
+            "Resonance (XL = XC): |Z| = R, I max, pf = 1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this one-page cheat sheet for quick revision! Next, in our final lecture video 6 of 6, we finish Unit 1 with Three-Phase Star and Delta systems plus Single-Phase AC Power and Power Factor Measurement using a wattmeter."
+        }
+      ]
     }
   ]
 }

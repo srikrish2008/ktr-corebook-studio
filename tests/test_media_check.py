@@ -49,6 +49,21 @@ class TestMediaCheck(unittest.TestCase):
             self.assertTrue(res["has_video"] and res["has_audio"])
             self.assertEqual(res["duration_s"], 480.0)
 
+    def test_short_mp4_under_8min_and_unit_under_40min_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            vdir = Path(td) / "videos"
+            vdir.mkdir()
+            for ep_n in range(1, 6):
+                (vdir / f"EP{ep_n:02d}.mp4").write_bytes(b"X" * 2048)
+            # 300s (5 min) < 480s default & 1500s (25 min) < 2400s unit default
+            with patch.object(mc, "_ffprobe_info", return_value=(_probe_payload(300.0, True, True), None)):
+                res = mc.check_mp4(vdir / "EP01.mp4")
+                self.assertEqual(res["status"], "FAIL")
+                self.assertTrue(any("480.00s" in e for e in res["errors"]), res["errors"])
+                rep = mc.run_media_audit("SEM2-eee_U1", vdir, expected_eps=5, skip_r2=True)
+                self.assertEqual(rep["status"], "FAIL")
+                self.assertTrue(any("40.00 min" in e for e in rep["errors"]), rep["errors"])
+
     def test_oversized_mp4_fails(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             mp4 = Path(td) / "EP01.mp4"
