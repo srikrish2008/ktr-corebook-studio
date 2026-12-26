@@ -140,6 +140,7 @@ def load_secrets() -> Dict[str, str]:
         "R2_ACCESS_KEY_ID",
         "R2_SECRET_ACCESS_KEY",
         "R2_BUCKET_NAME",
+        "R2_PUBLIC_BASE_URL",
     )
     out: Dict[str, str] = {}
     for name in names:
@@ -155,9 +156,10 @@ def load_secrets() -> Dict[str, str]:
         if val:
             os.environ[name] = val
 
+    r2_req = ("R2_ENDPOINT_URL", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME")
     _log(
         f"Secrets check — GROQ_API_KEY={_mask_tail(out['GROQ_API_KEY'])} | "
-        f"R2={'configured' if all(out[k] for k in names[2:]) else 'disabled (local output only)'}"
+        f"R2={'configured' if all(out[k] for k in r2_req) else 'disabled (local output only)'}"
     )
     return out
 

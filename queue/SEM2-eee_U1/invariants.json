@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "course_code": "26EEE1001T",
+  "course_title": "Electrical and Electronics Engineering",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U1",
+  "unit_title": "Electric Circuit",
+  "sessions": [
+    {
+      "id": "S1",
+      "type": "L",
+      "title": "DC circuits: Types, transformation, and combination of DC sources",
+      "keywords": [
+        "DC source",
+        "voltage source",
+        "current source",
+        "ideal source",
+        "practical source",
+        "source transformation",
+        "combination of DC sources",
+        "Vs = Is * R"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "L",
+      "title": "Kirchhoff's current law and Kirchhoff's voltage law",
+      "keywords": [
+        "Kirchhoff's current law",
+        "KCL",
+        "Kirchhoff's voltage law",
+        "KVL",
+        "node",
+        "loop",
+        "current division",
+        "voltage division"
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "L",
+      "title": "Network reduction technique: Series, parallel, and series-parallel circuits",
+      "keywords": [
+        "network reduction",
+        "series circuit",
+        "parallel circuit",
+        "series-parallel",
+        "equivalent resistance",
+        "Req"
+      ]
+    },
+    {
+      "id": "S4",
+      "type": "L",
+      "title": "Mesh current analysis and Nodal voltage analysis",
+      "keywords": [
+        "mesh current analysis",
+        "mesh analysis",
+        "nodal voltage analysis",
+        "nodal analysis",
+        "supermesh",
+        "supernode",
+        "reference node"
+      ]
+    },
+    {
+      "id": "S5",
+      "type": "L",
+      "title": "AC circuits: Sine wave, RMS, average, form factor, peak factor, and rectified sine wave",
+      "keywords": [
+        "sine wave",
+        "RMS value",
+        "average value",
+        "form factor",
+        "peak factor",
+        "crest factor",
+        "rectified sine wave",
+        "half-wave rectifier",
+        "full-wave rectifier"
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "L",
+      "title": "Single-phase AC circuits: Analysis of pure R, L, and C circuits",
+      "keywords": [
+        "pure R",
+        "pure L",
+        "pure C",
+        "inductive reactance",
+        "capacitive reactance",
+        "XL",
+        "XC",
+        "phase angle"
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "L",
+      "title": "Analysis of RL, RC, RLC series circuits, power, power factor, and phasor diagram",
+      "keywords": [
+        "RL series",
+        "RC series",
+        "RLC series",
+        "impedance",
+        "real power",
+        "reactive power",
+        "apparent power",
+        "power factor",
+        "phasor diagram",
+        "power triangle"
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "L",
+      "title": "Three-phase AC system: Star and delta winding connections, line vs phase quantities",
+      "keywords": [
+        "three phase",
+        "winding connections",
+        "star",
+        "delta",
+        "line voltage",
+        "phase voltage",
+        "line current",
+        "phase current",
+        "balanced three-phase power"
+      ]
+    },
+    {
+      "id": "S9",
+      "type": "L",
+      "title": "Practice: Mesh and nodal analysis in DC circuits; power and power factor measurement in single-phase AC circuits",
+      "keywords": [
+        "mesh and nodal practice",
+        "measurement of power",
+        "power factor measurement",
+        "wattmeter",
+        "single phase AC"
+      ]
+    }
+  ],
+  "canonical_formulas": {
+    "source_transformation": {
+      "formula": "Vs = Is * R (series) <-> Is = Vs / R (parallel)",
+      "notes": "Series voltage source (Vs in series with R) is equivalent to parallel current source (Is = Vs/R in parallel with the same R)."
+    },
+    "parallel_resistance_two": {
+      "formula": "Req = (R1 * R2) / (R1 + R2)",
+      "constraint": "Req < min(R1, R2) for positive R1, R2"
+    },
+    "pure_sine_wave": {
+      "Vrms": "Vm / sqrt(2) (~0.707 * Vm)",
+      "Vavg_half_cycle": "2 * Vm / pi (~0.637 * Vm)",
+      "Kf": "1.11",
+      "Kp": "1.414"
+    },
+    "half_wave_rectified_sine": {
+      "cycle": "full 2*pi cycle",
+      "Vavg": "Vm / pi (~0.318 * Vm)",
+      "Vrms": "Vm / 2 (0.5 * Vm)",
+      "Kf": "1.57",
+      "Kp": "2",
+      "max_efficiency": "40.6% (0.406)"
+    },
+    "full_wave_rectified_sine": {
+      "Vavg": "2 * Vm / pi (~0.637 * Vm)",
+      "Vrms": "Vm / sqrt(2) (~0.707 * Vm)",
+      "Kf": "1.11",
+      "Kp": "1.414",
+      "max_efficiency": "81.2% (0.812)"
+    },
+    "pure_R_L_C": {
+      "pure_R": "phase_diff = 0 deg, pf = 1",
+      "pure_L": "current lags voltage by 90 deg, XL = 2 * pi * f * L",
+      "pure_C": "current leads voltage by 90 deg, XC = 1 / (2 * pi * f * C)"
+    },
+    "series_RLC": {
+      "Z": "sqrt(R^2 + (XL - XC)^2)",
+      "P": "V * I * cos(phi)",
+      "pf": "cos(phi) = R / Z"
+    },
+    "star_Y": {
+      "IL": "Iph",
+      "VL": "sqrt(3) * Vph"
+    },
+    "delta_D": {
+      "VL": "Vph",
+      "IL": "sqrt(3) * Iph"
+    },
+    "balanced_three_phase_power": {
+      "formula": "P = sqrt(3) * VL * IL * cos(phi) = 3 * Vph * Iph * cos(phi)",
+      "applies_to": ["star (Y)", "delta (D)"]
+    }
+  },
+  "banned_confusions": [
+    {
+      "id": "half_wave_vs_full_wave_constants",
+      "context": "half-wave rectified sine",
+      "banned_patterns": [
+        "0.637*Vm",
+        "0.637 * Vm",
+        "2*Vm/pi",
+        "2 * Vm / pi",
+        "0.707*Vm",
+        "0.707 * Vm",
+        "1.11",
+        "1.414",
+        "0.812",
+        "81.2%",
+        "48.2%"
+      ],
+      "reason": "Full-wave constants (0.637*Vm, 2*Vm/pi, 0.707*Vm, 1.11, 1.414, 0.812, 81.2%) must NOT be used for half-wave rectified sine; 48.2% is invalid."
+    },
+    {
+      "id": "star_current_relation",
+      "context": "star (Y) connection",
+      "banned_patterns": [
+        "Iph = IL/sqrt(3)",
+        "Iph = IL / sqrt(3)",
+        "IL = sqrt(3)*Iph",
+        "IL = sqrt(3) * Iph"
+      ],
+      "reason": "In Star (Y), IL = Iph and VL = sqrt(3) * Vph."
+    },
+    {
+      "id": "delta_voltage_relation",
+      "context": "delta (Δ) connection",
+      "banned_patterns": [
+        "Vph = VL/sqrt(3)",
+        "Vph = VL / sqrt(3)",
+        "VL = sqrt(3)*Vph",
+        "VL = sqrt(3) * Vph"
+      ],
+      "reason": "In Delta (Δ), VL = Vph and IL = sqrt(3) * Iph."
+    },
+    {
+      "id": "invalid_efficiency_constant",
+      "context": "rectifier efficiency",
+      "banned_patterns": [
+        "48.2%",
+        "0.482"
+      ],
+      "reason": "48.2% is NOT a valid rectifier efficiency constant (half-wave max is 40.6%, full-wave max is 81.2%)."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2025",
+    "R2024",
+    "R2021"
+  ]
+}

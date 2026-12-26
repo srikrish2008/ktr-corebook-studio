@@ -1,0 +1,9 @@
+S1 (L): DC circuits: Types of DC sources, Transformation of DC sources, Combination of DC sources
+S2 (L): Kirchhoff's current law, Kirchhoff's voltage law
+S3 (L): Network reduction technique: Series circuits, parallel circuits and combination of series-parallel circuits
+S4 (L): Mesh current analysis, Nodal voltage analysis
+S5 (L): AC circuits: Basics of sine wave, RMS value, average value, form factor and peak factor of sine wave and rectified sine wave
+S6 (L): Fundamentals of single-phase AC circuits – Analysis of pure R, L, and C circuits.
+S7 (L): Analysis of RL, RC, RLC series circuits, power, power factor and phasor diagram.
+S8 (L): Fundamentals of three phase AC system, Three-Phase winding connections, Relationship of line and phase voltages and currents in a star and delta connected system
+S9 (L): Practice: Mesh and nodal analysis in DC circuits, Measurement of power and power factor in single phase AC circuits.
