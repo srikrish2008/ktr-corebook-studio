@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "course_code": "26CYB1002J",
+  "course_title": "Chemistry for Computer Science",
+  "regulation": "R2026",
+  "semester": "SEM2",
+  "unit": "U2",
+  "unit_title": "Periodic Properties and Cheminformatics",
+  "sessions": [
+    {
+      "id": "S1",
+      "type": "L",
+      "title": "Effective nuclear charge - Slater's rule",
+      "keywords": [
+        "effective nuclear charge",
+        "Slater",
+        "shielding constant"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "L",
+      "title": "Ionization energies, Electron affinity, Electronegativity and Polarizability",
+      "keywords": [
+        "ionization energy",
+        "electron affinity",
+        "electronegativity",
+        "polarizability",
+        "Fajan"
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "T",
+      "title": "Tutorial: Problems on calculation of Zeff using Slater's rule",
+      "keywords": [
+        "Zeff",
+        "Br",
+        "Fe3+",
+        "Cr"
+      ]
+    },
+    {
+      "id": "S4-S5",
+      "type": "P",
+      "title": "Practice: Determination of hardness (Ca2+) of water using the EDTA - Complexometric method",
+      "keywords": [
+        "EDTA",
+        "hardness",
+        "complexometric"
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "L",
+      "title": "Basics of Cheminformatics",
+      "keywords": [
+        "cheminformatics",
+        "drug discovery",
+        "descriptors"
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "L",
+      "title": "Representation of molecules in three-dimensional space",
+      "keywords": [
+        "three-dimensional",
+        "Cartesian",
+        "conformers",
+        "PDB"
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "T",
+      "title": "Tutorial: Common Ways to Represent Molecules",
+      "keywords": [
+        "connection table",
+        "InChI",
+        "SDF",
+        "molecular graph"
+      ]
+    },
+    {
+      "id": "S9-S10",
+      "type": "P",
+      "title": "Practice: Cheminformatics: Representation of 2D and 3D chemical structure",
+      "keywords": [
+        "2D and 3D",
+        "2-D",
+        "3-D"
+      ]
+    },
+    {
+      "id": "S11",
+      "type": "L",
+      "title": "SMILES Format",
+      "keywords": [
+        "SMILES",
+        "c1ccccc1",
+        "canonical SMILES"
+      ]
+    },
+    {
+      "id": "S12",
+      "type": "L",
+      "title": "Standard software tools",
+      "keywords": [
+        "RDKit",
+        "ChemDraw",
+        "Open Babel",
+        "PyMOL"
+      ]
+    },
+    {
+      "id": "S13",
+      "type": "T",
+      "title": "Tutorial: Discussion on Chemical database",
+      "keywords": [
+        "PubChem",
+        "ChEMBL",
+        "ChemSpider"
+      ]
+    },
+    {
+      "id": "S14-S15",
+      "type": "P",
+      "title": "Practice: AI- Classification model of drugs for toxicity prediction",
+      "keywords": [
+        "toxicity prediction",
+        "classification model"
+      ]
+    }
+  ],
+  "canonical_formulas": {
+    "slater_zeff": "Zeff = Z - sigma",
+    "slater_sp": "same group = 0.35 (0.30 for 1s), (n-1) = 0.85, deeper inner = 1.00, right groups = 0",
+    "slater_df": "same group = 0.35, ALL inner electrons = 1.00, right groups = 0"
+  },
+  "banned_confusions": [
+    {
+      "id": "halogen_ea_swap",
+      "context": "electron affinity",
+      "banned_patterns": [
+        "fluorine has higher electron affinity than chlorine",
+        "F > Cl electron affinity"
+      ],
+      "reason": "Chlorine has a more exothermic (larger magnitude) electron affinity than fluorine: I < Br < F < Cl."
+    },
+    {
+      "id": "p_vs_s_ie_swap",
+      "context": "ionization energy",
+      "banned_patterns": [
+        "S has higher IE1 than P",
+        "sulphur has higher first ionization energy than phosphorus"
+      ],
+      "reason": "Half-filled 3p3 makes IE1(P) > IE1(S) and IE1(N) > IE1(O)."
+    },
+    {
+      "id": "smiles_benzene_case",
+      "context": "benzene SMILES",
+      "banned_patterns": [
+        "benzene is C1CCCCC1"
+      ],
+      "reason": "Aromatic benzene is lowercase c1ccccc1; uppercase C1CCCCC1 is cyclohexane."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2025",
+    "R2024",
+    "R2021"
+  ]
+}

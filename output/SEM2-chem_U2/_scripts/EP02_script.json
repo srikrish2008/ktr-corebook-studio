@@ -1,0 +1,461 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "Atomic & Ionic Radii, Ionization Energy & EDTA Lab",
+  "subtitle": "26CYB1002J Unit 2 (S2 part 1 & S4-S5) · Isoelectronic Ions, IE Exceptions, IE2 Jump & EDTA",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "10 - 8",
+      "expected": 2
+    },
+    {
+      "expr": "10 - 9",
+      "expected": 1
+    },
+    {
+      "expr": "13 - 10",
+      "expected": 3
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "How Zeff Governs Atom Size & Electron Removal",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Smaller atoms hold **electrons tighter!**",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S2 (part 1) & S4-S5",
+            "Connects Zeff straight to radii & ionization energy"
+          ],
+          "equation": "M(g) + IE -> M+(g) + e-",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 2 of 5, Regulation R2026. Now that you can compute effective nuclear charge using Slater's rules, every atomic size and ionization energy trend becomes pure logic instead of rote memorization. In this episode we master atomic and ionic radii, isoelectronic series, ionization energy trends, all four classic exam exceptions, the huge second ionization energy spike in sodium, and the EDTA water hardness practical from sessions S4 to S5."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two opposing forces set **every periodic property**",
+          "sub_points": [
+            "Across period (L -> R): Zeff increases, shell n constant",
+            "Down group (T -> B): new shell n added, distance grows"
+          ],
+          "equation": "Size down: L -> R   |   Size up: T -> B",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember just two opposing forces whenever you explain any trend in a four-mark or twelve-mark answer. Moving left to right across a period, electrons enter the same principal shell while nuclear charge Z climbs steadily — so Z effective rises and pulls the electron cloud tighter toward the center. Moving top to bottom down a group, each new period adds an entire new principal shell farther from the nucleus, dramatically outweighing the extra protons and making the atom larger."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Golden link: **Small radius <-> High Ionization Energy**",
+          "sub_points": [
+            "Closer valence electrons feel stronger nuclear pull",
+            "Takes more energy to rip an electron away"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep that inverse arrow pinned in your mind: smaller radius means valence electrons sit closer to the nucleus and feel stronger attraction, which drives ionization energy sharply upward. Larger radius means outer electrons sit farther away with heavier inner shielding, which drives ionization energy sharply downward. Whenever you solve a tricky comparison on an exam paper, write the shell count first, check the effective nuclear charge second, and verify whether a filled or half-filled subshell creates an exception third."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Atomic Radii, Ionic Radii & Isoelectronic Series",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "ISOELECTRONIC SERIES (ALL HAVE 10 ELECTRONS!)",
+        "segments": [
+          {
+            "label": "N3- (Z=7)",
+            "color": "red"
+          },
+          {
+            "label": "O2- (Z=8)",
+            "color": "amber"
+          },
+          {
+            "label": "F- (Z=9)",
+            "color": "cyan"
+          },
+          {
+            "label": "Na+ (Z=11)",
+            "color": "green"
+          },
+          {
+            "label": "Mg2+ (Z=12)",
+            "color": "green"
+          },
+          {
+            "label": "Al3+ (Z=13)",
+            "color": "cyan"
+          }
+        ],
+        "result_label": "Radius SHRINKS left -> right as nuclear charge Z rises!"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why **Na+ is much smaller than Na** (M2-Q01, 2M)",
+          "sub_points": [
+            "Na: 2, 8, 1 (3 shells) -> loses outer 3s1 -> Na+: 2, 8 (2 shells)",
+            "Same 11 protons now pull only 10 remaining electrons",
+            "Higher pull per electron + lost shell -> sharp shrinkage!"
+          ],
+          "equation": "r(Na+) < r(Na)   |   r(K+) > r(Na+) > r(Li+)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Answer model question M2-Q01 with two crisp points for full marks. Neutral sodium has 11 electrons arranged as 2, 8, 1 across three shells. Losing its lone 3s valence electron forms Na plus with 10 electrons in just two shells — wiping out an entire outer shell instantly. On top of that, the same 11 protons now pull harder on only 10 remaining electrons, shrinking the ionic radius dramatically below the neutral parent atom. Down Group 1, adding shells reverses the trend: K plus is larger than Na plus, which is larger than Li plus — answering MCQ M2-Q34 instantly."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Isoelectronic Series (**M2-Q05, 2M**): **O2- > F-**",
+          "sub_points": [
+            "Isoelectronic = same exact number of electrons (here 10 e-)",
+            "O2- has only 8 protons; F- has 9 protons pulling 10 e-",
+            "More protons -> stronger inward pull -> smaller radius!"
+          ],
+          "equation": "N3- > O2- > F- > Na+ > Mg2+ > Al3+",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Check model question M2-Q05: both oxide O 2 minus and fluoride F minus are isoelectronic, containing exactly 10 electrons each. Why is O 2 minus larger than F minus? Oxygen holds only 8 protons in its nucleus, whereas fluorine holds 9 protons. Nine protons exert a stronger inward pull on the exact same 10-electron cloud than 8 protons do, contracting F minus below O 2 minus. Extending that across the entire 10-electron series gives the unbeatable exam ladder: N 3 minus greater than O 2 minus greater than F minus greater than Na plus greater than Mg 2 plus greater than Al 3 plus."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "General rule: **Anion > Parent > Cation**",
+          "sub_points": [
+            "Adding e- raises inter-electronic repulsion -> swells cloud",
+            "Removing e- lowers repulsion & raises pull per e- -> shrinks"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For quick multiple-choice sanity checks, remember that every anion is always larger than its neutral parent atom because extra electrons heighten mutual repulsion and puff the cloud outward, while every cation is always smaller than its parent atom."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: **Down a Group** (Li -> Na -> K -> Rb)",
+          "sub_points": [
+            "Each step adds a new principal quantum shell n",
+            "New shell outweighs +Z -> atomic & ionic radii climb!"
+          ],
+          "equation": "Li+ < Na+ < K+ < Rb+   (M2-Q34 MCQ)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Trace Group 1 cations from top to bottom: lithium plus has 1 shell, sodium plus has 2 shells, potassium plus has 3 shells, and rubidium plus has 4 shells. Each additional principal shell dramatically expands the electron cloud, outweighing the extra nuclear protons and making potassium plus clearly larger than sodium plus and lithium plus. That locks down multiple-choice question M2-Q34 in two seconds flat."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S2",
+      "title": "Ionization Energy (IE): Definition & Governing Factors",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**First Ionization Energy (IE1)**: gaseous isolated atom",
+          "sub_points": [
+            "Minimum energy to remove the most loosely bound outer e-",
+            "Always endothermic (positive value, kJ/mol or eV)",
+            "Trend: increases L -> R across period; decreases T -> B down group"
+          ],
+          "equation": "M(g) + IE1 -> M+(g) + e-",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First ionization energy is the minimum energy required to remove the most loosely bound electron from one mole of isolated gaseous atoms in their ground state. Always write the state symbol g in exams because ionization energy is defined strictly for isolated gaseous atoms without lattice or solvent interactions. Across a period from left to right, Z effective increases and atomic size decreases, so first ionization energy climbs steadily. Down a group, larger atomic radius and stronger inner shielding push ionization energy downward."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**5 Factors** Governing Ionization Energy (12M rubric!)",
+          "sub_points": [
+            "1. Atomic size (larger -> lower IE)  2. Nuclear charge Zeff",
+            "3. Shielding effect (more inner e- -> lower IE)",
+            "4. Subshell penetration: s > p > d > f  5. Electronic config."
+          ],
+          "equation": "Penetration power: s > p > d > f",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever a 12M question like M2-Q25 or M2-Q29 asks for factors governing ionization energy, present all five cleanly with one-line explanations: atomic size, effective nuclear charge, inner shielding effect, orbital penetration power following s greater than p greater than d greater than f, and extra stability of completely filled or exactly half-filled subshells."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Model **M2-Q30 (2M)**: Huge **IE2 jump in Sodium**",
+          "sub_points": [
+            "IE1 removes single outer 3s1 electron -> leaves stable Ne [2p6]",
+            "IE2 must shatter the tightly bound noble-gas octet core!"
+          ],
+          "equation": "Na+: [1s2 2s2 2p6]  ->  IE2 >> IE1",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Successive ionization energies always rise because removing an electron from a positive ion is harder than from a neutral atom. In sodium, however, the jump from IE 1 to IE 2 is gigantic: removing the lone outer 3s 1 electron is easy and reveals the rock-solid neon-like 2p 6 octet. Pulling a second electron out forces you to break directly into that tightly bound inner core, causing IE 2 to skyrocket."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Compare **Period 2 IE1 Ladder** (Li to Ne)",
+          "sub_points": [
+            "Smooth rise broken ONLY at Be > B and N > O!",
+            "Order: Li < B < Be < C < O < N < F < Ne"
+          ],
+          "equation": "Li < B < Be < C < O < N < F < Ne",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Sketch the full Period 2 first ionization energy ladder on your rough sheet and you will never forget an exception again: it climbs from lithium to neon, pausing for just two famous zig-zags — beryllium jumps above boron because of its filled 2s 2 subshell, and nitrogen jumps above oxygen because of its half-filled 2p 3 subshell. Period 3 mirrors the exact same zig-zags with magnesium over aluminium and phosphorus over sulphur."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S2",
+      "title": "The 4 Classic IE1 Exceptions (Guaranteed Exam Marks!)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FOUR MUST-MEMORIZE IE1 EXCEPTIONS",
+        "left_title": "Surprising Pair",
+        "right_title": "Exact Quantum Reason",
+        "rows": [
+          {
+            "left": "Be > B  (Period 2)",
+            "right": "Full penetrating 2s2 vs shielded 2p1"
+          },
+          {
+            "left": "Mg > Al  (Period 3)",
+            "right": "Full penetrating 3s2 vs shielded 3p1"
+          },
+          {
+            "left": "N > O  (Period 2)",
+            "right": "Half-filled 2p3 vs paired 2p4 repulsion"
+          },
+          {
+            "left": "P > S  (Period 3)",
+            "right": "Half-filled 3p3 vs paired 3p4 repulsion"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Pair 1: **Be > B** and **Mg > Al** (Penetration!)",
+          "sub_points": [
+            "Mg: [Ne] 3s2 (full, penetrating s) vs Al: [Ne] 3s2 3p1",
+            "3p1 is higher energy & shielded by filled 3s2 subshell",
+            "Easier to remove 3p1 from Al -> IE1(Mg) > IE1(Al)"
+          ],
+          "equation": "IE1(Be) > IE1(B)   |   IE1(Mg) > IE1(Al)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Model questions M2-Q06 and M2-Q13 ask directly why magnesium has a higher first ionization energy than aluminium. Magnesium ends in a completely filled, deeply penetrating 3s 2 subshell sitting closer to the nucleus. Aluminium adds a lone electron into the higher-energy 3p 1 orbital, which is well shielded by the filled 3s 2 electrons beneath it. Removing that shielded 3p 1 electron takes less energy, so IE 1 of magnesium exceeds aluminium. The exact same explanation applies one period higher for beryllium over boron."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (M2-Q09, 2M): **P (3p3) vs S (3p4)**",
+          "sub_points": [
+            "S has higher Zeff (5.45 vs 4.80) — so who has HIGHER IE1?",
+            "Check pairing repulsion inside sulphur's 3p4 subshell!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and decide model question M2-Q09: sulphur has a higher Z effective than phosphorus, yet which element actually has the higher first ionization energy, and why?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Answer: **IE1(P) > IE1(S)** (and **N > O**)! Half-filled rule!",
+          "sub_points": [
+            "P has symmetrical half-filled 3p3 (extra exchange stability)",
+            "S has one paired spin in 3p4 -> repulsion eases removal!",
+            "Never argue 'S > P because Zeff is higher'!"
+          ],
+          "equation": "IE1(P) > IE1(S)   |   IE1(N) > IE1(O)",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Phosphorus wins! It carries a symmetrical, exactly half-filled 3p 3 configuration where all three electrons occupy separate p orbitals with parallel spins, granting extra exchange stability. Sulphur's fourth 3p electron must pair up inside an already occupied orbital, creating strong inter-electronic repulsion that makes it significantly easier to eject. The exact same half-filled rule makes nitrogen exceed oxygen."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "LAB & PYQ",
+      "title": "EDTA Water Hardness Lab (S4-S5) & PYQ Walkthrough",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "LAB",
+          "text": "Sessions **S4-S5 (P)**: **EDTA Complexometric Hardness**",
+          "sub_points": [
+            "Determines Ca2+ / Mg2+ hardness of hard water using EDTA",
+            "Buffer pH 10 (NH4Cl/NH4OH) + EBT indicator",
+            "Endpoint: wine-red (M-EBT) -> sky-blue (free EBT)"
+          ],
+          "equation": "M2+ + EDTA4-  ->  [M-EDTA]2-  (pH 10)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Bridging practical sessions S4 to S5: determining calcium hardness of water uses the EDTA complexometric titration. At pH 10 maintained by an ammonia-ammonium chloride buffer, Eriochrome Black T indicator first binds calcium and magnesium ions to form a wine-red complex. Titrating with standard EDTA chelates the metal ions into a more stable colorless metal-EDTA complex, releasing free EBT indicator and turning the solution sharply sky blue at the endpoint. In a lab calculation, note that total hardness is expressed in parts per million as calcium carbonate equivalent, because calcium carbonate conveniently has a molar mass of exactly 100 grams per mole, making milligram-per-liter conversions clean and fast."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M** — M2-Q01, Q05, Q06, Q09, Q13, Q30",
+          "sub_points": [
+            "Na+ < Na | O2- > F- | Mg > Al | P > S | Na IE2 jump",
+            "Always write electronic configuration to prove exceptions!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how tightly the model bank clusters around those exact two-mark comparisons: Na plus versus Na, O 2 minus versus F minus, Mg versus Al, P versus S, and sodium's IE 2 jump. Showing the short electronic configuration secures full credit instantly."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "Model **12M** — M2-Q25(i) & M2-Q29(ii)",
+          "sub_points": [
+            "Define IE1 with (g) state + 5 governing factors",
+            "Explain L -> R and T -> B trends + both exception pairs",
+            "Note: Q25/Q29 part (ii) cross-link back to Unit 1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For twelve-mark questions like M2-Q25 and M2-Q29, define IE 1 with gaseous state symbols, list all five governing factors, state both period and group trends, and close cleanly with the filled-s and half-filled-p exceptions. Always write a quick zig-zag sketch plotting IE 1 against atomic number Z across Period 2 or Period 3 — examiners immediately reward labeled Be > B and N > O peaks with full marks."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Radii, IE1 & EDTA Lab",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Atomic radius shrinks with rising Zeff (L->R) and grows with new shells (T->B), driving ionization energy inversely with filled/half-filled exceptions.",
+        "core_formula": "N3- > O2- > F- > Na+ > Mg2+ > Al3+ | Be>B, Mg>Al, N>O, P>S | Na IE2 >> IE1",
+        "mini_flow": [
+          "Zeff & Shells",
+          "Isoelectronic",
+          "IE1 Exceptions",
+          "EDTA pH 10"
+        ],
+        "top_exam_trap": "Never claim S > P for IE1 using Zeff — half-filled 3p3 stability puts IE1(P) > IE1(S)!"
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Radii & Ionization Energy** sheet",
+          "sub_points": [
+            "Isoelectronic 10e-: N3- > O2- > F- > Na+ > Mg2+ > Al3+",
+            "Exceptions: Be > B, Mg > Al, N > O, P > S"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for atomic and ionic radii, isoelectronic ordering, and all four ionization energy exceptions. Keep checking that every cation shrinks relative to its neutral parent atom while every anion expands because of extra electron-electron repulsion."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Na IE2 spike** & **EDTA wine-red -> blue**",
+          "sub_points": [
+            "Na+: breaks noble-gas 2p6 core after removing 3s1",
+            "EDTA complexometric lab (S4-S5): pH 10 + EBT"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep sodium's core-breaking IE 2 spike and the EDTA wine-red to sky-blue endpoint ready for quick viva and exam marks."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 5**: EA, EN, Polarizability & Fajan's",
+          "sub_points": [
+            "Never forget: IE1(P) > IE1(S) despite higher Zeff(S)",
+            "Next: Cl > F EA anomaly, Pauling EN & Fajan's 4 rules!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always state the half-filled 3p 3 exception for phosphorus over sulphur. In video 3 of 5, we finish all periodic properties: electron affinity, electronegativity, polarizability, and Fajan's four rules for covalent character."
+        }
+      ]
+    }
+  ]
+}

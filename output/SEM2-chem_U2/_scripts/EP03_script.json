@@ -1,0 +1,438 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Electron Affinity, Electronegativity, Polarizability & Fajan's Rules",
+  "subtitle": "26CYB1002J Unit 2 (S2 part 2) · Cl > F Anomaly, Pauling Scale, Hybridization & Covalency",
+  "course_code": "26CYB1002J",
+  "regulation": "R2026",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Adding Electrons, Pulling Bonds & Bending Clouds",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Why **Cl beats F** in Electron Affinity — not EN!",
+          "sub_points": [
+            "26CYB1002J · R2026 · Syllabus S2 (part 2)",
+            "High-weight 2M, 4M & 12M favorite across CT1 2026"
+          ],
+          "equation": "X(g) + e- -> X-(g)   (EA)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 3 of 5, Regulation R2026. Fluorine is the most electronegative element in the entire periodic table, yet when you drop an extra electron onto an isolated neutral atom, chlorine releases more energy than fluorine! In this episode we unpack electron affinity, electronegativity, polarizability, and Fajan's four rules that predict why supposedly ionic salts like aluminium chloride and silver iodide act strongly covalent."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Electron Affinity (EA)**: energy change adding **1 e-**",
+          "sub_points": [
+            "Negative EA (exothermic): atom strongly welcomes extra e-",
+            "Positive EA (endothermic): energy forced in to add e-",
+            "Trend: |EA| increases L -> R; decreases T -> B"
+          ],
+          "equation": "X(g) + e- -> X-(g) + energy",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Electron affinity is defined as the energy released or absorbed when one electron is added to an isolated gaseous neutral atom to form a gaseous anion. By standard thermodynamic sign convention, exothermic electron gain has a negative sign — the more negative the value, the stronger the atom's affinity for an incoming electron. Generally across a period, rising Z effective and smaller size make electron affinity more exothermic, while moving down a group weakens it as new shells push the incoming electron farther from the nucleus."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Classic **EA Exceptions**: Halogens, Noble Gases, **Be/Mg/N**",
+          "sub_points": [
+            "Halogens (M2-Q11, Q24): I < Br < F < Cl  (Cl beats F!)",
+            "Noble gases (M2-Q02): positive EA (new higher shell above ns2np6)",
+            "Be, Mg, N: near-zero or +EA (filled/half-filled stability)"
+          ],
+          "equation": "Halogen |EA| order:  I < Br < F < Cl",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Three electron affinity exceptions appear relentlessly on exam papers. First, among halogens, the increasing order is iodine, less than bromine, less than fluorine, less than chlorine. Why? Fluorine's 2p subshell is extraordinarily compact and already crowded with seven valence electrons, creating fierce electron-electron repulsion against the incoming electron that eats up part of the released energy. Chlorine's larger 3p subshell accommodates the new electron far more comfortably. Second, noble gases in model question M2-Q02 have positive electron affinities because their ns 2 np 6 octet is completely full, forcing any extra electron into a brand-new higher-energy outer shell. Third, beryllium, magnesium, and nitrogen have near-zero or positive EA because adding an electron breaks their stable filled s or half-filled p subshells."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Why **EA1 is exothermic** but **EA2 is endothermic!**",
+          "sub_points": [
+            "O(g) + e- -> O-(g): releases energy (EA1 < 0)",
+            "O-(g) + e- -> O2-(g): repels incoming e- (EA2 > 0)"
+          ],
+          "equation": "EA1 < 0 (exothermic)   |   EA2 > 0 (endothermic)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "A super smart bonus fact for 4M and 12M essays: adding the first electron to neutral oxygen releases energy because the neutral nucleus attracts it cleanly. Adding a second electron onto the already negative oxide minus ion forces two negative charges together against strong electrostatic repulsion, so the second electron affinity is always positive and endothermic — energy must be supplied from outside."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Electronegativity (EN), Pauling Scale & Hybridization",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "CARBON ELECTRONEGATIVITY BY HYBRIDIZATION (M2-Q35)",
+        "segments": [
+          {
+            "label": "sp (CH#CH): 50% s",
+            "color": "green"
+          },
+          {
+            "label": "sp2 (CH2=CH2): 33% s",
+            "color": "cyan"
+          },
+          {
+            "label": "sp3 (CH3-CH3): 25% s",
+            "color": "amber"
+          }
+        ],
+        "result_label": "Higher % s-character pulls shared e- closer -> HIGHER EN!"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Electronegativity (EN)** — Pauling Scale (**F = 4.0**)",
+          "sub_points": [
+            "Ability of a BONDED atom to attract shared electron pair",
+            "Unlike IE/EA, EN is NOT a single isolated-atom energy!",
+            "Highest: Fluorine (4.0)  |  Lowest: Cesium (0.7)"
+          ],
+          "equation": "EN up: L -> R   |   EN down: T -> B",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep electronegativity sharply separated from electron affinity. Electron affinity measures an isolated gaseous atom capturing a free electron. Electronegativity measures the relative tendency of a bonded atom inside a chemical bond to pull the shared electron pair toward itself. On the Pauling scale, fluorine sits at the very top with 4 point 0 and cesium sits near the bottom at 0 point 7. Across a period, smaller radius and higher Z effective increase EN smoothly; down a group, growing shell count and shielding lower EN smoothly. Knowing electronegativity difference between two bonded atoms also lets you estimate bond polarity quickly: zero difference means a pure non-polar covalent bond, moderate difference gives a polar covalent bond, and a very large difference gives a predominantly ionic bond."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Governing **Factors** & **Hybridization** (M2-Q19, Q35)",
+          "sub_points": [
+            "Small atomic size, high Zeff & higher oxidation state -> higher EN",
+            "Hybridization % s-character: sp (50%) > sp2 (33%) > sp3 (25%)",
+            "M2-Q35 MCQ: ethyne CH#CH (sp) has most EN carbon!"
+          ],
+          "equation": "EN(C): sp > sp2 > sp3",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Model question M2-Q19 asks for the factors governing electronegativity: atomic size, effective nuclear charge, oxidation state, and hybridization state. A higher positive oxidation state increases nuclear pull on bonding electrons. And for carbon hybridization in MCQ M2-Q35, s orbitals sit closer to the nucleus than p orbitals, so higher percentage s-character boosts electronegativity directly: ethyne with sp hybridization at 50 percent s-character is more electronegative than ethene at 33 percent, which beats ethane at 25 percent."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **F has highest EN**, **Cl has highest |EA|**!",
+          "sub_points": [
+            "EN (bonded pull): F (4.0) > Cl (3.0) > Br > I",
+            "|EA| (free e- gain): Cl > F > Br > I"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Never mix up fluorine and chlorine between these two definitions: fluorine always wins electronegativity at 4 point 0 versus 3 point 0, while chlorine always wins magnitude of electron affinity because its larger 3p shell avoids fluorine's severe 2p crowding repulsion."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S2",
+      "title": "Polarizability & Distortion of Electron Clouds",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Polarizability (alpha)**: softness of an electron cloud",
+          "sub_points": [
+            "Ease with which an external electric field distorts an ion/atom",
+            "Large, loosely held outer clouds polarize very easily",
+            "Induced dipole moment: mu_ind = alpha * E"
+          ],
+          "equation": "Halide polarizability: F- < Cl- < Br- < I-",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Polarizability, denoted alpha, measures how easily an external electric field — or a nearby small positive cation — can distort the symmetrical electron cloud of an atom or anion into an induced dipole. Small, tightly held ions like fluoride are hard and resist distortion. Large, diffuse outer clouds like iodide are soft and squash effortlessly toward a neighboring cation."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Periodic Trend of **Polarizability** (Opposite to EN!)",
+          "sub_points": [
+            "Down a group (T -> B): INCREASES (size grows, outer e- diffuse)",
+            "Across a period (L -> R): DECREASES (Zeff pulls cloud tighter)",
+            "Iodide I- is far more polarizable than fluoride F-"
+          ],
+          "equation": "Polarizability down: L -> R   |   up: T -> B",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how polarizability runs cleanly opposite to electronegativity and ionization energy across the periodic table. Moving left to right across a period, rising Z effective clamps the cloud tighter so polarizability decreases. Moving down a group, each added shell makes the outer cloud larger and more diffuse, so polarizability climbs sharply — making iodide the most polarizable halide ion."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Covalency & **Real-World Physical Properties**",
+          "sub_points": [
+            "Higher covalent character -> LOWER melting & boiling points",
+            "Greater solubility in non-polar organic solvents",
+            "Example: AlCl3 (covalent, sublimes ~180 C) vs NaCl (801 C)"
+          ],
+          "equation": "Higher polarization -> lower M.P. & higher covalency",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Why do chemists care so much about Fajan's rules in real labs? Because covalent character directly reshapes melting points, boiling points, and solubility. Compare Period 3 chlorides: ionic sodium chloride melts around 801 degrees Celsius and conducts electricity when molten, whereas strongly polarized covalent aluminium chloride turns into a vapor below 200 degrees Celsius and dissolves readily in organic solvents like benzene."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S2",
+      "title": "Fajan's Four Rules: Predicting Covalent Character",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FAJAN'S 4 RULES (FAVORING COVALENCY)",
+        "left_title": "Rule & Physical Mechanism",
+        "right_title": "Classic Exam Series",
+        "rows": [
+          {
+            "left": "1. Small cation size (dense + charge)",
+            "right": "BeCl2 > MgCl2 > BaCl2 (LiCl > CsCl)"
+          },
+          {
+            "left": "2. High cation charge (stronger pull)",
+            "right": "NaCl < MgCl2 < AlCl3"
+          },
+          {
+            "left": "3. Large anion size (soft outer cloud)",
+            "right": "LiF < LiCl < LiBr < LiI | AgI > AgF"
+          },
+          {
+            "left": "4. High anion charge (diffuse cloud)",
+            "right": "N3- / O2- > F-"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Fajan's Core Idea**: No ionic bond is **100% ionic**!",
+          "sub_points": [
+            "Cation pulls on anion's cloud -> electron sharing begins",
+            "Higher polarization = HIGHER covalent character!",
+            "Lowers melting point & reduces solubility in polar water"
+          ],
+          "equation": "High polarizing power + High polarizability = Covalent",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "No bond between two different atoms is purely one hundred percent ionic. When a cation approaches an anion, the cation attracts the anion's negative electron cloud while repelling its positive nucleus. If this distortion is strong, electron density concentrates directly between the two nuclei, introducing covalent character. Fajan's four rules simply ask two questions: how strong is the cation's polarizing power, and how soft is the anion's polarizability?"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Rules 1 & 2 (Cation): **Small size** & **High + charge**",
+          "sub_points": [
+            "Smaller cation packs positive charge densely -> BeCl2 > BaCl2",
+            "Higher cation charge pulls harder -> NaCl < MgCl2 < AlCl3",
+            "Al3+ (small, +3) polarizes Cl- strongly -> mostly covalent!"
+          ],
+          "equation": "Covalent: NaCl < MgCl2 < AlCl3   |   BeCl2 > BaCl2",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First two rules belong to the cation. Rule one: smaller cation size concentrates the positive charge into a tiny volume, dramatically boosting polarizing power — which explains why BeCl 2 is far more covalent than BaCl 2 in M2-Q31. Rule two: higher cation charge intensifies electrostatic pull — explaining the classic order NaCl less covalent than MgCl 2, less covalent than AlCl 3. Remember also to check the physical state of the compound if a question asks about boiling point or conductivity: strong polarization pulls electrons between the ions, shifting the bond steadily from brittle ionic crystal toward molecular covalent solid."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (M2-Q22, Q26): **AgI vs AgF** & **LiF..LiI**",
+          "sub_points": [
+            "Same cation (Ag+ or Li+) — compare anion size!",
+            "Which halide is larger & softer: F- or I-?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and apply Fajan's third rule to model questions M2-Q22 and M2-Q26: which has higher covalent character, silver iodide or silver fluoride?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **AgI > AgF** and **LiF < LiCl < LiBr < LiI**!",
+          "sub_points": [
+            "Iodide I- is much larger than F- -> outer cloud loosely held",
+            "Higher anion charge (N3-, O2- vs F-) also boosts covalency"
+          ],
+          "equation": "Covalent: LiF < LiCl < LiBr < LiI   |   AgI > AgF",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Silver iodide beats silver fluoride cleanly! Both share the same Ag plus cation, but iodide I minus is far larger than fluoride F minus with a much softer, easily distorted outer electron cloud. By the identical logic, lithium halides climb steadily in covalent character from LiF to LiCl to LiBr to LiI. And Rule four adds that higher negative anion charge — like O 2 minus or N 3 minus over F minus — puffs the cloud further and accelerates polarization."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MODEL PYQ",
+      "title": "Model Paper Walkthrough: 2M / 4M / 12M Focus",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "Model **2M** — M2-Q02, Q18, Q22, Q26, Q27, Q31",
+          "sub_points": [
+            "Noble gas +EA | Cl > F EA | AgI > AgF | BeCl2 > BaCl2",
+            "LiF < LiCl < LiBr < LiI (cite exact Fajan rule number!)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every two-mark question here rewards one crisp cause sentence: compact 2p crowding for chlorine over fluorine, entering a higher shell for noble gas positive EA, large polarizable iodide for AgI and LiI, and small high-density beryllium cation for BeCl 2 over BaCl 2."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Model **4M** — M2-Q03, Q11, Q19, Q20, Q24",
+          "sub_points": [
+            "Q03 / Q19: EN definition, trends & governing factors",
+            "Q11 / Q24: Halogen EA order I < Br < F < Cl with reasons",
+            "Q20: Fajan's rule + all 4 anion-polarization factors"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four-mark answers shine when you present structured bullet lists with one concrete chemical example per point — especially for the halogen EA order, electronegativity factors, and Fajan's four rules. Adding a tiny comparative arrow diagram showing EA climbing right, EN climbing right, and polarizability climbing down anchors all four properties together visually."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "12M",
+          "text": "Model **12M** — M2-Q04(ii), Q08, Q12, Q16, Q33",
+          "sub_points": [
+            "Q12: State & explain all 4 Fajan rules with examples",
+            "Q08 / Q16 / Q33: EA, EN & polarizability trends + exceptions"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For twelve-mark essays like M2-Q12 on Fajan's rules, give each of the four factors its own clear heading, explain the electrostatic physics in two sentences, and pair it with a verified exam series like NaCl, MgCl 2, AlCl 3 or AgI versus AgF. That marks a clean close to the periodic properties half of Unit 2! Finish every Fajan's 12M answer with one crisp summary table comparing cation size, cation charge, anion size, and anion charge alongside one real halide series per row — it makes grading effortless and guarantees maximum marks."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: EA, EN, Polarizability & Fajan's",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "EA measures free electron gain, EN measures bonded electron attraction, polarizability measures cloud softness, and Fajan's rules predict covalent character.",
+        "core_formula": "EA: I < Br < F < Cl | EN: sp > sp2 > sp3 (F=4.0) | Covalency: small/high+ cat + large/high- an",
+        "mini_flow": [
+          "EA (Cl > F)",
+          "EN (F = 4.0)",
+          "Polarizability",
+          "Fajan's 4 Rules"
+        ],
+        "top_exam_trap": "Fluorine has the HIGHEST EN (4.0), while Chlorine has the larger |EA| due to F's compact 2p electron repulsion."
+      },
+      "beats": [
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **EA, EN & Fajan's** cheat sheet",
+          "sub_points": [
+            "Halogen |EA|: I < Br < F < Cl  |  Noble gases: +EA",
+            "EN hybridization: sp (CH#CH) > sp2 > sp3"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet for electron affinity, electronegativity, polarizability, and Fajan's four rules."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Fajan's shortcut: **Small/High+ Cation + Large/High- Anion**",
+          "sub_points": [
+            "NaCl < MgCl2 < AlCl3  |  AgI > AgF  |  BeCl2 > BaCl2",
+            "Polarizability opposite to EN: F- < Cl- < Br- < I-"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock in that six-word Fajan shortcut: small high-plus cation, large high-minus anion means maximum covalent character."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 5**: Cheminformatics & 2-D / 3-D Structures",
+          "sub_points": [
+            "Never swap F and Cl between EN and |EA|",
+            "Next: chemical graphs, SDF, InChI, PDB & conformers!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never swap fluorine and chlorine between electronegativity and electron affinity. In video 4 of 5, we step straight into cheminformatics — learning how computers store, search, and model molecules in both 2-D graphs and 3-D Cartesian space."
+        }
+      ]
+    }
+  ]
+}

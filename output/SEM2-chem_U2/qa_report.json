@@ -1,0 +1,228 @@
+{
+  "unit": "SEM2-chem_U2",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 6562,
+  "est_duration_min": 47.55,
+  "session_coverage": {
+    "S1": {
+      "title": "Effective nuclear charge - Slater's rule",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Slater",
+        "effective nuclear charge",
+        "shielding constant"
+      ]
+    },
+    "S2": {
+      "title": "Ionization energies, Electron affinity, Electronegativity and Polarizability",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Fajan",
+        "electron affinity",
+        "electronegativity",
+        "ionization energy",
+        "polarizability"
+      ]
+    },
+    "S3": {
+      "title": "Tutorial: Problems on calculation of Zeff using Slater's rule",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Br",
+        "Cr",
+        "Zeff"
+      ]
+    },
+    "S4-S5": {
+      "title": "Practice: Determination of hardness (Ca2+) of water using the EDTA - Complexometric method",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "EDTA",
+        "complexometric",
+        "hardness"
+      ]
+    },
+    "S6": {
+      "title": "Basics of Cheminformatics",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "cheminformatics",
+        "descriptors",
+        "drug discovery"
+      ]
+    },
+    "S7": {
+      "title": "Representation of molecules in three-dimensional space",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Cartesian",
+        "PDB",
+        "conformers",
+        "three-dimensional"
+      ]
+    },
+    "S8": {
+      "title": "Tutorial: Common Ways to Represent Molecules",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "InChI",
+        "SDF",
+        "connection table",
+        "molecular graph"
+      ]
+    },
+    "S9-S10": {
+      "title": "Practice: Cheminformatics: Representation of 2D and 3D chemical structure",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "2-D",
+        "3-D"
+      ]
+    },
+    "S11": {
+      "title": "SMILES Format",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "SMILES",
+        "c1ccccc1",
+        "canonical SMILES"
+      ]
+    },
+    "S12": {
+      "title": "Standard software tools",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "ChemDraw",
+        "Open Babel",
+        "PyMOL",
+        "RDKit"
+      ]
+    },
+    "S13": {
+      "title": "Tutorial: Discussion on Chemical database",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "ChEMBL",
+        "ChemSpider",
+        "PubChem"
+      ]
+    },
+    "S14-S15": {
+      "title": "Practice: AI- Classification model of drugs for toxicity prediction",
+      "covered_by": [
+        "EP05"
+      ],
+      "matched_keywords": [
+        "classification model",
+        "toxicity prediction"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1383,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 10.02,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1306,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 9.46,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1296,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 9.39,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1287,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 9.33,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1290,
+      "board_count": 6,
+      "beat_count": 20,
+      "est_duration_min": 9.35,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
