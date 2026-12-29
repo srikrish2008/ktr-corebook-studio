@@ -121,13 +121,14 @@
           "sub_points": [
             "Na (2, 8, 1) loses entire outer 3s shell to become Na+ (2, 8)",
             "11 protons now pull only 10 electrons -> dramatic shrinkage",
-            "Group 1 MCQ (M2-Q34): K+ > Na+ > Li+ (more shells!)"
+            "Group 1 MCQ (M2-Q34): K+ > Na+ > Li+ (more shells!)",
+            "Group IIA: Sr (38), Ba (56), Ra (88) | Noble gas Z=54: Xe"
           ],
           "equation": "Na+: 11 p+ pulling 10 e-  ->  much smaller than Na",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "First check model question M2-Q01: why is the ionic radius of sodium cation Na plus smaller than the atomic radius of neutral sodium? Neutral sodium holds 11 electrons across three shells — 2, 8, 1. Losing the lone 3s electron removes the entire third principal shell, leaving only two shells with 11 protons pulling 10 remaining electrons tightly inward. And down Group 1, MCQ M2-Q34 confirms K plus is larger than Na plus, which is larger than Li plus, because each step down adds a whole new shell."
+          "narration": "First check model question M2-Q01: why is the ionic radius of sodium cation Na plus smaller than the atomic radius of neutral sodium? Neutral sodium holds 11 electrons across three shells — 2, 8, 1. Losing the lone 3s electron removes the entire third principal shell, leaving only two shells with 11 protons pulling 10 remaining electrons tightly inward. And down Group 1, MCQ M2-Q34 confirms K plus is larger than Na plus, which is larger than Li plus, because each step down adds a whole new shell. Check Group IIA moving down the column: strontium 38, barium 56, and radium 88 expand steadily with each new shell, just as the heavy noble gas xenon sits at Z equals 54 with a filled valence shell."
         },
         {
           "beat_num": 5,
@@ -272,13 +273,14 @@
           "sub_points": [
             "P has 3 unpaired e- (symmetric half-filled stability)",
             "S forces 1 pair in a 3p orbital -> e- - e- repulsion eases removal",
-            "Exact same reason explains N (2p3) > O (2p4)!"
+            "Exact same reason explains N (2p3) > O (2p4)!",
+            "Neutral N (Z=7): 1s2 2s2 2p3 (half-filled 2p3)"
           ],
           "equation": "IE1(P) > IE1(S)   |   IE1(N) > IE1(O)",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Phosphorus holds an exactly half-filled 3p3 subshell with one unpaired electron in each p orbital — giving maximum symmetry and extra exchange stability. Sulfur adds a fourth 3p electron that must pair up inside an already occupied orbital. Strong inter-electronic repulsion inside that pair makes removing one electron from sulfur noticeably easier than disrupting phosphorus's stable half-filled 3p3 configuration. The exact same rule explains nitrogen greater than oxygen. Checking another Period 2 pair reinforces the rule: nitrogen has 2p3 half-filled symmetry while oxygen has one paired 2p orbital experiencing repulsion, so first ionization energy of nitrogen beats oxygen even though oxygen sits to the right. Examiners award full credit whenever you draw the three p-boxes with spin arrows showing the paired spin."
+          "narration": "Phosphorus holds an exactly half-filled 3p3 subshell with one unpaired electron in each p orbital — giving maximum symmetry and extra exchange stability. Sulfur adds a fourth 3p electron that must pair up inside an already occupied orbital. Strong inter-electronic repulsion inside that pair makes removing one electron from sulfur noticeably easier than disrupting phosphorus's stable half-filled 3p3 configuration. The exact same rule explains nitrogen greater than oxygen. Checking another Period 2 pair reinforces the rule: nitrogen has 2p3 half-filled symmetry while oxygen has one paired 2p orbital experiencing repulsion, so first ionization energy of nitrogen beats oxygen even though oxygen sits to the right. Examiners award full credit whenever you draw the three p-boxes with spin arrows showing the paired spin. Keep neutral nitrogen's exact configuration crystal clear as 1s2 2s2 2p3, giving it that symmetric half-filled 2p stability."
         },
         {
           "beat_num": 12,
@@ -313,13 +315,14 @@
           "sub_points": [
             "Measures total/calcium hardness (Ca2+ / Mg2+ ions) in water",
             "Buffer solution: NH4OH / NH4Cl maintains strict pH ~10",
-            "Indicator: Eriochrome Black-T (EBT) -> wine-red to steel-blue!"
+            "Indicator: Eriochrome Black-T (EBT) -> wine-red to steel-blue!",
+            "Ca2+ only: pH 12 buffer + Murexide indicator -> ppm CaCO3"
           ],
           "equation": "Ca2+ + EDTA^4-  ->  [Ca-EDTA]^2-  (1:1 complex)",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Quickly bridging your practical sessions S4 to S5: determining hardness of water uses EDTA complexometric titration. Hard water contains dissolved calcium and magnesium ions. We add an ammonia-ammonium chloride buffer to hold pH around 10, plus Eriochrome Black-T indicator which initially forms a weak wine-red complex with Ca 2 plus and Mg 2 plus. As we titrate with standard disodium EDTA from the burette, EDTA chelates the metal ions into a much stronger one-to-one colorless complex, releasing free indicator and turning the solution sharply from wine-red to steel-blue at the endpoint. Keep the practical precautions crisp for viva: always add the ammonia-ammonium chloride buffer freshly before Eriochrome Black-T so the indicator stays in its sharp blue uncomplexed form near pH 10, and swirl continuously near the endpoint to avoid overshooting the wine-red to steel-blue color transition."
+          "narration": "Quickly bridging your practical sessions S4 to S5: determining hardness of water uses EDTA complexometric titration. Hard water contains dissolved calcium and magnesium ions. We add an ammonia-ammonium chloride buffer to hold pH around 10, plus Eriochrome Black-T indicator which initially forms a weak wine-red complex with Ca 2 plus and Mg 2 plus. As we titrate with standard disodium EDTA from the burette, EDTA chelates the metal ions into a much stronger one-to-one colorless complex, releasing free indicator and turning the solution sharply from wine-red to steel-blue at the endpoint. Keep the practical precautions crisp for viva: always add the ammonia-ammonium chloride buffer freshly before Eriochrome Black-T so the indicator stays in its sharp blue uncomplexed form near pH 10, and swirl continuously near the endpoint to avoid overshooting the wine-red to steel-blue color transition. When measuring calcium hardness alone, raise the solution to pH 12 using sodium hydroxide and use Murexide indicator, expressing the final hardness cleanly in ppm of calcium carbonate."
         },
         {
           "beat_num": 14,
@@ -369,13 +372,14 @@
           "sub_points": [
             "Define IE1 (isolated gaseous atom) + equation",
             "Explain 5 governing factors + period/group trends",
-            "Always finish with Be>B, N>O, Mg>Al, P>S exceptions!"
+            "Always finish with Be>B, N>O, Mg>Al, P>S exceptions!",
+            "Excluded Unit 1 cross-links from M2-Q25 & M2-Q29"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "For twelve-mark ionization energy questions, define IE1, draw quick period-and-group arrows, detail all five governing factors, and conclude with the two pairs of exceptions — full ns2 and half-filled np3."
+          "narration": "For twelve-mark ionization energy questions, define IE1, draw quick period-and-group arrows, detail all five governing factors, and conclude with the two pairs of exceptions — full ns2 and half-filled np3. As with M2-Q21, we strictly exclude the cross-linked Unit 1 subparts from M2-Q25 and M2-Q29 to keep Unit 2 tightly focused."
         }
       ]
     },

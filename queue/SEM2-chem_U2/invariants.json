@@ -139,7 +139,13 @@
     "slater_sp_weights": "0.35 same group (0.30 for 1s), 0.85 for (n-1), 1.00 for (n-2) or deeper, 0 for right groups",
     "slater_df_weights": "0.35 same group, 1.00 for ALL inner groups, 0 for right groups",
     "halogen_ea_order": "I < Br < F < Cl",
-    "carbon_en_order": "sp (50% s) > sp2 (33% s) > sp3 (25% s)"
+    "carbon_en_order": "sp (50% s) > sp2 (33% s) > sp3 (25% s)",
+    "pt_slater_zeff": "Pt (Z=78, [5d8][6s2]): sigma = 1(0.35)+16(0.85)+60(1.0) = 73.95, Zeff = 78 - 73.95 = 4.05",
+    "v2_plus_config": "V2+ = [Ar] 3d3 (4s leaves before 3d)",
+    "neutral_n_config": "N = 1s2 2s2 2p3",
+    "noble_gas_valence": "ns2 np6 (EA positive/endothermic, Z=54 is Xe)",
+    "group_iia": "38=Sr, 56=Ba, 88=Ra",
+    "smiles_overrides": "Acetic acid: CC(=O)O | NaCl: [Na+].[Cl-]"
   },
   "banned_confusions": [
     {
@@ -158,6 +164,41 @@
         "benzene is C1CCCCC1"
       ],
       "reason": "C1CCCCC1 is cyclohexane; aromatic benzene is written in lowercase as c1ccccc1."
+    },
+    {
+      "id": "pt_zeff_typo",
+      "context": "Pt",
+      "banned_patterns": [
+        "4.15"
+      ],
+      "reason": "Pt (Z=78) Slater Zeff is 4.05 (78 - 73.95), never 4.15."
+    },
+    {
+      "id": "v2_plus_config_typo",
+      "context": "V2+",
+      "banned_patterns": [
+        "3d1 4s2",
+        "3d14s2"
+      ],
+      "reason": "V2+ configuration is [Ar] 3d3 (4s electrons leave before 3d)."
+    },
+    {
+      "id": "noble_gas_valence_typo",
+      "context": "noble gas",
+      "banned_patterns": [
+        "ns2 np5",
+        "ns2np5"
+      ],
+      "reason": "Noble gas valence configuration is ns2 np6, never ns2 np5."
+    },
+    {
+      "id": "smiles_zero_typo",
+      "context": "SMILES",
+      "banned_patterns": [
+        "CC(=0)0",
+        "Na.Cl"
+      ],
+      "reason": "Use CC(=O)O (letter O) for acetic acid and [Na+].[Cl-] for NaCl."
     }
   ],
   "banned_tokens": [

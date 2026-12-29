@@ -148,13 +148,14 @@
           "sub_points": [
             "Filled ns2 np6 valence shell is extraordinarily stable",
             "Incoming e- must enter a brand-new higher principal shell",
-            "Energy must be SUPPLIED externally (endothermic, +EA)"
+            "Energy must be SUPPLIED externally (endothermic, +EA)",
+            "Examples include Ne, Ar, Kr, and Xe (Z=54) — all ns2 np6"
           ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Model question M2-Q02 asks why noble gases have positive electron affinities. Their valence shell is a completely filled, symmetric octet, n s 2 n p 6. Any extra electron cannot join that closed shell — it is forced into a brand-new, higher-energy outer principal shell far from the nucleus. Because we must supply energy to push that electron in, the process is endothermic, giving a positive electron affinity. Similarly, beryllium, magnesium, and nitrogen have near-zero or positive EA due to full n s 2 and half-filled 2 p 3 stability."
+          "narration": "Model question M2-Q02 asks why noble gases have positive electron affinities. Their valence shell is a completely filled, symmetric octet, n s 2 n p 6. Any extra electron cannot join that closed shell — it is forced into a brand-new, higher-energy outer principal shell far from the nucleus. Because we must supply energy to push that electron in, the process is endothermic, giving a positive electron affinity. Similarly, beryllium, magnesium, and nitrogen have near-zero or positive EA due to full n s 2 and half-filled 2 p 3 stability. This applies across the entire Group 18 column from neon through argon, krypton, and xenon at Z equals 54 — all carrying the closed valence configuration n s 2 n p 6."
         }
       ]
     },
