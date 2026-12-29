@@ -3,7 +3,7 @@
   "total_episodes": 5,
   "episode_label": "VIDEO 1 OF 5",
   "title": "Effective Nuclear Charge & Slater's Rule Calculations",
-  "subtitle": "26CYB1002J Unit 2 (S1 & S3) · Shielding Constant, s/p vs d/f Rules & Verified Worked Cases",
+  "subtitle": "26CYB1002J Unit 2 (S1 & S3) · Shielding sigma, Zeff = Z - sigma & s/p/d/Ion Worked Cases",
   "course_code": "26CYB1002J",
   "regulation": "R2026",
   "used_model": "direct-author",
@@ -29,6 +29,22 @@
       "expected": 5.45
     },
     {
+      "expr": "1 * 0.35 + 8 * 0.85 + 2 * 1.0",
+      "expected": 9.15
+    },
+    {
+      "expr": "12 - 9.15",
+      "expected": 2.85
+    },
+    {
+      "expr": "8 * 0.85 + 10 * 1.0",
+      "expected": 16.8
+    },
+    {
+      "expr": "19 - 16.8",
+      "expected": 2.2
+    },
+    {
       "expr": "9 * 0.35 + 18 * 1.0",
       "expected": 21.15
     },
@@ -51,13 +67,21 @@
     {
       "expr": "24 - 21.05",
       "expected": 2.95
+    },
+    {
+      "expr": "7 * 0.35 + 8 * 0.85 + 2 * 1.0",
+      "expected": 11.25
+    },
+    {
+      "expr": "17 - 11.25",
+      "expected": 5.75
     }
   ],
   "boards": [
     {
       "board_num": 1,
       "section_tag": "HOOK",
-      "title": "Why Outer Electrons Feel Less Than the Full Nuclear Charge",
+      "title": "Why Outer Electrons Never Feel the Full Nuclear Charge",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -66,77 +90,64 @@
           "beat_num": 1,
           "kind": "line",
           "tag": "HOOK",
-          "text": "Unit 2 opens with **Zeff = Z - sigma**",
+          "text": "Unit 2 opens with **Slater's Rules** — guaranteed marks!",
           "sub_points": [
             "26CYB1002J · R2026 · Syllabus S1 & S3",
-            "Appears in almost every 2M, 4M & 12M paper!"
+            "Over 10 real model questions (2M, 4M, 10M & 12M)"
           ],
           "equation": "Zeff = Z - sigma",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 1 of 5, Regulation R2026. Inside any multi-electron atom, an outer valence electron never feels the full positive pull of all Z protons in the nucleus. Inner electrons sit in between and partially screen or repel it. That net remaining attraction is called the effective nuclear charge, Z effective, equal to atomic number Z minus the shielding constant sigma. Mastering Slater's rules in sessions S1 and S3 unlocks guaranteed full marks in two-mark, four-mark, ten-mark, and twelve-mark exam questions."
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 1 of 5, Regulation R2026. If you master one quantitative skill in all of Unit 2, make it Slater's rules for calculating effective nuclear charge. Across our model question bank, Slater's rules appear in two-mark, four-mark, ten-mark, and twelve-mark problems more often than any other calculation. In this video we cover lecture session S1 and tutorial session S3 end to end, so you can calculate Zeff for any s, p, d, or transition-metal ion without ever losing a single mark."
         },
         {
           "beat_num": 2,
           "kind": "line",
           "tag": "CORE",
-          "text": "Physical meaning of **Z, sigma, and Zeff**",
+          "text": "Physical meaning of **Shielding (sigma)** & **Zeff**",
           "sub_points": [
-            "Z: true nuclear charge (total number of protons)",
-            "sigma: Slater shielding constant (screening by other e-)",
-            "Hydrogen 1s (1 electron): sigma = 0 -> Zeff = 1.00"
+            "Z = actual atomic number (total protons in nucleus)",
+            "sigma = shielding constant (repulsion by inner/same electrons)",
+            "Zeff = net positive pull actually felt by target electron"
           ],
-          "equation": "H (1s^1): Zeff = 1 - 0 = 1.00",
+          "equation": "Zeff = Z - sigma   (always Zeff <= Z)",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Check the exact definitions for a four-mark question like M2-Q15. The atomic number Z is the actual positive charge of the nucleus. The shielding constant sigma measures how strongly all other electrons in the atom screen the target electron from that nucleus. Subtracting sigma from Z gives the effective nuclear charge Z effective. Notice the trivial sanity check from model question M2-Q17: hydrogen has only a single 1s electron and zero other electrons to shield it, so sigma equals zero and Z effective equals exactly 1 point 0 0."
+          "narration": "Picture a valence electron orbiting far outside a multi-electron atom. In front of it sits a nucleus carrying Z positive protons trying to pull it inward. Between them sit clouds of inner electrons carrying negative charge pushing it outward. That screening effect reduces the true nuclear charge Z by an amount called the Slater shielding constant sigma. The remaining net positive attraction actually experienced by our target electron is the effective nuclear charge, Zeff equals Z minus sigma. Because inner electrons repel outward, Zeff is always less than Z for every multi-electron atom."
         },
         {
           "beat_num": 3,
           "kind": "line",
           "tag": "KEY",
-          "text": "Why **Zeff** drives every periodic trend",
+          "text": "Simplest baseline: **Hydrogen (H, Z = 1, 1s^1)**",
           "sub_points": [
-            "Higher Zeff pulls valence cloud tighter (smaller radius)",
-            "Harder to remove electrons (higher ionization energy)",
-            "Stronger pull on bonding pairs (higher electronegativity)"
+            "Model M2-Q17 (2M): No other electron exists to shield!",
+            "sigma = 0  ->  Zeff = 1 - 0 = 1.00"
           ],
-          "equation": "",
+          "equation": "H (1s^1): sigma = 0  ->  Zeff = 1.00",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Effective nuclear charge is the engine behind the entire periodic table. Whenever Z effective rises across a period, atoms shrink, ionization energy climbs, and electronegativity increases. Whenever new shells push valence electrons farther away with heavy inner shielding, the pull drops and atomic size expands. Learn Slater's three-step recipe once and you can calculate Z effective for any neutral atom or ion in under thirty seconds."
+          "narration": "Check the simplest possible exam question, M2-Q17: what is the effective nuclear charge faced by the single 1s electron of a hydrogen atom? With only one electron total, there are zero other electrons available to shield it. Therefore sigma equals zero and Zeff equals Z minus zero equals 1 point 0 0."
         }
       ]
     },
     {
       "board_num": 2,
       "section_tag": "S1",
-      "title": "Slater's Exact Three-Step Recipe & Weights",
+      "title": "The 3-Step Slater Algorithm & Shielding Weight Table",
       "diagram": {
         "diagram_type": "comparison",
-        "title": "SLATER SHIELDING WEIGHTS (SIGMA)",
-        "left_title": "Other Electron Location",
+        "title": "EXACT SLATER SHIELDING WEIGHTS",
+        "left_title": "Location of Other Electron",
         "right_title": "Target s/p  |  Target d/f",
         "rows": [
-          {
-            "left": "Same group (excluding self)",
-            "right": "0.35 (0.30 for 1s)  |  0.35"
-          },
-          {
-            "left": "(n - 1) inner shell",
-            "right": "0.85 each  |  1.00 each"
-          },
-          {
-            "left": "(n - 2) or deeper inner shells",
-            "right": "1.00 each  |  1.00 each"
-          },
-          {
-            "left": "Groups to the RIGHT of target",
-            "right": "0.00  |  0.00"
-          }
+          {"left": "Groups to the RIGHT of target", "right": "0.00  |  0.00"},
+          {"left": "Same group (excluding self)", "right": "0.35 (0.30 for 1s)  |  0.35"},
+          {"left": "(n - 1) inner shell", "right": "0.85 each  |  1.00 each"},
+          {"left": "(n - 2) or deeper inner shells", "right": "1.00 each  |  1.00 each"}
         ]
       },
       "is_cheat_sheet": false,
@@ -146,85 +157,66 @@
           "beat_num": 4,
           "kind": "line",
           "tag": "CORE",
-          "text": "Step 1: Write the **exact Slater orbital grouping**",
+          "text": "Step 1 & 2: **Group orbitals** strictly & **drop right groups**",
           "sub_points": [
-            "(1s) (2s, 2p) (3s, 3p) (3d) (4s, 4p) (4d) (4f) (5s, 5p)...",
-            "Keep ns and np together; isolate d and f in their own group!",
-            "Always put principal quantum number n in ascending order"
+            "Order: (1s) (2s, 2p) (3s, 3p) (3d) (4s, 4p) (4d) (4f) (5s, 5p)",
+            "Notice d & f ALWAYS sit in their own separate groups!",
+            "Discard ALL electrons to the RIGHT of target group (weight = 0)"
           ],
-          "equation": "(1s)(2s,2p)(3s,3p)(3d)(4s,4p)(4d)(4f)",
+          "equation": "(1s)(2s,2p)(3s,3p)(3d)(4s,4p)(4d)(4f)...",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Step one is crucial: write the electron configuration in Slater's exact grouping order, sorted strictly by increasing principal quantum number n. Keep s and p orbitals of the same shell grouped together — like 2s 2p or 3s 3p — but place every d or f subshell inside its own separate bracket, like 3d alone before 4s 4p. For transition-metal cations such as Fe 3 plus, always remove the outer 4s electrons first before removing 3d electrons."
+          "narration": "Every single Slater calculation follows three ironclad steps. Step one: write the electron configuration in exact Slater order, grouping s and p together in the same principal shell while keeping every d and f subshell completely separate: 1s alone, then 2s 2p together, then 3s 3p together, then 3d alone, then 4s 4p together, then 4d alone, then 4f alone. Step two: locate the group holding your target electron and cross out every electron sitting to the right of it. Outer electrons contribute strictly zero shielding."
         },
         {
           "beat_num": 5,
           "kind": "line",
           "tag": "CORE",
-          "text": "Step 2 & 3: Discard right groups & **sum sigma**",
+          "text": "Step 3: Apply **different weights** for **s/p** vs **d/f** targets",
           "sub_points": [
-            "Any electron in a bracket to the RIGHT contributes 0",
-            "Target s or p: 0.35 same (0.30 if 1s), 0.85 (n-1), 1.00 deeper",
-            "Target d or f: 0.35 same, 1.00 for ALL inner electrons!"
+            "Same group (exclude the 1 target e-!): 0.35 (0.30 if 1s target)",
+            "Target is s or p: (n-1) shell = 0.85, (n-2) or deeper = 1.00",
+            "Target is d or f: ALL inner electrons = 1.00 (no 0.85!)"
           ],
-          "equation": "sigma = sum (count * weight)",
+          "equation": "Remember: subtract 1 self-electron from same group!",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Step two: locate the bracket containing your target electron and ignore every electron in brackets sitting to the right — outer electrons never shield inner electrons, so they contribute zero. Step three: exclude the target electron itself from the count, then sum the weights. If the target is in an s or p group, other electrons in the same bracket contribute 0 point 3 5 each, except 0 point 3 0 for 1s; electrons in the n minus 1 shell contribute 0 point 8 5 each; and electrons in n minus 2 or deeper contribute 1 point 0 0 each. If the target is in a d or f group, same-group companions still contribute 0 point 3 5, while EVERY electron in every bracket to the left contributes a full 1 point 0 0."
+          "narration": "Step three: sum sigma using the table on screen. For any target electron, every other electron sharing the same group contributes 0 point 3 5, except when the target is in 1s where the partner contributes 0 point 3 0. Never forget to exclude the target electron itself — an electron cannot shield itself! Next, look at the target type: if the target sits in an s or p group, electrons in the n minus 1 shell contribute 0 point 8 5 each, and electrons in n minus 2 or deeper contribute 1 point 0 0 each. If the target sits in a d or f group, there is no 0 point 8 5 tier at all — every single electron to the left contributes 1 point 0 0."
         },
         {
           "beat_num": 6,
           "kind": "line",
           "tag": "TRAP",
-          "text": "Exam Trap: **3d target** uses **1.00** for ALL inner e-!",
+          "text": "Exam Trap: **Never use 0.85** for a **3d or 4f target**!",
           "sub_points": [
-            "For 3d target, 3s2 3p6 is inner -> contributes 1.00 (NOT 0.85!)",
-            "Any 4s or 4p electrons to the right of 3d contribute 0.00"
+            "3d target shields poorly against ALL inner s/p electrons -> 1.00",
+            "Also ignore 4s electrons to the right of 3d -> 0.00"
           ],
           "equation": "",
           "accent": "red",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Here is the single biggest mark-killer in Slater numericals. When targeting a 3d electron, students accidentally use 0 point 8 5 for the 3s and 3p electrons. Never do that — because 3d sits in its own separate group, every single electron to its left, including 3s and 3p, shields with a full weight of 1 point 0 0. And any 4s or 4p electrons sitting to the right contribute zero."
+          "narration": "Catch the number one mistake students make in bromine and iron questions: when calculating Zeff for a 3d electron, do not multiply 3s 3p electrons by 0 point 8 5. Because 3d is a d-group target, every inner electron in 1s, 2s 2p, and 3s 3p counts as a full 1 point 0 0, and every 4s or 4p electron to the right counts as zero."
         }
       ]
     },
     {
       "board_num": 3,
       "section_tag": "S3",
-      "title": "Worked s & p Cases: P, S, Mg, K, Ca & Cl-",
+      "title": "Worked s & p Cases: Mg, P, S, Cl-, and K",
       "diagram": {
-        "diagram_type": "comparison",
-        "title": "VERIFIED SLATER S / P CALCULATIONS",
-        "left_title": "Target Electron (Z)",
-        "right_title": "sigma & Zeff Result",
-        "rows": [
-          {
-            "left": "P (Z=15) — 3p [3s2p3]",
-            "right": "4(0.35)+8(0.85)+2(1)=10.20 | Zeff = 4.80"
-          },
-          {
-            "left": "S (Z=16) — 3p [3s2p4]",
-            "right": "5(0.35)+8(0.85)+2(1)=10.55 | Zeff = 5.45"
-          },
-          {
-            "left": "Mg (Z=12) — 3s [3s2]",
-            "right": "1(0.35)+8(0.85)+2(1)=9.15 | Zeff = 2.85"
-          },
-          {
-            "left": "K (Z=19) — 4s [4s1]",
-            "right": "0(0.35)+8(0.85)+10(1)=16.80 | Zeff = 2.20"
-          },
-          {
-            "left": "Ca (Z=20) — 4s [4s2]",
-            "right": "1(0.35)+8(0.85)+10(1)=17.15 | Zeff = 2.85"
-          },
-          {
-            "left": "Cl- (Z=17, 18e-) — 3p",
-            "right": "7(0.35)+8(0.85)+2(1)=11.25 | Zeff = 5.75"
-          }
+        "diagram_type": "flowchart",
+        "title": "SLATER CHECK FOR P (Z=15) -> 3p",
+        "nodes": [
+          {"label": "Group Config", "sublabel": "[1s2][2sp8][3sp5]", "color": "cyan"},
+          {"label": "Sum sigma", "sublabel": "4(0.35)+8(0.85)+2(1)", "color": "amber"},
+          {"label": "Subtract Z", "sublabel": "15 - 10.20 = 4.80", "color": "green"}
+        ],
+        "edges": [
+          {"from_idx": 0, "to_idx": 1, "label": "weights", "color": "amber"},
+          {"from_idx": 1, "to_idx": 2, "label": "Z - sigma", "color": "green"}
         ]
       },
       "is_cheat_sheet": false,
@@ -234,126 +226,152 @@
           "beat_num": 7,
           "kind": "line",
           "tag": "EX",
-          "text": "Model **M2-Q04(i)**: **P (15) 3p** vs **S (16) 3p**",
+          "text": "**P (Z=15, 3p)** & **S (Z=16, 3p)** — Model **M2-Q04(i)**",
           "sub_points": [
-            "P: 4(0.35) + 8(0.85) + 2(1.0) = 10.20 -> Zeff = 4.80",
-            "S: 5(0.35) + 8(0.85) + 2(1.0) = 10.55 -> Zeff = 5.45"
+            "P [1s2][2s2p6][3s2p3]: sigma = 4(0.35)+8(0.85)+2(1.0) = 10.20 -> Zeff = 4.80",
+            "S [1s2][2s2p6][3s2p4]: sigma = 5(0.35)+8(0.85)+2(1.0) = 10.55 -> Zeff = 5.45",
+            "Each step right across period adds +1 Z, +0.35 sigma -> +0.65 Zeff!"
           ],
           "equation": "Zeff(P) = 4.80   |   Zeff(S) = 5.45",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Work through model question M2-Q04 part one right now. Phosphorus has Z equal to 15 and Slater grouping 1s 2, 2s 2 2p 6, 3s 2 3p 3. The outer group holds five electrons, leaving four other companions after excluding the target. So sigma equals 4 times 0 point 3 5, plus 8 times 0 point 8 5, plus 2 times 1 point 0, which equals 10 point 2 0. Subtracting from 15 gives Z effective equal to 4 point 8 0. For sulphur with Z equal to 16, one more electron enters 3p, raising sigma by 0 point 3 5 to 10 point 5 5, so Z effective increases by 0 point 6 5 to 5 point 4 5. Watch out for the twist: even though sulphur has higher Z effective, phosphorus still has higher first ionization energy because of its stable half-filled 3p 3 subshell."
+          "narration": "Work through model question M2-Q04 part one carefully. For phosphorus, Z equals 15, the grouped configuration is 1s2, 2s2 2p6, 3s2 3p3. In the 3s 3p group there are 5 electrons total, so excluding our target leaves 4 other electrons times 0 point 3 5 equals 1 point 4 0. The n minus 1 shell has 8 electrons times 0 point 8 5 equals 6 point 8 0. The inner 1s shell has 2 electrons times 1 point 0 equals 2 point 0 0. Adding gives sigma equals 10 point 2 0, so Zeff for phosphorus is 15 minus 10 point 2 0 equals 4 point 8 0. Moving one element right to sulfur, Z equals 16, only one extra electron enters 3p, adding 0 point 3 5 to sigma to give 10 point 5 5, so Zeff rises by 0 point 6 5 to 5 point 4 5."
         },
         {
           "beat_num": 8,
           "kind": "line",
           "tag": "EX",
-          "text": "Model **M2-Q14, Q10, Q32, Q23**: **Mg, K, Ca & Cl-**",
+          "text": "**Mg (12, 3s)**, **K (19, 4s)** & **Cl- (17, 18 e-, 3p)**",
           "sub_points": [
-            "Mg 3s: sigma = 9.15 -> Zeff = 2.85 | K 4s: 16.80 -> 2.20",
-            "Ca 4s: sigma = 17.15 -> Zeff = 2.85 (always same for Group 2!)",
-            "Cl- (Z=17, 18e-) 3p: sigma = 11.25 -> Zeff = 5.75"
+            "Mg (3s): 1(0.35)+8(0.85)+2(1.0) = 9.15 -> Zeff = 2.85 (M2-Q14)",
+            "K (4s): 0(0.35)+8(0.85)+10(1.0) = 16.80 -> Zeff = 2.20 (M2-Q10)",
+            "Cl- (3p, 18 e-): 7(0.35)+8(0.85)+2(1.0) = 11.25 -> Zeff = 5.75 (M2-Q23)"
           ],
-          "equation": "Cl-: Z stays 17, e- = 18 -> Zeff = 17 - 11.25 = 5.75",
+          "equation": "Mg: 2.85   |   K: 2.20   |   Cl-: 5.75",
           "accent": "green",
-          "diagram_stage": 0,
+          "diagram_stage": 2,
           "pause_after_sec": 0.0,
-          "narration": "Check four more rapid model-bank targets. Magnesium 3s has one companion in 3s 2, giving sigma 9 point 1 5 and Z effective 2 point 8 5. Potassium 4s has zero companions in 4s 1, eight electrons in the n minus 1 shell 3s 3p, and ten deeper electrons, giving sigma 16 point 8 0 and Z effective 2 point 2 0. Calcium 4s simply adds one companion in 4s 2, returning Z effective 2 point 8 5 — identical to magnesium! And for chloride ion Cl minus, remember the golden rule for ions: Z stays 17 protons while the electron count rises to 18, giving seven companions in 3s 2 3p 6, sigma 11 point 2 5, and Z effective 5 point 7 5."
-        },
-        {
-          "beat_num": 9,
-          "kind": "line",
-          "tag": "KEY",
-          "text": "Quick Pattern: **Zeff climbs +0.65 per step** across a period",
-          "sub_points": [
-            "Each extra proton adds +1.00, same-shell e- shields -0.35",
-            "Net jump = +1.00 - 0.35 = +0.65 across s/p period!"
-          ],
-          "equation": "Delta Zeff = 1.00 - 0.35 = +0.65",
-          "accent": "amber",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Spot the fast exam check between consecutive elements in the same period: each step adds one proton (+1.00) and one same-shell electron (-0.35), so Z effective rises by exactly 0 point 6 5 every step — just verify phosphorus 4 point 8 0 to sulphur 5 point 4 5!"
+          "narration": "Check three more fast s and p model questions. Magnesium, Z equals 12, has two electrons in 3s; excluding self leaves 1 times 0 point 3 5, plus 8 times 0 point 8 5, plus 2 times 1 point 0 equals 9 point 1 5, giving Zeff equals 2 point 8 5. Potassium, Z equals 19, puts one lone electron in 4s; zero same-group partners, 8 electrons in the 3s 3p shell times 0 point 8 5, and 10 deeper electrons in 1s and 2s 2p times 1 point 0 yield sigma equals 16 point 8 0 and Zeff equals 2 point 2 0. And for chloride ion Cl minus, Z stays 17 while total electrons rise to 18: 7 same-group partners give sigma equals 11 point 2 5 and Zeff equals 5 point 7 5."
         }
       ]
     },
     {
       "board_num": 4,
       "section_tag": "S3",
-      "title": "Worked d-Electron Cases: Br, Fe3+ & Cr Exception",
+      "title": "Worked d-Electron & Transition-Metal Ion Cases",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
       "beats": [
         {
-          "beat_num": 10,
+          "beat_num": 9,
           "kind": "line",
           "tag": "EX",
-          "text": "Model **M2-Q07 (4M)**: **Br (Z=35) — 3d electron**",
+          "text": "Model **M2-Q07 (4M)**: **Br (Z=35)** — target **3d** electron",
           "sub_points": [
-            "Grouping: [1s2][2s2p6][3s2p6][3d10][4s2p5]",
-            "Ignore 4s2p5 on the right! 9 others in 3d; 18 inner total",
-            "sigma = 9(0.35) + 18(1.00) = 21.15 -> Zeff = 13.85"
+            "Config: [1s2][2sp8][3sp8][3d10][4sp7] -> drop [4sp7] (0!)",
+            "sigma = 9(0.35) + 18(1.0) = 3.15 + 18.0 = 21.15",
+            "Zeff = 35 - 21.15 = 13.85"
           ],
-          "equation": "Br (3d): Zeff = 35 - 21.15 = 13.85",
+          "equation": "Br (3d): sigma = 21.15  ->  Zeff = 13.85",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Now solve the classic 4M d-electron problem from M2-Q07: bromine, Z equals 35, targeting a 3d electron. Write the grouped configuration ending in 3d 10, 4s 2 4p 5. Immediately cross out the seven electrons in 4s 4p on the right because they contribute zero. Inside 3d 10 there are 9 companion electrons giving 9 times 0 point 3 5 equal to 3 point 1 5. To the left lie 18 inner electrons across 1s, 2s 2p, and 3s 3p, ALL contributing 1 point 0 0 each. Adding gives sigma equal to 21 point 1 5, so Z effective equals 35 minus 21 point 1 5, equal to 13 point 8 5."
+          "narration": "Now work bromine's 3d electron from model question M2-Q07. Bromine has Z equals 35. Group it as 1s2, 2s2 2p6, 3s2 3p6, 3d10, 4s2 4p5. Cross out the 7 electrons in 4s 4p completely because they lie to the right of 3d. Inside 3d10, excluding self leaves 9 electrons times 0 point 3 5 equals 3 point 1 5. Every single electron in 1s, 2s 2p, and 3s 3p totals 18 electrons, all multiplied by 1 point 0 0 because our target is a d orbital. Adding gives sigma equals 21 point 1 5 and Zeff equals 35 minus 21 point 1 5 equals 13 point 8 5."
         },
         {
-          "beat_num": 11,
+          "beat_num": 10,
           "kind": "line",
           "tag": "PAUSE",
-          "text": "Pause & Predict (M2-Q21, 6M): **Fe3+ (Z=26) — 3d electron**",
+          "text": "Pause & Predict (**M2-Q21**): **Fe^3+ (Z=26, 23 e-)** -> 3d Zeff?",
           "sub_points": [
-            "Fe has 26e- -> Fe3+ has 23e- (remove 4s FIRST, then 1 from 3d!)",
-            "Config: [1s2][2s2p6][3s2p6][3d5]. Compute sigma & Zeff!"
+            "Which electrons get removed FIRST: 4s or 3d?",
+            "Count remaining 3d electrons and inner electrons carefully!"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 2.0,
-          "narration": "Pause for two seconds and compute Z effective for a 3d electron in iron three plus, M2-Q21. Remember which electrons leave first when ionizing a transition metal."
+          "narration": "Pause for two seconds and solve Fe 3 plus from M2-Q21: remove three electrons from neutral iron, Z equals 26, and find Zeff for a 3d electron."
         },
         {
-          "beat_num": 12,
+          "beat_num": 11,
           "kind": "line",
           "tag": "KEY",
-          "text": "Result: **Fe3+ 3d -> sigma = 19.40, Zeff = 6.60** | **Cr 4s = 2.95**",
+          "text": "Result: **Fe^3+ (3d): Zeff = 6.60** | **Cr (24): 4s = 2.95**",
           "sub_points": [
-            "Fe3+: 4(0.35) + 18(1.00) = 19.40 -> 26 - 19.40 = 6.60",
-            "Cr (Z=24): anomalous [3d5][4s1] (NOT [3d4][4s2]!)",
-            "Cr 4s: 0(0.35) + 13(0.85) + 10(1.00) = 21.05 -> Zeff = 2.95"
+            "Fe^3+: remove 4s2 then one 3d -> [Ar][3d5] (Z STILL 26!)",
+            "sigma = 4(0.35) + 18(1.0) = 19.40 -> Zeff = 26 - 19.40 = 6.60",
+            "Cr (24, M2-Q36): [3d5][4s1] -> 4s sigma = 13(0.85)+10(1.0) = 21.05 -> 2.95"
           ],
-          "equation": "Cr (4s): Zeff = 24 - 21.05 = 2.95",
+          "equation": "Fe^3+ (3d): 26 - 19.40 = 6.60  |  Cr (4s): 24 - 21.05 = 2.95",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Fe 3 plus removes both 4s electrons and one 3d electron, leaving 3d 5. Four companions give 1 point 4 0, plus 18 inner electrons give sigma 19 point 4 0, and Z effective equals 26 minus 19 point 4 0, equal to 6 point 6 0. Also lock in the famous chromium trap from M2-Q36: neutral chromium has Z equal to 24 and adopts the half-filled anomalous configuration 3d 5, 4s 1 — never 3d 4, 4s 2. Targeting the 4s electron puts 13 electrons in the n minus 1 shell (3s 2, 3p 6, 3d 5) times 0 point 8 5, plus 10 deeper electrons times 1 point 0 0, yielding sigma 21 point 0 5 and Z effective 2 point 9 5."
-        },
-        {
-          "beat_num": 13,
-          "kind": "line",
-          "tag": "KEY",
-          "text": "Check **Fe (Z=26) 3d** vs **Fe3+ (23e-) 3d** (M2-Q28)",
-          "sub_points": [
-            "Neutral Fe 3d6: 5(0.35) + 18(1.0) = 19.75 -> Zeff = 6.25",
-            "4s2 electrons on the right contribute 0.00!"
-          ],
-          "equation": "Fe (3d): Zeff = 26 - 19.75 = 6.25",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Quick comparison for model question M2-Q28: neutral iron has 3d 6, 4s 2. Crossing out 4s 2 gives five companions in 3d plus 18 inner electrons, sigma 19 point 7 5, and Z effective 6 point 2 5 — slightly lower than Fe 3 plus at 6 point 6 0."
+          "narration": "Always remove 4s electrons before 3d when forming transition-metal cations. Neutral iron is argon 3d6 4s2, so removing three electrons takes both 4s electrons plus one 3d electron, leaving argon 3d5. Atomic number Z stays 26 because protons never leave the nucleus! With 4 same-group 3d partners and 18 inner electrons, sigma equals 4 times 0 point 3 5 plus 18 equals 19 point 4 0, giving Zeff equals 26 minus 19 point 4 0 equals 6 point 6 0. And for chromium, Z equals 24 in M2-Q36, remember its half-filled anomaly: write 3d5 4s1, never 3d4 4s2! For the 4s electron, the n minus 1 shell contains 3s2 3p6 3d5 — 13 electrons times 0 point 8 5 plus 10 deeper electrons equals 21 point 0 5, giving Zeff equals 2 point 9 5."
         }
       ]
     },
     {
       "board_num": 5,
+      "section_tag": "TABLE",
+      "title": "Verified Slater Master Table (All Exam Cases)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "MASTER SLATER RESULTS TO CROSS-CHECK",
+        "left_title": "Atom / Ion (Target)",
+        "right_title": "sigma  ->  Zeff = Z - sigma",
+        "rows": [
+          {"left": "H (1) — 1s", "right": "sigma = 0.00  ->  Zeff = 1.00"},
+          {"left": "Mg (12) — 3s", "right": "sigma = 9.15  ->  Zeff = 2.85"},
+          {"left": "P (15) — 3p", "right": "sigma = 10.20 ->  Zeff = 4.80"},
+          {"left": "S (16) — 3p", "right": "sigma = 10.55 ->  Zeff = 5.45"},
+          {"left": "Cl- (17) — 3p", "right": "sigma = 11.25 ->  Zeff = 5.75"},
+          {"left": "K (19) — 4s", "right": "sigma = 16.80 ->  Zeff = 2.20"},
+          {"left": "Br (35) — 3d", "right": "sigma = 21.15 ->  Zeff = 13.85"},
+          {"left": "Fe3+ (26) — 3d", "right": "sigma = 19.40 ->  Zeff = 6.60"}
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **Z constant** for every ion!",
+          "sub_points": [
+            "Anions (Cl-) gain electrons -> sigma rises -> Zeff drops vs neutral Cl",
+            "Cations (Fe3+) lose electrons -> sigma drops -> Zeff rises sharply"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep this instant sanity check in your pocket: when an atom becomes an ion, only the electron count changes — never the proton number Z. Adding an electron to form Cl minus raises sigma and lowers Zeff relative to neutral chlorine. Removing electrons to form Fe 3 plus lowers sigma and raises Zeff dramatically."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: **Ca (20, 4s)** — M2-Q32 (4M)",
+          "sub_points": [
+            "Config: [1s2][2sp8][3sp8][4s2] -> 1 partner in 4s",
+            "sigma = 1(0.35)+8(0.85)+10(1.0) = 17.15 -> Zeff = 2.85"
+          ],
+          "equation": "Ca (4s): 20 - 17.15 = 2.85",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice a beautiful pattern on calcium, M2-Q32: Z equals 20, configuration ends in 4s2. Subtracting self leaves 1 times 0 point 3 5, plus 8 times 0 point 8 5, plus 10 times 1 point 0 equals 17 point 1 5, so Zeff equals 2 point 8 5 — the exact same Zeff as magnesium right above it in Group 2!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
       "section_tag": "MODEL PYQ",
-      "title": "Model Paper Walkthrough: 2M / 4M / 12M Focus",
+      "title": "Model Paper Walkthrough: 2M / 4M / 10M / 12M",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -362,126 +380,121 @@
           "beat_num": 14,
           "kind": "line",
           "tag": "2M",
-          "text": "Model **2M** — M2-Q10, Q14, Q17 (K, Mg, H)",
+          "text": "Model **2M** — M2-Q10 (K), Q14 (Mg), Q17 (H)",
           "sub_points": [
-            "Show grouped config -> sigma sum -> Zeff = Z - sigma",
-            "Always keep 2 decimal places (e.g., 2.20, 2.85, 1.00)"
+            "Write grouped configuration -> sigma sum -> Zeff = Z - sigma",
+            "Always exclude the target electron itself!"
           ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Every 2M Slater question follows one three-line template: write the bracketed Slater configuration, show the exact multiplication terms for sigma, and subtract cleanly from Z to two decimal places."
+          "narration": "For two-mark Slater problems like potassium, magnesium, and hydrogen, write the grouped configuration cleanly on line one, show the exact multiplication terms on line two, and box Zeff equals Z minus sigma on line three."
         },
         {
           "beat_num": 15,
           "kind": "line",
           "tag": "4M",
-          "text": "Model **4M** — M2-Q07, Q15, Q23, Q28, Q32",
+          "text": "Model **4M** — M2-Q07 (Br 3d), Q15, Q23 (Cl-), Q28 (Fe 3d), Q32",
           "sub_points": [
-            "Br 3d (13.85), Cl- 3p (5.75), Fe 3d, Ca 4s (2.85)",
-            "Never change Z for ions — only update the electron count!"
+            "State the exact rule difference between s/p vs d/f targets",
+            "Cross out right-hand groups explicitly (weight = 0)"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "For four-mark ion and d-electron problems, double-check two rules: atomic number Z never changes for cations or anions, and every inner electron left of a 3d target contributes a full 1 point 0 0."
+          "narration": "Four-mark Slater questions love d-electrons and ions like bromine 3d, iron 3d, and chloride ion. Explicitly show that outer groups to the right contribute zero and that every inner electron below 3d takes weight 1 point 0 0."
         },
         {
           "beat_num": 16,
           "kind": "line",
           "tag": "12M",
-          "text": "Model **10M / 12M** — M2-Q04(i), Q21(i), Q36",
+          "text": "Model **10M & 12M** — M2-Q04(i), Q21, Q36 (Cr 4s & 3d)",
           "sub_points": [
-            "Q04(i): P & S Zeff + explain IE1(P) > IE1(S) exception",
-            "Q36 (10M): Full rules + Cr 4s (2.95) & 3d calculations"
+            "Q04(i): P (4.80) & S (5.45) + explain P > S IE1 exception",
+            "Q36: State all Slater steps + write Cr as [3d5][4s1]"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "For ten-mark and twelve-mark answers, list Slater's three rules first in neat bullet points, display each bracketed configuration explicitly, verify arithmetic line by line, and box both sigma and Z effective clearly."
-        },
-        {
-          "beat_num": 17,
-          "kind": "line",
-          "tag": "EX",
-          "text": "Check **Cr (Z=24) 3d** electron (M2-Q36 part 2)",
-          "sub_points": [
-            "[3d5][4s1] -> cross out 4s1 on the right!",
-            "4(0.35) + 18(1.00) = 19.40 -> Zeff = 4.60"
-          ],
-          "equation": "Cr (3d): Zeff = 24 - 19.40 = 4.60",
-          "accent": "green",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Completing the second half of M2-Q36 for chromium's 3d electron: cross out the 4s 1 electron on the right, count four companions in 3d 5 plus 18 inner electrons to get sigma 19 point 4 0, and subtract from 24 to obtain Z effective 4 point 6 0."
+          "narration": "In ten-mark and twelve-mark questions, list the Slater grouping rules first as neat bullet points, then run the exact table arithmetic. In chromium question M2-Q36, remember the half-filled exception 3d5 4s1 earns instant full credit."
         }
       ]
     },
     {
-      "board_num": 6,
+      "board_num": 7,
       "section_tag": "CHEAT SHEET",
       "title": "1-Page Cheat Sheet: Slater's Rules & Zeff",
       "diagram": null,
       "is_cheat_sheet": true,
       "cheat_sheet": {
-        "core_definition": "Effective nuclear charge Zeff = Z - sigma is the net positive nuclear pull experienced by a target electron after inner-electron screening.",
-        "core_formula": "s/p: 0.35 same, 0.85 (n-1), 1.00 deeper | d/f: 0.35 same, 1.00 ALL inner | right = 0",
-        "mini_flow": [
-          "Group Orbitals",
-          "Drop Right",
-          "Sum sigma",
-          "Z - sigma"
-        ],
-        "top_exam_trap": "For a 3d target, ALL inner electrons (including 3s2 3p6) use 1.00 (NOT 0.85). Write Cr (24) as [3d5][4s1] before calculating!"
+        "core_definition": "Effective nuclear charge Zeff = Z - sigma measures the net nuclear pull felt by an electron after subtracting inner and same-group shielding.",
+        "core_formula": "Zeff = Z - sigma | s/p: (0.35, 0.85, 1.00) | d/f: (0.35, 1.00, 1.00) | Right = 0",
+        "mini_flow": ["Group Orbitals", "Drop Right", "Apply Weights", "Z - sigma"],
+        "top_exam_trap": "For 3d targets, ALL inner electrons take 1.00 (NEVER 0.85). Write Cr as [3d5][4s1] and remove 4s before 3d in Fe3+."
       },
       "beats": [
         {
-          "beat_num": 18,
+          "beat_num": 17,
           "kind": "line",
           "tag": "KEY",
           "text": "Screenshot this **Slater's Rules** cheat sheet",
           "sub_points": [
-            "P(3p)=4.80 | S(3p)=5.45 | Mg(3s)=2.85 | K(4s)=2.20",
-            "Br(3d)=13.85 | Fe3+(3d)=6.60 | Cr(4s)=2.95"
+            "Order: (1s)(2sp)(3sp)(3d)(4sp)(4d)(4f)",
+            "s/p: 0.35 / 0.85 / 1.00  |  d/f: 0.35 / 1.00 / 1.00"
           ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Pause and screenshot this verified Slater's rules cheat sheet containing all seven high-frequency benchmark answers."
+          "narration": "Pause and screenshot this cheat sheet for Slater's rules and effective nuclear charge."
         },
         {
-          "beat_num": 19,
+          "beat_num": 18,
           "kind": "line",
           "tag": "KEY",
-          "text": "Golden Rules: **Ions keep Z** & **remove 4s first**",
+          "text": "Never forget **3 tricky exam atoms**: **Cr, Fe3+, Cl-**",
           "sub_points": [
-            "Right-side groups always contribute 0.00",
-            "Target 1s uses 0.30 for its single companion electron"
+            "Cr (24): [3d5][4s1]  |  Fe3+ (26): [3d5], remove 4s first",
+            "Cl- (17): Z stays 17, 18 total electrons"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Remember: keep Z fixed for ions, remove 4s electrons before 3d when forming transition-metal cations, and use 0 point 3 0 for helium's 1s pair."
+          "narration": "Keep those three classic traps right at the front of your notebook: chromium 3d5 4s1, iron 3 plus removing 4s first, and chloride ion keeping Z equals 17."
         },
         {
-          "beat_num": 20,
+          "beat_num": 19,
           "kind": "line",
           "tag": "TRAP",
-          "text": "Up Next — **Video 2 of 5**: Radii, Ionization Energy & EDTA",
+          "text": "Up Next — **Video 2 of 5**: Radii & Ionization Energy",
           "sub_points": [
-            "Never use 0.85 for inner electrons of a 3d target",
-            "Next: isoelectronic radii, IE exceptions & EDTA lab!"
+            "Exclude the target electron itself from same-group count",
+            "Next: isoelectronic series, Be>B, N>O, Mg>Al, P>S & EDTA"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Never mix up the d-electron inner weight of 1 point 0 0. In video 2 of 5, we apply Z effective directly to explain atomic and ionic radii, ionization energy exceptions, and the EDTA water hardness lab."
+          "narration": "In video 2 of 5, we apply Zeff directly to atomic and ionic radii, ionization energy trends, classic half-filled and full-filled exceptions, and the EDTA hardness lab bridge."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Fast arithmetic check: **Period 3 step = +0.65 Zeff**",
+          "sub_points": [
+            "Each +1 proton adds +1.00 to Z and +0.35 to sigma",
+            "Check: P (4.80) + 0.65 = S (5.45)!"
+          ],
+          "equation": "1.00 - 0.35 = +0.65",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "One final speed check: every step right across the same s or p period adds 0 point 6 5 to Zeff — confirming phosphorus 4 point 8 0 to sulfur 5 point 4 5 instantly!"
         }
       ]
     }

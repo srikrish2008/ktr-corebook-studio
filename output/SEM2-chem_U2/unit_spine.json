@@ -8,7 +8,17 @@
   "official_syllabus_text": "S1 (L): Effective nuclear charge - Slater's rule\nS2 (L): Ionization energies, Electron affinity, Electronegativity and Polarizability\nS3 (T): Tutorial: Problems on calculation of Zeff using Slater's rule\nS4 to S5 (P): Practice: Determination of hardness (Ca2+) of water using the EDTA - Complexometric method\nS6 (L): Basics of Cheminformatics\nS7 (L): Representation of molecules in three-dimensional space\nS8 (T): Tutorial: Common Ways to Represent Molecules\nS9 to S10 (P): Practice: Cheminformatics: Representation of 2D and 3D chemical structure\nS11 (L): SMILES Format\nS12 (L): Standard software tools\nS13 (T): Tutorial: Discussion on Chemical database\nS14 to S15 (P): Practice: AI- Classification model of drugs for toxicity prediction",
   "base_material_name": "unit_ppt.pdf",
   "page_classifications": [],
-  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "in_syllabus_pages": [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+    21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+    41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+    61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+    81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+    101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116,
+    117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132,
+    133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148,
+    149, 150, 151, 152, 153, 154, 155
+  ],
   "out_of_syllabus_pages": [],
   "syllabus_gaps": [],
   "episodes": [
@@ -16,35 +26,36 @@
       "ep_num": 1,
       "title": "Effective Nuclear Charge & Slater's Rule Calculations",
       "pdf_pages": "Pages 1-30",
-      "in_syllabus_pages": [1, 2, 3],
-      "scope_summary": "S1 & S3: Shielding constant sigma, Zeff = Z - sigma, Slater grouping, s/p vs d/f weights, worked calculations for P, S, Mg, K, Br, Fe3+, Cr, Cl-, Ca, and H.",
+      "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+      "scope_summary": "S1 & S3: Shielding constant sigma, Zeff = Z - sigma, Slater grouping rules for s/p vs d/f targets, and complete worked calculations for H, Mg, P, S, K, Ca, Cr, Fe, Fe3+, Cl-, and Br.",
       "key_terms": [
         "effective nuclear charge",
         "Slater",
         "shielding constant",
         "Zeff",
-        "Br",
+        "bromine",
+        "chromium",
         "Fe3+",
-        "Cr"
+        "Cl-"
       ],
       "gap_topics": [],
       "source": "pdf",
       "forbidden_topics": [
-        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, IE2 jump, EDTA lab",
-        "EP 03: EA, EN, Polarizability & Fajan's Rules — Halogen anomaly and covalency",
-        "EP 04: Cheminformatics & 2D/3D Molecular Representation — Graphs, SDF, PDB, conformers",
-        "EP 05: SMILES, Databases & Tools — SMILES syntax, PubChem, ChEMBL, RDKit, AI toxicity"
+        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, isoelectronic series, IE1 exceptions, EDTA lab",
+        "EP 03: EA, EN, Polarizability & Fajan's Rules — Cl>F anomaly, Pauling scale, hybridization, covalency",
+        "EP 04: Cheminformatics & 3-D Representation — Descriptors, 2-D graphs, Cartesian coords, PDB/SDF/MOL",
+        "EP 05: SMILES, Software Tools & Databases — SMILES syntax, PubChem/ChEMBL, RDKit, AI toxicity ML"
       ]
     },
     {
       "ep_num": 2,
-      "title": "Atomic & Ionic Radii, Ionization Energy & EDTA Lab",
-      "pdf_pages": "Pages 31-62",
-      "in_syllabus_pages": [4, 5],
-      "scope_summary": "S2 (part 1) & S4-S5 (lab): Atomic/ionic radii, isoelectronic series, IE1 trends, exceptions (Be>B, Mg>Al, N>O, P>S), Na IE2 spike, and EDTA Ca2+ water hardness lab.",
+      "title": "Atomic & Ionic Radii, Ionization Energy & Exceptions",
+      "pdf_pages": "Pages 31-58",
+      "in_syllabus_pages": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+      "scope_summary": "S2 (part 1) & S4-S5 (lab bridge): Periodic trends in atomic and ionic radii, isoelectronic series (O2- vs F-), IE1 trends and exceptions (Be>B, Mg>Al, N>O, P>S), Na IE2 spike, and EDTA hardness titration.",
       "key_terms": [
         "ionization energy",
-        "ionic radius",
+        "atomic radius",
         "isoelectronic",
         "EDTA",
         "hardness",
@@ -53,73 +64,75 @@
       "gap_topics": [],
       "source": "pdf",
       "forbidden_topics": [
-        "EP 01: Slater's Rule — Full shielding constant derivations",
-        "EP 03: EA, EN, Polarizability & Fajan's Rules — Halogen anomaly and covalency",
-        "EP 04: Cheminformatics & 2D/3D Molecular Representation — Graphs, SDF, PDB, conformers",
-        "EP 05: SMILES, Databases & Tools — SMILES syntax, PubChem, ChEMBL, RDKit, AI toxicity"
+        "EP 01: Slater's Rule Calculations — Detailed sigma derivation tables for Br, Fe3+, Cr",
+        "EP 03: EA, EN, Polarizability & Fajan's Rules — Cl>F anomaly, Pauling scale, hybridization, covalency",
+        "EP 04: Cheminformatics & 3-D Representation — Descriptors, 2-D graphs, Cartesian coords, PDB/SDF/MOL",
+        "EP 05: SMILES, Software Tools & Databases — SMILES syntax, PubChem/ChEMBL, RDKit, AI toxicity ML"
       ]
     },
     {
       "ep_num": 3,
-      "title": "Electron Affinity, Electronegativity, Polarizability & Fajan's Rules",
-      "pdf_pages": "Pages 63-95",
-      "in_syllabus_pages": [6, 7, 8],
-      "scope_summary": "S2 (part 2): EA trends, Cl > F anomaly, noble gas +EA, Pauling EN, hybridization EN (sp > sp2 > sp3), polarizability, and 4 Fajan's rules with exam series.",
+      "title": "Electron Affinity, EN, Polarizability & Fajan's Rules",
+      "pdf_pages": "Pages 59-88",
+      "in_syllabus_pages": [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88],
+      "scope_summary": "S2 (part 2): Electron affinity trends, Cl>F halogen anomaly, noble gases +EA, Pauling electronegativity, sp/sp2/sp3 carbon EN, polarizability, and all four Fajan's rules with exam series.",
       "key_terms": [
         "electron affinity",
         "electronegativity",
         "polarizability",
         "Fajan",
-        "Pauling"
+        "Pauling",
+        "hybridization"
       ],
       "gap_topics": [],
       "source": "pdf",
       "forbidden_topics": [
-        "EP 01: Slater's Rule — Full shielding constant derivations",
-        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, IE2 jump, EDTA lab",
-        "EP 04: Cheminformatics & 2D/3D Molecular Representation — Graphs, SDF, PDB, conformers",
-        "EP 05: SMILES, Databases & Tools — SMILES syntax, PubChem, ChEMBL, RDKit, AI toxicity"
+        "EP 01: Slater's Rule Calculations — Detailed sigma derivation tables for Br, Fe3+, Cr",
+        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, isoelectronic series, IE1 exceptions, EDTA lab",
+        "EP 04: Cheminformatics & 3-D Representation — Descriptors, 2-D graphs, Cartesian coords, PDB/SDF/MOL",
+        "EP 05: SMILES, Software Tools & Databases — SMILES syntax, PubChem/ChEMBL, RDKit, AI toxicity ML"
       ]
     },
     {
       "ep_num": 4,
-      "title": "Basics of Cheminformatics & 2-D / 3-D Representation",
-      "pdf_pages": "Pages 96-125",
-      "in_syllabus_pages": [9, 10],
-      "scope_summary": "S6, S7, S8 & S9-S10: Cheminformatics scope, descriptors, drug discovery, 2-D molecular graphs, connection tables, MOL/SDF, InChI, 3-D Cartesian (x,y,z), PDB, XYZ, and conformers.",
+      "title": "Basics of Cheminformatics, 2-D Graphs & 3-D Space",
+      "pdf_pages": "Pages 89-120",
+      "in_syllabus_pages": [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120],
+      "scope_summary": "S6, S7, S8 & S9-S10: Cheminformatics workflow, molecular descriptors, 2-D molecular graphs, connection tables, 3-D Cartesian coordinates, conformers, chirality, and MOL/SDF/PDB/XYZ formats.",
       "key_terms": [
         "cheminformatics",
         "drug discovery",
         "descriptors",
-        "three-dimensional",
+        "3-D",
         "Cartesian",
-        "conformers",
-        "PDB",
+        "conformer",
+        "chirality",
         "connection table",
-        "InChI",
-        "SDF",
         "molecular graph",
-        "2D and 3D"
+        "line notation",
+        "PDB",
+        "SDF",
+        "MOL"
       ],
       "gap_topics": [],
       "source": "pdf",
       "forbidden_topics": [
-        "EP 01: Slater's Rule — Full shielding constant derivations",
-        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, IE2 jump, EDTA lab",
-        "EP 03: EA, EN, Polarizability & Fajan's Rules — Halogen anomaly and covalency",
-        "EP 05: SMILES, Databases & Tools — SMILES syntax, PubChem, ChEMBL, RDKit, AI toxicity"
+        "EP 01: Slater's Rule Calculations — Detailed sigma derivation tables for Br, Fe3+, Cr",
+        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, isoelectronic series, IE1 exceptions, EDTA lab",
+        "EP 03: EA, EN, Polarizability & Fajan's Rules — Cl>F anomaly, Pauling scale, hybridization, covalency",
+        "EP 05: SMILES, Software Tools & Databases — SMILES syntax, PubChem/ChEMBL, RDKit, AI toxicity ML"
       ]
     },
     {
       "ep_num": 5,
-      "title": "SMILES Format, Chemical Databases & AI Toxicity Lab",
-      "pdf_pages": "Pages 126-155",
-      "in_syllabus_pages": [11, 12, 13, 14, 15],
-      "scope_summary": "S11, S12, S13 & S14-S15: SMILES syntax rules, branches, rings, aromaticity, stereo, canonical SMILES, PubChem, ChEMBL, ChemSpider, RDKit, ChemDraw, Open Babel, PyMOL, and AI toxicity lab.",
+      "title": "SMILES Format, Software Tools, Databases & AI Toxicity",
+      "pdf_pages": "Pages 121-155",
+      "in_syllabus_pages": [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155],
+      "scope_summary": "S11, S12, S13 & S14-S15 (lab bridge): SMILES syntax rules, canonical SMILES, standard tools (RDKit, ChemDraw, Open Babel, PyMOL), chemical databases (PubChem, ChEMBL, ChemSpider), and AI drug toxicity classification.",
       "key_terms": [
         "SMILES",
-        "c1ccccc1",
         "canonical SMILES",
+        "c1ccccc1",
         "RDKit",
         "ChemDraw",
         "Open Babel",
@@ -127,16 +140,17 @@
         "PubChem",
         "ChEMBL",
         "ChemSpider",
-        "toxicity prediction",
-        "classification model"
+        "toxicity",
+        "classification model",
+        "machine learning"
       ],
       "gap_topics": [],
       "source": "pdf",
       "forbidden_topics": [
-        "EP 01: Slater's Rule — Full shielding constant derivations",
-        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, IE2 jump, EDTA lab",
-        "EP 03: EA, EN, Polarizability & Fajan's Rules — Halogen anomaly and covalency",
-        "EP 04: Cheminformatics & 2D/3D Molecular Representation — Graphs, SDF, PDB, conformers"
+        "EP 01: Slater's Rule Calculations — Detailed sigma derivation tables for Br, Fe3+, Cr",
+        "EP 02: Atomic/Ionic Radii & Ionization Energy — Trends, isoelectronic series, IE1 exceptions, EDTA lab",
+        "EP 03: EA, EN, Polarizability & Fajan's Rules — Cl>F anomaly, Pauling scale, hybridization, covalency",
+        "EP 04: Cheminformatics & 3-D Representation — Descriptors, 2-D graphs, Cartesian coords, PDB/SDF/MOL"
       ]
     }
   ]

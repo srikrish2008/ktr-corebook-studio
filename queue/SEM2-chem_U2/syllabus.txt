@@ -5,10 +5,10 @@ Unit 2: Periodic Properties and Cheminformatics
 
 S1 (L): Effective nuclear charge - Slater's rule
 S2 (L): Ionization energies, Electron affinity, Electronegativity and Polarizability
-S3 (T): Tutorial: Problems on calculation of Zeff using Slater's rule
-S4 to S5 (P): Practice: Determination of hardness (Ca2+) of water using the EDTA - Complexometric method
+S3 (T): Tutorial: Problems on calculation of Zeff using Slater’s rule
+S4 to S5 (P): Practice: Determination of hardness (Ca2+) of water using the EDTA – Complexometric method
 S6 (L): Basics of Cheminformatics
-S7 (L): Representation of molecules in three-dimensional space
+S7 (L): Representation of molecules in three -dimensional space
 S8 (T): Tutorial: Common Ways to Represent Molecules
 S9 to S10 (P): Practice: Cheminformatics: Representation of 2D and 3D chemical structure
 S11 (L): SMILES Format

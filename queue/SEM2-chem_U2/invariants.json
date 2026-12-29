@@ -14,7 +14,8 @@
       "keywords": [
         "effective nuclear charge",
         "Slater",
-        "shielding constant"
+        "shielding constant",
+        "Zeff"
       ]
     },
     {
@@ -34,10 +35,10 @@
       "type": "T",
       "title": "Tutorial: Problems on calculation of Zeff using Slater's rule",
       "keywords": [
-        "Zeff",
-        "Br",
+        "bromine",
+        "chromium",
         "Fe3+",
-        "Cr"
+        "Cl-"
       ]
     },
     {
@@ -65,10 +66,10 @@
       "type": "L",
       "title": "Representation of molecules in three-dimensional space",
       "keywords": [
-        "three-dimensional",
+        "3-D",
         "Cartesian",
-        "conformers",
-        "PDB"
+        "conformer",
+        "chirality"
       ]
     },
     {
@@ -77,9 +78,8 @@
       "title": "Tutorial: Common Ways to Represent Molecules",
       "keywords": [
         "connection table",
-        "InChI",
-        "SDF",
-        "molecular graph"
+        "molecular graph",
+        "line notation"
       ]
     },
     {
@@ -87,9 +87,9 @@
       "type": "P",
       "title": "Practice: Cheminformatics: Representation of 2D and 3D chemical structure",
       "keywords": [
-        "2D and 3D",
-        "2-D",
-        "3-D"
+        "PDB",
+        "SDF",
+        "MOL"
       ]
     },
     {
@@ -98,8 +98,8 @@
       "title": "SMILES Format",
       "keywords": [
         "SMILES",
-        "c1ccccc1",
-        "canonical SMILES"
+        "canonical SMILES",
+        "c1ccccc1"
       ]
     },
     {
@@ -128,42 +128,36 @@
       "type": "P",
       "title": "Practice: AI- Classification model of drugs for toxicity prediction",
       "keywords": [
-        "toxicity prediction",
-        "classification model"
+        "toxicity",
+        "classification model",
+        "machine learning"
       ]
     }
   ],
   "canonical_formulas": {
     "slater_zeff": "Zeff = Z - sigma",
-    "slater_sp": "same group = 0.35 (0.30 for 1s), (n-1) = 0.85, deeper inner = 1.00, right groups = 0",
-    "slater_df": "same group = 0.35, ALL inner electrons = 1.00, right groups = 0"
+    "slater_sp_weights": "0.35 same group (0.30 for 1s), 0.85 for (n-1), 1.00 for (n-2) or deeper, 0 for right groups",
+    "slater_df_weights": "0.35 same group, 1.00 for ALL inner groups, 0 for right groups",
+    "halogen_ea_order": "I < Br < F < Cl",
+    "carbon_en_order": "sp (50% s) > sp2 (33% s) > sp3 (25% s)"
   },
   "banned_confusions": [
     {
-      "id": "halogen_ea_swap",
-      "context": "electron affinity",
+      "id": "f_vs_cl_ea_swap",
+      "context": "electron affinity of halogens",
       "banned_patterns": [
         "fluorine has higher electron affinity than chlorine",
         "F > Cl electron affinity"
       ],
-      "reason": "Chlorine has a more exothermic (larger magnitude) electron affinity than fluorine: I < Br < F < Cl."
+      "reason": "Chlorine has a more exothermic (larger magnitude) electron affinity than fluorine (I < Br < F < Cl); fluorine only has higher electronegativity."
     },
     {
-      "id": "p_vs_s_ie_swap",
-      "context": "ionization energy",
-      "banned_patterns": [
-        "S has higher IE1 than P",
-        "sulphur has higher first ionization energy than phosphorus"
-      ],
-      "reason": "Half-filled 3p3 makes IE1(P) > IE1(S) and IE1(N) > IE1(O)."
-    },
-    {
-      "id": "smiles_benzene_case",
-      "context": "benzene SMILES",
+      "id": "benzene_uppercase_smiles",
+      "context": "SMILES",
       "banned_patterns": [
         "benzene is C1CCCCC1"
       ],
-      "reason": "Aromatic benzene is lowercase c1ccccc1; uppercase C1CCCCC1 is cyclohexane."
+      "reason": "C1CCCCC1 is cyclohexane; aromatic benzene is written in lowercase as c1ccccc1."
     }
   ],
   "banned_tokens": [

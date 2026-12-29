@@ -4,8 +4,8 @@
   "status": "PASS",
   "episode_count": 5,
   "expected_count": 5,
-  "total_words": 6562,
-  "est_duration_min": 47.55,
+  "total_words": 6525,
+  "est_duration_min": 47.28,
   "session_coverage": {
     "S1": {
       "title": "Effective nuclear charge - Slater's rule",
@@ -17,6 +17,7 @@
       ],
       "matched_keywords": [
         "Slater",
+        "Zeff",
         "effective nuclear charge",
         "shielding constant"
       ]
@@ -42,12 +43,14 @@
       "covered_by": [
         "EP01",
         "EP02",
-        "EP03"
+        "EP03",
+        "EP04",
+        "EP05"
       ],
       "matched_keywords": [
-        "Br",
-        "Cr",
-        "Zeff"
+        "Cl-",
+        "bromine",
+        "chromium"
       ]
     },
     "S4-S5": {
@@ -85,10 +88,10 @@
         "EP05"
       ],
       "matched_keywords": [
+        "3-D",
         "Cartesian",
-        "PDB",
-        "conformers",
-        "three-dimensional"
+        "chirality",
+        "conformer"
       ]
     },
     "S8": {
@@ -99,23 +102,23 @@
         "EP05"
       ],
       "matched_keywords": [
-        "InChI",
-        "SDF",
         "connection table",
+        "line notation",
         "molecular graph"
       ]
     },
     "S9-S10": {
       "title": "Practice: Cheminformatics: Representation of 2D and 3D chemical structure",
       "covered_by": [
-        "EP01",
+        "EP02",
         "EP03",
         "EP04",
         "EP05"
       ],
       "matched_keywords": [
-        "2-D",
-        "3-D"
+        "MOL",
+        "PDB",
+        "SDF"
       ]
     },
     "S11": {
@@ -158,11 +161,13 @@
     "S14-S15": {
       "title": "Practice: AI- Classification model of drugs for toxicity prediction",
       "covered_by": [
+        "EP04",
         "EP05"
       ],
       "matched_keywords": [
         "classification model",
-        "toxicity prediction"
+        "machine learning",
+        "toxicity"
       ]
     }
   },
@@ -173,10 +178,10 @@
       "episode": "EP01",
       "ep_num": 1,
       "status": "PASS",
-      "word_count": 1383,
-      "board_count": 6,
+      "word_count": 1400,
+      "board_count": 7,
       "beat_count": 20,
-      "est_duration_min": 10.02,
+      "est_duration_min": 10.14,
       "errors": [],
       "warnings": []
     },
@@ -184,10 +189,10 @@
       "episode": "EP02",
       "ep_num": 2,
       "status": "PASS",
-      "word_count": 1306,
-      "board_count": 6,
+      "word_count": 1307,
+      "board_count": 7,
       "beat_count": 20,
-      "est_duration_min": 9.46,
+      "est_duration_min": 9.47,
       "errors": [],
       "warnings": []
     },
@@ -195,10 +200,10 @@
       "episode": "EP03",
       "ep_num": 3,
       "status": "PASS",
-      "word_count": 1296,
-      "board_count": 6,
+      "word_count": 1269,
+      "board_count": 7,
       "beat_count": 20,
-      "est_duration_min": 9.39,
+      "est_duration_min": 9.2,
       "errors": [],
       "warnings": []
     },
@@ -206,10 +211,10 @@
       "episode": "EP04",
       "ep_num": 4,
       "status": "PASS",
-      "word_count": 1287,
-      "board_count": 6,
+      "word_count": 1283,
+      "board_count": 7,
       "beat_count": 20,
-      "est_duration_min": 9.33,
+      "est_duration_min": 9.3,
       "errors": [],
       "warnings": []
     },
@@ -217,10 +222,10 @@
       "episode": "EP05",
       "ep_num": 5,
       "status": "PASS",
-      "word_count": 1290,
-      "board_count": 6,
+      "word_count": 1266,
+      "board_count": 7,
       "beat_count": 20,
-      "est_duration_min": 9.35,
+      "est_duration_min": 9.17,
       "errors": [],
       "warnings": []
     }

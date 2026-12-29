@@ -2,8 +2,8 @@
   "ep_num": 4,
   "total_episodes": 5,
   "episode_label": "VIDEO 4 OF 5",
-  "title": "Basics of Cheminformatics & 2-D / 3-D Representation",
-  "subtitle": "26CYB1002J Unit 2 (S6, S7, S8 & S9-S10) · Descriptors, Molecular Graphs, SDF, InChI & PDB",
+  "title": "Basics of Cheminformatics, 2-D Graphs & 3-D Space",
+  "subtitle": "26CYB1002J Unit 2 (S6-S10) · Descriptors, Connection Tables, Cartesian Coords, PDB/SDF/MOL",
   "course_code": "26CYB1002J",
   "regulation": "R2026",
   "used_model": "direct-author",
@@ -11,12 +11,21 @@
     "direct-author"
   ],
   "isolation_warnings": [],
-  "calculations": [],
+  "calculations": [
+    {
+      "expr": "3 * 10 - 6",
+      "expected": 24
+    },
+    {
+      "expr": "3 * 20",
+      "expected": 60
+    }
+  ],
   "boards": [
     {
       "board_num": 1,
       "section_tag": "HOOK",
-      "title": "How Computers Understand & Search Millions of Molecules",
+      "title": "Teaching Computers to Read & Search Molecules",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -25,95 +34,87 @@
           "beat_num": 1,
           "kind": "line",
           "tag": "HOOK",
-          "text": "Turning Chemistry into **Searchable Computer Data**!",
+          "text": "How **CS & AI** accelerate modern **drug discovery**!",
           "sub_points": [
             "26CYB1002J · R2026 · Syllabus S6, S7, S8 & S9-S10",
-            "Powers modern drug discovery, AI screening & materials"
+            "Translates chemical structures into searchable data"
           ],
-          "equation": "",
+          "equation": "Molecule  ->  Graph / 3-D Coords  ->  ML Features",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 4 of 5, Regulation R2026. Over one hundred million known chemical compounds exist today — no human chemist could ever search them by hand. Cheminformatics solves this by merging chemistry, computer science, databases, and machine learning. In this episode we cover syllabus sessions S6, S7, S8, and the practical representation sessions S9 to S10 completely."
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 4 of 5, Regulation R2026. Designing a single new medicine in a wet lab takes over a decade and billions of dollars, yet computer scientists screen millions of candidate molecules in hours before synthesizing a single drop. That bridge between chemistry, computer science, databases, and machine learning is called cheminformatics. Today we cover sessions S6, S7, S8, and practical sessions S9 to S10 completely."
         },
         {
           "beat_num": 2,
           "kind": "line",
           "tag": "CORE",
-          "text": "What Is **Cheminformatics**? (Session S6)",
+          "text": "What is **Cheminformatics**? Core pillars & workflow",
           "sub_points": [
             "Stores, searches, visualizes & predicts molecular properties",
-            "Uses chemical databases, molecular descriptors & ML models",
-            "Core impact: drug discovery, toxicity & materials design"
+            "Combines chemical databases, descriptors & ML models",
+            "Key applications: drug discovery, virtual screening, materials"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Cheminformatics — also called chemoinformatics — applies computational algorithms, structured databases, and machine learning to store, search, visualize, and predict chemical structures and properties. Before synthesizing an expensive new medicine in a wet lab, pharmaceutical teams run cheminformatics pipelines to screen millions of virtual candidates in hours, filter out toxic structures, and optimize binding affinity."
+          "narration": "Cheminformatics applies computer science, information theory, and machine learning to chemical data. Its core jobs are fourfold: storing molecular structures cleanly in databases, searching for exact matches or similar chemical scaffolds, visualizing 2-D and 3-D geometries interactively, and computing numerical properties called molecular descriptors to feed predictive machine learning models in drug discovery and materials design."
         },
         {
           "beat_num": 3,
           "kind": "line",
           "tag": "KEY",
-          "text": "**Molecular Descriptors**: numbers computers read!",
+          "text": "**Molecular Descriptors**: numbers a computer understands",
           "sub_points": [
             "0-D: molecular weight, atom counts, formula",
-            "1-D / 2-D: ring count, H-bond donors, LogP, TPSA",
+            "1-D / 2-D: ring count, H-bond donors/acceptors, logP, TPSA",
             "3-D: molecular volume, surface area, dipole moment"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Machine learning models cannot multiply a skeletal benzene drawing — they need numbers called molecular descriptors. Zero-dimensional descriptors count molecular weight and atom types. Two-dimensional descriptors capture ring counts, hydrogen-bond donors and acceptors, lipophilicity Log P, and polar surface area. Three-dimensional descriptors measure actual physical shape like molecular volume, surface area, and dipole moment. Turning molecules into descriptor vectors unlocks similarity search and property prediction."
-        },
-        {
-          "beat_num": 4,
-          "kind": "line",
-          "tag": "EX",
-          "text": "Quick Check: **Lipinski's Rule of Five** (Drug-likeness)",
-          "sub_points": [
-            "Uses 0-D / 2-D descriptors to filter oral drug candidates",
-            "MW <= 500 | LogP <= 5 | H-bond donors <= 5 | acceptors <= 10"
-          ],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Here is a famous example showing how simple cheminformatics descriptors save pharmaceutical labs millions of dollars. Lipinski's Rule of Five screens oral drug candidates using just four fast numbers computed from 2-D structure: molecular weight at most 500, lipophilicity Log P at most 5, hydrogen-bond donors at most 5, and hydrogen-bond acceptors at most 10. Compounds breaking multiple limits rarely absorb well in the human gut, so software discards them before expensive synthesis begins."
+          "narration": "An algorithm cannot multiply two benzene rings together, so cheminformatics translates each molecule into quantitative numbers called molecular descriptors. Zero-dimensional descriptors count atoms or molecular weight. One- and two-dimensional descriptors capture hydrogen-bond donors, acceptors, ring counts, and topological polar surface area. Three-dimensional descriptors capture exact molecular volume, solvent-accessible surface area, and dipole moment. In computer science pipelines, those descriptors are stacked into a fixed-length numeric array called a feature vector. One of the most famous quick filters built from descriptors is Lipinski's Rule of Five, which checks molecular weight under 500, logP under 5, hydrogen-bond donors at most 5, and hydrogen-bond acceptors at most 10 to flag orally active drug candidates."
         }
       ]
     },
     {
       "board_num": 2,
       "section_tag": "S8",
-      "title": "Common Ways to Represent Molecules (2-D Graphs & Tables)",
+      "title": "Common Ways to Represent Molecules (1-D, 2-D & 3-D)",
       "diagram": {
-        "diagram_type": "comparison",
-        "title": "COMMON MOLECULAR REPRESENTATIONS (S8)",
-        "left_title": "Representation Format",
-        "right_title": "How It Stores Chemistry",
-        "rows": [
+        "diagram_type": "flowchart",
+        "title": "MOLECULAR REPRESENTATION HIERARCHY",
+        "nodes": [
           {
-            "left": "Molecular Formula (C2H6O)",
-            "right": "Atom counts only — misses isomers!"
+            "label": "1-D Text",
+            "sublabel": "Formula / Line Notation",
+            "color": "cyan"
           },
           {
-            "left": "2-D Molecular Graph",
-            "right": "Atoms = nodes (vertices), bonds = edges"
+            "label": "2-D Graph",
+            "sublabel": "Nodes + Edges + Table",
+            "color": "amber"
           },
           {
-            "left": "Connection Table (MOL/SDF)",
-            "right": "Atom list + bond pairs + bond orders"
+            "label": "3-D Geometry",
+            "sublabel": "(x, y, z) in Angstroms",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "connectivity",
+            "color": "amber"
           },
           {
-            "left": "Line Notation (SMILES / InChI)",
-            "right": "Compact 1-line ASCII text string"
-          },
-          {
-            "left": "3-D Coordinates (PDB / XYZ)",
-            "right": "Exact Cartesian (x, y, z) in Angstroms"
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "coordinates",
+            "color": "green"
           }
         ]
       },
@@ -121,52 +122,52 @@
       "cheat_sheet": null,
       "beats": [
         {
-          "beat_num": 5,
+          "beat_num": 4,
           "kind": "line",
           "tag": "CORE",
-          "text": "Why simple **Molecular Formulas fail** in computers",
+          "text": "**1-D Formulas** fail on **isomers**!",
           "sub_points": [
-            "C2H6O matches BOTH ethanol (CH3CH2OH) & dimethyl ether!",
-            "Identical atom counts, totally different properties!",
-            "Computers need CONNECTIVITY (which atom bonds to which)"
+            "Molecular formula C2H6O fits BOTH ethanol & dimethyl ether",
+            "Same atom count, completely different boiling point & reactivity",
+            "Need line notation (SMILES/InChI) or graphs to separate them"
           ],
-          "equation": "C2H6O  ->  ethanol  OR  dimethyl ether (isomers!)",
+          "equation": "C2H6O  ->  CH3CH2OH (ethanol)  vs  CH3OCH3 (ether)",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "A simple molecular formula fails immediately for chemical software because of isomerism. The formula C 2 H 6 O represents both liquid ethanol, a polar hydrogen-bonding alcohol, and gaseous dimethyl ether, a completely different compound. To distinguish isomers accurately, computers must store exact connectivity showing which atom connects to which and with what bond order."
+          "narration": "A simple one-dimensional molecular formula like C2 H6 O cannot distinguish ethanol, a liquid drinking alcohol boiling at 78 degrees Celsius, from dimethyl ether, a flammable gas boiling at minus 24 degrees. That ambiguity is why cheminformatics uses richer representations — line notations like SMILES and InChI, two-dimensional molecular graphs, and full three-dimensional coordinate structures."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**2-D Molecular Graphs**: **Atoms = Nodes**, **Bonds = Edges**",
+          "sub_points": [
+            "Direct match to classic Computer Science graph theory G = (V, E)",
+            "Vertices store element symbol, formal charge & isotope",
+            "Edges store bond order (single, double, triple, aromatic)"
+          ],
+          "equation": "Molecule  <=>  Labeled Graph G = (V, E)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "In computer science language, a two-dimensional chemical structure is literally a labeled undirected graph G equals V comma E. Every atom is a vertex carrying properties such as element type and formal charge. Every chemical bond is an edge connecting two vertices and carrying a bond order — single, double, triple, or aromatic. Graph algorithms like breadth-first search and subgraph isomorphism instantly power substructure searching across massive compound libraries. Using graph terminology also lets you compute molecular similarity quickly: two candidate drugs sharing many common atom neighborhoods or circular subgraphs score high on the Tanimoto similarity index between zero and one. Medicinal chemists exploit that similarity to discover backup drug candidates with fewer side effects."
         },
         {
           "beat_num": 6,
           "kind": "line",
-          "tag": "CORE",
-          "text": "**2-D Molecular Graphs**, **Connection Tables** & **MOL/SDF**",
-          "sub_points": [
-            "Graph theory: atoms = vertices (nodes), bonds = edges",
-            "Connection table lists atom IDs, elements & bonded pairs",
-            "SDF (Structure-Data File) stores multiple molecules + properties"
-          ],
-          "equation": "Graph G = (V, E)   ->   V = atoms, E = bonds",
-          "accent": "amber",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "In graph theory, every molecule maps naturally to a labeled 2-D molecular graph where atoms are vertices or nodes and chemical bonds are edges. Computers serialize that graph inside a connection table — an explicit table indexing every atom, its element symbol, and every bonded atom pair with single, double, triple, or aromatic bond order. The MOL file holds one molecule's connection table, while the SDF or Structure-Data File bundles thousands of molecules together alongside experimental data like melting point or biological activity. In a typical SDF file, the first block lists counts of atoms and bonds, followed by one row per atom containing coordinates and element symbol, one row per bond giving start atom, end atom, and bond order, and finally custom property tags ending with four dollar signs separating each molecule cleanly."
-        },
-        {
-          "beat_num": 7,
-          "kind": "line",
           "tag": "KEY",
-          "text": "Line Notations: **InChI** vs **SMILES** (1-line ASCII)",
+          "text": "**Connection Tables**: exact machine-readable atom/bond lists",
           "sub_points": [
-            "InChI (IUPAC): layered, strictly unique global identifier",
-            "InChIKey: fixed 27-character hash for fast web lookup",
-            "SMILES: compact human-readable string (full deep dive in EP05!)"
+            "Atom block: lists each atom index, element & optional coords",
+            "Bond block: lists pairs (atom_i, atom_j, bond_order)",
+            "Used inside V2000/V3000 MOL & SDF chemical files"
           ],
-          "equation": "InChIKey = 27-character hash",
+          "equation": "",
           "accent": "green",
-          "diagram_stage": 0,
+          "diagram_stage": 2,
           "pause_after_sec": 0.0,
-          "narration": "Connection tables take many lines per molecule, so cheminformatics also relies on compact one-line ASCII strings called line notations. IUPAC's InChI, short for International Chemical Identifier, builds a standardized layered identifier encoding formula, connectivity, hydrogens, and stereochemistry — and its fixed 27-character InChIKey hash makes database deduplication blazingly fast. We master the sister notation SMILES in full detail in video 5. Notice the practical contrast: InChI was designed by IUPAC primarily as a permanent unique archival identifier for computers and web search engines, whereas SMILES was designed to be compact and readable for human chemists and fast script parsing."
+          "narration": "To save a 2-D molecular graph on disk, software writes a connection table containing two structured sections: an atom block indexing every atom from 1 to N with its element symbol, and a bond block listing every connected pair of atom indices along with bond order. Notice that standard MOL files suppress hydrogens automatically or store them explicitly depending on the application."
         }
       ]
     },
@@ -179,118 +180,94 @@
       "cheat_sheet": null,
       "beats": [
         {
-          "beat_num": 8,
+          "beat_num": 7,
           "kind": "line",
           "tag": "CORE",
-          "text": "**3-D Representation**: exact **Cartesian (x, y, z) in Å**",
+          "text": "**3-D Cartesian Coordinates**: **(x, y, z)** in Angstroms",
           "sub_points": [
-            "Stores exact position of every atom in 3-D space",
-            "Captures bond lengths, bond angles & torsion (dihedral) angles",
-            "Essential for protein pockets, chirality & drug docking"
+            "Each atom gets 3 real coordinates -> N atoms need 3N numbers",
+            "Example: 20-atom drug molecule needs 3 x 20 = 60 coordinates",
+            "Internal coordinates (Z-matrix): bond length, angle, torsion"
           ],
-          "equation": "Atom_i = (element, x_i, y_i, z_i)   [Angstroms]",
+          "equation": "Cartesian coords for N atoms = 3 * N numbers",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Moving to session S7: why is a 2-D graph still not enough for real biology and materials science? Because molecules live in three dimensions! A 3-D representation records the exact Cartesian coordinates x, y, and z — typically in angstroms — for every single atom. From those coordinates, software calculates exact bond lengths between two atoms, bond angles across three atoms, and torsion or dihedral angles across four atoms."
+          "narration": "Two-dimensional graphs capture connectivity, yet real molecules live in three-dimensional space. A 3-D representation assigns every atom exact Cartesian coordinates x, y, and z measured in angstroms. For a molecule containing 20 atoms, that takes 3 times 20 equals 60 real numbers. Alternatively, quantum chemistry tools use internal coordinates called a Z-matrix, specifying exact bond lengths, bond angles, and dihedral torsion angles relative to neighboring atoms. Notice the clean tradeoff between Cartesian coordinates and internal Z-matrix coordinates: Cartesian coordinates are simple and ideal for visualizing proteins and running molecular dynamics, while a Z-matrix separates bond stretches, angle bends, and dihedral torsions naturally for quantum geometry optimization."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Conformers** & **Chirality** (Stereochemistry in 3-D)",
+          "sub_points": [
+            "Conformers: different 3-D shapes from free single-bond rotation",
+            "Torsion (dihedral) angle controls low-energy staggered vs eclipsed",
+            "Chirality (R/S enantiomers): non-superimposable mirror images!"
+          ],
+          "equation": "Internal vibrational degrees (non-linear) = 3*N - 6",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Two crucial properties exist only in three dimensions. First, conformers: rotating around single sigma bonds twists a flexible molecule into many distinct 3-D shapes with different energies, described by dihedral torsion angles. Second, chirality: two enantiomers share the exact same 2-D bond graph yet act like left and right hands — non-superimposable mirror images. For a non-linear 10-atom molecule, subtracting translation and rotation leaves 3 times 10 minus 6 equals 24 internal geometric degrees of freedom. When you rotate ethane around its carbon-carbon single bond by sixty degrees, it swings between low-energy staggered and high-energy eclipsed conformers. Larger pharmaceutical molecules contain many rotatable bonds, producing hundreds of possible 3-D conformers that docking software must sample."
         },
         {
           "beat_num": 9,
           "kind": "line",
-          "tag": "CORE",
-          "text": "Why **3-D Geometry Matters**: Chirality & Conformers",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Why can **2-D graphs fail** in **drug design**?",
           "sub_points": [
-            "Conformers: different 3-D shapes from single-bond rotation",
-            "Enantiomers (mirror images): identical 2-D graph, different 3-D fit!",
-            "Receptor lock-and-key binding requires accurate 3-D volume"
+            "Think about a protein enzyme binding pocket (lock & key!)",
+            "What happens to two mirror-image enantiomers in 3-D?"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Two molecules can share the exact same 2-D connectivity graph yet behave completely differently inside the human body. Enantiomers — non-superimposable mirror-image molecules — have identical atom connectivity, yet one mirror image can cure a disease while the other causes harmful side effects because enzyme binding pockets are chiral 3-D cavities. Similarly, free rotation around single bonds generates multiple conformers with distinct energies and folded shapes. In addition, conformer searches check how potential energy rises and falls as single bonds rotate through three hundred sixty degrees, picking out the lowest-energy staggered shapes that dominate in real liquid solutions and inside biological membranes."
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds: why is a 2-D connectivity graph never enough by itself to guarantee a drug molecule will bind safely inside a human protein pocket?"
         },
         {
           "beat_num": 10,
           "kind": "line",
           "tag": "KEY",
-          "text": "Standard **3-D File Formats**: **XYZ, MOL2, SDF & PDB**",
+          "text": "Answer: **Receptor binding depends strictly on 3-D fit!**",
           "sub_points": [
-            "XYZ: simplest plain-text list (atom count, element, x, y, z)",
-            "MOL2 / SDF (3-D): coordinates + bonds + partial charges",
-            "PDB (Protein Data Bank): gold standard for proteins & ligands"
+            "One enantiomer may cure disease; its mirror image can be inactive/toxic",
+            "Molecular volume, steric clash & H-bond angle require 3-D coords"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Remember the three workhorse 3-D file formats for exams. XYZ is the simplest format: line one states total atom count, line two is a comment, and every remaining line gives element plus x, y, z coordinates. MOL2 and 3-D SDF extend this by storing explicit bond orders and partial atomic charges. PDB — Protein Data Bank format — is the universal standard for large biomolecular crystal structures like proteins, DNA, and bound drug ligands."
-        },
-        {
-          "beat_num": 11,
-          "kind": "line",
-          "tag": "EX",
-          "text": "3-D Geometry Terms: **Length, Angle & Torsion**",
-          "sub_points": [
-            "Bond length (2 atoms): distance r in Angstroms",
-            "Bond angle (3 atoms): e.g., 109.5 deg tetrahedral CH4",
-            "Torsion / dihedral angle (4 atoms): sets folded 3-D shape"
-          ],
-          "equation": "",
-          "accent": "amber",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Once every atom carries Cartesian coordinates x, y, and z in angstroms, software can compute all three internal geometric parameters effortlessly. Two atoms define a bond length, typically 1 point 0 to 1 point 6 angstroms. Three consecutive atoms define a bond angle, such as 109 point 5 degrees in tetrahedral methane. Four consecutive atoms define a torsion or dihedral angle measuring twist around the central single bond, which governs how proteins fold and how drug molecules tuck inside active pockets."
+          "narration": "Protein binding pockets are chiral three-dimensional cavities. Just as a right-hand glove will not fit a left hand, two enantiomers with identical 2-D graphs can behave completely differently inside the body — one therapeutic, the other inactive or even harmful. Accurate 3-D coordinates capture exact steric fit, volume, and hydrogen-bond geometry."
         }
       ]
     },
     {
       "board_num": 4,
       "section_tag": "S9-S10",
-      "title": "Lab Bridge: Converting 2-D to 3-D Chemical Structures",
+      "title": "Standard 2-D & 3-D File Formats: MOL, SDF, PDB & XYZ",
       "diagram": {
-        "diagram_type": "flowchart",
-        "title": "2-D TO 3-D STRUCTURE PIPELINE (S9-S10)",
-        "nodes": [
+        "diagram_type": "comparison",
+        "title": "STANDARD CHEMICAL FILE FORMATS",
+        "left_title": "File Format",
+        "right_title": "Stores What & Best Use Case",
+        "rows": [
           {
-            "label": "2-D Graph / SMILES",
-            "sublabel": "Connectivity only",
-            "color": "cyan"
+            "left": "MOL (V2000 / V3000)",
+            "right": "1 molecule: atom + bond connection table (2D/3D)"
           },
           {
-            "label": "Add Explicit H",
-            "sublabel": "Fill valences",
-            "color": "amber"
+            "left": "SDF (Structure-Data File)",
+            "right": "MULTIPLE MOL blocks + metadata properties (ML!)"
           },
           {
-            "label": "3-D Embedding",
-            "sublabel": "Initial (x, y, z)",
-            "color": "cyan"
+            "left": "PDB (Protein Data Bank)",
+            "right": "3-D protein/ligand crystal coordinates (ATOM/HETATM)"
           },
           {
-            "label": "Optimize Energy",
-            "sublabel": "Lowest conformer",
-            "color": "green"
-          }
-        ],
-        "edges": [
-          {
-            "from_idx": 0,
-            "to_idx": 1,
-            "label": "prep",
-            "color": "amber"
-          },
-          {
-            "from_idx": 1,
-            "to_idx": 2,
-            "label": "embed",
-            "color": "cyan"
-          },
-          {
-            "from_idx": 2,
-            "to_idx": 3,
-            "label": "MMFF",
-            "color": "green"
+            "left": "XYZ",
+            "right": "Minimal plain-text element + (x, y, z) in Angstroms"
           }
         ]
       },
@@ -298,57 +275,84 @@
       "cheat_sheet": null,
       "beats": [
         {
-          "beat_num": 12,
+          "beat_num": 11,
           "kind": "line",
-          "tag": "LAB",
-          "text": "Sessions **S9-S10 (P)**: **2-D & 3-D** Structure Workflow",
+          "tag": "CORE",
+          "text": "**MOL & SDF** vs **PDB & XYZ** (Practical **S9-S10**)",
           "sub_points": [
-            "Start from 2-D sketch or SMILES string (connectivity only)",
-            "Add explicit hydrogens so all bond angles & sterics are real",
-            "Generate initial 3-D (x, y, z) -> force-field minimization"
+            "MOL holds ONE molecule; SDF bundles THOUSANDS + data tags",
+            "PDB stores biomolecule 3-D crystal structures from experiments",
+            "XYZ is simplest: atom count, comment line, then element x y z"
           ],
-          "equation": "",
+          "equation": "SDF  =  multiple MOL records  +  key-value properties",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Connecting directly to practical sessions S9 to S10 on representing 2-D and 3-D chemical structures: in Python RDKit or Avogadro, turning a flat 2-D drawing into a realistic 3-D model follows a four-step pipeline. Start with the 2-D molecular graph or SMILES string, add explicit hydrogen atoms to satisfy valences properly, embed initial 3-D Cartesian coordinates using distance geometry, and run force-field energy minimization such as MMFF to relax steric clashes into the lowest-energy conformer. Adding explicit hydrogens matters enormously before 3-D embedding because hydrogen atoms occupy real steric space and direct every hydrogen bond inside biological targets."
+          "narration": "Learn the four workhorse file formats you meet in practical sessions S9 to S10. MOL files store a single molecule using a connection table plus optional 2-D or 3-D coordinates. SDF, or Structure-Data File, wraps thousands of MOL records into one file along with extra property fields such as solubility or toxicity labels — making SDF the standard format for machine learning datasets. PDB, the Protein Data Bank format, stores experimental 3-D atomic coordinates of huge proteins and bound drug ligands. And XYZ is the cleanest minimal text format: just atom count on line one, a title on line two, and element symbol with x, y, z coordinates on every remaining line. Inside every PDB file, standard amino acid atoms of the protein start with the keyword A T O M, while bound small-molecule drugs and cofactors start with H E T A T M — making it effortless for scripts and viewers like PyMOL to highlight the ligand sitting inside the binding pocket."
         },
         {
-          "beat_num": 13,
+          "beat_num": 12,
           "kind": "line",
-          "tag": "PAUSE",
-          "text": "Pause & Predict: **2-D Graph vs 3-D PDB** for enzyme docking?",
+          "tag": "TRAP",
+          "text": "Exam Trap: **XYZ stores NO explicit bond table!**",
           "sub_points": [
-            "Which format distinguishes mirror-image enantiomers?",
-            "Which format captures pocket steric clashes?"
+            "Viewers guess bonds using interatomic distance cutoffs",
+            "Always pick SDF/MOL when you need exact single/double bonds"
           ],
           "equation": "",
-          "accent": "amber",
-          "diagram_stage": 2,
-          "pause_after_sec": 2.0,
-          "narration": "Pause for two seconds: if you are docking a candidate drug inside a chiral protein pocket, is a plain 2-D molecular graph enough, or do you need full 3-D coordinates?"
-        },
-        {
-          "beat_num": 14,
-          "kind": "line",
-          "tag": "KEY",
-          "text": "Answer: **Full 3-D coordinates (PDB / 3-D SDF / MOL2)**!",
-          "sub_points": [
-            "2-D graphs miss torsion angles, volume & steric clashes",
-            "3-D coordinates measure exact receptor-ligand distances"
-          ],
-          "equation": "",
-          "accent": "green",
-          "diagram_stage": 3,
+          "accent": "red",
+          "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "You always need full 3-D coordinates! A flat 2-D graph captures connectivity cleanly for rapid database filtering, but only 3-D coordinates inside PDB, MOL2, or 3-D SDF reveal exact hydrogen-bond distances, steric clashes, and chiral lock-and-key fit."
+          "narration": "Catch a neat practical detail: plain XYZ files store only coordinates and contain no bond-order table at all, so visualization software infers bonds automatically from interatomic distances. Whenever exact bond orders or aromaticity matter, store the molecule in MOL or SDF format."
         }
       ]
     },
     {
       "board_num": 5,
-      "section_tag": "PRACTICE",
-      "title": "Exam Prep Guide: 2M / 4M / 12M Patterns (S6-S10)",
+      "section_tag": "RECAP",
+      "title": "Why 2-D & 3-D Representations Work Together",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Pipeline: **Draw 2-D -> Optimize 3-D -> Compute Descriptors**",
+          "sub_points": [
+            "Step 1: Sketch connectivity (ChemDraw / MarvinSketch)",
+            "Step 2: Generate 3-D conformer & minimize energy (Avogadro)",
+            "Step 3: Export SDF/PDB for docking or ML feature extraction"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In real computational workflows, 2-D and 3-D representations complement each other seamlessly. You start with fast 2-D connectivity for database lookup and substructure filtering, then convert promising candidates into energy-minimized 3-D conformers only when computing steric volume, dipole moment, or protein-ligand docking poses. Keeping clean separation between 2-D database storage and 3-D energy minimization also saves massive compute time: you filter a million molecules down to a few hundred promising hits in seconds using fast 2-D graphs, and reserve heavier 3-D conformational modeling purely for those top finalists."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Memory check: **Which format fits each task?**",
+          "sub_points": [
+            "1 small molecule bond table -> MOL",
+            "10,000 labeled drugs for ML -> SDF",
+            "Enzyme + bound ligand crystal -> PDB  |  Quick coords -> XYZ"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Match each real task to its exact file format in one second: single molecule bond table uses MOL, multi-compound ML dataset uses SDF, protein-ligand crystal structure uses PDB, and minimal coordinate sharing uses XYZ."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM PREP",
+      "title": "Exam Prep Checkpoint (Honest PYQ Status for S6-S10)",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -356,114 +360,113 @@
         {
           "beat_num": 15,
           "kind": "line",
-          "tag": "NOTE",
-          "text": "**Honest PYQ Note**: No direct CT1 2026 PYQ tagged for S6-S10",
+          "tag": "2M",
+          "text": "PYQ Note: **No direct CT1 PYQ tagged for S6-S10**",
           "sub_points": [
-            "CT1 2026 covered periodic properties (S1-S3) first",
-            "Cheminformatics (S6-S13) is PRIME for CT2 & Semester exams!"
+            "CA1/model bank focused on periodic properties (S1-S3)",
+            "Likely Sem/CA2 2M: define cheminformatics, conformer, SDF"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Being completely transparent with your question bank: no direct CT1 2026 question in pyq_bank.json was tagged for cheminformatics sessions S6 through S10 because CT1 focused on the periodic properties half. That makes these exact practice patterns prime targets for your upcoming CT2 and final semester examinations. Practicing how to draw a small two-atom connection table for water or ethanol takes under two minutes and gives you a standout diagram for any descriptive cheminformatics question."
+          "narration": "Being 100 percent transparent with your question bank: no direct CT1 questions were tagged for S6 to S10 because early tests emphasized periodic properties. For semester exams, prepare crisp 2M definitions of cheminformatics, molecular graph, conformer, chirality, and the difference between MOL and SDF."
         },
         {
           "beat_num": 16,
           "kind": "line",
-          "tag": "2M",
-          "text": "Practice **2M** & **4M** Patterns (S6-S8)",
+          "tag": "4M",
+          "text": "Practice **4M / 12M** Structure Comparison",
           "sub_points": [
-            "2M: Define cheminformatics | List 2 file formats (SDF, PDB)",
-            "4M: Compare 2-D molecular graph vs 3-D Cartesian format",
-            "4M: Explain why molecular formula fails on isomers (C2H6O)"
-          ],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Prepare three crisp exam-ready answers: define cheminformatics in two lines with drug discovery examples, compare 2-D molecular graphs versus 3-D Cartesian coordinates in a neat four-row table, and explain why ethanol and dimethyl ether prove molecular formulas cannot replace connection tables. Mentioning real chemical examples like ethanol versus dimethyl ether for isomers, and the four-step 2-D to 3-D embedding workflow, immediately pushes your descriptive answers into full-mark territory."
-        },
-        {
-          "beat_num": 17,
-          "kind": "line",
-          "tag": "12M",
-          "text": "Practice **12M** Blueprint (S6-S8 combined)",
-          "sub_points": [
-            "1. Scope & descriptors (0-D, 2-D, 3-D) — 4M",
-            "2. 2-D graphs, connection table, SDF, InChI — 4M",
-            "3. 3-D coordinates (XYZ/PDB), conformers & docking — 4M"
+            "Compare 1-D formula vs 2-D graph vs 3-D coordinates",
+            "Explain connection table blocks & MOL/SDF/PDB/XYZ formats",
+            "Include why 3-D chirality matters for drug binding"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "If a semester paper asks a twelve-mark question on molecular representation in cheminformatics, divide your page cleanly into three four-mark headings: scope and molecular descriptors, 2-D graph and connection-table formats, and 3-D Cartesian formats with conformer generation."
+          "narration": "If a four-mark or twelve-mark semester question asks you to compare ways of representing molecules, walk straight down our hierarchy — 1-D formula, 2-D graph and connection table, 3-D Cartesian coordinates and conformers — and conclude with the four file formats MOL, SDF, PDB, and XYZ."
         }
       ]
     },
     {
-      "board_num": 6,
+      "board_num": 7,
       "section_tag": "CHEAT SHEET",
-      "title": "1-Page Cheat Sheet: Cheminformatics & 2-D / 3-D",
+      "title": "1-Page Cheat Sheet: Cheminformatics & 3-D Space",
       "diagram": null,
       "is_cheat_sheet": true,
       "cheat_sheet": {
-        "core_definition": "Cheminformatics turns molecules into searchable 2-D graphs, connection tables, line notations, and 3-D Cartesian (x, y, z) coordinates for AI & drug discovery.",
-        "core_formula": "2-D: Graph G=(V,E), MOL/SDF, InChI | 3-D: (x, y, z) Angstroms in XYZ, MOL2, PDB",
+        "core_definition": "Cheminformatics converts chemical structures into machine-readable 2-D graphs, connection tables, and 3-D (x,y,z) coordinates for search, visualization, and ML.",
+        "core_formula": "2-D Graph G=(V,E) | 3-D: 3N Cartesian coords (Angstrom) | SDF = multi-MOL + labels",
         "mini_flow": [
-          "Descriptors",
+          "1-D Formula",
           "2-D Graph",
           "3-D (x,y,z)",
-          "Minimize"
+          "SDF / PDB"
         ],
-        "top_exam_trap": "Molecular formulas fail on isomers (e.g. C2H6O); 2-D graphs miss chirality, torsion angles, and steric clashes needed for 3-D docking."
+        "top_exam_trap": "XYZ stores NO explicit bond table; 2-D graphs miss chirality and conformer shapes vital for drug receptor binding."
       },
       "beats": [
         {
-          "beat_num": 18,
+          "beat_num": 17,
           "kind": "line",
           "tag": "KEY",
-          "text": "Screenshot this **Cheminformatics & 2-D/3-D** sheet",
+          "text": "Screenshot this **Cheminformatics & 3-D** cheat sheet",
           "sub_points": [
-            "2-D formats: Molecular Graph, Connection Table, MOL/SDF, InChI",
-            "3-D formats: XYZ, MOL2, 3-D SDF, PDB (Angstroms)"
+            "2-D: atoms = nodes, bonds = edges (connection table)",
+            "3-D: Cartesian (x, y, z) in Angstroms captures conformers & chirality"
           ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Pause and screenshot this one-page cheat sheet covering cheminformatics descriptors, 2-D graphs, connection tables, and 3-D coordinate formats."
+          "narration": "Pause and screenshot this cheat sheet covering cheminformatics fundamentals, molecular graphs, 3-D coordinates, and chemical file formats."
         },
         {
-          "beat_num": 19,
+          "beat_num": 18,
           "kind": "line",
           "tag": "KEY",
-          "text": "Pipeline: **2-D -> Add H -> 3-D Embed -> Energy Minimize**",
+          "text": "File Formats: **MOL (1), SDF (many+ML), PDB (protein), XYZ**",
           "sub_points": [
-            "Captures bond lengths, angles, torsions & conformers",
-            "Essential for chiral receptor-ligand binding"
+            "Descriptors convert molecules into numerical ML features",
+            "Receptor binding requires 3-D geometry & stereochemistry"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Keep that four-step 2-D to 3-D conversion workflow handy for both practical vivas and semester theory questions."
+          "narration": "Keep those four file extensions crisp in memory: MOL for one molecule, SDF for ML datasets, PDB for proteins, and XYZ for minimal Cartesian text."
         },
         {
-          "beat_num": 20,
+          "beat_num": 19,
           "kind": "line",
           "tag": "TRAP",
-          "text": "Up Next — **Video 5 of 5**: SMILES, Databases & AI Toxicity",
+          "text": "Up Next — **Video 5 of 5**: SMILES, Tools, Databases & AI",
           "sub_points": [
-            "Never confuse 2-D connectivity with 3-D Cartesian geometry",
-            "Next: final Unit 2 video — SMILES, PubChem, RDKit & ML!"
+            "Never assume XYZ contains explicit bond orders",
+            "Next: final Unit 2 video — SMILES, PubChem, RDKit & toxicity ML"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "In video 5 of 5 — our final episode of Chemistry Unit 2 — we decode every SMILES rule, tour PubChem, ChEMBL, and RDKit, and walk through the AI drug toxicity classification lab."
+          "narration": "In video 5 of 5 — our final episode of Unit 2 — we master SMILES syntax rules, standard software tools, chemical databases, and AI drug toxicity classification."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember: **1-D formula cannot separate isomers!**",
+          "sub_points": [
+            "C2H6O fits both ethanol & dimethyl ether",
+            "Next video shows how SMILES fixes that in 3 letters: CCO!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember why we leave simple formulas behind — next we encode ethanol cleanly in just three ASCII characters: C C O."
         }
       ]
     }

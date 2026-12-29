@@ -2,8 +2,8 @@
   "ep_num": 5,
   "total_episodes": 5,
   "episode_label": "VIDEO 5 OF 5",
-  "title": "SMILES Format, Chemical Databases & AI Toxicity Lab",
-  "subtitle": "26CYB1002J Unit 2 (S11-S13 & S14-S15) · SMILES Syntax, PubChem, ChEMBL, RDKit & ML Pipeline",
+  "title": "SMILES Format, Software Tools, Databases & AI Toxicity",
+  "subtitle": "26CYB1002J Unit 2 (S11-S15) · SMILES Rules, PubChem, ChEMBL, RDKit & Toxicity ML",
   "course_code": "26CYB1002J",
   "regulation": "R2026",
   "used_model": "direct-author",
@@ -11,12 +11,21 @@
     "direct-author"
   ],
   "isolation_warnings": [],
-  "calculations": [],
+  "calculations": [
+    {
+      "expr": "12 * 2 + 1 * 6 + 16",
+      "expected": 46
+    },
+    {
+      "expr": "12 * 6 + 1 * 6",
+      "expected": 78
+    }
+  ],
   "boards": [
     {
       "board_num": 1,
       "section_tag": "HOOK",
-      "title": "Writing Entire Molecules as One Line of Text",
+      "title": "Turning Any Molecule into One Compact Text String",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -25,32 +34,32 @@
           "beat_num": 1,
           "kind": "line",
           "tag": "HOOK",
-          "text": "One compact **ASCII string** = One full molecule!",
+          "text": "How **c1ccccc1** encodes an entire **benzene ring!**",
           "sub_points": [
             "26CYB1002J · R2026 · Syllabus S11, S12, S13 & S14-S15",
-            "SMILES powers PubChem, ChEMBL, RDKit & AI drug models"
+            "Covers SMILES, databases, tools & AI drug toxicity ML"
           ],
-          "equation": "Ethanol: CCO   |   Benzene: c1ccccc1",
+          "equation": "SMILES = Simplified Molecular Input Line Entry System",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 5 of 5, Regulation R2026. Imagine typing ethanol as just three letters — C C O — or benzene as lowercase c 1 c c c c c 1, and having a Python library immediately understand its atoms, rings, aromaticity, and molecular weight. That is the magic of SMILES format. In this final episode of Unit 2, we master every SMILES syntax rule, standard cheminformatics software tools, major chemical databases, and the AI drug toxicity classification lab from sessions S14 to S15."
+          "narration": "Welcome to KTR Corebook, 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, video 5 of 5, Regulation R2026. Imagine storing an entire benzene ring, ethanol, or aspirin inside a single plain-text spreadsheet cell so Python and AI models can read millions of drugs in seconds. That is exactly what SMILES does. In this final episode of Unit 2 we cover sessions S11, S12, S13, and bridge the AI drug toxicity classification lab from sessions S14 to S15."
         },
         {
           "beat_num": 2,
           "kind": "line",
           "tag": "CORE",
-          "text": "What does **SMILES** stand for?",
+          "text": "Why **SMILES** beats full 2-D drawings inside databases",
           "sub_points": [
-            "Simplified Molecular Input Line Entry System",
-            "Encodes molecular connectivity as compact ASCII text",
-            "Hydrogens are filled AUTOMATICALLY by normal valence rules!"
+            "Compact ASCII text string — tiny storage & super fast parsing",
+            "Hydrogens filled automatically by standard valence rules",
+            "Human-readable AND directly machine-readable by Python/RDKit"
           ],
-          "equation": "",
+          "equation": "Ethanol: CCO (MW = 46 g/mol)   |   Benzene: c1ccccc1 (MW = 78 g/mol)",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "SMILES stands for Simplified Molecular Input Line Entry System. It converts a 2-D molecular graph into a concise, human-readable ASCII string by traversing the heavy-atom skeleton in depth-first order. Ordinary hydrogen atoms do not need to be typed because software automatically fills remaining valences — carbon gets four bonds, nitrogen three, oxygen two, and halogens one."
+          "narration": "SMILES stands for Simplified Molecular Input Line Entry System. It flattens a molecular connectivity graph into a compact ASCII text string by walking across the molecule's atoms. Standard valence rules automatically supply implicit hydrogen atoms — so carbon assumes 4 bonds, nitrogen assumes 3, and oxygen assumes 2. That makes ethanol simply C C O, with molecular weight 46 grams per mole, while aromatic benzene is c 1 c c c c c 1, molecular weight 78 grams per mole. Always check valence mentally when writing any SMILES string from scratch: in C C O, the first carbon has one explicit bond leaving three implicit hydrogens, the middle carbon has two explicit bonds leaving two implicit hydrogens, and the terminal oxygen has one explicit bond leaving one implicit hydrogen — recovering C H 3 C H 2 O H cleanly."
         },
         {
           "beat_num": 3,
@@ -58,50 +67,50 @@
           "tag": "KEY",
           "text": "**Canonical SMILES**: ONE unique string per molecule!",
           "sub_points": [
-            "Ethanol could be written CCO OR OCC (both valid!)",
-            "Canonicalization picks one unique standard traversal order",
-            "Lets databases detect duplicates instantaneously"
+            "Ethanol could be written CCO or OCC (both valid!)",
+            "Canonicalization algorithm picks ONE unique standard string",
+            "Essential so databases detect duplicates automatically!"
           ],
           "equation": "CCO == OCC  ->  Canonical SMILES: CCO",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Because you can start reading a graph from different atoms, ethanol can be written validly as either C C O or O C C. That creates a duplicate-detection problem inside giant databases. Canonical SMILES solves it by applying a deterministic ranking algorithm so every unique molecule produces exactly ONE standard canonical string. When building any dataset or ML training split, canonicalizing every SMILES string first guarantees the same molecule never accidentally appears in both the training set and the test set, preventing data leakage."
+          "narration": "Because you can start walking a molecular graph from any atom, the same molecule can have multiple valid SMILES strings — for instance ethanol can be written C C O or O C C. To stop databases from storing the same drug twice under different strings, tools apply a canonicalization algorithm to output one unique canonical SMILES per molecule, allowing instant duplicate detection across millions of records."
         }
       ]
     },
     {
       "board_num": 2,
       "section_tag": "S11",
-      "title": "Master SMILES Syntax Rules & Verified Examples",
+      "title": "The 6 Core SMILES Syntax Rules & Live Examples",
       "diagram": {
         "diagram_type": "comparison",
-        "title": "SIX CORE SMILES RULES (S11)",
+        "title": "SMILES SYNTAX MASTER TABLE",
         "left_title": "Rule / Symbol",
-        "right_title": "Example SMILES -> Molecule",
+        "right_title": "Example SMILES  ->  Molecule",
         "rows": [
           {
-            "left": "Atoms (implicit H)",
+            "left": "Atoms & implicit H",
             "right": "C -> Methane | CCO -> Ethanol"
           },
           {
-            "left": "Bonds: - (def), =, #",
+            "left": "Bonds (single default, =, #)",
             "right": "C=C -> Ethene | C#N -> HCN"
           },
           {
-            "left": "Branches in ( )",
+            "left": "Branches with ( )",
             "right": "CC(=O)O -> Acetic acid | CC(O)C -> 2-Propanol"
           },
           {
-            "left": "Rings (matching digits)",
+            "left": "Rings with matching digits",
             "right": "C1CCCCC1 -> Cyclohexane"
           },
           {
-            "left": "Aromatic (lowercase)",
-            "right": "c1ccccc1 -> Benzene | c1ccncc1 -> Pyridine"
+            "left": "Aromatic lowercase letters",
+            "right": "c1ccccc1 -> Benzene (c, n, o)"
           },
           {
-            "left": "Charges [ ] & Disconn. .",
+            "left": "Charges [ ] & disconnect .",
             "right": "[Na+].[Cl-] -> Sodium chloride"
           }
         ]
@@ -113,111 +122,91 @@
           "beat_num": 4,
           "kind": "line",
           "tag": "CORE",
-          "text": "Rules 1-3: **Atoms, Bonds & Branches ( ) **",
+          "text": "Rules 1-3: **Atoms, Bonds (=, #)** & **Branches ( ) **",
           "sub_points": [
-            "Single bond is default (implied); = double; # triple",
-            "Parentheses ( ) attach a side branch to the PREVIOUS atom",
-            "Example: CC(=O)O attaches =O to the second carbon!"
+            "Implicit single bonds connect adjacent atoms (C-C-O = CCO)",
+            "Double bond = (ethene C=C); triple bond # (hydrogen cyanide C#N)",
+            "Parentheses attach a side branch to the PREVIOUS atom: CC(=O)O"
           ],
           "equation": "Acetic acid: CC(=O)O   |   2-Propanol: CC(O)C",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Read these six rules slowly and every exam string becomes effortless to decode. Rule one: uppercase element symbols represent organic subset atoms with implicit hydrogens, so C is methane and C C O is ethanol. Rule two: single bonds are omitted by default, an equals sign marks a double bond like C equals C for ethene, and a hash sign marks a triple bond like C hash N for hydrogen cyanide. Rule three: parentheses enclose side branches attached strictly to the atom immediately before the opening parenthesis — so C C parenthesis equals O close parenthesis O represents acetic acid, and C C parenthesis O close parenthesis C represents 2-propanol."
+          "narration": "Walk through the six core SMILES rules cleanly. Rule one, atoms: uppercase element symbols represent organic atoms with implicit hydrogens. Rule two, bonds: single bonds are implied automatically, double bonds use an equals sign as in C equals C for ethene, and triple bonds use a hash symbol as in C hash N for hydrogen cyanide. Rule three, branches: parentheses attach a side group to the atom immediately before the opening bracket. So C C open-paren equals O close-paren O places a carbonyl oxygen on the second carbon, giving acetic acid, while C C open-paren O close-paren C gives 2-propanol. When nested branches appear inside a complex drug molecule, remember that parentheses always attach to the atom right before the opening bracket and can be closed cleanly before continuing along the main backbone chain. Checking atom valences left to right catches almost every parenthesis typo immediately."
         },
         {
           "beat_num": 5,
           "kind": "line",
           "tag": "CORE",
-          "text": "Rules 4-6: **Rings, Aromaticity, Charges & Stereo**",
+          "text": "Rules 4-6: **Rings (digits), Aromaticity (lowercase)** & **Charges**",
           "sub_points": [
-            "Matching digits close a ring: C1CCCCC1 = cyclohexane",
-            "Lowercase letters mark aromatic atoms: c1ccccc1 = benzene",
-            "Brackets [Na+] set charges; dot . separates salts; / \\ E/Z; @ R/S"
+            "Cut one ring bond & label both ends with digit: C1CCCCC1",
+            "Aromatic atoms use lowercase (c, n, o): c1ccccc1 = benzene",
+            "Explicit charges in [ ] + dot separates ions: [Na+].[Cl-]"
           ],
-          "equation": "c1ccccc1 (benzene)  vs  C1CCCCC1 (cyclohexane)",
+          "equation": "C1CCCCC1 (cyclohexane)  vs  c1ccccc1 (benzene)",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Rule four: break any ring mentally and place matching digits at the two cut ends — so C 1 C C C C C 1 closes a six-carbon saturated cyclohexane ring. Rule five: lowercase c, n, o, and s denote aromatic ring atoms, so lowercase c 1 c c c c c 1 is benzene. Rule six: square brackets hold explicit formal charges, isotopes, or non-organic atoms, while a dot separates disconnected salt ions such as bracket Na plus dot bracket Cl minus for sodium chloride. For stereochemistry, forward and backward slashes mark cis-trans double bonds, while single and double at-symbols mark tetrahedral R and S chirality. Double-check ring closures whenever a molecule has two separate rings such as naphthalene: use digit 1 for the first ring and digit 2 for the second ring so each opening digit matches its own closing partner unambiguously."
+          "narration": "Rule four, rings: imagine breaking one bond of a ring to turn it into a straight chain, then place a matching digit at both broken ends to close it back up — so six-carbon cyclohexane becomes C 1 C C C C C 1. Rule five, aromaticity: write aromatic atoms in lowercase — c, n, or o — so benzene becomes lowercase c 1 c c c c c 1 without alternating double bonds. Rule six, charges and disconnected salts: wrap charged atoms in square brackets and separate unconnected ions with a period, writing sodium chloride as bracket Na plus bracket dot bracket Cl minus bracket. For fused bicyclic rings such as naphthalene, simply break one bond in each ring and assign two different digits — digit 1 closes the first ring and digit 2 closes the second ring. Using distinct digits lets SMILES represent arbitrarily complex steroid and drug scaffolds cleanly."
         },
         {
           "beat_num": 6,
           "kind": "line",
-          "tag": "PAUSE",
-          "text": "Pause & Predict: Uppercase **C1CCCCC1** vs lowercase **c1ccccc1**?",
+          "tag": "KEY",
+          "text": "Stereochemistry markers: **/ \\ (E/Z)** and **@ / @@ (R/S)**",
           "sub_points": [
-            "Both have 6 carbons closed by digit 1",
-            "Which string is aromatic benzene & which is cyclohexane?"
+            "Forward/backslash / and \\ specify cis-trans double-bond geometry",
+            "@ and @@ specify tetrahedral 3-D chirality (isomeric SMILES)"
           ],
           "equation": "",
-          "accent": "amber",
+          "accent": "green",
           "diagram_stage": 0,
-          "pause_after_sec": 2.0,
-          "narration": "Pause for two seconds and check your SMILES eye: which string is benzene and which string is cyclohexane?"
+          "pause_after_sec": 0.0,
+          "narration": "Finally, isomeric SMILES encodes 3-D stereochemistry inline: slashes mark cis-trans double-bond geometry, and single or double at-symbols encode clockwise or counterclockwise tetrahedral chirality centers."
         },
         {
           "beat_num": 7,
           "kind": "line",
           "tag": "TRAP",
-          "text": "Answer: **lowercase c1ccccc1 = Benzene** (aromatic!)",
+          "text": "Exam Trap: **Uppercase C1CCCCC1 != Lowercase c1ccccc1**!",
           "sub_points": [
-            "Uppercase C1CCCCC1 = saturated cyclohexane (C6H12)",
-            "Never write benzene in uppercase without alternating = bonds!"
+            "C1CCCCC1 = saturated cyclohexane (C6H12)",
+            "c1ccccc1 = aromatic benzene (C6H6)"
           ],
-          "equation": "c1ccccc1 = C6H6   |   C1CCCCC1 = C6H12",
+          "equation": "",
           "accent": "red",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Lowercase c 1 c c c c c 1 is aromatic benzene with formula C 6 H 6. Uppercase C 1 C C C C C 1 is saturated cyclohexane with formula C 6 H 12. Mixing uppercase and lowercase is the single most common SMILES exam mistake."
-        },
-        {
-          "beat_num": 8,
-          "kind": "line",
-          "tag": "EX",
-          "text": "Decode 3 Fast Exam SMILES Strings!",
-          "sub_points": [
-            "CC(=O)Oc1ccccc1C(=O)O -> Aspirin!",
-            "CO -> Methanol  |  O=C=O -> Carbon dioxide",
-            "c1ccncc1 -> Pyridine (aromatic N in 6-ring)"
-          ],
-          "equation": "CO (methanol)  |  O=C=O (CO2)  |  c1ccncc1 (pyridine)",
-          "accent": "green",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Practice decoding three real molecules by eye. C O is methanol because carbon gets three implicit hydrogens and oxygen gets one. O equals C equals O is carbon dioxide with two double bonds. And lowercase c 1 c c n c c 1 replaces one carbon of benzene with nitrogen, creating aromatic pyridine. Once you practice five strings like this, SMILES becomes as readable as plain English."
+          "narration": "Never mix uppercase and lowercase ring letters in exams: uppercase C 1 C C C C C 1 is saturated cyclohexane, whereas lowercase c 1 c c c c c 1 is aromatic benzene."
         }
       ]
     },
     {
       "board_num": 3,
-      "section_tag": "S12-S13",
+      "section_tag": "S12 & S13",
       "title": "Standard Software Tools & Chemical Databases",
       "diagram": {
         "diagram_type": "comparison",
-        "title": "STANDARD TOOLS & DATABASES (S12-S13)",
+        "title": "CHEMINFORMATICS ECOSYSTEM",
         "left_title": "Category & Key Names",
-        "right_title": "Core Purpose in Chemistry / AI",
+        "right_title": "Primary Purpose",
         "rows": [
           {
-            "left": "PubChem (NCBI) & ChemSpider",
-            "right": "Free SMILES, properties, spectra & IDs"
+            "left": "Databases: PubChem, ChEMBL, ChemSpider, PDB",
+            "right": "Search SMILES, bioactivity, IC50 & 3-D crystals"
           },
           {
-            "left": "ChEMBL (EBI) & PDB",
-            "right": "Bioactivity (IC50) & 3-D protein crystals"
+            "left": "Drawing: ChemDraw, Avogadro, MarvinSketch",
+            "right": "2-D skeletal drawing & 3-D energy optimization"
           },
           {
-            "left": "ChemDraw / Avogadro / Marvin",
-            "right": "2-D skeletal drawing & 3-D optimization"
+            "left": "Code / ML: RDKit (Python), Open Babel",
+            "right": "SMILES parsing, descriptors, fingerprints & ML"
           },
           {
-            "left": "RDKit (Python) & Open Babel",
-            "right": "SMILES parsing, fingerprints & ML features"
-          },
-          {
-            "left": "PyMOL / ChimeraX / Jmol",
-            "right": "3-D visualization of binding pockets"
+            "left": "3-D View: PyMOL, ChimeraX, Jmol",
+            "right": "Inspect protein binding pockets & ligand poses"
           }
         ]
       },
@@ -225,81 +214,60 @@
       "cheat_sheet": null,
       "beats": [
         {
-          "beat_num": 9,
+          "beat_num": 8,
           "kind": "line",
           "tag": "CORE",
-          "text": "Session **S13 (T)**: Major **Chemical Databases**",
+          "text": "**Chemical Databases (S13)**: where molecular data lives",
           "sub_points": [
-            "PubChem (NCBI): huge open catalog — SMILES, props, safety",
-            "ChEMBL (EBI): drug-like bioactivity, IC50/Ki assays",
-            "ChemSpider (RSC): curated multi-source registry | PDB: 3-D proteins"
+            "PubChem (NCBI): huge open database of structures & properties",
+            "ChEMBL (EBI): curated drug bioactivity, IC50 / Ki & targets",
+            "ChemSpider (RSC) & PDB (3-D protein-ligand crystal coords)"
           ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Touring session S13 on chemical databases: PubChem from NCBI is the world's largest free collection of small molecules, offering SMILES, molecular properties, and safety sheets. ChEMBL from EMBL-EBI specializes in curated medicinal chemistry and quantitative bioactivity data like IC 50 and K i values used heavily in drug AI. ChemSpider aggregates curated compound records from hundreds of sources, and the Protein Data Bank, PDB, hosts experimentally solved 3-D protein and nucleic acid crystal structures. Because these databases are freely accessible through web APIs, Python researchers can download thousands of verified structures and experimental IC 50 values automatically inside reproducible Jupyter notebooks."
+          "narration": "Session S13 surveys the major open chemical databases every researcher uses daily. PubChem, run by NCBI, hosts over a hundred million chemical structures with SMILES, properties, and safety summaries. ChEMBL, maintained by EMBL-EBI, specializes in curated drug-discovery bioactivity measurements like IC50 and target links. ChemSpider aggregates verified compound identifiers, while the Protein Data Bank, PDB, stores experimentally determined 3-D protein and drug-receptor structures. When you search PubChem for any compound, note its unique integer Compound ID, or C I D, alongside its canonical SMILES and isomeric SMILES. InChI and InChIKey provide a second complementary layered identifier widely used to link chemical records cleanly across PubChem, ChEMBL, and academic journals."
         },
         {
-          "beat_num": 10,
+          "beat_num": 9,
           "kind": "line",
           "tag": "CORE",
-          "text": "Session **S12 (L)**: Standard **Software Tools**",
+          "text": "**Standard Software Tools (S12)**: draw, code & visualize",
           "sub_points": [
-            "Drawing & editing: ChemDraw, Avogadro, MarvinSketch",
-            "Coding & ML: RDKit (Python), Open Babel (format converter)",
-            "3-D visualization: PyMOL, ChimeraX, Jmol"
-          ],
-          "equation": "",
-          "accent": "green",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "For session S12 software tools, group them into three clear buckets so they are effortless to recall: drawing and geometry editors like ChemDraw, Avogadro, and MarvinSketch; programming and format-conversion toolkits like RDKit in Python and Open Babel; and publication-grade 3-D viewers like PyMOL, ChimeraX, and Jmol for inspecting drug binding pockets."
-        },
-        {
-          "beat_num": 11,
-          "kind": "line",
-          "tag": "KEY",
-          "text": "Quick Check: **Open Babel** vs **RDKit**",
-          "sub_points": [
-            "Open Babel: Swiss-army converter across 100+ file formats",
-            "RDKit: Python toolkit for SMILES, descriptors & ML pipelines",
-            "ChemDraw: standard 2-D chemical drawing in papers"
+            "Drawing & 3-D: ChemDraw, MarvinSketch, Avogadro (optimize)",
+            "Programming & ML: RDKit (Python library) & Open Babel (convert)",
+            "3-D Viewing: PyMOL, ChimeraX & Jmol (binding pockets)"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "In exam short notes comparing software tools, remember the crisp role of each package: Open Babel acts like a universal translator converting cleanly between SMILES, SDF, MOL2, XYZ, and PDB files; RDKit is the go-to Python library for computing descriptors, Morgan fingerprints, and feeding chemical data into machine learning models; and ChemDraw produces clean publication-grade 2-D skeletal structures."
+          "narration": "Session S12 groups standard cheminformatics software into three clear toolboxes. For drawing and building molecules, ChemDraw and MarvinSketch handle clean 2-D publication sketches, while Avogadro optimizes 3-D geometry. For programming and machine learning, RDKit is the dominant open-source Python toolkit that parses SMILES, computes descriptors, and generates molecular fingerprints, while Open Babel converts seamlessly between dozens of file formats like MOL, SDF, PDB, and SMILES. For high-resolution 3-D visualization of protein binding pockets, scientists rely on PyMOL, ChimeraX, and Jmol."
         }
       ]
     },
     {
       "board_num": 4,
-      "section_tag": "S14-S15",
-      "title": "Lab Bridge: AI Drug Toxicity Classification Model",
+      "section_tag": "S14-S15 LAB",
+      "title": "Lab Bridge: AI Classification Model for Drug Toxicity",
       "diagram": {
         "diagram_type": "flowchart",
-        "title": "AI TOXICITY CLASSIFICATION PIPELINE (S14-S15)",
+        "title": "AI DRUG TOXICITY CLASSIFICATION PIPELINE",
         "nodes": [
           {
-            "label": "Dataset",
-            "sublabel": "SMILES + Label (0/1)",
+            "label": "SMILES Dataset",
+            "sublabel": "PubChem / SDF + labels",
             "color": "cyan"
           },
           {
             "label": "RDKit Features",
-            "sublabel": "MW, LogP, Fingerprints",
+            "sublabel": "Descriptors & Fingerprints",
             "color": "amber"
           },
           {
             "label": "ML Classifier",
-            "sublabel": "RF / Logistic / NN",
-            "color": "cyan"
-          },
-          {
-            "label": "Predict Toxic",
-            "sublabel": "Accuracy & ROC-AUC",
+            "sublabel": "Toxic vs Non-Toxic",
             "color": "green"
           }
         ],
@@ -313,13 +281,7 @@
           {
             "from_idx": 1,
             "to_idx": 2,
-            "label": "train",
-            "color": "cyan"
-          },
-          {
-            "from_idx": 2,
-            "to_idx": 3,
-            "label": "eval",
+            "label": "train/eval",
             "color": "green"
           }
         ]
@@ -328,58 +290,98 @@
       "cheat_sheet": null,
       "beats": [
         {
-          "beat_num": 12,
+          "beat_num": 10,
           "kind": "line",
           "tag": "LAB",
-          "text": "Sessions **S14-S15 (P)**: **AI Toxicity Prediction** Pipeline",
+          "text": "Sessions **S14-S15 (P)**: **AI Drug Toxicity Prediction**",
           "sub_points": [
-            "1. Load labeled drug dataset (SMILES + toxic=1 / safe=0)",
-            "2. Featurize via RDKit (MW, LogP, TPSA, Morgan fingerprints)",
-            "3. Train binary classifier & evaluate with accuracy / ROC-AUC"
+            "Binary classification: Toxic (1) vs Non-Toxic (0)",
+            "Features: RDKit descriptors (MW, logP, TPSA) & Morgan fingerprints",
+            "Evaluate with Accuracy, Precision, Recall & ROC-AUC"
           ],
-          "equation": "",
+          "equation": "SMILES  ->  RDKit Vector  ->  Toxic (1) / Safe (0)",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Connecting directly to practical sessions S14 to S15: building an AI classification model to predict drug toxicity ties everything in Unit 2 together! Step one: load a curated dataset pairing each candidate drug's SMILES string with a binary label — 1 for toxic, 0 for non-toxic. Step two: parse those SMILES strings inside Python RDKit to compute numerical descriptors like molecular weight, Log P, and polar surface area, plus binary Morgan fingerprints encoding chemical substructures. Step three: split the data into training and test sets, train a binary classifier such as Random Forest or Logistic Regression, and evaluate predictions using accuracy, precision, recall, F1 score, and ROC-AUC. Before running any machine learning classifier, always check for invalid SMILES strings and remove duplicate salt counter-ions so your feature matrix stays clean and reliable."
+          "narration": "Your final practical sessions S14 to S15 tie the entire course together directly with computer science and machine learning. You load a labeled dataset of drugs containing SMILES strings and binary toxicity labels — 1 for toxic, 0 for safe. Next, RDKit parses every SMILES string into a numerical feature vector combining physicochemical descriptors such as molecular weight and logP with binary molecular fingerprints. Finally, you train a supervised classification model — such as Logistic Regression or Random Forest — to predict toxicity on unseen test molecules, checking performance with accuracy, precision, recall, and ROC-AUC. In practical toxicity modeling, watch out for class imbalance: real drug databases often contain far more non-toxic compounds than toxic ones. Relying solely on raw accuracy can be misleading, so always report precision, recall, F1 score, and ROC-AUC together when presenting your lab model."
         },
         {
-          "beat_num": 13,
+          "beat_num": 11,
           "kind": "line",
-          "tag": "KEY",
-          "text": "Why this **AI + Chemistry** workflow saves lives & billions",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Convert **CC(=O)O** to its molecule name!",
           "sub_points": [
-            "Flags risky toxic drug scaffolds BEFORE costly wet-lab trials",
-            "Combines PubChem/ChEMBL data + SMILES + RDKit + ML"
-          ],
-          "equation": "",
-          "accent": "green",
-          "diagram_stage": 3,
-          "pause_after_sec": 0.0,
-          "narration": "Early in-silico toxicity filtering catches dangerous molecular substructures before chemists spend months synthesizing compounds or running biological assays — showing exactly why cheminformatics sits at the heart of Computer Science chemistry!"
-        },
-        {
-          "beat_num": 14,
-          "kind": "line",
-          "tag": "KEY",
-          "text": "Evaluating AI Classifiers: **Accuracy, Recall & ROC-AUC**",
-          "sub_points": [
-            "Toxic drugs are often a minority class -> accuracy alone misleads!",
-            "Recall catches true toxic hits (minimizes dangerous false negatives)",
-            "ROC-AUC (0.5 random -> 1.0 perfect) ranks classifier quality"
+            "Count carbons (2), see branch (=O) on C2 & trailing -O",
+            "Verify valence with implicit hydrogens"
           ],
           "equation": "",
           "accent": "amber",
-          "diagram_stage": 3,
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and decode the SMILES string C C open-paren equals O close-paren O into its exact chemical name."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **Acetic acid (CH3COOH)**!",
+          "sub_points": [
+            "C1 has 3 implicit H -> CH3",
+            "C2 has double-bond =O and single-bond -OH -> COOH"
+          ],
+          "equation": "CC(=O)O  =  CH3-C(=O)-OH  (Acetic acid)",
+          "accent": "green",
+          "diagram_stage": 2,
           "pause_after_sec": 0.0,
-          "narration": "In real drug-toxicity datasets, safe compounds usually outnumber toxic compounds heavily, so raw accuracy alone can be misleading. A good AI toxicity pipeline tracks recall — to avoid letting a dangerous toxic molecule slip past as safe — alongside precision, F1 score, and ROC-AUC, where 0 point 5 is random guessing and 1 point 0 is perfect separation."
+          "narration": "C1 takes three implicit hydrogens to become methyl C H 3. C2 branches to a double-bonded carbonyl oxygen and continues to an O H group, giving C H 3 C O O H — acetic acid!"
         }
       ]
     },
     {
       "board_num": 5,
-      "section_tag": "PRACTICE",
-      "title": "Exam Prep Guide: 2M / 4M / 12M Patterns (S11-S15)",
+      "section_tag": "RECAP",
+      "title": "Quick Drill: Reading & Writing Common SMILES Strings",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Verify **4 high-yield SMILES strings** before exams",
+          "sub_points": [
+            "Methane: C   |   Ethanol: CCO   |   Ethene: C=C",
+            "Hydrogen cyanide: C#N   |   2-Propanol: CC(O)C",
+            "Cyclohexane: C1CCCCC1   |   Benzene: c1ccccc1"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Quick-fire check on seven classic SMILES strings: C is methane, C C O is ethanol, C equals C is ethene, C hash N is hydrogen cyanide, C C open-paren O close-paren C is 2-propanol, uppercase C 1 C C C C C 1 is cyclohexane, and lowercase c 1 c c c c c 1 is aromatic benzene."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Open Babel** vs **RDKit** roles",
+          "sub_points": [
+            "Open Babel: format Swiss-army knife (MOL <-> SDF <-> SMILES)",
+            "RDKit: Python analytics engine (descriptors, fingerprints, ML)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep those two names crystal clear for viva and short questions: Open Babel converts chemical file formats seamlessly, while RDKit powers Python descriptor extraction and machine learning pipelines."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM PREP",
+      "title": "Exam Prep Checkpoint (Honest PYQ Status for S11-S15)",
       "diagram": null,
       "is_cheat_sheet": false,
       "cheat_sheet": null,
@@ -387,114 +389,112 @@
         {
           "beat_num": 15,
           "kind": "line",
-          "tag": "NOTE",
-          "text": "**Honest PYQ Note**: No direct CT1 2026 PYQ tagged for S11-S15",
+          "tag": "2M",
+          "text": "PYQ Note: **No direct CT1 PYQ tagged for S11-S15**",
           "sub_points": [
-            "CT1 2026 covered S1-S3; S11-S15 are prime for CT2 / Sem!",
-            "Unit 2 Complete: all 36 CT1 Qs + S1-S15 syllabus covered!"
+            "CT1 / model bank emphasized S1-S3 periodic properties",
+            "Likely Sem/CA2 2M: define SMILES, canonical SMILES, PubChem"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "As noted honestly for Video 4, pyq_bank.json contains no direct CT1 2026 questions for sessions S11 to S15 because CT1 tested periodic properties first. These exact SMILES, database, and software-tool questions are top contenders for CT2 and end-semester papers."
+          "narration": "Again staying completely transparent: no CT1 question in the bank was tagged to S11 through S15. For CA2 and semester papers, expect concise definitions of SMILES, canonical SMILES, naming two databases, or writing SMILES for small molecules like ethanol and benzene."
         },
         {
           "beat_num": 16,
           "kind": "line",
-          "tag": "2M",
-          "text": "Practice **2M** & **4M** Patterns (S11-S13)",
+          "tag": "4M",
+          "text": "Unit 2 Complete! **All 36 Model PYQs & S1-S15 Covered**",
           "sub_points": [
-            "2M: Expand SMILES | Write SMILES for ethanol & benzene",
-            "2M: Define canonical SMILES | Name 2 chemical databases",
-            "4M: Write 4-6 SMILES syntax rules with one example each"
-          ],
-          "equation": "",
-          "accent": "cyan",
-          "diagram_stage": 0,
-          "pause_after_sec": 0.0,
-          "narration": "Expect quick two-mark questions asking you to expand SMILES, define canonical SMILES, write SMILES strings for ethanol, acetic acid, or benzene, or name two chemical databases. Four-mark questions love asking six SMILES rules with one neat example each."
-        },
-        {
-          "beat_num": 17,
-          "kind": "line",
-          "tag": "12M",
-          "text": "Practice **12M** Blueprint (S11-S13 combined)",
-          "sub_points": [
-            "1. SMILES syntax + canonicalization + examples (5M)",
-            "2. Chemical databases: PubChem, ChEMBL, PDB (4M)",
-            "3. Software tools: RDKit, ChemDraw, Open Babel, PyMOL (3M)"
+            "Prepare the 6 SMILES rules + 1 example each for 4M",
+            "Be ready to sketch the AI toxicity ML pipeline for viva"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "If asked as a full twelve-mark question, structure it cleanly in three sections: five marks for SMILES syntax and examples, four marks for chemical databases, and three marks for software tools plus the AI toxicity pipeline. You now own 100 percent of Chemistry Unit 2! Pair your answer with a neat four-box flowchart from SMILES dataset to RDKit features to ML classifier to ROC-AUC evaluation — examiners love visual clarity on AI-chemistry crossover questions."
+          "narration": "That completes all five episodes, all syllabus sessions S1 through S15, and all thirty-six authentic model questions for Chemistry Unit 2!"
         }
       ]
     },
     {
-      "board_num": 6,
+      "board_num": 7,
       "section_tag": "CHEAT SHEET",
-      "title": "1-Page Cheat Sheet: SMILES, Databases & AI Toxicity",
+      "title": "1-Page Cheat Sheet: SMILES, Tools, Databases & AI",
       "diagram": null,
       "is_cheat_sheet": true,
       "cheat_sheet": {
-        "core_definition": "SMILES encodes molecular connectivity as ASCII text (with implicit H), enabling databases (PubChem, ChEMBL) and tools (RDKit) to power AI drug toxicity models.",
+        "core_definition": "SMILES encodes molecular graphs as compact ASCII text strings powering open databases (PubChem, ChEMBL), RDKit toolkits, and AI toxicity models.",
         "core_formula": "CCO (ethanol) | CC(=O)O (acetic) | C1CCCCC1 (cyclohexane) | c1ccccc1 (benzene)",
         "mini_flow": [
           "SMILES Rules",
-          "Canonical",
-          "Databases/Tools",
-          "AI Toxicity ML"
+          "Canonicalize",
+          "PubChem/RDKit",
+          "Toxicity ML"
         ],
-        "top_exam_trap": "Aromatic benzene is lowercase c1ccccc1; uppercase C1CCCCC1 is saturated cyclohexane. Always use canonical SMILES to prevent database duplicates."
+        "top_exam_trap": "Aromatic benzene is lowercase c1ccccc1 — uppercase C1CCCCC1 is saturated cyclohexane!"
       },
       "beats": [
         {
-          "beat_num": 18,
+          "beat_num": 17,
           "kind": "line",
           "tag": "KEY",
           "text": "Screenshot this final **SMILES & Tools** cheat sheet",
           "sub_points": [
-            "() branch | digits ring | lowercase aromatic | . salt",
-            "PubChem, ChEMBL, ChemSpider, PDB | RDKit, Open Babel, PyMOL"
+            "= double, # triple, () branch, digits ring, lowercase aromatic",
+            "Canonical SMILES ensures 1 unique string per molecule"
           ],
           "equation": "",
           "accent": "cyan",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Pause and screenshot this final one-page cheat sheet for Unit 2: all six SMILES syntax rules, canonical SMILES, chemical databases, and standard cheminformatics software tools."
+          "narration": "Pause and screenshot this final cheat sheet covering SMILES rules, canonicalization, databases, tools, and AI toxicity prediction."
         },
         {
-          "beat_num": 19,
+          "beat_num": 18,
           "kind": "line",
           "tag": "KEY",
-          "text": "Unit 2 **Periodic Properties & Cheminformatics** Complete!",
+          "text": "Databases & Tools: **PubChem, ChEMBL, RDKit, PyMOL**",
           "sub_points": [
-            "5 / 5 videos covering 100% of syllabus S1-S15",
-            "All 36 CT1 2026 questions anchored across EP01-EP03"
+            "Open Babel converts formats; RDKit builds ML features",
+            "Toxicity ML: SMILES -> Descriptors -> Classifier -> Score"
           ],
           "equation": "",
           "accent": "green",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "Congratulations on finishing all five videos of 26CYB1002J Unit 2, Periodic Properties and Cheminformatics, covering every syllabus session from S1 through S15."
+          "narration": "Keep PubChem, ChEMBL, RDKit, Open Babel, ChemDraw, and PyMOL grouped cleanly by their exact job."
         },
         {
-          "beat_num": 20,
+          "beat_num": 19,
           "kind": "line",
           "tag": "TRAP",
-          "text": "Final Trap Check: **c1ccccc1** (benzene) vs **C1CCCCC1**!",
+          "text": "**26CYB1002J Unit 2 Complete** — All 5 Videos Done!",
           "sub_points": [
-            "Review all 5 one-page cheat sheets before your exam",
-            "Stay sharp on Slater, IE/EA traps, Fajan & SMILES!"
+            "Never confuse lowercase c1ccccc1 with uppercase C1CCCCC1",
+            "Review all 5 cheat sheets right before your exam!"
           ],
           "equation": "",
           "accent": "amber",
           "diagram_stage": 0,
           "pause_after_sec": 0.0,
-          "narration": "One last check before you go: lowercase c 1 c c c c c 1 is benzene, uppercase C 1 C C C C C 1 is cyclohexane. Review all five cheat sheets right before your exam and ace it!"
+          "narration": "Final trap check: lowercase for aromatic benzene, uppercase for cyclohexane. Congratulations on completing Chemistry Unit 2 — review all five cheat sheets before the exam and score full marks!"
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Next Step: **Practice Slater & Fajan Closed-Book**",
+          "sub_points": [
+            "Check P(4.80), S(5.45), Br(13.85), Fe3+(6.60) & Cr(2.95)",
+            "Master Cl > F (EA) and NaCl < MgCl2 < AlCl3 (Fajan)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before closing your notebook, do one closed-book check on phosphorus, sulfur, bromine, iron 3 plus, and chromium Slater values — those five alone lock in a huge chunk of your Unit 2 score!"
         }
       ]
     }
