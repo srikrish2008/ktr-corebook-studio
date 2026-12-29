@@ -1,0 +1,466 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "Normal Distribution & Standard Normal Z Calculations",
+  "subtitle": "21MAB204T Unit 2 (S9-S10) · R2021 · Empirical Rule, Z-Table & Q4/Q5/Q15/Q17/Q19/Q24",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "(20 - 12) / 4",
+      "expected": 2.0
+    },
+    {
+      "expr": "(350 - 300) / 25",
+      "expected": 2.0
+    },
+    {
+      "expr": "(260 - 300) / 25",
+      "expected": -1.6
+    },
+    {
+      "expr": "(15 - 8) / 4",
+      "expected": 1.75
+    },
+    {
+      "expr": "(26 - 30) / 5",
+      "expected": -0.8
+    },
+    {
+      "expr": "(42 - 30) / 5",
+      "expected": 2.4
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "The Bell Curve: King of Continuous Distributions",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**Normal N(mu, sigma^2)** — Guaranteed **8M / 10M**!",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S9 & S10",
+            "Covers Q4, Q5 (8M), Q15, Q17 (8M), Q19 (10M) & Q24 (10M)"
+          ],
+          "equation": "Z = (X - mu) / sigma   |   Z ~ N(0, 1)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 2, Theoretical Distributions, video 4 of 5, Regulation R2021. The Normal or Gaussian distribution is the single highest-weight exam model in all of Unit 2 — four separate eight-mark and ten-mark problems in our PYQ bank ask direct Standard Normal Z lookups! Remember 1M question Q4 too: the Normal distribution arises as the limiting form of the Binomial distribution as n tends to infinity. Today we cover bell curve properties, the Empirical Rule, the essential Z-table values, and all four full worked Normal PYQs."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "5 Structural Properties of the **Bell Curve**",
+          "sub_points": [
+            "1. Symmetric about x = mu  ->  Mean = Median = Mode = mu",
+            "2. Points of inflection lie exactly at x = mu +/- sigma",
+            "3. Total area = 1 (0.5000 left of mu, 0.5000 right of mu)",
+            "4. All odd central moments vanish (mu_3 = 0) | Kurtosis beta_2 = 3",
+            "5. MGF: e^(mu*t + sigma^2*t^2/2) | Q15 (1M): M_Z(t) = e^(t^2 / 2)"
+          ],
+          "equation": "f(x) = [1 / (sigma*sqrt(2*pi))] * e^(-(x - mu)^2 / (2*sigma^2))",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize all five structural properties of the Normal curve for quick 1M and theory marks: first, perfectly symmetric bell shape around x equals mu so mean, median, and mode all coincide. Second, the curve bends from concave down to concave up at the points of inflection x equals mu minus sigma and x equals mu plus sigma. Third, total area equals 1, split cleanly into 0 point 5 on each side. Fourth, skewness mu 3 equals zero and kurtosis beta 2 equals 3. Fifth, its MGF is e to the mu t plus sigma squared t squared over 2 — setting mu equals 0 and sigma equals 1 answers Q15 immediately: M sub Z of t equals e to the t squared over 2."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "The **Empirical Rule**: **68.26% - 95.44% - 99.74%**",
+          "sub_points": [
+            "mu +/- 1*sigma (|Z| <= 1): 68.26%  (34.13% each side)",
+            "mu +/- 2*sigma (|Z| <= 2): 95.44%  (47.72% each side)",
+            "mu +/- 3*sigma (|Z| <= 3): 99.74%  (49.87% each side)"
+          ],
+          "equation": "68.26%  ->  95.44%  ->  99.74%",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock in those three exact percentage bands around the mean: plus or minus 1 sigma holds 68 point 2 6 percent, plus or minus 2 sigma holds 95 point 4 4 percent, and plus or minus 3 sigma captures virtually everything at 99 point 7 4 percent! Check how each thin slice adds up seamlessly: 34 point 1 3 percent sits between mu and mu plus 1 sigma, 13 point 5 9 percent sits between 1 sigma and 2 sigma, and 2 point 1 5 percent sits between 2 sigma and 3 sigma — leaving just 0 point 1 3 percent in the extreme tail beyond 3 sigma!"
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S10",
+      "title": "Standard Normal Z & Must-Memorize Area Table",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ESSENTIAL Z-TABLE VALUES (MEMORIZE!)",
+        "left_title": "z-value",
+        "right_title": "Phi(z) = P(Z<=z)  |  Area (0 to z)",
+        "rows": [
+          {
+            "left": "z = 0.50",
+            "right": "0.6915  |  0.1915"
+          },
+          {
+            "left": "z = 1.00",
+            "right": "0.8413  |  0.3413"
+          },
+          {
+            "left": "z = 1.282",
+            "right": "0.9000  |  0.4000"
+          },
+          {
+            "left": "z = 1.645",
+            "right": "0.9500  |  0.4500"
+          },
+          {
+            "left": "z = 1.96",
+            "right": "0.9750  |  0.4750"
+          },
+          {
+            "left": "z = 2.00",
+            "right": "0.9772  |  0.4772"
+          },
+          {
+            "left": "z = 3.00",
+            "right": "0.9987  |  0.4987"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The **3-Rule Sign Guide** (Never Guess Add vs Subtract!)",
+          "sub_points": [
+            "1. Left tail P(X <= b) = Phi(z_b)   [and Phi(-z) = 1 - Phi(z)]",
+            "2. Right tail P(X >= a) = 1 - Phi(z_a)",
+            "3. Band P(a <= X <= b) = Phi(z_b) - Phi(z_a)"
+          ],
+          "equation": "Always sketch the bell curve & shade the target region!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Follow one habit that eliminates 99 percent of sign errors on Normal questions: sketch a tiny bell curve, mark mu at the center, plot your standardized z-scores on the left or right, and shade the exact area you want! Remember the symmetry identity Phi of minus z equals 1 minus Phi of z, so left of mu is always less than 0 point 5 and right of mu is always greater than 0 point 5. Always write out the exact transformation equation Z equals X minus mu divided by sigma on line one of every sub-part so the examiner sees your standardization step clearly even if a table digit differs slightly."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Convert **Area(0 to z)** tables smoothly to **Phi(z)**",
+          "sub_points": [
+            "If exam gives table from 0 to z: Phi(z) = 0.5 + Area(0 to z)",
+            "Example: Area(0 to 2.0) = 0.4772 -> Phi(2.0) = 0.9772!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch what kind of Normal table your exam hall provides: SRM often prints Area from 0 to z. Just add 0 point 5 to get cumulative Phi of z — for example 0 point 5 plus 0 point 4 7 7 2 equals 0 point 9 7 7 2!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "WORKED 8M",
+      "title": "Worked PYQs: Q5 (8M, N(12, 4^2)) & Q17 (8M, N(300, 25^2))",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q5 (8M)**: **mu = 12, sigma = 4**",
+          "sub_points": [
+            "Convert x=20 -> z = (20-12)/4 = +2.0 | x=0 -> z = (0-12)/4 = -3.0",
+            "(i) P(X >= 20) = P(Z >= 2) = 0.5 - 0.4772 = 0.0228",
+            "(ii) P(X <= 20) = 1 - 0.0228 = 0.9772  |  (iii) P(0<=X<=12) = 0.4987"
+          ],
+          "equation": "P(>=20) = 0.0228  |  P(<=20) = 0.9772  |  P(0..12) = 0.4987",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Solve eight-mark problem Q5 line by line. Given mu equals 12 and standard deviation sigma equals 4, standardize x equals 20 to get z equals 20 minus 12 over 4 equals plus 2 point 0. Standardize x equals 0 to get z equals minus 3 point 0. Part one: P of X greater than or equal to 20 is the right tail beyond z equals 2, which equals 0 point 5 minus 0 point 4 7 7 2 equals 0 point 0 2 2 8. Part two: P of X less than or equal to 20 is the complement 1 minus 0 point 0 2 2 8 equals 0 point 9 7 7 2. Part three: P of 0 to 12 spans z equals minus 3 to 0, which by symmetry equals Area from 0 to 3, equal to 0 point 4 9 8 7. Notice that in Q5, part one and part two are exact complements summing to one: 0 point 0 2 2 8 plus 0 point 9 7 7 2 equals 1 point 0 0 0 0 — always check that complement pairs add to exactly one!"
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q17, 8M**): **mu = 300, sigma = 25**",
+          "sub_points": [
+            "(i) P(X > 350) -> compute z first!",
+            "(ii) % of values in [225, 260] -> compute z_1 and z_2!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and compute the z-scores for Q17: 350, 225, and 260 with mu equals 300 and sigma equals 25."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **P(>350) = 0.0228** | **[225, 260] = 5.34%!**",
+          "sub_points": [
+            "z(350) = +2.0 -> 0.5 - 0.4772 = 0.0228 (2.28%)",
+            "z(225) = -3.0 (0.4987) | z(260) = -1.6 (0.4452)",
+            "Same side of mu -> SUBTRACT: 0.4987 - 0.4452 = 0.0535 (5.34%!)"
+          ],
+          "equation": "P(225 <= X <= 260) = 0.4987 - 0.4452 = 0.0534 (5.34%)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "350 gives z equals plus 2, so the right tail is 0 point 0 2 2 8. For the band 225 to 260, both points sit on the left side of the mean at z equals minus 3 point 0 and minus 1 point 6! Because both lie on the SAME side of mu, subtract their areas from 0: 0 point 4 9 8 7 minus 0 point 4 4 5 2 gives 0 point 0 5 3 4, or 5 point 3 4 percent!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 10M",
+      "title": "Worked 10M PYQs: Q19 (mu=8, sd=4) & Q24 (mu=30, sd=5)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q19 (10M)**: **mu = 8, sigma = 4**",
+          "sub_points": [
+            "z(5) = -0.75 (0.2734) | z(10) = +0.50 (0.1915) | z(15) = +1.75 (0.4599)",
+            "(i) P(5<=X<=10): OPPOSITE sides -> ADD: 0.2734 + 0.1915 = 0.4649",
+            "(ii) P(X>=15) = 0.5 - 0.4599 = 0.0401 | (iii) P(X<=5) = 0.5 - 0.2734 = 0.2266"
+          ],
+          "equation": "P(5..10) = 0.4648  |  P(>=15) = 0.0401  |  P(<=5) = 0.2266",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check ten-mark problem Q19 with mu equals 8 and sigma equals 4. Standardizing gives z equals minus 0 point 7 5 for 5, plus 0 point 5 0 for 10, and plus 1 point 7 5 for 15. Because 5 and 10 sit on OPPOSITE sides of the mean 8, ADD their areas from zero: 0 point 2 7 3 4 plus 0 point 1 9 1 5 gives 0 point 4 6 4 8. For P of X greater than or equal to 15, subtract 0 point 4 5 9 9 from 0 point 5 to get 0 point 0 4 0 1. For P of X less than or equal to 5, subtract 0 point 2 7 3 4 from 0 point 5 to get 0 point 2 2 6 6. Using the exact same symmetry habit on Q19 and Q24 lets you finish every ten-mark Normal problem in under eight minutes with zero sign mistakes."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q24 (10M)**: **mu = 30, sigma = 5**",
+          "sub_points": [
+            "z(26) = -0.80 (0.2881) | z(40) = +2.00 (0.4772) | z(25) = -1.00 | z(42) = +2.40",
+            "(i) P(26<=X<=40) = 0.2881 + 0.4772 = 0.7653",
+            "(ii) P(X<=25) = 0.5 - 0.3413 = 0.1587 | (iii) P(X>=42) = 0.5 - 0.4918 = 0.0082"
+          ],
+          "equation": "P(26..40) = 0.7654  |  P(<=25) = 0.1587  |  P(>=42) = 0.0082",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check Q24 with mu equals 30 and sigma equals 5: z of 26 is minus 0 point 8 and z of 40 is plus 2 point 0. Opposite sides of 30 — add them! 0 point 2 8 8 1 plus 0 point 4 7 7 2 equals 0 point 7 6 5 4. Part two: P of X less than or equal to 25 has z equals minus 1, giving 0 point 5 minus 0 point 3 4 1 3 equals 0 point 1 5 8 7. Part three: P of X greater than or equal to 42 has z equals plus 2 point 4, giving 0 point 5 minus 0 point 4 9 1 8 equals 0 point 0 0 8 2."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "TRAP",
+      "title": "The One Rule That Stops Every Normal Area Mistake",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**OPPOSITE sides -> ADD** | **SAME side -> SUBTRACT**",
+          "sub_points": [
+            "Band crosses mu (z1 < 0 < z2): Area(0..|z1|) + Area(0..z2)",
+            "Band on one side (0 < z1 < z2 or z1 < z2 < 0): |Area2 - Area1|"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock this golden two-word rule on the top margin of your answer sheet: opposite sides add, same side subtract. That single check saves you on every 10-mark Normal question!"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **given parameter**: **Variance vs SD!**",
+          "sub_points": [
+            "Notation N(mu, sigma^2) gives VARIANCE second!",
+            "Example: N(12, 16) means sigma = sqrt(16) = 4 (NOT 16!)"
+          ],
+          "equation": "Always read carefully: SD = sigma,  Variance = sigma^2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always read whether a question gives standard deviation sigma or variance sigma squared — divide by sigma, never by sigma squared!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: All 6 Normal PYQs",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q4 (Binomial limit) & Q15 (M_Z = e^(t^2/2))",
+          "sub_points": [
+            "Normal = limiting form of Binomial as n -> inf",
+            "Standard Normal Z ~ N(0, 1) -> MGF = e^(t^2 / 2)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember both 1M Normal facts cold: limiting form of Binomial, and standard Normal MGF equal to e to the t squared over 2."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**8M & 10M** — Q5, Q17, Q19 & Q24",
+          "sub_points": [
+            "Draw 3 tiny bell sketches (one per subpart) -> instant clarity",
+            "Write 'by symmetry' whenever flipping negative z to positive"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Examiners love seeing a tiny shaded bell curve beside each sub-part — it shows total understanding and prevents silly add-versus-subtract slips."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick rounding note: **4 decimal places** for probabilities",
+          "sub_points": [
+            "e.g., 0.0228 (or 2.28% when asked for percentage!)",
+            "Check your band answer is ALWAYS strictly between 0 and 1"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Read the final question wording cleanly — if it asks for percentage like Q17 part two, multiply your 4-decimal probability by 100 and write 5 point 3 4 percent!"
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick sanity check on **Q5, Q17, Q19, Q24**",
+          "sub_points": [
+            "Small tail (|z| >= 2) -> always < 0.025 (2.5%!)",
+            "Band crossing mu -> always noticeably larger"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "If a tail beyond z equals 2 ever gives you 0 point 9 7 7 2 instead of 0 point 0 2 2 8, you forgot to subtract from 1!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Normal N(mu, sigma^2) & Z",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Normal N(mu, sigma^2) is the symmetric bell curve limiting form of Binomial, standardized via Z = (X - mu)/sigma to look up areas.",
+        "core_formula": "Z=(X-mu)/sigma | M_Z(t)=e^(t^2/2) | 68.26% / 95.44% / 99.74%",
+        "mini_flow": [
+          "Check SD vs Var",
+          "Compute Z",
+          "Sketch Curve",
+          "Add / Subtract"
+        ],
+        "top_exam_trap": "OPPOSITE sides of mu -> ADD areas from 0; SAME side of mu -> SUBTRACT. Divide by SD sigma, NOT variance sigma^2!"
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Normal & Z-Table** cheat sheet",
+          "sub_points": [
+            "Inflection points: mu +/- sigma | Mean = Median = Mode",
+            "Phi(-z) = 1 - Phi(z)  |  mu_3 = 0  |  beta_2 = 3"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for the Normal distribution and Standard Normal Z lookups."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Key z benchmarks: **1.0 (0.3413) | 1.96 (0.475) | 2.0 (0.4772)**",
+          "sub_points": [
+            "1.645 -> 0.4500  |  2.576 -> 0.4950  |  3.0 -> 0.4987",
+            "Empirical rule: 68.26% - 95.44% - 99.74%"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Those six z benchmarks cover almost every engineering and statistics exam problem effortlessly."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 5 of 5**: Inverse Normal & Limiting Chains",
+          "sub_points": [
+            "Always check 'same side subtract, opposite sides add'",
+            "Next: final Unit 2 video — Q10 (find mu, sigma) & B -> P -> N!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 5 of 5 — the final episode of Unit 2 — we conquer Inverse Normal percentile problems like Q10 and lock down the full Binomial to Poisson to Normal limiting chain."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check: **Normal curve is asymptotic to x-axis**",
+          "sub_points": [
+            "Never touches x-axis; tails extend from -inf to +inf",
+            "See you right inside Video 5!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now jump right into video 5 to finish Theoretical Distributions with 100 percent mastery!"
+        }
+      ]
+    }
+  ]
+}

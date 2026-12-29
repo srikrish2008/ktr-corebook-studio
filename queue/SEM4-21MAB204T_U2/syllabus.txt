@@ -1,0 +1,17 @@
+Course Code: 21MAB204T
+Course Title: Probability and Queueing Theory
+Regulation: R2021
+Unit 2: Theoretical Distributions
+
+S1: Master overview of discrete and continuous standard distributions
+S2: Binomial distribution B(n, p) — PMF, MGF derivation, mean and variance
+S3: Binomial applications, recurrence relation, parameter recovery and curve fitting
+S4: Poisson distribution P(lambda) — limiting form of Binomial, PMF, MGF derivation
+S5: Poisson properties, reproductive property and curve fitting
+S6: Binomial vs Poisson decision guide
+S7: Exponential distribution Exp(lambda) — PDF, CDF, survival, MGF, mean and variance
+S8: Exponential memoryless property proof and queueing bridge
+S9: Normal distribution N(mu, sigma^2) — bell curve properties and Empirical Rule
+S10: Standard Normal Z, area lookup table and worked probability problems
+S11: Inverse Normal problems (finding mu and sigma from two percentiles)
+S12: Limiting relationships (Binomial -> Poisson -> Normal) and exam checklist

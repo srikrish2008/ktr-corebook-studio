@@ -1,0 +1,470 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Exponential Distribution & Memoryless Property",
+  "subtitle": "21MAB204T Unit 2 (S7-S8) · R2021 · PDF/CDF/MGF, Rate vs Mean Trap, Proof & Q3/Q9/Q14/Q20b/Q23b",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 / 6 * 12",
+      "expected": 2.0
+    },
+    {
+      "expr": "1 / 4000 * 2000",
+      "expected": 0.5
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Waiting Times Between Poisson Arrivals",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "The **ONLY continuous distribution** that **forgets the past!**",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S7 & S8",
+            "Covers Q3, Q9, Q14, Q20(b) & Q23(b) + M/M/1 queueing link"
+          ],
+          "equation": "f(x) = lambda * e^(-lambda * x),   x >= 0  (lambda > 0)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 2, Theoretical Distributions, video 3 of 5, Regulation R2021. If customers arrive at a bank counter according to a Poisson process at rate lambda, how long do you wait between two successive arrivals? That continuous waiting time follows the Exponential distribution! It is the only continuous probability model with the memoryless property — and it directly powers the M slash M slash 1 queueing models you will study in Unit 4. Today we cover sessions S7 and S8 end to end."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "3 Core Formulas: **PDF**, **CDF** & **Survival Function**",
+          "sub_points": [
+            "PDF: f(x) = lambda * e^(-lambda * x),  x >= 0 (0 for x < 0)",
+            "CDF: F(x) = P(X <= x) = 1 - e^(-lambda * x),  x >= 0",
+            "Survival: P(X > x) = P(X >= x) = e^(-lambda * x)"
+          ],
+          "equation": "F(x) = 1 - e^(-lam*x)   |   P(X > x) = e^(-lam*x)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down all three companion forms right away. The PDF is lambda e to the minus lambda x for x greater than or equal to zero, integrating cleanly to one over the positive half-line. Integrating from 0 to x gives the CDF F of x equals 1 minus e to the minus lambda x. Taking the complement gives the ultra-useful survival function P of X greater than x equals e to the minus lambda x — which handles nearly every waiting-time and reliability question in one line. Notice that unlike discrete distributions where point probabilities can be positive, the Exponential distribution is continuous, so P of X equals x is strictly zero and P of X greater than x equals P of X greater than or equal to x."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S7",
+      "title": "Exponential MGF, Raw Moments, Mean & Variance",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "EXPONENTIAL MGF -> MEAN & VARIANCE",
+        "nodes": [
+          {
+            "label": "MGF",
+            "sublabel": "lam / (lam - t), t<lam",
+            "color": "cyan"
+          },
+          {
+            "label": "Series",
+            "sublabel": "mu'_r = r! / lam^r",
+            "color": "amber"
+          },
+          {
+            "label": "Moments",
+            "sublabel": "mu=1/lam, var=1/lam^2",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "expand",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "r = 1, 2",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Derive **MGF**: **M_X(t) = lambda / (lambda - t)** (t < lambda)",
+          "sub_points": [
+            "M_X(t) = int_0^inf e^(tx) * lambda * e^(-lambda*x) dx",
+            "= lambda * int_0^inf e^(-(lambda - t)*x) dx",
+            "= lambda / (lambda - t)   (converges ONLY when t < lambda!)"
+          ],
+          "equation": "M_X(t) = lambda / (lambda - t),   t < lambda",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Deriving the Exponential MGF takes just two clean integration steps. Combine e to the t x and e to the minus lambda x inside the integral from zero to infinity to get lambda times the integral of e to the minus quantity lambda minus t times x. As long as t is strictly less than lambda, the upper limit vanishes to zero, leaving lambda divided by lambda minus t. Check M of 0 equals lambda over lambda equals 1! You can cross-check the mean 1 over lambda directly via integration by parts without using the MGF: integrating x times lambda e to the minus lambda x from zero to infinity produces 1 over lambda cleanly, confirming our series result."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "**1M MCQs**: **Q9** (Mean, Var) & **Q14** (mu'_2 from MGF)",
+          "sub_points": [
+            "Series: (1 - t/lam)^(-1) = 1 + t/lam + (t/lam)^2 + ... -> mu'_r = r! / lam^r",
+            "Q9: Mean = mu'_1 = 1 / lambda  |  Var = 2/lam^2 - 1/lam^2 = 1 / lambda^2",
+            "Q14: mu'_2 = 2! / lambda^2 = 2 / lambda^2 (SD = Mean = 1/lambda!)"
+          ],
+          "equation": "mu'_r = r! / lambda^r  |  Mean = 1/lam  |  Var = 1/lam^2",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Rewriting lambda over lambda minus t as quantity 1 minus t over lambda to the minus 1 opens straight into the geometric series 1 plus t over lambda plus t squared over lambda squared plus dot dot dot. Multiplying the coefficient of t to the r by r factorial gives the exact general raw moment formula mu prime r equals r factorial over lambda to the r! Setting r equals 1 gives mean 1 over lambda. Setting r equals 2 answers Q14 instantly: mu prime 2 equals 2 over lambda squared. Subtracting mean squared gives variance 1 over lambda squared — meaning standard deviation equals the mean! Checking those exact values against the official formula sheet confirms both moments cleanly: first raw moment is 1 over lambda, second raw moment is 2 over lambda squared, and subtracting the square of 1 over lambda leaves variance equal to 1 over lambda squared."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "The #1 Exam Trap: Rate (lambda) vs Mean (1 / lambda)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **'mean = 6 min'** means **lambda = 1 / 6**!",
+          "sub_points": [
+            "Read the wording TWICE before plugging into e^(-lambda * x)!",
+            "If given 'mean = m': set lambda = 1 / m -> P(X > x) = e^(-x / m)",
+            "If given 'parameter lambda = r': keep lambda = r -> P(X > x) = e^(-r*x)"
+          ],
+          "equation": "Mean = m  <=>  lambda = 1 / m",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "This single wording trap wrecks half the class on Exponential problems. Whenever a problem says 'mean waiting time is 6 minutes' or 'average tyre mileage is 4000 kilometers', that number is 1 over lambda, NOT lambda! Always take the reciprocal lambda equals 1 over mean immediately before writing e to the minus lambda x. Think of the units as an instant safety check on rate versus mean: if waiting time is in minutes, then mean 1 over lambda is in minutes while rate lambda is in arrivals per minute. Multiplying lambda times x cancels minutes cleanly inside the dimensionless exponent!"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q20b, 4M** & **Q23b, 4M**)",
+          "sub_points": [
+            "Q20(b): Wait is Exp(mean = 6 min) -> find P(wait > 12 min)",
+            "Q23(b): Tyre is Exp(mean = 4000 km) -> find P(lasts >= 2000 km)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and compute both survival probabilities using P of X greater than x equals e to the minus x over mean. Always pause for three seconds to read whether the prompt says 'average time' or 'failure rate' — catching that single word turns a guaranteed zero into a guaranteed four out of four!"
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Results: **Q20(b) = e^-2 ≈ 0.1353** | **Q23(b) = e^-0.5 ≈ 0.6065**",
+          "sub_points": [
+            "Q20(b): lambda = 1/6 -> P(X > 12) = e^(-12/6) = e^(-2) ≈ 0.1353",
+            "Q23(b): lambda = 1/4000 -> P(X >= 2000) = e^(-2000/4000) = e^(-0.5) ≈ 0.6065"
+          ],
+          "equation": "Q20(b): e^(-2) = 0.1353   |   Q23(b): e^(-0.5) = 0.6065",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Q20 part b, lambda equals 1/6, so P of wait greater than 12 minutes equals e to the minus 12 over 6, which is e to the minus 2, about 0 point 1 3 5 3. In Q23 part b, lambda equals 1 over 4000, so P of lasting at least 2000 kilometers equals e to the minus 2000 over 4000, which is e to the minus 0 point 5, about 0 point 6 0 6 5."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S8",
+      "title": "The Memoryless Property: 3-Line Proof & Reliability",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Statement (**Q3, 1M**): **P(X > s + t | X > s) = P(X > t)**",
+          "sub_points": [
+            "Meaning: age s already elapsed does NOT affect remaining wait t!",
+            "The future behaves as if the clock just reset to zero",
+            "Exponential is the ONLY continuous distribution with this property"
+          ],
+          "equation": "P(X > s + t | X > s) = P(X > t)   for all s, t >= 0",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look at question Q3: state the memoryless property of the Exponential distribution. For all non-negative s and t, the conditional probability that X exceeds s plus t given it has already exceeded s equals simply the unconditional probability that X exceeds t. In plain English, a component or customer queue that follows an Exponential law never ages — waiting five minutes already gives zero head start toward the next arrival."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Exact **3-Line Exam Proof**",
+          "sub_points": [
+            "Line 1: LHS = P(X > s+t  n  X > s) / P(X > s) = P(X > s+t) / P(X > s)",
+            "Line 2: Substitute survival -> e^(-lam*(s+t)) / e^(-lam*s)",
+            "Line 3: Cancel e^(-lam*s) -> e^(-lam*t) = P(X > t) = RHS! (QED)"
+          ],
+          "equation": "e^(-lam*s - lam*t) / e^(-lam*s) = e^(-lam*t) = P(X > t)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how effortless that three-line proof is for full marks: first write the conditional probability definition, noting that the event X greater than s plus t is completely contained inside X greater than s, so the intersection simplifies to X greater than s plus t. Second, substitute the survival formula e to the minus lambda x in both numerator and denominator. Third, split e to the minus lambda times s plus t and cancel e to the minus lambda s cleanly — leaving e to the minus lambda t, which equals P of X greater than t! Because Exponential components do not wear out mathematically, reliability engineers use it primarily for the flat random-failure middle phase of a hardware lifetime curve rather than mechanical wear-out."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "BRIDGE",
+      "title": "Bridge to Queueing Theory (Unit 4 M/M/1)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "POISSON <-> EXPONENTIAL DUALITY",
+        "left_title": "Poisson P(lambda)",
+        "right_title": "Exponential Exp(lambda)",
+        "rows": [
+          {
+            "left": "Counts arrivals in fixed time t",
+            "right": "Measures time between arrivals"
+          },
+          {
+            "left": "Discrete: 0, 1, 2, ...",
+            "right": "Continuous: x >= 0"
+          },
+          {
+            "left": "Mean count = lambda * t",
+            "right": "Mean wait = 1 / lambda"
+          },
+          {
+            "left": "Same rate parameter lambda!",
+            "right": "Powers 'M' in M/M/1 queues!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why **Unit 4 Queues** are called **M / M / 1**!",
+          "sub_points": [
+            "1st 'M': Markovian / Poisson arrivals (Exponential inter-arrival)",
+            "2nd 'M': Markovian / Exponential service times",
+            "1: Single server — memoryless lets us build clean birth-death equations!"
+          ],
+          "equation": "Poisson arrivals (rate lam)  <=>  Exp inter-arrival (mean 1/lam)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the coolest connection across all of 21MAB204T: Poisson arrivals at rate lambda occur if and only if the waiting times between consecutive arrivals are independent Exponential random variables with mean 1 over lambda. That memoryless Exponential property is literally what the two M's stand for in Kendall notation M slash M slash 1 queueing models! In Unit 4 queueing exams, every formula for queue length, waiting time, and system utilization flows directly from that single memoryless assumption — making the three-line proof we just wrote foundational for the entire second half of this course."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Check: **Median** & **Band Probability P(a < X < b)**",
+          "sub_points": [
+            "Median: 1 - e^(-lam*m) = 0.5  ->  m = ln(2) / lambda ≈ 0.693 / lam",
+            "Band: P(a < X < b) = e^(-lam*a) - e^(-lam*b) (always < 1!)"
+          ],
+          "equation": "Median = ln(2) / lambda   |   P(a < X < b) = e^(-lam*a) - e^(-lam*b)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice the quick band formula too: P of a to b equals e to the minus lambda a minus e to the minus lambda b. And setting F of m equal to 0 point 5 gives the exact median ln 2 over lambda — noticeably smaller than the mean 1 over lambda because the Exponential curve is strongly right-skewed! Check Q20 part b mentally against the median: mean is 6 minutes, so median is 0 point 6 9 3 times 6, about 4 point 1 6 minutes — meaning more than half of all customers wait less than the average!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: All 5 Exponential PYQs",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q3 (Memoryless), Q9 (Mean/Var), Q14 (mu'_2)",
+          "sub_points": [
+            "Q3: P(X > s + t | X > s) = P(X > t)",
+            "Q9: Mean = 1/lam, Var = 1/lam^2  |  Q14: mu'_2 = 2/lam^2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Three crystal-clear one-mark questions check memoryless statement, mean and variance, and the second raw moment 2 over lambda squared."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "4M",
+          "text": "**4M Applications** — Q20(b) (mean=6) & Q23(b) (mean=4000)",
+          "sub_points": [
+            "Step 1: Convert 'mean = m' -> 'lambda = 1/m' explicitly!",
+            "Step 2: Apply survival formula P(X > x) = e^(-x / m)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "On every 4M waiting-time question, explicitly write 'lambda equals 1 over mean' on line one so examiners award full step credit immediately."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check on **Memoryless Word Problems**",
+          "sub_points": [
+            "Example: 'already waited 10 min, what is P(wait > 12 more min)?'",
+            "Ignore the 10 min! Just compute P(X > 12) = e^(-12/m)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Any time a word problem tells you a bulb has already burned for 50 hours or a customer has already waited 10 minutes, smile and drop the elapsed time straight away — only the remaining duration enters the exponent."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **Skewness of Exp(lambda)**: **mu_3 = 2 / lambda^3 > 0**",
+          "sub_points": [
+            "Right-skewed long tail (matches Median 0.693/lam < Mean 1/lam!)",
+            "Special case: gamma distribution with alpha = 1"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the clean shape signature too: every Exponential distribution is right-skewed with third central moment 2 over lambda cubed and kurtosis equal to 9."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **SD = Mean = 1 / lambda**!",
+          "sub_points": [
+            "Unique continuous signature matching Poisson's Mean = Var",
+            "Always verify t < lambda when writing MGF!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Just as Poisson is remembered by Mean equals Variance, remember Exponential by Standard Deviation equals Mean equals 1 over lambda!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Exponential Exp(lambda)",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Exponential Exp(lambda) models continuous waiting times between Poisson arrivals and is the only continuous memoryless distribution.",
+        "core_formula": "f(x)=lam*e^(-lam*x) | P(X>x)=e^(-lam*x) | MGF=lam/(lam-t) | Mean=1/lam, Var=1/lam^2",
+        "mini_flow": [
+          "Check 1/mean",
+          "Survival e^-lx",
+          "Memoryless",
+          "M/M/1 Queue"
+        ],
+        "top_exam_trap": "ALWAYS check 'mean = m' (so lambda = 1/m) vs 'parameter lambda = r'! Never plug mean directly as lambda."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Exponential Exp(lambda)** cheat sheet",
+          "sub_points": [
+            "PDF: lam*e^(-lam*x)  |  Survival: e^(-lam*x)",
+            "Mean = 1/lam  |  Var = 1/lam^2  |  MGF = lam/(lam - t)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for the Exponential distribution and memoryless proof."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Median = ln(2)/lam < Mean = 1/lam**",
+          "sub_points": [
+            "Right-skewed for every positive rate lambda",
+            "Powers Unit 4 M/M/1 arrival & service times!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep that clean duality with Poisson ready for Unit 4 queueing models."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 5**: Normal Distribution & Z",
+          "sub_points": [
+            "If given mean = 6, ALWAYS set lambda = 1/6!",
+            "Next: Bell curve, Empirical Rule & Q5/Q17/Q19/Q24!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 4 of 5, we tackle the highest-weight continuous distribution in the entire course: the Normal bell curve and Standard Normal Z lookups."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check: **P(X > 0) = 1, P(X < 0) = 0**",
+          "sub_points": [
+            "Support is strictly non-negative waiting time x >= 0",
+            "Always confirm exponent sign is NEGATIVE (-lam*x)!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check the minus sign in the exponent every single time — and jump right into video 4!"
+        }
+      ]
+    }
+  ]
+}

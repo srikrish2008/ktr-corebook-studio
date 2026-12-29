@@ -1,0 +1,489 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "Inverse Normal Problems & Limiting Distribution Chains",
+  "subtitle": "21MAB204T Unit 2 (S11-S12) · R2021 · Find mu & sigma (Q10, 8M), B -> P -> N & Unit Recap",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "(64 - 45) / (1.405 + 0.496)",
+      "expected": 9.9947
+    },
+    {
+      "expr": "45 + 0.496 * 10",
+      "expected": 49.96
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Working Backward: From Percentiles to Mean & SD",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Given **2 percentiles** -> solve **mu & sigma in 4 lines!**",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S11 & S12",
+            "Covers Q10 (8M), Binomial -> Poisson -> Normal & Unit 2 Recap"
+          ],
+          "equation": "(x1 - mu) / sigma = z1   |   (x2 - mu) / sigma = z2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 2, Theoretical Distributions, video 5 of 5, Regulation R2021. In video 4 we moved forward from mu and sigma to probabilities. In real university exams, SRM loves flipping the question backward: giving you two percentiles — like '31 percent of items are under 45 and 8 percent are over 64' — and asking you to recover the unknown mean mu and standard deviation sigma. Today we master that exact 4-step Inverse Normal blueprint, map out the complete Binomial-to-Poisson-to-Normal limiting chain, and close with your master Unit 2 exam checklist. In quality control and manufacturing exams, engineers use this exact inverse method to calibrate machines: measuring the fraction of bolts shorter than 45 millimeters and longer than 64 millimeters immediately reveals the true process mean and spread without measuring every single bolt!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The Golden Sign Check for **Inverse Normal z-scores**",
+          "sub_points": [
+            "Cumulative area P(X < x) < 0.50 -> x is LEFT of mu -> z is NEGATIVE!",
+            "Cumulative area P(X < x) > 0.50 -> x is RIGHT of mu -> z is POSITIVE!",
+            "Always verify x1 < mu < x2 when percentiles straddle 50%!"
+          ],
+          "equation": "sigma = (x2 - x1) / (z2 - z1)   |   mu = x1 - z1 * sigma",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single mark lost on Inverse Normal problems comes from one sign slip on z 1 or z 2! Check the cumulative area from minus infinity: any value sitting below the 50th percentile lies strictly to the left of the mean, so its z-score must be negative. Any value above the 50th percentile lies strictly to the right of the mean, so its z-score must be positive. Always verify your final mu lies neatly between x 1 and x 2! Think of the z-score equation as a simple ruler: mu marks the zero tick at the center of the bell curve, and sigma measures the spacing of each unit step left or right. Once you know the two percentile ticks x 1 and x 2, you have two clean linear equations in just two unknowns."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S11",
+      "title": "Exact 4-Step Inverse Normal Method (Q10, 8M)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "4-STEP INVERSE NORMAL SOLVER",
+        "nodes": [
+          {
+            "label": "1. Lower Tail",
+            "sublabel": "z1 < 0 from table",
+            "color": "cyan"
+          },
+          {
+            "label": "2. Upper Tail",
+            "sublabel": "z2 > 0 from table",
+            "color": "amber"
+          },
+          {
+            "label": "3. Subtract",
+            "sublabel": "sd=(x2-x1)/(z2-z1)",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "2 eqs",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "find mu",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q10 (8M)**: **31% under 45**, **8% over 64** -> Find **mu, sigma**",
+          "sub_points": [
+            "Step 1 (Lower): P(X < 45) = 0.31 -> Area(0 to |z1|) = 0.50 - 0.31 = 0.19",
+            "Table lookup: 0.19 -> z1 = -0.496  (NEGATIVE since left of mu!)",
+            "Step 2 (Upper): P(X > 64) = 0.08 -> Area(0 to z2) = 0.50 - 0.08 = 0.42",
+            "Table lookup: 0.42 -> z2 = +1.405  (POSITIVE since right of mu!)"
+          ],
+          "equation": "45 - mu = -0.496 * sigma   |   64 - mu = +1.405 * sigma",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Work through eight-mark problem Q10 step by step. First, 31 percent are under 45: subtract 0 point 3 1 from 0 point 5 0 to get area 0 point 1 9 between 0 and the mean. Looking up 0 point 1 9 in the Normal table gives magnitude 0 point 4 9 6 — assign a minus sign because 45 sits below the 50 percent mark, so z 1 equals minus 0 point 4 9 6. Second, 8 percent are over 64: subtract 0 point 0 8 from 0 point 5 0 to get area 0 point 4 2 from 0 to z 2. Table lookup gives z 2 equals plus 1 point 4 0 5, positive because 64 lies right of the mean! Let us verify the exact subtraction sign carefully: equation two minus equation one reads 64 minus mu minus quantity 45 minus mu equals 1 point 4 0 5 sigma minus quantity minus 0 point 4 9 6 sigma. Both mu terms cancel identically, and subtracting a negative adds the two z magnitudes together to give 1 point 9 0 1 sigma!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Subtract the two equations to get **sigma & mu**!",
+          "sub_points": [
+            "Compute (64 - 45) / (1.405 - (-0.496))",
+            "Then back-substitute mu = 45 + 0.496 * sigma!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve that two-equation linear system for standard deviation sigma and mean mu."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **sigma = 10.0** and **mu = 50.0**! (Exact sanity check!)",
+          "sub_points": [
+            "sigma = (64 - 45) / (1.405 + 0.496) = 19 / 1.901 = 10.0",
+            "0.496 * 10 = 4.96 -> mu = 45 + 4.96 = 49.96 ≈ 50.0",
+            "Verify visually: 45 < 50.0 < 64 — exact match!"
+          ],
+          "equation": "mu = 50.0   |   sigma = 10.0",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Subtracting the first equation from the second cancels mu instantly: 64 minus 45 equals 19, divided by 1 point 4 0 5 plus 0 point 4 9 6 equals 1 point 9 0 1, yielding sigma equals 10 point 0! Back-substituting into the first equation gives mu equals 45 plus 4 point 9 6, equal to 50 point 0. Quick sanity check: 45 is strictly less than 50, which is strictly less than 64, and 50 is closer to 45 (31 percent) than to 64 (8 percent)! Check both original statements backward as a bulletproof final verification: 45 minus 50 divided by 10 equals minus 0 point 5, whose left tail is about 31 percent! And 64 minus 50 divided by 10 equals plus 1 point 4, whose right tail is about 8 percent!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S12",
+      "title": "Limiting Relationships: Binomial -> Poisson -> Normal",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "MASTER LIMITING APPROXIMATION CHAINS",
+        "left_title": "Transition",
+        "right_title": "Exact Condition  ->  Result",
+        "rows": [
+          {
+            "left": "Binomial -> Poisson",
+            "right": "n -> inf, p -> 0, np = lam  ->  P(lambda)"
+          },
+          {
+            "left": "Binomial -> Normal",
+            "right": "n -> inf, np & nq >= 5  ->  N(np, npq)"
+          },
+          {
+            "left": "Poisson -> Normal",
+            "right": "lambda large (lam >= 15)  ->  N(lam, lam)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "How **all 3 classic distributions** connect in one chain!",
+          "sub_points": [
+            "Rare events (n large, small p) -> Poisson P(lambda = np)",
+            "Moderate p & large n (np, nq >= 5) -> Normal N(np, npq)",
+            "Large lambda (>= 15) -> Poisson flattens into symmetric Normal N(lam, lam)"
+          ],
+          "equation": "B(n, p)  --->  P(lambda)  --->  N(mu, sigma^2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Step back and appreciate the gorgeous architecture of Unit 2. Binomial is the discrete parent of the entire family. Keep n large while shrinking p toward zero with n p fixed, and Binomial morphs smoothly into Poisson. Keep p moderate while pushing n to infinity, and Binomial morphs smoothly into the symmetric Normal bell curve with mean n p and variance n p q. Even Poisson itself turns symmetric and nearly Normal once its rate lambda climbs past 15! One classic real-world illustration of Binomial converging to Normal is tossing a fair coin 100 times: n p equals 50 and n q equals 50, far above the threshold of 5, so the discrete bar chart hugs a smooth bell curve centered at 50 with standard deviation root 25 equals 5."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note on **Continuity Correction (+/- 0.5)**",
+          "sub_points": [
+            "When approximating discrete X by continuous Normal:",
+            "P(X = k) ≈ P(k - 0.5 <= X_cont <= k + 0.5)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "When using a continuous Normal curve to approximate a discrete Binomial or Poisson count, remember the half-unit continuity correction so discrete bars align smoothly beneath the bell curve. For instance, to approximate exact P of X equals 50 in 100 fair coin tosses, integrate the Normal curve from 49 point 5 to 50 point 5 instead of plugging 50 alone, because a single point under a continuous curve always has area zero!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "MASTER RECAP",
+      "title": "Unit 2 Complete Master Table: All 4 Distributions",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ALL 4 UNIT 2 MODELS SIDE BY SIDE",
+        "left_title": "Model  |  PMF / PDF",
+        "right_title": "MGF  |  Mean / Var  |  Signature",
+        "rows": [
+          {
+            "left": "Binomial | C(n,x)p^x q^(n-x)",
+            "right": "(q+pe^t)^n | np, npq | Mean > Var"
+          },
+          {
+            "left": "Poisson | e^-lam * lam^x / x!",
+            "right": "e^(lam(e^t-1)) | lam, lam | Mean = Var"
+          },
+          {
+            "left": "Exp | lam * e^(-lam*x), x>=0",
+            "right": "lam/(lam-t) | 1/lam, 1/lam^2 | Memoryless"
+          },
+          {
+            "left": "Normal | (1/sd*sqrt(2pi))e^(-z^2/2)",
+            "right": "e^(mu*t+var*t^2/2) | mu, var | beta_2 = 3"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "One single table captures **100% of Unit 2!**",
+          "sub_points": [
+            "Every PMF/PDF, MGF, Mean, Variance & Signature",
+            "Rehearse reproducing this 4-row matrix blank from memory!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "If you can write this single four-row matrix cleanly on a blank sheet of paper in sixty seconds, you own every 1M MCQ and every Part B setup in Unit 2! Notice the parallel structure across all four MGFs too: evaluating every MGF at t equals zero gives 1, the first derivative at zero gives the mean, and the second derivative at zero minus mean squared gives variance — one unified method across the whole unit!"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "What if **both percentiles are under 50%** (e.g. 10% & 30%)?",
+          "sub_points": [
+            "Then BOTH z1 and z2 are NEGATIVE (both lie left of mu!)",
+            "Careful subtracting: z2 - z1 is still positive if x2 > x1!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Quick twist warning on Inverse Normal: if both given cumulative percentiles are under 50 percent, both z 1 and z 2 are negative — and if both are above 50 percent, both are positive! Always let your tiny bell sketch decide each sign. Whenever both given values lie on the same side of the mean, double-check that the larger x value gets the algebraically larger z-score, keeping your denominator z 2 minus z 1 strictly positive."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "CHECKLIST",
+      "title": "Unit 2 Pre-Exam Checklist (4 Must-Verify Habits)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Habits 1 & 2: **Binomial Derivation** & **Exponential Wording**",
+          "sub_points": [
+            "1. Can derive Binomial MGF, Mean = np, Var = npq in 5 lines",
+            "2. Always check 'mean = 1/lambda' vs 'parameter = lambda'"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Run these four rapid checks the night before your exam. First, rehearse the 5-line Binomial MGF derivation until it flows effortlessly. Second, underline the exact word 'mean' or 'parameter' in every Exponential problem before touching e to the minus lambda x. Make a quick note of the two most common syllabus traps before the exam: first, never divide by variance instead of standard deviation when standardizing Z; second, always verify lambda equals 1 over mean whenever an Exponential problem quotes an average lifetime or waiting time."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Habits 3 & 4: **Inverse Normal Signs** & **Fitting Sum == N**",
+          "sub_points": [
+            "3. Verify z1 sign (left of mu = -) and z2 sign (right = +)",
+            "4. Verify sum of rounded E(x) equals total N in fitting tables!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Third, always double-check both z-score signs against your bell curve sketch in Inverse Normal problems. Fourth, always add up your rounded theoretical frequencies in Binomial and Poisson fitting tables to confirm they match N!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "COVERAGE",
+      "title": "Unit 2 Complete: All 24 Authentic PYQs Mapped",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Complete **EP01..EP05** Coverage Map (**24 / 24 PYQs**)",
+          "sub_points": [
+            "EP01: Binomial (Q1, Q7, Q11, Q12, Q16, Q18, Q20a, Q21)",
+            "EP02: Poisson (Q2, Q6, Q8, Q13, Q22, Q23a)",
+            "EP03: Exponential (Q3, Q9, Q14, Q20b, Q23b)",
+            "EP04-05: Normal & Inverse (Q4, Q5, Q10, Q15, Q17, Q19, Q24)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single syllabus session from S1 through S12 and all twenty-four authentic 2025 End-Sem and CLAT exam questions for 21MAB204T Unit 2 Theoretical Distributions are now completely covered! If you work through one Binomial fitting table, one Poisson fitting table, one Exponential survival question, one forward Normal problem, and one Inverse Normal problem closed-book, you are completely ready to score full marks in Unit 2!"
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick tip: **Normal Inverse appears in MAY 2025 & repeats!**",
+          "sub_points": [
+            "Always leave exact fractions visible before final decimal",
+            "Re-check 45 < mu < 64 in under 2 seconds"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Because Inverse Normal tests table reading, sign sense, and linear algebra all at once, it remains a perennial favorite in Part B."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check on **Table Interpolation**",
+          "sub_points": [
+            "If area lies between two entries (e.g., 0.1879 and 0.1915):",
+            "Linear interpolation or closest z (0.496 vs 0.50) gets full marks!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice that using 0 point 5 0 instead of 0 point 4 9 6 shifts sigma by less than 0 point 0 2 — still earning full method marks whenever you show the exact table lookup step!"
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Also remember: **Normal approximation requires large n**",
+          "sub_points": [
+            "Check np >= 5 and nq >= 5 for Binomial -> Normal",
+            "Check lambda >= 15 for Poisson -> Normal"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "State those exact threshold rules clearly whenever a theory question asks when Normal approximates Binomial or Poisson."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Exam-day time budget: **~18 min per 8M/10M Part B**",
+          "sub_points": [
+            "Sketch curve first (30 sec) -> zero rework later!",
+            "Pick Poisson/Normal over long Binomial sums whenever given a choice"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In Part B, whenever you have a choice, Poisson fitting or Normal Z problems finish in half the time with far fewer arithmetic traps!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Inverse Normal & Unit 2 Wrap",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Inverse Normal solves unknown mu and sigma from two percentiles via (x - mu)/sigma = z, keeping z < 0 left of mu and z > 0 right of mu.",
+        "core_formula": "sigma=(x2-x1)/(z2-z1) | mu=x1-z1*sigma | B(n,p) -> P(lam) -> N(mu,sigma^2)",
+        "mini_flow": [
+          "Read % tails",
+          "Sign z1, z2",
+          "Solve sd",
+          "Back-sub mu"
+        ],
+        "top_exam_trap": "Verify x1 < mu < x2 when percentiles straddle 50%; always check signs of z1 and z2 on a quick bell sketch!"
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this final **Inverse Normal & Unit 2** sheet",
+          "sub_points": [
+            "Q10: 31% under 45 (z1=-0.496), 8% over 64 (z2=+1.405)",
+            "Result: sigma = 10.0,  mu = 50.0"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final cheat sheet for Inverse Normal and Unit 2 limiting relationships."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "4 signatures: **B(np>npq) | P(lam=lam) | Exp(mem.) | N(sym.)**",
+          "sub_points": [
+            "All 4 MGFs & mean/variance pairs mastered",
+            "Ready to tackle Unit 3 Two-Dimensional RVs next!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep those four crisp one-word signatures locked in memory forever."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**21MAB204T Unit 2 Complete!** — All 5 Videos Done",
+          "sub_points": [
+            "Never drop negative sign on left-tail z1",
+            "Review all 5 cheat sheets before entering the exam hall!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never forget the sign on left-tail z scores. Congratulations on completing 21MAB204T Unit 2 Theoretical Distributions!"
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "60-second sprint: **All 4 MGFs right before exam**",
+          "sub_points": [
+            "B: (q+pe^t)^n | P: e^(lam(e^t-1))",
+            "Exp: lam/(lam-t) | N: e^(mu*t + var*t^2/2)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Good luck with 21MAB204T — review all five cheat sheets and score full marks!"
+        }
+      ]
+    }
+  ]
+}

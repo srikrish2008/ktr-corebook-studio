@@ -1,0 +1,326 @@
+{
+  "course_code": "21MAB204T",
+  "course_title": "Probability and Queueing Theory",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U2",
+  "title": "Theoretical Distributions",
+  "count": 24,
+  "questions": [
+    {
+      "id": "Q1",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Binomial Distribution",
+      "question": "A coin is tossed 300 times. What is the mean number of heads?",
+      "answer_points": [
+        "Binomial with n = 300, p = 1/2 ⇒ Mean = np = 300 × 0.5 = 150."
+      ]
+    },
+    {
+      "id": "Q2",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Poisson MGF",
+      "question": "Write the moment generating function (MGF) of a Poisson distribution with parameter λ.",
+      "answer_points": [
+        "M_X(t) = e^(λ(e^t − 1))."
+      ]
+    },
+    {
+      "id": "Q3",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Exponential Distribution",
+      "question": "State the memoryless property of the exponential distribution.",
+      "answer_points": [
+        "P(X > s + t | X > s) = P(X > t) for all s, t ≥ 0."
+      ]
+    },
+    {
+      "id": "Q4",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Normal Distribution",
+      "question": "Normal distribution is the limiting form of which discrete distribution?",
+      "answer_points": [
+        "Binomial distribution as n → ∞ with p not too close to 0 or 1 (so np → ∞, nq → ∞)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Normal Distribution",
+      "question": "If X is normally distributed with mean 12 and standard deviation 4, find (i) P(X ≥ 20), (ii) P(X ≤ 20), and (iii) P(0 ≤ X ≤ 12).",
+      "answer_points": [
+        "Standardize using Z = (X − μ)/σ = (X − 12)/4.",
+        "(i) For X = 20, z = (20 − 12)/4 = 2.0. P(X ≥ 20) = P(Z ≥ 2.0) = 0.5 − 0.47725 = 0.02275 (2.28%).",
+        "(ii) P(X ≤ 20) = 1 − P(X ≥ 20) = 1 − 0.02275 = 0.97725 (97.73%).",
+        "(iii) For X = 0, z = −3.0; for X = 12, z = 0. P(0 ≤ X ≤ 12) = P(−3 ≤ Z ≤ 0) = Φ(0) − Φ(−3) = 0.49865 (49.87%)."
+      ]
+    },
+    {
+      "id": "Q6",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Fitting Poisson",
+      "question": "Fit a Poisson distribution to the data x = 0, 1, 2, 3, 4, 5 with frequencies f = 142, 156, 69, 27, 5, 1 and compute theoretical frequencies.",
+      "answer_points": [
+        "Total frequency N = 142 + 156 + 69 + 27 + 5 + 1 = 400.",
+        "Σ x·f = 0 + 156 + 138 + 81 + 20 + 5 = 400 ⇒ Mean λ = Σxf / N = 400/400 = 1.0.",
+        "Theoretical frequency formula: E(x) = N · e^(−λ) · λ^x / x! = 400 · e^(−1) / x! (where e^(−1) ≈ 0.36788).",
+        "Values rounded to nearest integer: 147, 147, 74, 25, 6, 1 (total = 400)."
+      ]
+    },
+    {
+      "id": "Q7",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Binomial MGF",
+      "question": "Write the MGF of a Binomial distribution B(n, p) with q = 1 − p.",
+      "answer_points": [
+        "M_X(t) = (q + p e^t)^n."
+      ]
+    },
+    {
+      "id": "Q8",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Poisson Probability",
+      "question": "If a Poisson variate has mean 3, find P(X = 0).",
+      "answer_points": [
+        "P(X = 0) = e^(−λ) λ^0 / 0! = e^(−3) ≈ 0.0498."
+      ]
+    },
+    {
+      "id": "Q9",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Exponential Mean",
+      "question": "For f(x) = λ e^(−λx), x ≥ 0, state the mean and variance.",
+      "answer_points": [
+        "Mean = 1/λ; Variance = 1/λ²."
+      ]
+    },
+    {
+      "id": "Q10",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Normal Inverse Problem",
+      "question": "In a normal distribution, 31% of the items are under 45 and 8% are over 64. Find the mean (μ) and standard deviation (σ).",
+      "answer_points": [
+        "P(X < 45) = 0.31 ⇒ z₁ = Φ⁻¹(0.31) ≈ −0.4959 ⇒ (45 − μ)/σ = −0.4959 … (Eq 1).",
+        "P(X > 64) = 0.08 ⇒ P(X ≤ 64) = 0.92 ⇒ z₂ = Φ⁻¹(0.92) ≈ +1.4051 ⇒ (64 − μ)/σ = +1.4051 … (Eq 2).",
+        "Subtract Eq 1 from Eq 2: 19 / σ = 1.9010 ⇒ σ = 19 / 1.9010 ≈ 10.00 (exact 9.995).",
+        "Substitute in Eq 1: μ = 45 + 0.4959(9.995) ≈ 49.96 (≈ 50)."
+      ]
+    },
+    {
+      "id": "Q11",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Binomial Derivation",
+      "question": "Derive the moment generating function (MGF), mean, and variance of the Binomial distribution B(n, p).",
+      "answer_points": [
+        "M_X(t) = E(e^(tX)) = Σ[x=0 to n] C(n,x) (p e^t)^x q^(n−x) = (q + p e^t)^n (by Binomial theorem).",
+        "First derivative: M'_X(t) = n (q + p e^t)^(n−1) · p e^t. Set t = 0: Mean μ = M'_X(0) = np (since q + p = 1).",
+        "Second derivative: M''_X(t) = n(n−1)(q + p e^t)^(n−2)(pe^t)² + n(q + p e^t)^(n−1)pe^t.",
+        "At t = 0: E(X²) = n(n−1)p² + np. Variance = E(X²) − [E(X)]² = np − np² = np(1 − p) = npq."
+      ]
+    },
+    {
+      "id": "Q12",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Binomial Distribution",
+      "question": "In a family of 4 children, what is the probability of having exactly 2 boys and 2 girls (assuming p = 1/2)?",
+      "answer_points": [
+        "P(X = 2) = C(4,2)(1/2)²(1/2)² = 6/16 = 3/8 = 0.375."
+      ]
+    },
+    {
+      "id": "Q13",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Poisson Additivity",
+      "question": "If X₁ ~ Poisson(2) and X₂ ~ Poisson(3) are independent, write the PMF of Y = X₁ + X₂.",
+      "answer_points": [
+        "By reproductive property, Y ~ Poisson(2 + 3 = 5): P(Y = y) = e^(−5) · 5^y / y!, y = 0, 1, 2, …"
+      ]
+    },
+    {
+      "id": "Q14",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Exponential MGF",
+      "question": "Given M_X(t) = λ/(λ − t), find the second raw moment μ'_2.",
+      "answer_points": [
+        "Expand λ/(λ − t) = (1 − t/λ)^(−1) = 1 + t/λ + (2/λ²)(t²/2!) + … ⇒ μ'_2 = 2/λ²."
+      ]
+    },
+    {
+      "id": "Q15",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Standard Normal MGF",
+      "question": "Write the MGF of the standard normal distribution Z ~ N(0, 1).",
+      "answer_points": [
+        "M_Z(t) = e^(t²/2)."
+      ]
+    },
+    {
+      "id": "Q16",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Binomial Applications",
+      "question": "80% of printers sold by a company are in working order after 1 year. Out of 10 randomly selected printers, find the probability that (i) at least 6 work, (ii) exactly 4 work, and (iii) expected number of months out of 5 where at least 9 work.",
+      "answer_points": [
+        "Binomial B(n = 10, p = 0.80, q = 0.20): P(X = k) = C(10,k) (0.8)^k (0.2)^(10−k).",
+        "(i) P(X ≥ 6) = Σ[k=6 to 10] C(10,k)(0.8)^k(0.2)^(10−k) = 0.96721 (96.72%).",
+        "(ii) P(X = 4) = C(10,4)(0.8)^4(0.2)^6 = 210 × 0.4096 × 0.000064 = 0.005505 (0.55%).",
+        "(iii) P(X ≥ 9) = P(9) + P(10) = 10(0.8)^9(0.2) + (0.8)^10 = 0.26844 + 0.10737 = 0.37581. In 5 months: 5 × 0.37581 ≈ 1.879 (≈ 2 months)."
+      ]
+    },
+    {
+      "id": "Q17",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Normal Distribution",
+      "question": "If X ~ N(μ = 300, σ = 25), find (i) P(X > 350) and (ii) the percentage of values in the interval [225, 260].",
+      "answer_points": [
+        "(i) z = (350 − 300)/25 = +2.0 ⇒ P(X > 350) = P(Z > 2.0) = 0.02275 (2.28%).",
+        "(ii) z₁ = (225 − 300)/25 = −3.0; z₂ = (260 − 300)/25 = −1.6.",
+        "P(225 ≤ X ≤ 260) = Φ(−1.6) − Φ(−3.0) = 0.05480 − 0.00135 = 0.05345 (5.35%)."
+      ]
+    },
+    {
+      "id": "Q18",
+      "year": "2022",
+      "paper": "CLAT-2 A1 EVEN",
+      "marks": "10M",
+      "unit": "U2",
+      "topic": "Fitting Binomial",
+      "question": "Fit a Binomial distribution for x = 0, 1, 2, 3, 4 with frequencies f = 5, 29, 36, 25, 5 and find the theoretical frequencies.",
+      "answer_points": [
+        "n = 4, N = Σf = 100. Σxf = 0 + 29 + 72 + 75 + 20 = 196 ⇒ Mean = 1.96.",
+        "For Binomial: np = 1.96 ⇒ p = 1.96/4 = 0.49, q = 0.51.",
+        "E(x) = 100 · C(4,x) (0.49)^x (0.51)^(4−x) ⇒ 6.77, 26.00, 37.47, 24.00, 5.76 (rounded: 7, 26, 37, 24, 6)."
+      ]
+    },
+    {
+      "id": "Q19",
+      "year": "2022",
+      "paper": "CLAT-2 A1 EVEN",
+      "marks": "10M",
+      "unit": "U2",
+      "topic": "Normal Distribution",
+      "question": "If X is normally distributed with mean 8 and SD 4, find (i) P(5 ≤ X ≤ 10), (ii) P(X ≥ 15), and (iii) P(X ≤ 5).",
+      "answer_points": [
+        "(i) z₁ = (5−8)/4 = −0.75, z₂ = (10−8)/4 = 0.50 ⇒ Φ(0.50) − Φ(−0.75) = 0.69146 − 0.22663 = 0.46484.",
+        "(ii) z = (15−8)/4 = 1.75 ⇒ P(Z ≥ 1.75) = 1 − 0.95994 = 0.04006.",
+        "(iii) P(X ≤ 5) = Φ(−0.75) = 0.22663."
+      ]
+    },
+    {
+      "id": "Q20",
+      "year": "2022",
+      "paper": "CLAT-2 A1 ODD",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Binomial & Exponential",
+      "question": "(a) Bomb hit probability is 1/8; if 6 bombs are dropped, find P(at least 1 hits). (b) Waiting time at a restaurant is Exp(mean = 6 min); find P(wait > 12 min).",
+      "answer_points": [
+        "(a) P(X ≥ 1) = 1 − P(X = 0) = 1 − (7/8)^6 = 1 − 0.44880 = 0.55120.",
+        "(b) λ = 1/6 min⁻¹ ⇒ P(X > 12) = e^(−12/6) = e^(−2) ≈ 0.13534."
+      ]
+    },
+    {
+      "id": "Q21",
+      "year": "2022",
+      "paper": "CLAT-2 A2 ODD",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Binomial Parameters",
+      "question": "The mean and variance of a Binomial distribution are 2 and 2/3 respectively. Find P(X = 2).",
+      "answer_points": [
+        "q = Var / Mean = (2/3) / 2 = 1/3 ⇒ p = 1 − q = 2/3. Mean np = 2 ⇒ n = 2 / (2/3) = 3.",
+        "P(X = 2) = C(3,2)(2/3)²(1/3) = 3 × 4/27 = 4/9 ≈ 0.4444."
+      ]
+    },
+    {
+      "id": "Q22",
+      "year": "2022",
+      "paper": "CLAT-2 A2 ODD",
+      "marks": "10M",
+      "unit": "U2",
+      "topic": "Fitting Poisson",
+      "question": "Fit a Poisson distribution for x = 0, 1, 2, 3, 4 with frequencies f = 123, 59, 14, 3, 1.",
+      "answer_points": [
+        "N = 200, Σxf = 0 + 59 + 28 + 9 + 4 = 100 ⇒ λ = 100/200 = 0.50.",
+        "E(x) = 200 · e^(−0.5) · (0.5)^x / x! ⇒ 121.31, 60.65, 15.16, 2.53, 0.32 (rounded: 121, 61, 15, 3, 0)."
+      ]
+    },
+    {
+      "id": "Q23",
+      "year": "2022",
+      "paper": "CLAT-2 A2 EVEN",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Poisson & Exponential",
+      "question": "(a) If X is Poisson with P(X = 1) = P(X = 2), find P(X = 4). (b) Tyre mileage is Exp(mean = 4000 km); find P(lasts ≥ 2000 km).",
+      "answer_points": [
+        "(a) e^(−λ) λ = e^(−λ) λ² / 2 ⇒ λ = 2. P(X = 4) = e^(−2) · 2^4 / 24 = (2/3) e^(−2) ≈ 0.09022.",
+        "(b) P(X ≥ 2000) = e^(−2000/4000) = e^(−0.5) ≈ 0.60653."
+      ]
+    },
+    {
+      "id": "Q24",
+      "year": "2022",
+      "paper": "CLAT-2 A2 EVEN",
+      "marks": "10M",
+      "unit": "U2",
+      "topic": "Normal Distribution",
+      "question": "If X ~ N(μ = 30, σ = 5), find (i) P(26 ≤ X ≤ 40), (ii) P(X ≤ 25), and (iii) P(X ≥ 42).",
+      "answer_points": [
+        "(i) z₁ = −0.8, z₂ = +2.0 ⇒ Φ(2.0) − Φ(−0.8) = 0.97725 − 0.21186 = 0.76539.",
+        "(ii) z = −1.0 ⇒ P(X ≤ 25) = Φ(−1.0) = 0.15866.",
+        "(iii) z = +2.4 ⇒ P(X ≥ 42) = 1 − Φ(2.4) = 0.00820."
+      ]
+    }
+  ]
+}

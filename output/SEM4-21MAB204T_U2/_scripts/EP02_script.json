@@ -1,0 +1,509 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "Poisson Distribution: Derivation, Properties & Fitting",
+  "subtitle": "21MAB204T Unit 2 (S4-S6) · R2021 · Rare Events, MGF, Additivity & Q2/Q6/Q8/Q13/Q22/Q23a",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "400 * 1.0",
+      "expected": 400
+    },
+    {
+      "expr": "2 + 3",
+      "expected": 5
+    },
+    {
+      "expr": "200 * 0.5",
+      "expected": 100
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Modeling Rare Events: From Binomial to Poisson",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "When **n -> inf, p -> 0**, Binomial becomes **Poisson!**",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S4, S5 & S6",
+            "Covers Q2, Q6 (8M), Q8, Q13, Q22 (10M) & Q23(a)"
+          ],
+          "equation": "P(X = x) = e^(-lambda) * lambda^x / x!,   x = 0, 1, 2, ...",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 2, Theoretical Distributions, video 2 of 5, Regulation R2021. Suppose you count printing typos per page, phone calls arriving at a helpdesk per minute, or road accidents at a junction per day. There are thousands of tiny opportunities and a tiny chance of an event each time — making Binomial awkward. Taking the limit as n tends to infinity and p tends to zero with n p fixed equal to lambda gives the elegant one-parameter Poisson distribution! Today we derive its MGF, mean, and variance, solve two full Poisson fitting tables, and master the Binomial-versus-Poisson decision guide."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "3 Conditions for **Poisson Approximation**",
+          "sub_points": [
+            "1. Number of trials n is very large (practically n >= 20)",
+            "2. Success probability p is very small (practically p <= 0.05)",
+            "3. Mean product lambda = n * p remains finite & positive"
+          ],
+          "equation": "lim_{n->inf, p->0, np=lambda} B(n, p) = P(lambda)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check those three exact conditions whenever switching from Binomial to Poisson: large n, typically at least 20; small p, typically at most 0 point 0 5; and finite constant mean lambda equals n times p. Notice that Poisson has countably infinite support x equals 0, 1, 2, dot dot dot — no upper cap n! Keep real-world examples firmly anchored so you recognize Poisson in half a second: incoming support tickets per hour, alpha particles emitted per second from a radioactive source, flaws per meter of optical fiber, or typos per printed page all share large opportunity counts and tiny per-trial probabilities."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S4",
+      "title": "Poisson MGF, Mean & Variance Derivation",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "POISSON MGF -> MEAN = VARIANCE = LAMBDA",
+        "nodes": [
+          {
+            "label": "MGF",
+            "sublabel": "e^(lam*(e^t - 1))",
+            "color": "cyan"
+          },
+          {
+            "label": "M'(0)",
+            "sublabel": "Mean = lambda",
+            "color": "amber"
+          },
+          {
+            "label": "M''(0) - lam^2",
+            "sublabel": "Var = lambda",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "d/dt at 0",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "2nd deriv",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Derive **Poisson MGF** (**Q2, 1M**): **e^(lambda*(e^t - 1))**",
+          "sub_points": [
+            "M_X(t) = sum_{x=0}^inf e^(tx) * e^(-lambda) * lambda^x / x!",
+            "Pull out e^(-lambda) -> sum (lambda * e^t)^x / x! = e^(lambda*e^t)",
+            "Combine exponents -> e^(lambda * (e^t - 1))!"
+          ],
+          "equation": "M_X(t) = e^(lambda * (e^t - 1))",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The Poisson MGF derivation takes just three razor-clean lines. Write the sum from x equals 0 to infinity of e to the t x times e to the minus lambda times lambda to the x over x factorial. Pull the constant e to the minus lambda outside the sum and combine the x-powers into quantity lambda e to the t all over x factorial. Recognize the classic Maclaurin series for e to the u with u equals lambda e to the t! Combining both exponentials yields M sub X of t equals e raised to lambda times quantity e to the t minus 1. Verify at t equals 0: e to the 0 equals 1! Remember that the exact same series summation proves the Poisson PMF sums to one: set t equals zero inside M sub X of t, and e to the minus lambda times e to the plus lambda collapses straight to one!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Differentiate for **Mean = Variance = lambda**!",
+          "sub_points": [
+            "M'_X(t) = lambda * e^t * e^(lambda*(e^t - 1)) -> at t=0: Mean = lambda",
+            "M''_X(0) = E(X^2) = lambda^2 + lambda",
+            "Variance = (lambda^2 + lambda) - lambda^2 = lambda!"
+          ],
+          "equation": "Mean = lambda   |   Variance = lambda   (Unique signature!)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Differentiate once to get lambda e to the t times M sub X of t. At t equals zero, that yields mean mu equals lambda. Differentiate a second time using the product rule and evaluate at t equals zero to get E of X squared equals lambda squared plus lambda. Subtracting mean squared, lambda squared, leaves variance sigma squared strictly equal to lambda! Whenever a distribution has Mean equal to Variance, think Poisson immediately."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S5",
+      "title": "Properties & Fast PYQs: Q8, Q13 & Q23(a)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "EX",
+          "text": "**1M Gems**: **Q8** (mean=3) & **Q13** (Additivity!)",
+          "sub_points": [
+            "Q8: lambda = 3 -> P(X = 0) = e^(-3) * 3^0 / 0! = e^(-3) ≈ 0.0498",
+            "Q13: X1 ~ P(2), X2 ~ P(3) indep. -> Y = X1 + X2 ~ P(5)",
+            "PMF of Y: P(Y = y) = e^(-5) * 5^y / y!,  y = 0, 1, 2, ..."
+          ],
+          "equation": "P(lambda_1) + P(lambda_2) = P(lambda_1 + lambda_2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how quickly Poisson's reproductive property scores 1M marks: if X1 is Poisson with parameter 2 and X2 is independent Poisson with parameter 3, multiplying their MGFs adds the exponents directly, proving Y equals X1 plus X2 is Poisson with parameter 5! So its PMF is e to the minus 5 times 5 to the y over y factorial. And in Q8, given mean 3, P of X equals 0 is simply e to the minus 3, about 0 point 0 4 9 8. The additive property generalizes smoothly to any number of independent Poisson processes: if three helpdesk channels receive calls at rates 2, 3, and 4 per minute, total calls per minute follow Poisson with rate 9."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q23a, 4M**): **P(X=1) = P(X=2)** -> Find **P(X=4)**",
+          "sub_points": [
+            "Write e^(-lam)*lam/1! = e^(-lam)*lam^2/2!",
+            "Cancel e^(-lam) & one lam -> solve lambda, then plug x = 4!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve the classic equal-probability trick from Q23 part a: if P of 1 equals P of 2, what is lambda and what is P of 4?"
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **lambda = 2 -> P(X=4) = e^(-2)*16/24 = (2/3)e^(-2) ≈ 0.0902**",
+          "sub_points": [
+            "lambda = lambda^2 / 2  ->  lambda = 2 (since lambda > 0)",
+            "P(X = 4) = e^(-2) * 2^4 / 4! = (16/24) * e^(-2) = (2/3) * e^(-2)"
+          ],
+          "equation": "lambda = 2   |   P(X = 4) = (2/3)*e^(-2) = 0.0902",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Cancelling e to the minus lambda and one lambda gives 1 equals lambda over 2, so lambda equals 2. Plugging x equals 4 gives e to the minus 2 times 2 to the 4 over 24, which simplifies cleanly to two thirds times e to the minus 2, approximately 0 point 0 9 0 2."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 8M",
+      "title": "Poisson Curve Fitting: Q6 (8M, N = 400, lambda = 1.0)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q6 (8M) — FIT POISSON (N = 400, lambda = 1.0)",
+        "left_title": "x  (Observed f)",
+        "right_title": "Expected E(x) = N * e^-1 / x!",
+        "rows": [
+          {
+            "left": "x = 0   (f = 142)",
+            "right": "E(0) = 147.15 (~147)"
+          },
+          {
+            "left": "x = 1   (f = 156)",
+            "right": "E(1) = 147.15 (~147)"
+          },
+          {
+            "left": "x = 2   (f = 69)",
+            "right": "E(2) = 73.58  (~74)"
+          },
+          {
+            "left": "x = 3   (f = 27)",
+            "right": "E(3) = 24.53  (~25)"
+          },
+          {
+            "left": "x = 4   (f = 5)",
+            "right": "E(4) = 6.13   (~6)"
+          },
+          {
+            "left": "x = 5   (f = 1)",
+            "right": "E(5) = 1.23   (~1)  |  Sum = 400!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Step-by-Step **Q6 (8M)**: **Sum(f) = 400, Sum(x*f) = 400**",
+          "sub_points": [
+            "lambda = 400 / 400 = 1.0  (super clean!)",
+            "Start: E(0) = 400 * e^(-1) = 400 * 0.3679 = 147.15",
+            "Recurrence: E(x+1) = [lambda / (x+1)] * E(x)!"
+          ],
+          "equation": "E(x+1) = [lambda / (x+1)] * E(x)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Poisson curve fitting is an absolute gift in Part B. In eight-mark problem Q6, add the observed frequencies 142 plus 156 plus 69 plus 27 plus 5 plus 1 to get N equals 400. Now sum x times f: 0 plus 156 plus 138 plus 81 plus 20 plus 5 equals 400! Dividing gives lambda equals 400 over 400 equals 1 point 0. Start at E of 0 equals 400 times e to the minus 1 equals 147 point 1 5. Then use the Poisson recurrence relation — just divide each row by x plus 1! E of 1 is 147 point 1 5, E of 2 divides by 2 to give 73 point 5 8, E of 3 divides by 3 to give 24 point 5 3, E of 4 divides by 4 to give 6 point 1 3, and E of 5 divides by 5 to give 1 point 2 3. Rounded integers 147, 147, 74, 25, 6, and 1 add up to exactly 400! Notice the subtle exam trick on observed mean: always divide sum of x times f by the sum of frequencies N, NEVER by the number of x categories. In Q6, N is 400, not 6!"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Bonus **Q22 (10M)**: **N = 200, lambda = 100 / 200 = 0.5**",
+          "sub_points": [
+            "Observed f: 123, 59, 14, 3, 1  |  sum(x*f) = 100 -> lam = 0.5",
+            "E(0) = 200*e^(-0.5) = 121.31 (~121) -> E(1) = 60.65 (~61)",
+            "E(2) = 15.16 (~15) | E(3) = 2.53 (~3) | E(4) = 0.32 (~0) -> Sum = 200!"
+          ],
+          "equation": "lambda = 0.5   |   Rounded E(x): 121, 61, 15, 3, 0",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check ten-mark problem Q22 the exact same way: frequencies 123, 59, 14, 3, and 1 sum to 200, and x times f sums to 100, giving lambda equals 0 point 5. Multiply 200 by e to the minus 0 point 5 to get E of 0 equals 121 point 3 1, then apply lambda over x plus 1 at each step to get 60 point 6 5, 15 point 1 6, 2 point 5 3, and 0 point 3 2. Rounding yields 121, 61, 15, 3, and 0 — summing cleanly to 200! Comparing the observed counts against your fitted Poisson counts gives a quick visual goodness-of-fit check: notice in Q22 how 123, 59, 14, 3, and 1 hug 121, 61, 15, 3, and 0 remarkably closely, confirming Poisson is an excellent model for that dataset!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S6",
+      "title": "Binomial vs Poisson Decision Guide",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "BINOMIAL VS POISSON AT A GLANCE",
+        "left_title": "Binomial B(n, p)",
+        "right_title": "Poisson P(lambda)",
+        "rows": [
+          {
+            "left": "Finite support: 0, 1, ..., n",
+            "right": "Infinite support: 0, 1, 2, ..."
+          },
+          {
+            "left": "Mean > Variance (np > npq)",
+            "right": "Mean = Variance (lam = lam)"
+          },
+          {
+            "left": "2 parameters (n and p)",
+            "right": "1 parameter (lam = np)"
+          },
+          {
+            "left": "MGF: (q + p e^t)^n",
+            "right": "MGF: e^(lam*(e^t - 1))"
+          },
+          {
+            "left": "Defects in batch of 10",
+            "right": "Calls/min, typos/page, accidents"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "The **1-Second Switch Test**: Check **Mean vs Variance**",
+          "sub_points": [
+            "Mean strictly > Variance -> pick Binomial!",
+            "Mean approximately == Variance -> pick Poisson!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever a problem gives you raw data or summary statistics without naming the distribution, compare Mean and Variance immediately. If Mean exceeds Variance clearly, choose Binomial. If Mean and Variance match closely, choose Poisson. Whenever a Binomial problem has n equals 100 and p equals 0 point 0 2, switch straight to Poisson with lambda equals 2 — you compute e to the minus 2 times 2 to the x over x factorial in seconds instead of raising 0 point 9 8 to the 98th power!"
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Don't forget e^(-lambda) value** on calculator!",
+          "sub_points": [
+            "e^(-1) ≈ 0.3679  |  e^(-0.5) ≈ 0.6065  |  e^(-2) ≈ 0.1353  |  e^(-3) ≈ 0.0498",
+            "Always round E(x) ONLY at the very end (keep 2 decimals mid-step!)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep at least two decimal places while running the recurrence relation — rounding early introduces compounding errors that make your final column miss N by 1 or 2!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: All 6 Poisson PYQs",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q2 (MGF), Q8 (P(0)=e^-3), Q13 (P(2)+P(3)=P(5))",
+          "sub_points": [
+            "Always check lambda > 0 and x starts at 0",
+            "Keep e^(-lambda) exact if calculator isn't asked"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Three guaranteed one-mark questions check MGF syntax, P of zero equals e to the minus lambda, and the additive sum rule."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**4M / 8M / 10M** — Q6 (N=400), Q22 (N=200), Q23(a)",
+          "sub_points": [
+            "1. Compute N and lambda = sum(x*f) / N (2M)",
+            "2. State formula + E(0) = N * e^(-lambda) (2M)",
+            "3. Fill recurrence table + check sum == N (4M–6M)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Follow that neat three-part rubric on every fitting table — examiners scan right to your lambda value, your E of 0 starting row, and the final sum matching N."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check on **Q6 & Q22**: **sum(x*f)/N**",
+          "sub_points": [
+            "Q6: 400 / 400 = 1.0 (exact integer!)",
+            "Q22: 100 / 200 = 0.5 (exact half!)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how exam setters choose clean numbers — if your lambda turns out ugly like 1 point 3 7 4 2, re-add x times f immediately!"
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note: **Mode of Poisson P(lambda)**",
+          "sub_points": [
+            "If lambda is non-integer: unique mode = floor(lambda)",
+            "If lambda is integer: bimodal at (lambda - 1) and lambda (like Q6!)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Spotted a cool check in Q6? Because lambda equals 1 is an exact integer, E of 0 and E of 1 tie identically at 147 point 1 5 — proving Poisson is bimodal at lambda minus 1 and lambda!"
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Binomial vs Poisson MGF** side by side",
+          "sub_points": [
+            "Binomial: (q + p e^t)^n (algebraic power)",
+            "Poisson: e^(lambda*(e^t - 1)) (double exponential!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "One quick glance separates both MGFs forever: Binomial is a power n, Poisson is a double exponential."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Poisson Distribution P(lambda)",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Poisson P(lambda) models rare independent events over fixed intervals (n -> inf, p -> 0, np = lambda), uniquely having Mean = Variance = lambda.",
+        "core_formula": "P(x)=e^(-lam)*lam^x/x! | MGF=e^(lam*(e^t-1)) | E(x+1)=[lam/(x+1)]*E(x)",
+        "mini_flow": [
+          "Rare Events",
+          "Mean=Var=lam",
+          "Additivity",
+          "Fit E(x) Table"
+        ],
+        "top_exam_trap": "Keep 2 decimals during recurrence steps and ONLY round at the end; verify rounded sum equals N."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Poisson P(lambda)** cheat sheet",
+          "sub_points": [
+            "P(x) = e^(-lam) * lam^x / x!  |  Mean = Var = lam",
+            "Additivity: P(lam1) + P(lam2) = P(lam1 + lam2)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for the Poisson distribution."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick values: **e^-0.5=0.6065 | e^-1=0.3679 | e^-2=0.1353**",
+          "sub_points": [
+            "e^(-3) ≈ 0.0498",
+            "Q6: lam=1 (N=400)  |  Q22: lam=0.5 (N=200)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Those four exponential values check almost every Poisson problem in seconds."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 5**: Exponential Distribution",
+          "sub_points": [
+            "Never confuse Binomial (Mean > Var) with Poisson (Mean = Var)",
+            "Next: waiting times, memoryless proof & M/M/1 queueing bridge!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 3 of 5, we jump into continuous waiting times with the Exponential distribution and prove its famous memoryless property."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Discrete half of Unit 2 **100% complete!**",
+          "sub_points": [
+            "Binomial B(n, p) & Poisson P(lambda) both mastered",
+            "Next two videos cover Exponential & Normal!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "You have now completely mastered the discrete half of Unit 2 — let us step right into the continuous distributions!"
+        }
+      ]
+    }
+  ]
+}

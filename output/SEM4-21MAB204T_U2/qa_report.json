@@ -1,0 +1,218 @@
+{
+  "unit": "SEM4-21MAB204T_U2",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 6488,
+  "est_duration_min": 47.01,
+  "session_coverage": {
+    "S1": {
+      "title": "Overview of standard distributions",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Binomial",
+        "Exponential",
+        "Normal",
+        "Poisson"
+      ]
+    },
+    "S2": {
+      "title": "Binomial derivation (MGF, mean, variance)",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Bernoulli",
+        "npq",
+        "q + p"
+      ]
+    },
+    "S3": {
+      "title": "Binomial applications and curve fitting",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "Fit a Binomial",
+        "printers",
+        "recurrence"
+      ]
+    },
+    "S4": {
+      "title": "Poisson derivation",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "e^(lambda",
+        "rare"
+      ]
+    },
+    "S5": {
+      "title": "Poisson properties and curve fitting",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "additivity",
+        "reproductive"
+      ]
+    },
+    "S6": {
+      "title": "Binomial vs Poisson decision guide",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "Mean = Variance",
+        "Mean > Variance"
+      ]
+    },
+    "S7": {
+      "title": "Exponential distribution",
+      "covered_by": [
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "1/lambda",
+        "lambda / (lambda - t)",
+        "survival"
+      ]
+    },
+    "S8": {
+      "title": "Memoryless property",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "M/M/1",
+        "memoryless"
+      ]
+    },
+    "S9": {
+      "title": "Normal distribution properties",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Empirical Rule",
+        "bell curve",
+        "inflection"
+      ]
+    },
+    "S10": {
+      "title": "Standard Normal Z lookup",
+      "covered_by": [
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "Z = (X - mu)",
+        "standard normal"
+      ]
+    },
+    "S11": {
+      "title": "Inverse Normal problems",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "percentile"
+      ]
+    },
+    "S12": {
+      "title": "Limiting relationships",
+      "covered_by": [
+        "EP02",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Normal approximation",
+        "limiting form",
+        "n -> inf"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1308,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.48,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1286,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.32,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1302,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.43,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1290,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.35,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1302,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.43,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

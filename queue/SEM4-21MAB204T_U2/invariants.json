@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "course_code": "21MAB204T",
+  "course_title": "Probability and Queueing Theory",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U2",
+  "unit_title": "Theoretical Distributions",
+  "sessions": [
+    {"id": "S1", "type": "L", "title": "Overview of standard distributions", "keywords": ["Binomial", "Poisson", "Exponential", "Normal"]},
+    {"id": "S2", "type": "L", "title": "Binomial derivation (MGF, mean, variance)", "keywords": ["Bernoulli", "q + p", "npq"]},
+    {"id": "S3", "type": "L", "title": "Binomial applications and curve fitting", "keywords": ["printers", "recurrence", "Fit a Binomial"]},
+    {"id": "S4", "type": "L", "title": "Poisson derivation", "keywords": ["rare", "e^(lambda", "limiting case"]},
+    {"id": "S5", "type": "L", "title": "Poisson properties and curve fitting", "keywords": ["reproductive", "additivity", "Fit a Poisson"]},
+    {"id": "S6", "type": "L", "title": "Binomial vs Poisson decision guide", "keywords": ["Mean > Variance", "Mean = Variance"]},
+    {"id": "S7", "type": "L", "title": "Exponential distribution", "keywords": ["survival", "1/lambda", "lambda / (lambda - t)"]},
+    {"id": "S8", "type": "L", "title": "Memoryless property", "keywords": ["memoryless", "lack-of-memory", "M/M/1"]},
+    {"id": "S9", "type": "L", "title": "Normal distribution properties", "keywords": ["Empirical Rule", "inflection", "bell curve"]},
+    {"id": "S10", "type": "L", "title": "Standard Normal Z lookup", "keywords": ["Z = (X - mu)", "standard normal", "Phi(z)"]},
+    {"id": "S11", "type": "L", "title": "Inverse Normal problems", "keywords": ["percentile", "31%", "8%", "find mu and sigma"]},
+    {"id": "S12", "type": "L", "title": "Limiting relationships", "keywords": ["limiting form", "Normal approximation", "n -> inf"]}
+  ],
+  "canonical_formulas": {
+    "binomial": "P(x)=C(n,x)p^x q^(n-x), MGF=(q+pe^t)^n, mean=np, var=npq",
+    "poisson": "P(x)=e^(-lam)*lam^x/x!, MGF=e^(lam(e^t-1)), mean=var=lam",
+    "exponential": "f(x)=lam*e^(-lam*x), MGF=lam/(lam-t), mean=1/lam, var=1/lam^2",
+    "normal": "Z=(X-mu)/sigma, M_Z(t)=e^(t^2/2), Phi(-z)=1-Phi(z)"
+  },
+  "banned_confusions": [
+    {
+      "id": "binomial_var_gt_mean",
+      "context": "Binomial",
+      "banned_patterns": ["variance is greater than mean", "var > mean"],
+      "reason": "For Binomial B(n, p), Variance = npq is strictly less than Mean = np (since 0 < q < 1)."
+    },
+    {
+      "id": "exponential_mean_rate_swap",
+      "context": "Exponential",
+      "banned_patterns": ["if mean = 6 then lambda = 6"],
+      "reason": "For Exponential distribution, mean = 1/lambda; so mean = 6 implies lambda = 1/6."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2026",
+    "R2025",
+    "R2024"
+  ]
+}

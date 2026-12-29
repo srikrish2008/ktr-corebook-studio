@@ -1,0 +1,515 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "Binomial Distribution: Derivation, Applications & Fitting",
+  "subtitle": "21MAB204T Unit 2 (S1-S3) · R2021 · 4-Model Map, MGF Derivation & Q1/Q7/Q11/Q12/Q16/Q18/Q20a/Q21",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "300 * 0.5",
+      "expected": 150
+    },
+    {
+      "expr": "6 * (0.5**4)",
+      "expected": 0.375
+    },
+    {
+      "expr": "3 * ((2/3)**2) * (1/3)",
+      "expected": 0.4444
+    },
+    {
+      "expr": "1 - (7/8)**6",
+      "expected": 0.5512
+    },
+    {
+      "expr": "196 / 100",
+      "expected": 1.96
+    },
+    {
+      "expr": "1.96 / 4",
+      "expected": 0.49
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Unit 2 War Map: The 4 Standard Probability Distributions",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "UNIT 2 MASTER OVERVIEW (4 MODELS)",
+        "left_title": "Model & Type",
+        "right_title": "Mean / Var  |  Signature Cue",
+        "rows": [
+          {
+            "left": "Binomial B(n, p) [Discrete]",
+            "right": "np / npq  |  Fixed n trials, Mean > Var"
+          },
+          {
+            "left": "Poisson P(lambda) [Discrete]",
+            "right": "lam / lam  |  Rare events, Mean = Var"
+          },
+          {
+            "left": "Exponential Exp(lam) [Cont.]",
+            "right": "1/lam / 1/lam^2  |  Wait time, Memoryless"
+          },
+          {
+            "left": "Normal N(mu, sig^2) [Cont.]",
+            "right": "mu / sig^2  |  Bell curve, convert to Z"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **21MAB204T Unit 2**: Theoretical Distributions",
+          "sub_points": [
+            "R2021 · SEM4 · Syllabus S1, S2 & S3",
+            "Exactly 4 models power 100% of Unit 2!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 2, Probability and Queueing Theory — Theoretical Distributions, video 1 of 5, Regulation R2021. Unit 2 covers exactly four famous probability models: two discrete — Binomial and Poisson — and two continuous — Exponential and Normal. Knowing how to identify which model fits a word problem takes five seconds once you lock down the signature cues on screen. Today we start with lecture sessions S1 to S3: the Binomial distribution, its full 8-mark MGF derivation, printer and bomb applications, parameter recovery, and 10-mark Binomial curve fitting."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Instant Identification Rule** for Exam Day",
+          "sub_points": [
+            "Fixed trials n with success prob p -> Binomial B(n, p)",
+            "Rare events per unit time/space -> Poisson P(lambda)",
+            "Waiting time (>= 0) -> Exponential | Bell curve -> Normal"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Train your eye to spot the exact trigger phrase inside every question prompt. Fixed number of independent trials with constant success probability screams Binomial. Counting rare occurrences per minute, per page, or per square kilometer screams Poisson. Measuring continuous waiting time or component lifetime screams Exponential. And bell-shaped continuous measurements with mean and standard deviation scream Normal. Remember also to verify independence of trials before applying Binomial: drawing with replacement keeps p constant across every trial, whereas drawing without replacement from a tiny batch changes p from trial to trial."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Binomial Distribution B(n, p) — Full 8M Derivation (Q11)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "BINOMIAL MGF -> MEAN -> VARIANCE (Q11, 8M)",
+        "nodes": [
+          {
+            "label": "MGF",
+            "sublabel": "(q + p*e^t)^n",
+            "color": "cyan"
+          },
+          {
+            "label": "M'(0)",
+            "sublabel": "Mean = n*p",
+            "color": "amber"
+          },
+          {
+            "label": "M''(0) - mu^2",
+            "sublabel": "Var = n*p*q",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "d/dt at 0",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "2nd deriv",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Binomial PMF** & **4 Bernoulli Conditions**",
+          "sub_points": [
+            "Fixed n trials | Independent | 2 outcomes (S/F) | Constant p",
+            "P(X = x) = C(n, x) * p^x * q^(n - x),   x = 0, 1, ..., n",
+            "Failure probability: q = 1 - p  (so p + q = 1)"
+          ],
+          "equation": "P(X = x) = C(n, x) * p^x * q^(n - x)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "A Binomial random variable counts the number of successes X across n independent Bernoulli trials, where each trial has exactly two outcomes — success with constant probability p, or failure with probability q equals 1 minus p. The probability of obtaining exactly x successes is n choose x times p to the x times q to the n minus x, for integers x from 0 to n. Note that the number of trials n must be finite and fixed in advance."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 1 (**Q7, 1M & Q11, 8M**): Derive **Binomial MGF**",
+          "sub_points": [
+            "M_X(t) = sum_{x=0}^n e^(tx) * C(n, x) * p^x * q^(n - x)",
+            "Combine p^x * e^(tx) = (p * e^t)^x",
+            "Apply Binomial Theorem -> (q + p * e^t)^n!"
+          ],
+          "equation": "M_X(t) = (q + p * e^t)^n",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now write the five-line eight-mark derivation from Q11 cleanly. Start with the definition of MGF: M sub X of t equals the sum from x equals 0 to n of e to the t x times n choose x times p to the x times q to the n minus x. Group p and e to the t together as quantity p e to the t all raised to the power x. By the Binomial Theorem, that entire summation collapses immediately into quantity q plus p e to the t raised to the power n. Verify M of 0 equals q plus p to the n equals 1 to the n equals 1! Notice that writing M of t with explicit q plus p e to the t reminds the examiner you applied the Binomial theorem cleanly, and substituting t equals zero instantly checks your algebra before taking any derivatives."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 2 & 3: Differentiate **M_X(t)** for **Mean & Variance**",
+          "sub_points": [
+            "M'_X(t) = n(q + pe^t)^(n-1)*(pe^t)  ->  at t=0: Mean = np",
+            "M''_X(0) = E(X^2) = n(n-1)p^2 + np = n^2 p^2 - np^2 + np",
+            "Var = E(X^2) - (np)^2 = np - np^2 = np(1 - p) = npq!"
+          ],
+          "equation": "Mean = n*p   |   Variance = n*p*q   (Mean > Var!)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Differentiate M sub X of t once using the chain rule: n times q plus p e to the t to the n minus 1 times p e to the t. Plugging t equals 0 turns q plus p into 1, giving mean mu equals n p. Differentiate a second time using the product rule and evaluate at t equals 0 to obtain E of X squared equals n times n minus 1 times p squared plus n p. Expand to n squared p squared minus n p squared plus n p. Subtracting mean squared, n squared p squared, leaves n p minus n p squared, factoring cleanly to n p q! Notice that since 0 less than q less than 1, Binomial variance is ALWAYS strictly smaller than the mean."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S3",
+      "title": "Fast 1M & 4M PYQs: Q1, Q12, Q20(a) & Q21",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "EX",
+          "text": "**1M Gems**: **Q1** (300 coins) & **Q12** (4 children)",
+          "sub_points": [
+            "Q1: n=300, p=0.5 -> Mean = np = 300 * 0.5 = 150",
+            "Q12: n=4, x=2, p=0.5 -> C(4,2)*(0.5)^4 = 6/16 = 3/8 = 0.375"
+          ],
+          "equation": "Q1: 150   |   Q12: 6/16 = 0.375",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Grab two effortless one-mark wins: in Q1, tossing a fair coin 300 times gives Binomial mean n p equals 300 times 0 point 5 equals 150 heads. In Q12, having exactly 2 boys and 2 girls in a family of 4 children gives 4 choose 2 times 0 point 5 to the 4, equal to 6 over 16, or 0 point 3 7 5."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q20(a) (4M)**: 6 bombs, hit prob. **p = 1/8**",
+          "sub_points": [
+            "Complement trick: P(at least 1 hits) = 1 - P(0 hits)",
+            "P(0 hits) = q^6 = (7/8)^6 ≈ 0.4488",
+            "Result: 1 - 0.4488 = 0.5512 (55.12%!)"
+          ],
+          "equation": "P(X >= 1) = 1 - (7/8)^6 = 0.5512",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever a Binomial question says 'at least one', immediately flip to the complement 1 minus P of zero! In Q20 part a, 6 bombs are dropped with hit probability 1/8 and miss probability 7/8. The probability of at least one hit equals 1 minus 7/8 to the power 6, which is 1 minus 0 point 4 4 8 8, equal to 0 point 5 5 1 2."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q21, 4M**): **Mean = 2, Var = 2/3** -> Find **P(X=2)**",
+          "sub_points": [
+            "Shortcut: q = Var / Mean, then p = 1 - q, then n = Mean / p",
+            "Plug n, p, q into C(n, 2) * p^2 * q^(n-2)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and recover n, p, and q from mean equals 2 and variance equals 2/3, then calculate P of X equals 2."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **q = 1/3, p = 2/3, n = 3 -> P(X=2) = 4/9 ≈ 0.4444**",
+          "sub_points": [
+            "q = npq / np = (2/3) / 2 = 1/3  ->  p = 2/3",
+            "n = 2 / (2/3) = 3",
+            "P(X = 2) = C(3,2)*(2/3)^2*(1/3)^1 = 3*(4/27) = 4/9"
+          ],
+          "equation": "q = 1/3  |  p = 2/3  |  n = 3  |  P(X=2) = 4/9",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Divide variance by mean to isolate q instantly: 2/3 divided by 2 equals 1/3. Therefore p equals 2/3, and n equals mean over p equals 2 divided by 2/3 equals 3. Plugging into the PMF gives 3 choose 2 times 2/3 squared times 1/3, equal to 12 over 27, simplifying cleanly to 4/9, or 0 point 4 4 4 4!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 8M",
+      "title": "Worked PYQ: Q16 (8M Printers — n = 10, p = 0.8)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q16 (8M)**: **n = 10, p = 0.8, q = 0.2**",
+          "sub_points": [
+            "(i) P(X >= 6) = sum_{x=6..10} C(10,x)*(0.8)^x*(0.2)^(10-x) = 0.9672",
+            "(ii) P(X = 4) = C(10,4)*(0.8)^4*(0.2)^6 = 210 * 0.4096 * 0.000064 = 0.00551",
+            "(iii) P(X >= 9) = P(9) + P(10) = 0.2684 + 0.1074 = 0.3758 -> 5*0.3758 = 1.88"
+          ],
+          "equation": "P(>=6)=0.9672  |  P(=4)=0.00551  |  Expected=1.88 months",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Work through eight-mark printer problem Q16 carefully. Out of 10 printers, each works after one year with probability p equals 0 point 8 and fails with q equals 0 point 2. Part one: P of at least 6 working sums x equals 6, 7, 8, 9, and 10, yielding 0 point 9 6 7 2. Part two: P of exactly 4 working equals 10 choose 4, which is 210, times 0 point 8 to the 4 times 0 point 2 to the 6, equal to 0 point 0 0 5 5 1. Part three: for expected number of months out of 5 where at least 9 work, compute P of 9 plus P of 10: 0 point 2 6 8 4 plus 0 point 1 0 7 4 equals 0 point 3 7 5 8, then multiply by 5 months to get 1 point 8 8 months — roughly 2 months!"
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Don't forget N multiplication** on 'expected count'!",
+          "sub_points": [
+            "Probability P(X >= 9) = 0.3758 (always between 0 and 1)",
+            "Expected months out of 5 = 5 * 0.3758 = 1.88 (about 2 months)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always multiply your single-trial probability by the number of repeated batches — 5 months here — when the question asks for an expected count rather than a probability."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED 10M",
+      "title": "Binomial Curve Fitting (Q18, 10M) & Recurrence Relation",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q18 (10M) — FIT BINOMIAL (N = 100, n = 4, p = 0.49)",
+        "left_title": "x  (Observed f)",
+        "right_title": "Theoretical E(x) = 100 * P(x)",
+        "rows": [
+          {
+            "left": "x = 0   (f = 5)",
+            "right": "E(0) = 6.77  (~7)"
+          },
+          {
+            "left": "x = 1   (f = 29)",
+            "right": "E(1) = 26.00 (~26)"
+          },
+          {
+            "left": "x = 2   (f = 36)",
+            "right": "E(2) = 37.47 (~37)"
+          },
+          {
+            "left": "x = 3   (f = 25)",
+            "right": "E(3) = 24.00 (~24)"
+          },
+          {
+            "left": "x = 4   (f = 5)",
+            "right": "E(4) = 5.76  (~6)   |  Sum = 100!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "4-Step **Binomial Fitting** & **Recurrence Shortcut**",
+          "sub_points": [
+            "1. Read n = max(x) and N = sum(f)",
+            "2. Mean x_bar = sum(x * f) / N  ->  p = x_bar / n, q = 1 - p",
+            "3. Start E(0) = N * q^n, then E(x+1) = [(n-x)/(x+1)]*(p/q)*E(x)",
+            "4. Round neatly & verify sum of rounded E(x) equals N!"
+          ],
+          "equation": "P(x+1) = [(n - x) / (x + 1)] * (p / q) * P(x)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "To fit a Binomial distribution in ten-mark problems like Q18, never waste ten minutes computing factorials row by row — use the recurrence relation! Step one: read maximum value n equals 4 and sum the frequencies to get N equals 100. Step two: compute observed mean sum of x times f divided by N: 0 plus 29 plus 72 plus 75 plus 20 equals 196, divided by 100 gives 1 point 9 6. Equate n p equals 1 point 9 6 to get p equals 0 point 4 9 and q equals 0 point 5 1. Step three: compute E of 0 equals 100 times 0 point 5 1 to the 4 equals 6 point 7 7, then multiply recursively to obtain 26 point 0 0, 37 point 4 7, 24 point 0 0, and 5 point 7 6. Rounded to integers: 7, 26, 37, 24, and 6 — summing cleanly to exactly 100! Rounding 6 point 7 7 up to 7 and 37 point 4 7 down to 37 preserves the exact total 100 — if your rounded sum ever lands on 99 or 101, nudge the value closest to a half-integer boundary."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Additivity Property** of Independent Binomials",
+          "sub_points": [
+            "If X1 ~ B(n1, p) and X2 ~ B(n2, p) independent (SAME p!):",
+            "Then X1 + X2 ~ B(n1 + n2, p)  (proven instantly via MGF!)"
+          ],
+          "equation": "M_{X1+X2}(t) = (q+pe^t)^(n1+n2)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "By multiplying their MGFs, two independent Binomial variables sharing the exact same success probability p add cleanly into B of n1 plus n2 comma p. If p differs, their sum is NOT Binomial!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: All 8 Binomial PYQs",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q1 (150), Q7 ((q+pe^t)^n), Q12 (0.375)",
+          "sub_points": [
+            "Always state q = 1 - p beside Binomial MGF",
+            "Check Mean > Variance whenever identifying Binomial!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Three one-mark questions hit Binomial basics directly: mean of 300 coin tosses, exact Binomial MGF, and four-child exact probability."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**4M / 8M / 10M** — Q11, Q16, Q18, Q20(a), Q21",
+          "sub_points": [
+            "Always verify sum of rounded E(x) == N in fitting tables",
+            "Use q = Var / Mean shortcut for parameter recovery (Q21)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep both the recurrence formula and the q equals variance-over-mean shortcut sharp — they turn long Part B calculations into fast, error-free full marks."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check: **If q = 0.5, Var = Mean / 2**",
+          "sub_points": [
+            "Fair coin tossing always gives Mean = n/2, Var = n/4",
+            "Example: n = 300 -> Mean = 150, Var = 75"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how quickly a fair coin confirms the rule Mean greater than Variance: for 300 tosses, mean is 150 while variance is exactly half of that, 75."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Binomial Distribution B(n, p)",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Binomial B(n, p) counts successes in n independent Bernoulli trials with constant success probability p and failure q = 1 - p.",
+        "core_formula": "P(x)=C(n,x)p^x q^(n-x) | MGF=(q+pe^t)^n | Mean=np | Var=npq",
+        "mini_flow": [
+          "Check n, p",
+          "MGF (q+pe^t)^n",
+          "Mean > Var",
+          "Fit via Recur."
+        ],
+        "top_exam_trap": "For Binomial B(n, p), Variance (npq) is ALWAYS less than Mean (np). In fitting tables, verify sum E(x) = N."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Binomial B(n, p)** cheat sheet",
+          "sub_points": [
+            "MGF = (q + p e^t)^n  |  Mean = np  |  Var = npq",
+            "Shortcut: q = Var / Mean, p = 1 - q, n = Mean / p"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for the Binomial distribution."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Recurrence: **E(x+1) = [(n-x)/(x+1)] * (p/q) * E(x)**",
+          "sub_points": [
+            "Start with E(0) = N * q^n",
+            "Check rounded column adds up to total N!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Use the recurrence formula on every fitting table to save five full minutes and avoid arithmetic slips."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 2 of 5**: Poisson Distribution P(lambda)",
+          "sub_points": [
+            "Binomial requires SAME p to add independent B(n1,p)+B(n2,p)",
+            "Next: rare events, Mean = Variance = lambda & Q6/Q22 fitting!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 2 of 5, we push n to infinity and p to zero to derive the Poisson distribution, its reproductive property, and two complete Poisson fitting tables."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick reminder: **At least 1 = 1 - P(0)**",
+          "sub_points": [
+            "Saves huge time on bomb, defect & printer questions",
+            "Always confirm p + q = 1 before plugging in!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep the complement rule 1 minus P of 0 sharp, and jump straight into video 2!"
+        }
+      ]
+    }
+  ]
+}

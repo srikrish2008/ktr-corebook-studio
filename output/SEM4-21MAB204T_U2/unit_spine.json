@@ -1,0 +1,96 @@
+{
+  "unit_title": "Theoretical Distributions",
+  "semester": "SEM4",
+  "subject_code": "21MAB204T",
+  "unit_tag": "U2",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1: Master overview of discrete and continuous standard distributions\nS2: Binomial distribution B(n, p) — PMF, MGF derivation, mean and variance\nS3: Binomial applications, recurrence relation, parameter recovery and curve fitting\nS4: Poisson distribution P(lambda) — limiting form of Binomial, PMF, MGF derivation\nS5: Poisson properties, reproductive property and curve fitting\nS6: Binomial vs Poisson decision guide\nS7: Exponential distribution Exp(lambda) — PDF, CDF, survival, MGF, mean and variance\nS8: Exponential memoryless property proof and queueing bridge\nS9: Normal distribution N(mu, sigma^2) — bell curve properties and Empirical Rule\nS10: Standard Normal Z, area lookup table and worked probability problems\nS11: Inverse Normal problems (finding mu and sigma from two percentiles)\nS12: Limiting relationships (Binomial -> Poisson -> Normal) and exam checklist",
+  "base_material_name": "unit_ppt.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "Binomial Distribution: Derivation, Applications & Fitting",
+      "pdf_pages": "Pages 2-4",
+      "in_syllabus_pages": [2, 3, 4],
+      "scope_summary": "S1, S2 & S3: 4-model overview, Binomial PMF, MGF/mean/variance derivation, recurrence, parameter recovery, curve fitting, and PYQs (Q1, Q7, Q11, Q12, Q16, Q18, Q20a, Q21).",
+      "key_terms": ["Binomial", "Poisson", "Exponential", "Normal", "Bernoulli", "q + p", "npq", "printers", "recurrence", "Fit a Binomial"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: Poisson Distribution & Curve Fitting",
+        "EP 03: Exponential Distribution & Memoryless Proof",
+        "EP 04: Normal Distribution & Standard Normal Z Lookup",
+        "EP 05: Inverse Normal Problems & Limiting Chains"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "Poisson Distribution: Derivation, Properties & Fitting",
+      "pdf_pages": "Pages 5-7",
+      "in_syllabus_pages": [5, 6, 7],
+      "scope_summary": "S4, S5 & S6: Poisson limiting form, MGF/mean/variance derivation, additivity, curve fitting (Q6, Q22), Binomial vs Poisson guide, and PYQs (Q2, Q8, Q13, Q23a).",
+      "key_terms": ["rare", "e^(lambda", "limiting case", "reproductive", "additivity", "Fit a Poisson", "Mean > Variance", "Mean = Variance"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Binomial Distribution & Fitting",
+        "EP 03: Exponential Distribution & Memoryless Proof",
+        "EP 04: Normal Distribution & Standard Normal Z Lookup",
+        "EP 05: Inverse Normal Problems & Limiting Chains"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Exponential Distribution & Memoryless Property",
+      "pdf_pages": "Pages 8-9",
+      "in_syllabus_pages": [8, 9],
+      "scope_summary": "S7 & S8: PDF, CDF, survival function, MGF & moments, rate-vs-mean trap, 3-line memoryless proof, queueing bridge, and PYQs (Q3, Q9, Q14, Q20b, Q23b).",
+      "key_terms": ["survival", "1/lambda", "lambda / (lambda - t)", "memoryless", "lack-of-memory", "M/M/1"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Binomial Distribution & Fitting",
+        "EP 02: Poisson Distribution & Curve Fitting",
+        "EP 04: Normal Distribution & Standard Normal Z Lookup",
+        "EP 05: Inverse Normal Problems & Limiting Chains"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "Normal Distribution & Standard Normal Z Calculations",
+      "pdf_pages": "Pages 10-11",
+      "in_syllabus_pages": [10, 11],
+      "scope_summary": "S9 & S10: Bell curve properties, inflection points, Empirical Rule (68.26-95.44-99.74), Standard Normal Z, lookup table, and PYQs (Q4, Q5, Q15, Q17, Q19, Q24).",
+      "key_terms": ["Empirical Rule", "inflection", "bell curve", "Z = (X - mu)", "standard normal", "Phi(z)"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Binomial Distribution & Fitting",
+        "EP 02: Poisson Distribution & Curve Fitting",
+        "EP 03: Exponential Distribution & Memoryless Proof",
+        "EP 05: Inverse Normal Problems & Limiting Chains"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "Inverse Normal Problems & Limiting Distribution Chains",
+      "pdf_pages": "Pages 12-13",
+      "in_syllabus_pages": [12, 13],
+      "scope_summary": "S11 & S12: 4-step inverse Normal method (Q10: 31% under 45, 8% over 64), Binomial -> Poisson -> Normal roadmap, and complete Unit 2 recap & exam checklist.",
+      "key_terms": ["percentile", "31%", "8%", "find mu and sigma", "limiting form", "Normal approximation", "n -> inf"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Binomial Distribution & Fitting",
+        "EP 02: Poisson Distribution & Curve Fitting",
+        "EP 03: Exponential Distribution & Memoryless Proof",
+        "EP 04: Normal Distribution & Standard Normal Z Lookup"
+      ]
+    }
+  ]
+}
