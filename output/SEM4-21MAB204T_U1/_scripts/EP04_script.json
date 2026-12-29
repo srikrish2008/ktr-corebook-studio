@@ -1,0 +1,508 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "Tchebycheff's Inequality: Proof & Exam Applications",
+  "subtitle": "21MAB204T Unit 1 (S9-S10) · R2021 · Universal Bounds & Q6, Q12, Q18, Q23, Q26, Q28",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "720 / 6",
+      "expected": 120
+    },
+    {
+      "expr": "5 * 720 / 36",
+      "expected": 100
+    },
+    {
+      "expr": "1 - 1 / 4",
+      "expected": 0.75
+    },
+    {
+      "expr": "1 - 1 / 9",
+      "expected": 0.8889
+    },
+    {
+      "expr": "300 / 6",
+      "expected": 50
+    },
+    {
+      "expr": "5 * 300 / 36",
+      "expected": 41.6667
+    },
+    {
+      "expr": "1 - 41.6667 / 100",
+      "expected": 0.5833
+    },
+    {
+      "expr": "(35 / 12) / (2.5**2)",
+      "expected": 0.4667
+    },
+    {
+      "expr": "1 / (2**2)",
+      "expected": 0.25
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Distribution-Free Probability Bounds Using Only mu & sigma",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**Tchebycheff's Inequality** — 6 real PYQs in Unit 1!",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S9 & S10",
+            "Guaranteed 6M / 8M Part B question (Q6, Q12, Q18, Q23, Q26, Q28)"
+          ],
+          "equation": "P(|X - mu| >= k*sigma) <= 1/k^2  |  P(|X - mu| <= k*sigma) >= 1 - 1/k^2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 1, Random Variables, video 4 of 5, Regulation R2021. Imagine someone hands you a completely unknown probability distribution — you do not know if it is bell-shaped, flat, or wildly skewed — and they tell you only its mean mu and standard deviation sigma. Tchebycheff's inequality, also spelled Chebyshev's inequality, still guarantees exact upper and lower probability bounds! In our Unit 1 PYQ bank, six separate 6-mark and 8-mark exam questions test this single inequality. Today we cover its statement, proof outline, and every single PYQ pattern cleanly."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two Equivalent Forms (**Upper Tail** vs **Lower Center**)",
+          "sub_points": [
+            "Upper bound (tail): P(|X - mu| >= k*sigma) <= 1 / k^2  <=>  sigma^2 / c^2",
+            "Lower bound (center): P(|X - mu| <= k*sigma) >= 1 - 1 / k^2  <=>  1 - sigma^2 / c^2",
+            "Valid for ANY distribution with finite mean & variance!"
+          ],
+          "equation": "Set c = k * sigma   ->   sigma^2 / c^2 = 1 / k^2",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how clean the two complementary forms are: the upper bound controls the outer tails, stating the probability that X lands at least c units away from mu is at most sigma squared over c squared, or 1 over k squared when c equals k sigma. Taking the complement gives the lower bound on the center interval: the probability that X stays within c units of mu is at least 1 minus sigma squared over c squared, or 1 minus 1 over k squared."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "3-Line **Proof Outline** (Continuous Case, **S9**)",
+          "sub_points": [
+            "1. Start: sigma^2 = int_-inf^+inf (x - mu)^2 * f(x) dx",
+            "2. Drop non-negative center -> restrict to |x - mu| >= c",
+            "3. On tail, (x-mu)^2 >= c^2 -> sigma^2 >= c^2 * P(|X-mu| >= c)"
+          ],
+          "equation": "P(|X - mu| >= c) <= sigma^2 / c^2   (QED!)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The entire proof takes just three effortless lines. Start from the definition of variance: sigma squared equals the integral of x minus mu squared times f of x across the whole real line. Since the integrand is never negative, dropping the middle region where modulus x minus mu is less than c can only make the integral smaller or equal. Inside the remaining tail region, x minus mu squared is at least c squared, so pull c squared outside the integral. What stays inside is literally the tail probability P of modulus X minus mu greater than or equal to c. Dividing both sides by c squared finishes the proof! The exact same proof works verbatim for discrete random variables — simply swap the integral sign for a summation over all support points x i and drop the non-negative center terms."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S10",
+      "title": "Fair Die Toss Template: Q6 (8M), Q26 (6M) & Q23 (6M)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "DIE-TOSS TCHEBYCHEFF TEMPLATE",
+        "nodes": [
+          {
+            "label": "Find mu, var",
+            "sublabel": "mu=n/6, var=5n/36",
+            "color": "cyan"
+          },
+          {
+            "label": "Find c or k",
+            "sublabel": "c = half-width, k=c/sd",
+            "color": "amber"
+          },
+          {
+            "label": "Lower Bound",
+            "sublabel": "1 - var/c^2 = 1-1/k^2",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "center mu",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "plug in",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q6 (8M)**: Die tossed **720 times**, **100 to 140 sixes**",
+          "sub_points": [
+            "Binomial(n=720, p=1/6, q=5/6): mu = np = 120, var = npq = 100 -> sd = 10",
+            "Event [100, 140] => |X - 120| <= 20  =>  c = 20, k = 20/10 = 2",
+            "Lower bound: P >= 1 - 1/2^2 = 1 - 1/4 = 0.75 (75%!)"
+          ],
+          "equation": "n=720, [100,140]: mu=120, sd=10, k=2  ->  P >= 0.75",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every fair-die toss problem follows this identical three-step template. Counting one specific face in n tosses is a Binomial distribution with p equals 1/6 and q equals 5/6, so mean mu equals n over 6 and variance equals 5n over 36. In eight-mark problem Q6, n equals 720: mean mu equals 720 over 6 equals 120, variance equals 5 times 720 over 36 equals 100, and standard deviation sigma equals root 100 equals 10. The event 100 to 140 sixes is centered right at 120 with half-width c equals 20, giving k equals 20 over 10 equals 2. Plugging k equals 2 into the lower-bound formula yields P greater than or equal to 1 minus 1/4 equals 0 point 7 5, or at least 75 percent!"
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q26, 6M**): **n=720**, **90 to 150 fives**",
+          "sub_points": [
+            "Same mu = 120, sd = 10!",
+            "Find half-width c, value of k, and lower bound 1 - 1/k^2"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve Q26: 720 tosses again, now asking for 90 to 150 fives. What is the lower bound?"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **c = 30, k = 3 -> P >= 1 - 1/9 = 8/9 ≈ 0.8889**",
+          "sub_points": [
+            "Q23 (6M, n=300, [40, 60] fours): mu = 50, var = 5(300)/36 = 41.67",
+            "c = 10 -> c^2 = 100 -> P >= 1 - 41.67/100 = 0.5833 (7/12!)"
+          ],
+          "equation": "Q26: P >= 8/9 (88.9%)   |   Q23: P >= 7/12 (58.3%)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For Q26, 90 to 150 is centered at 120 with half-width c equals 30, so k equals 3, giving 1 minus 1/9 equals 8/9, about 88 point 9 percent! Notice also how cleanly Q23 works with n equals 300: mean mu equals 50, variance equals 5 times 300 over 36 equals 41 point 6 7, and interval 40 to 60 gives c equals 10, c squared equals 100. Using the sigma-squared-over-c-squared form avoids taking a messy square root: 1 minus 41 point 6 7 over 100 equals 0 point 5 8 3 3, exactly 7 over 12!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S10",
+      "title": "Compare Tchebycheff Bound vs Exact Probability (Q12 & Q18)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q12 (8M)**: **f(x) = e^(-x)**, x >= 0 — **P(|X - 1| >= 2)**",
+          "sub_points": [
+            "Exp(lambda=1): mu = 1, variance = 1 -> sd = 1, c = 2, k = 2",
+            "Tchebycheff upper bound: P <= 1 / 2^2 = 1/4 = 0.25",
+            "Exact: |X - 1| >= 2 & X >= 0 => X >= 3 => int_3^inf e^(-x) dx = e^(-3) ≈ 0.0498"
+          ],
+          "equation": "Exact (0.0498)  <=  Tchebycheff Bound (0.25)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever an exam asks you to compare Tchebycheff's bound with the exact probability, always verify that the exact probability obeys the inequality! In eight-mark problem Q12, X follows Exponential with lambda equals 1, so mean mu equals 1 and variance equals 1. For P of modulus X minus 1 greater than or equal to 2, c equals 2 and k equals 2, giving Tchebycheff's upper bound 1 over 4 equals 0 point 2 5. Now compute the exact probability: modulus X minus 1 greater than or equal to 2 means X less than or equal to minus 1 or X greater than or equal to 3. Since X is non-negative, only X greater than or equal to 3 contributes: integrating e to the minus x from 3 to infinity gives e to the minus 3, about 0 point 0 4 9 8. Indeed 0 point 0 4 9 8 is strictly less than 0 point 2 5! Whenever an exam writes 'find the upper bound and compare with exact probability', always include a crisp one-line conclusion sentence: since 0 point 0 4 9 8 is less than or equal to 0 point 2 5, Tchebycheff's inequality is verified."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q18 (8M)**: Single fair die — **P(|X - mu| > 2.5)**",
+          "sub_points": [
+            "Values 1..6 (each 1/6): mu = 3.5, E(X^2) = 91/6, var = 35/12 ≈ 2.917",
+            "Tchebycheff bound: var / c^2 = (35/12) / (2.5)^2 = 35/75 = 7/15 ≈ 0.4667",
+            "Actual: |X - 3.5| > 2.5 means X < 1 or X > 6 -> EMPTY -> Exact = 0!"
+          ],
+          "equation": "Tchebycheff = 7/15 (0.4667)   vs   Actual = 0",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check Q18 on a single fair die: mean mu equals 3 point 5 and variance equals 35 over 12, about 2 point 9 1 7. Dividing by c squared equals 2 point 5 squared equals 6 point 2 5 gives Tchebycheff's upper bound 7 over 15, roughly 0 point 4 6 6 7. Meanwhile, the actual values satisfying modulus X minus 3 point 5 strictly greater than 2 point 5 would have to be strictly less than 1 or strictly greater than 6 — impossible on a die! So the actual probability is zero, cleanly below 0 point 4 6 6 7."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S10",
+      "title": "Tight Discrete Case (Q28, 6M) & When Tchebycheff Is Exact",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q28 (6M)**: X = {1, 2, 3} with p = **{1/18, 16/18, 1/18}**",
+          "sub_points": [
+            "Mean mu = 2 (symmetric!), Var = [(1-2)^2 + (3-2)^2]/18 = 2/18 = 1/9",
+            "SD sigma = 1/3  ->  2*sigma = 2/3",
+            "Tchebycheff: P(|X-2| >= 2*sigma) <= 1/2^2 = 1/4 = 0.25 (exact = 2/18 = 1/9)"
+          ],
+          "equation": "mu = 2  |  sigma = 1/3  |  Bound = 0.25  vs  Exact = 1/9",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Six-mark discrete problem Q28 illustrates how clean symmetry works. X takes 1, 2, and 3 with probabilities 1/18, 16/18, and 1/18. By symmetry, mean mu equals 2. Variance computes fast: 1/18 times 1 plus 1/18 times 1 equals 2/18 equals 1/9, so standard deviation sigma equals 1/3. With k equals 2, Tchebycheff guarantees P of modulus X minus 2 greater than or equal to 2 sigma is at most 1/4 equals 0 point 2 5. Checking exact values x equals 1 and 3 gives 1/18 plus 1/18 equals 1/9, about 0 point 1 1 1 — confirming the inequality holds strictly!"
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **<=** for Tail vs **>=** for Center!",
+          "sub_points": [
+            "Upper bound (tail |X - mu| >= c): ALWAYS <= sigma^2 / c^2",
+            "Lower bound (center |X - mu| <= c): ALWAYS >= 1 - sigma^2 / c^2",
+            "If k <= 1, Tchebycheff gives a trivial bound (1/k^2 >= 1)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Do not flip the inequality symbol under exam pressure! Read the question prompt carefully: words like 'upper bound' or 'at least c away' mean tail probability less than or equal to sigma squared over c squared. Words like 'lower bound' or 'between a and b' mean center probability greater than or equal to 1 minus sigma squared over c squared."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "COMPARE",
+      "title": "All 6 Tchebycheff PYQs Side by Side",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "VERIFIED TCHEBYCHEFF PYQ ANSWERS",
+        "left_title": "PYQ & Setup",
+        "right_title": "Bound (and Exact if asked)",
+        "rows": [
+          {
+            "left": "Q6: n=720, [100,140] sixes",
+            "right": "Lower: P >= 0.75 (k=2)"
+          },
+          {
+            "left": "Q26: n=720, [90,150] fives",
+            "right": "Lower: P >= 8/9 ≈ 0.889 (k=3)"
+          },
+          {
+            "left": "Q23: n=300, [40,60] fours",
+            "right": "Lower: P >= 7/12 ≈ 0.583"
+          },
+          {
+            "left": "Q12: Exp(1), |X-1| >= 2",
+            "right": "Upper: 0.25 vs Exact: e^-3 ≈ 0.0498"
+          },
+          {
+            "left": "Q18: 1 die, |X-3.5| > 2.5",
+            "right": "Upper: 7/15 ≈ 0.467 vs Exact: 0"
+          },
+          {
+            "left": "Q28: {1,2,3}, k=2",
+            "right": "Upper: 0.25 vs Exact: 1/9 ≈ 0.111"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Every single **exact** probability obeys the bound!",
+          "sub_points": [
+            "Why Tchebycheff looks 'loose': it must hold for ALL distributions",
+            "On Normal curve, P(|X-mu| <= 2*sigma) ≈ 95.4% (vs Tchebycheff 75%)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Scan all six verified answers on screen and notice why Tchebycheff bounds always look conservative compared with exact probabilities: a distribution-free law has to protect against the worst possible spiky distribution imaginable. On a bell curve, two standard deviations already capture 95 percent of data, whereas Tchebycheff promises at least 75 percent universally."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Avoid rounding too early in **sigma**!",
+          "sub_points": [
+            "Prefer sigma^2 / c^2 over k = c / sqrt(sigma^2)",
+            "Gives exact fractions like 7/12 and 7/15 effortlessly!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always plug variance sigma squared and c squared directly into the fraction before rounding any square root — that guarantees exact reduced fractions like 7 over 12 and 7 over 15 every single time."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Why Tchebycheff Is the Safest 8M Pick in Part B",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "12M",
+          "text": "3-Minute Scoring Checklist for **6M / 8M Part B**",
+          "sub_points": [
+            "1. State Tchebycheff's exact inequality formula (1M)",
+            "2. Show mu and sigma^2 clearly (2M)",
+            "3. Find c / k and substitute cleanly (3M)",
+            "4. If asked 'compare', compute exact P & verify Exact <= Bound (2M)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Because Tchebycheff uses just four short lines of arithmetic, it is often the fastest and safest full-marks Part B choice on the entire paper. Follow that four-step checklist every time: state the inequality, compute mu and variance, plug in c squared, and verify the exact comparison whenever asked."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Always check **half-width c** on interval **[a, b]**",
+          "sub_points": [
+            "Verify mu = (a + b) / 2 first!",
+            "Then c = (b - a) / 2 = b - mu"
+          ],
+          "equation": "mu = (a + b)/2   |   c = (b - a)/2",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check that center condition on every interval question: confirm the midpoint of a and b equals mu, then half-width c equals b minus a divided by 2."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick check on **Q6**: **(100 + 140)/2 = 120 = mu**",
+          "sub_points": [
+            "Half-width c = (140 - 100)/2 = 20",
+            "k = c / sigma = 20 / 10 = 2  ->  1 - 1/4 = 0.75"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how quickly that midpoint check confirms Q6 in one glance: 100 plus 140 over 2 is 120, matching mu perfectly!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Tchebycheff's Inequality",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Tchebycheff's inequality gives universal, distribution-free upper (tail) and lower (center) probability bounds knowing only mean mu and variance sigma^2.",
+        "core_formula": "Tail: P(|X-mu|>=c) <= sigma^2/c^2 | Center: P(|X-mu|<=c) >= 1 - sigma^2/c^2",
+        "mini_flow": [
+          "Find mu, var",
+          "Get c or k",
+          "Tail <= / Ctr >=",
+          "Check Exact"
+        ],
+        "top_exam_trap": "Never drop the minus sign in 1 - sigma^2/c^2 for lower bounds, and always use sigma^2/c^2 to avoid early rounding!"
+      },
+      "beats": [
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Tchebycheff's Inequality** cheat sheet",
+          "sub_points": [
+            "Fair die n tosses: mu = n/6, var = 5n/36",
+            "Upper (tail): <= 1/k^2  |  Lower (center): >= 1 - 1/k^2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for Tchebycheff's inequality."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **exact comparison proof**: **Exact <= Bound**",
+          "sub_points": [
+            "Q12: e^(-3) = 0.0498 <= 0.25",
+            "Q18: 0 <= 7/15  |  Q28: 1/9 <= 0.25"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep all three exact-versus-bound checks handy to confirm your algebra on exam day."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 5 of 5**: Transformations & Jacobian",
+          "sub_points": [
+            "Never confuse <= (tail) with >= (center)",
+            "Next: final Unit 1 video — f_Y(y) = f_X(x) * |dx/dy|!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 5 of 5 — the final episode of Unit 1 — we conquer transformations of a random variable using the 4-step Jacobian method."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Bonus memory hook: **Single fair die var = 35/12**",
+          "sub_points": [
+            "mu = 3.5 = 7/2  |  E(X^2) = 91/6",
+            "var = 91/6 - 49/4 = 35/12 ≈ 2.917"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep single fair die variance 35 over 12 memorized — it saves two full minutes whenever Q18 shows up."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Always check: **is 0 <= bound <= 1?**",
+          "sub_points": [
+            "If sigma^2/c^2 > 1, lower bound is 0 and upper bound is 1",
+            "Quick 1-second check prevents flipped fractions!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always sanity-check that every final bound sits cleanly between zero and one — and jump into video 5!"
+        }
+      ]
+    }
+  ]
+}

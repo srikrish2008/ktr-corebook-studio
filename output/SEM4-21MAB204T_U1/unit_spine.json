@@ -1,0 +1,96 @@
+{
+  "unit_title": "Random Variables",
+  "semester": "SEM4",
+  "subject_code": "21MAB204T",
+  "unit_tag": "U1",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1: Probability axioms, conditional probability, total probability and Bayes' theorem\nS2: Random variables — discrete vs continuous classification, support, PMF vs PDF conditions\nS3: Discrete PMF and right-continuous step CDF\nS4: Continuous PDF, smooth CDF, normalization, F'(x)=f(x)\nS5: Mathematical expectation, variance, linearity and scaling properties\nS6: Raw moments and central moments up to r=4, skewness and kurtosis\nS7: Moment Generating Function (MGF) — definition, properties and uniqueness\nS8: Worked MGF and moment recovery problems (power series and differentiation)\nS9: Tchebycheff's inequality — statement and proof outline\nS10: Tchebycheff's inequality applications (fair die tosses, exponential and discrete RVs)\nS11: Function of a random variable — change-of-variable method and Jacobian |dx/dy|\nS12: Worked transformations (linear, cubic, trigonometric, many-to-one)",
+  "base_material_name": "unit_ppt.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "Probability Axioms, Random Variables & Discrete PMF/CDF",
+      "pdf_pages": "Pages 2-4",
+      "in_syllabus_pages": [2, 3, 4],
+      "scope_summary": "S1, S2 & S3: Kolmogorov axioms, conditional probability, Bayes' theorem, discrete vs continuous RVs, PMF/PDF conditions, step CDF, and worked 1M/7M/8M PYQs (Q1, Q5, Q8, Q10, Q11, Q13, Q22).",
+      "key_terms": ["Kolmogorov", "conditional probability", "Bayes", "sample space", "discrete", "continuous", "PMF", "PDF", "random variable", "step function", "sum p(x) = 1", "cumulative distribution"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: Continuous PDF, Smooth CDF, Expectation & Variance",
+        "EP 03: Raw/Central Moments & Moment Generating Functions (MGF)",
+        "EP 04: Tchebycheff's Inequality & Universal Bounds",
+        "EP 05: Functions of a Random Variable & Jacobian Method"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "Continuous PDF, Smooth CDF, Expectation & Variance",
+      "pdf_pages": "Pages 5-7",
+      "in_syllabus_pages": [5, 6, 7],
+      "scope_summary": "S4 & S5: Smooth CDF, f(x) = F'(x), CDF properties, E(aX+b), Var(aX+b) = a^2 Var(X), independent sums, and worked PYQs (Q2, Q3, Q4, Q9, Q14, Q19, Q27).",
+      "key_terms": ["dF(x)/dx", "F'(x)", "smooth CDF", "expectation", "Var(aX + b)", "linearity", "standard deviation"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Probability Axioms & Discrete PMF/CDF tables",
+        "EP 03: Raw/Central Moments & Moment Generating Functions (MGF)",
+        "EP 04: Tchebycheff's Inequality & Universal Bounds",
+        "EP 05: Functions of a Random Variable & Jacobian Method"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Raw & Central Moments and Moment Generating Functions",
+      "pdf_pages": "Pages 8-10",
+      "in_syllabus_pages": [8, 9, 10],
+      "scope_summary": "S6, S7 & S8: Raw moments mu'_r, central moments mu_r (r=0..4), skewness/kurtosis, MGF properties, uniqueness, differentiation vs series expansion, and worked PYQs (Q7, Q15, Q17, Q20, Q24).",
+      "key_terms": ["raw moment", "central moment", "skewness", "kurtosis", "moment generating function", "MGF", "uniqueness", "Maclaurin", "coefficient", "3 / (3 - t)"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Probability Axioms & Discrete PMF/CDF tables",
+        "EP 02: Continuous PDF, Smooth CDF & Variance Linearity",
+        "EP 04: Tchebycheff's Inequality & Universal Bounds",
+        "EP 05: Functions of a Random Variable & Jacobian Method"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "Tchebycheff's Inequality: Proof & Exam Applications",
+      "pdf_pages": "Pages 11",
+      "in_syllabus_pages": [11],
+      "scope_summary": "S9 & S10: Distribution-free upper/lower bounds, continuous proof outline, fair die tosses (n=720, n=300, single die), Exp(1) comparison, discrete RV bound, and worked PYQs (Q6, Q12, Q18, Q23, Q26, Q28).",
+      "key_terms": ["Tchebycheff", "Chebyshev", "1 / k^2", "distribution-free", "720 times", "300 times", "lower bound", "upper bound"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Probability Axioms & Discrete PMF/CDF tables",
+        "EP 02: Continuous PDF, Smooth CDF & Variance Linearity",
+        "EP 03: Raw/Central Moments & Moment Generating Functions (MGF)",
+        "EP 05: Functions of a Random Variable & Jacobian Method"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "Functions of a Random Variable & Jacobian Method",
+      "pdf_pages": "Pages 12-13",
+      "in_syllabus_pages": [12, 13],
+      "scope_summary": "S11 & S12: Change-of-variable algorithm, Jacobian |dx/dy|, support mapping, many-to-one Y=X^2, worked maps (3X+5, 2X^3, sin(pi*X/2), 3X+1), and PYQs (Q16, Q21, Q25).",
+      "key_terms": ["Jacobian", "dx/dy", "change-of-variable", "transformation", "3X + 5", "2X^3", "many-to-one", "sin(pi*X/2)"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Probability Axioms & Discrete PMF/CDF tables",
+        "EP 02: Continuous PDF, Smooth CDF & Variance Linearity",
+        "EP 03: Raw/Central Moments & Moment Generating Functions (MGF)",
+        "EP 04: Tchebycheff's Inequality & Universal Bounds"
+      ]
+    }
+  ]
+}

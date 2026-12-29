@@ -1,0 +1,483 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "Continuous PDF, Smooth CDF, Expectation & Variance",
+  "subtitle": "21MAB204T Unit 1 (S4-S5) · R2021 · f(x)=F'(x), E(aX+b), Var(aX+b)=a^2 Var(X) & PYQs",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 / 6",
+      "expected": 0.1667
+    },
+    {
+      "expr": "2 / 3",
+      "expected": 0.6667
+    },
+    {
+      "expr": "8 / 9",
+      "expected": 0.8889
+    },
+    {
+      "expr": "1 / 4",
+      "expected": 0.25
+    },
+    {
+      "expr": "2**2",
+      "expected": 4
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Smooth Densities & The Power of Linearity",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "From **sums to integrals**: Continuous PDF & Smooth CDF",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S4 & S5",
+            "Covers Q2, Q3, Q4, Q9, Q14, Q19 (4M) & Q27 (7M)"
+          ],
+          "equation": "f(x) = dF(x)/dx   <=>   F(x) = int_-inf^x f(t) dt",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 1, Random Variables, video 2 of 5, Regulation R2021. When measurements like server latency, component lifetime, or voltage vary continuously across an interval, discrete sums turn smoothly into definite integrals. In this episode we master continuous PDFs, smooth CDFs, and the linearity and scaling laws of mathematical expectation and variance — solving seven authentic exam questions including the 4-mark Q19 and 7-mark Q27 step by step."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "4 Axioms of Every **Valid Smooth CDF F(x)**",
+          "sub_points": [
+            "1. Bounds: 0 <= F(x) <= 1 for all real x",
+            "2. Limits: F(-inf) = 0  and  F(+inf) = 1",
+            "3. Non-decreasing: x1 < x2  =>  F(x1) <= F(x2)",
+            "4. Right-continuous: lim(h->0+) F(x + h) = F(x)"
+          ],
+          "equation": "P(a <= X <= b) = F(b) - F(a)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every valid cumulative distribution function obeys four universal laws: it stays bounded between zero and one, approaches zero at minus infinity and one at plus infinity, never decreases as x moves right, and is right-continuous everywhere. For continuous random variables, interval probability simply equals F of b minus F of a, and strict versus inclusive endpoints give the exact same number. Think of the CDF geometrically: it tracks the running area shaded under the PDF curve strictly to the left of x. As x slides from minus infinity to plus infinity, the shaded area starts at zero, grows steadily wherever f of x is positive, and settles permanently at one once x passes the right edge of the support."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Fast **1M MCQs**: **Q4** (CDF->PDF) & **Q14** (PDF->CDF)",
+          "sub_points": [
+            "Q4: F(x) = 1 - e^(-x) (x >= 0) -> differentiate -> f(x) = e^(-x)",
+            "Q14: f(x) = 3x^2 (0 < x < 1) -> integrate -> F(x) = x^3"
+          ],
+          "equation": "d/dx (1 - e^-x) = e^-x   |   int_0^x 3t^2 dt = x^3",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch how effortlessly you grab one-mark MCQs Q4 and Q14: in Q4, differentiating F of x equals 1 minus e to the minus x immediately gives f of x equals e to the minus x for x greater than or equal to zero, and zero otherwise. In Q14, integrating f of t equals 3 t squared from 0 to x gives F of x equals x cubed on 0 to 1, jumping from 0 below and flat at 1 above."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S4",
+      "title": "Worked Continuous PDF & CDF: Q27 (7M) & Q19 (4M)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "CONTINUOUS PYQ SOLVING WORKFLOW",
+        "nodes": [
+          {
+            "label": "Normalize",
+            "sublabel": "int f(x) dx = 1 -> k",
+            "color": "cyan"
+          },
+          {
+            "label": "Find F(x)/f(x)",
+            "sublabel": "Integrate or d/dx",
+            "color": "amber"
+          },
+          {
+            "label": "Moments / Cond.",
+            "sublabel": "E(X) & F(b)-F(a)",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "support only",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "evaluate",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q27 (7M)**: **F(x) = x^2** on **[0, 1]** (0 below, 1 above)",
+          "sub_points": [
+            "(i) f(x) = F'(x) = 2x  (0 <= x <= 1; 0 otherwise)",
+            "(ii) E(X) = int_0^1 x*(2x) dx = [2x^3 / 3]_0^1 = 2 / 3",
+            "(iv) P(X <= 1/2) = F(1/2) = (1/2)^2 = 1 / 4 = 0.25"
+          ],
+          "equation": "f(x) = 2x   |   E(X) = 2/3   |   P(X <= 1/2) = 1/4",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Work through seven-mark exam problem Q27 line by line. We are given F of x equals x squared on 0 to 1, zero below zero, and one above one. Part one: differentiate to get the PDF f of x equals 2x for 0 less than or equal to x less than or equal to 1, and zero otherwise. Notice F of 0 is 0 and F of 1 is 1, confirming continuity! Part two: expected value E of X integrates x times 2x from 0 to 1, giving 2 x cubed over 3 evaluated from 0 to 1, equal to 2 over 3. Part four: P of X less than or equal to 1/2 reads straight from the CDF: F of 1/2 equals 1/2 squared equals 1/4, or 0 point 2 5. Notice how quickly you can cross-check the integral of f of x equals 2x from 0 to 1: the triangle has base 1 and height 2, so its area equals one half times 1 times 2 equals 1 — instant geometry confirmation without touching calculus!"
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q27 iii**): **P(X > 1/4 | X < 3/4)**?",
+          "sub_points": [
+            "Numerator: F(3/4) - F(1/4)",
+            "Denominator: F(3/4)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and compute part three of Q27: P of X greater than 1/4 given X less than 3/4 using F of x equals x squared."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **(9/16 - 1/16) / (9/16) = 8 / 9**!",
+          "sub_points": [
+            "F(3/4) = 9/16  |  F(1/4) = 1/16",
+            "Intersection (1/4, 3/4) has prob. 8/16 -> divide by 9/16 = 8/9"
+          ],
+          "equation": "P(X > 1/4 | X < 3/4) = 8 / 9",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "F of 3/4 is 9 over 16 and F of 1/4 is 1 over 16. Subtracting gives numerator 8 over 16, divided by denominator 9 over 16 cancels the 16 cleanly to give 8 over 9."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q19 (4M)**: **f(x) = k(x - x^2)** on **[0, 1]**",
+          "sub_points": [
+            "(i) k * [x^2/2 - x^3/3]_0^1 = k*(1/6) = 1 -> k = 6",
+            "(ii) mu'_r = 6 * int_0^1 (x^(r+1) - x^(r+2)) dx = 6 / [(r+2)(r+3)]",
+            "Set r = 1 -> Mean = 6 / (3 * 4) = 1 / 2 = 0.5 (symmetric!)"
+          ],
+          "equation": "k = 6   |   mu'_r = 6 / [(r+2)(r+3)]   |   Mean = 0.5",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check four-mark problem Q19: f of x equals k times x minus x squared on 0 to 1. Integrating x minus x squared from 0 to 1 gives 1/2 minus 1/3 equals 1/6, so k equals 6. Next compute the general r-th raw moment: 6 times integral of x to the r plus 1 minus x to the r plus 2 gives 6 times 1 over r plus 2 minus 1 over r plus 3. Combining over a common denominator simplifies neatly to 6 over quantity r plus 2 times r plus 3. Plugging r equals 1 yields mean 6 over 12 equals 1/2 — matching the exact symmetry of the parabola around x equals 0 point 5!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S5",
+      "title": "Mathematical Expectation & Variance Linearity Laws",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "EXPECTATION VS VARIANCE PROPERTIES",
+        "left_title": "Expectation E(.)",
+        "right_title": "Variance Var(.)",
+        "rows": [
+          {
+            "left": "E(k) = k  (Q2, 1M)",
+            "right": "Var(k) = 0  (no spread!)"
+          },
+          {
+            "left": "E(aX + b) = a*E(X) + b",
+            "right": "Var(aX + b) = a^2 * Var(X)  (Q9)"
+          },
+          {
+            "left": "E(X +/- Y) = E(X) +/- E(Y) always",
+            "right": "Indep: Var(aX +/- bY) = a^2 Var(X) + b^2 Var(Y)"
+          },
+          {
+            "left": "Center of mass (same unit as X)",
+            "right": "Squared spread (unit^2); SD = sqrt(Var)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Core Definitions: **mu = E(X)** & **sigma^2 = Var(X)**",
+          "sub_points": [
+            "E(X) = int x * f(x) dx  (center of mass of distribution)",
+            "Var(X) = E[(X - mu)^2] = E(X^2) - [E(X)]^2 >= 0",
+            "SD sigma = sqrt(Var(X)) restores original unit of X"
+          ],
+          "equation": "Var(X) = E(X^2) - [E(X)]^2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Expectation E of X is the probability-weighted center of mass of a distribution, while variance measures the average squared distance from that mean. In exams, almost always compute variance using the shortcut formula E of X squared minus square of E of X — it avoids subtracting fractional means inside every integral or table row. Remember that variance is always non-negative, equaling zero only when X is a pure constant. Watch the physical unit check too: if waiting time X is measured in milliseconds, then mean E of X is in milliseconds, variance Var of X is in milliseconds squared, and standard deviation sigma brings the spread right back into milliseconds so you can compare mu and sigma directly."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Fast **1M MCQs**: **Q2, Q3 & Q9**",
+          "sub_points": [
+            "Q2: E(k) = k for any constant k",
+            "Q9: Var(aX + b) = a^2 * Var(X) (shift b disappears!)",
+            "Q3: Var(2X + 3) = 2^2 * Var(X) = 4 * Var(X)"
+          ],
+          "equation": "Var(2X + 3) = 4 * Var(X)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how quickly three 1M MCQs collapse using linearity: E of a constant k equals k, Var of a X plus b equals a squared times Var of X, and therefore Var of 2 X plus 3 equals 2 squared times Var of X, which is 4 times Var of X. Adding constant 3 shifts the entire distribution rigidly sideways without stretching its spread at all."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Var(X - Y) = Var(X) + Var(Y)** (indep.)!",
+          "sub_points": [
+            "Even for a DIFFERENCE, variances ADD because (-1)^2 = +1!",
+            "Never subtract variances for independent random variables"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch this classic sign trap for independent random variables: when taking a difference X minus Y, the mean subtracts, E of X minus E of Y, yet the variances still add because minus one squared equals plus one. Uncertainties always compound!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "LOTUS & CHECK",
+      "title": "LOTUS & Three Classic Integration Traps",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Law of the Unconscious Statistician (LOTUS)**",
+          "sub_points": [
+            "E[g(X)] = int g(x) * f(x) dx  (continuous)",
+            "E[g(X)] = sum g(x) * p(x)  (discrete)",
+            "Saves huge time: no need to derive PDF of Y = g(X)!"
+          ],
+          "equation": "E(X^2) = int x^2 * f(x) dx",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "To compute the expectation of any function g of X — especially X squared when finding variance — simply insert g of x straight beside f of x inside the integral. You do not need to find the new distribution of g of X first. In practical engineering exams, LOTUS lets you calculate expected power proportional to voltage squared or expected queueing delay without ever deriving a messy intermediate distribution."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "3 Quick Sanity Checks Before Moving On",
+          "sub_points": [
+            "1. Restrict limits ONLY to support where f(x) > 0",
+            "2. Verify F(lower) = 0 and F(upper) = 1 (catches missing +C!)",
+            "3. Mean E(X) must lie strictly inside [min X, max X]"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Run these three two-second sanity checks after every continuous PDF problem: restrict integration limits strictly to the active support, confirm your piecewise CDF hits zero at the left endpoint and one at the right endpoint, and verify your computed mean sits comfortably inside the support interval."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick Check on **Q27**: Find **Var(X)** for **f(x) = 2x** on [0,1]",
+          "sub_points": [
+            "E(X^2) = int_0^1 x^2*(2x) dx = [x^4 / 2]_0^1 = 1/2",
+            "Var(X) = 1/2 - (2/3)^2 = 1/2 - 4/9 = 1 / 18 ≈ 0.0556"
+          ],
+          "equation": "Var(X) = 1/2 - 4/9 = 1 / 18",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Testing variance on Q27 takes ten seconds: E of X squared integrates 2 x cubed from 0 to 1, giving 1/2. Subtracting the squared mean 4/9 yields 9/18 minus 8/18 equals 1 over 18 — positive and neatly inside 0 to 1."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MEDIAN & QUARTILES",
+      "title": "Median & Quartiles from a Smooth CDF",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "How to solve **Median m** and **Quartiles Q1, Q3**",
+          "sub_points": [
+            "Median m: solve F(m) = 0.5  (50% area left, 50% right)",
+            "Lower quartile Q1: F(Q1) = 0.25  |  Upper Q3: F(Q3) = 0.75"
+          ],
+          "equation": "F(m) = 1/2   |   F(Q1) = 1/4   |   F(Q3) = 3/4",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Once you have a smooth CDF F of x, finding the median or quartiles takes just one algebra line: set F of m equal to 0 point 5 for the median, 0 point 2 5 for the lower quartile, and 0 point 7 5 for the upper quartile. For Q27 where F of x equals x squared, the median solves m squared equals 0 point 5, giving m equals 1 over root 2, about 0 point 7 0 7. You can verify any quartile or median geometrically by checking that the cumulative curve crosses 0 point 2 5, 0 point 5, and 0 point 7 5 in strictly increasing x order. Because Q27 curves upward as x squared, the median 0 point 7 0 7 sits noticeably right of 0 point 5, matching the heavier mass near x equals 1."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q2, Q3, Q4, Q9, Q14, Q19, Q27",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q2 (E(k)), Q3 (Var 2X+3), Q4, Q9, Q14",
+          "sub_points": [
+            "Expect at least 2 of these exact formulas on every End-Sem",
+            "Always write '0 otherwise' beside piecewise f(x)!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Five separate 1M questions in the PYQ bank hit these exact relations — quick derivative, quick integral, constant expectation, and variance scaling. Double-check your negative sign and square factor a squared before ticking an MCQ option."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "4M",
+          "text": "**4M & 7M** — Q19 (k=6, mu'_r) & Q27 (F=x^2, 8/9)",
+          "sub_points": [
+            "Show normalization, explicit limits & simplified fractions",
+            "Keep checking that mean lies inside support & Var >= 0"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "On 4M and 7M continuous problems, examiners award full credit for clear limits, exact fractions like 1/6, 2/3, and 8/9, and explicit piecewise definitions."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Continuous PDF, CDF & Variance",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A continuous RV obeys f(x) = F'(x) >= 0 with total area 1; expectation scales linearly while variance scales by a^2 and ignores shift b.",
+        "core_formula": "F'(x)=f(x) | E(aX+b)=aE(X)+b | Var(aX+b)=a^2 Var(X) | Var(X)=E(X^2)-[E(X)]^2",
+        "mini_flow": [
+          "Normalize k",
+          "Smooth F(x)",
+          "E(X) & E(X^2)",
+          "a^2 Var(X)"
+        ],
+        "top_exam_trap": "Var(aX + b) = a^2 * Var(X) — constant b drops out, and scaling a is SQUARED!"
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Continuous PDF & Variance** cheat sheet",
+          "sub_points": [
+            "P(a <= X <= b) = F(b) - F(a)  |  P(X = c) = 0",
+            "E(k) = k  |  Var(k) = 0  |  Var(X) >= 0"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this cheat sheet covering continuous PDFs, smooth CDFs, expectation, and variance scaling."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **Var(X - Y) = Var(X) + Var(Y)** (indep.)",
+          "sub_points": [
+            "Median m satisfies F(m) = 0.5",
+            "Piecewise CDF must satisfy F(lower)=0, F(upper)=1"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember variances always add even when subtracting independent variables."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 5**: Moments & MGF",
+          "sub_points": [
+            "Never forget to square 'a' in Var(aX + b) = a^2 Var(X)",
+            "Next: raw/central moments, MGF series & Q17/Q20/Q24!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 3 of 5, we unlock raw and central moments up to order four and use Moment Generating Functions to recover mean, variance, and skewness in half the time."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Fast exam sanity check: **F(x) is non-decreasing!**",
+          "sub_points": [
+            "Negative slope anywhere means f(x) < 0 -> error!",
+            "Always confirm derivative stays >= 0 on support"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always confirm F of x never dips downward — its derivative f of x must remain non-negative everywhere."
+        }
+      ]
+    }
+  ]
+}

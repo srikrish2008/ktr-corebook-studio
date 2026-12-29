@@ -1,0 +1,388 @@
+{
+  "course_code": "21MAB204T",
+  "course_title": "Probability and Queueing Theory",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U1",
+  "title": "Random Variables",
+  "count": 28,
+  "questions": [
+    {
+      "id": "Q1",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Discrete PMF",
+      "question": "If X takes values 0, 1, 2, 3 with probabilities a, 2a, 5a, 7a respectively, find the value of a.",
+      "answer_points": [
+        "Total probability condition: Σ p(x) = 1 ⇒ a + 2a + 5a + 7a = 1.",
+        "15a = 1 ⇒ a = 1/15."
+      ]
+    },
+    {
+      "id": "Q2",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Expectation",
+      "question": "State the value of E(k) where k is a constant.",
+      "answer_points": [
+        "E(k) = Σ k · p(x) = k · Σ p(x) = k · 1 = k."
+      ]
+    },
+    {
+      "id": "Q3",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Variance",
+      "question": "Evaluate Var(2X + 3) in terms of Var(X).",
+      "answer_points": [
+        "Using Var(aX + b) = a² · Var(X) (shift invariance).",
+        "Var(2X + 3) = 2² Var(X) = 4 Var(X)."
+      ]
+    },
+    {
+      "id": "Q4",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "CDF to PDF",
+      "question": "If F(x) = 1 − e^(−x) for x ≥ 0 (and 0 for x < 0), find the PDF f(x).",
+      "answer_points": [
+        "f(x) = dF(x)/dx = d/dx (1 − e^(−x)) = e^(−x), x ≥ 0 (and 0 otherwise)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Discrete PMF & CDF",
+      "question": "A discrete random variable X has values x = 0, 1, 2, 3, 4, 5, 6, 7, 8 with probabilities a, 3a, 5a, 7a, 9a, 11a, 13a, 15a, 17a. Find (i) a, (ii) P(X < 3), (iii) P(0 < X < 3), and (iv) the cumulative distribution function F(x).",
+      "answer_points": [
+        "(i) Sum of first 9 odd multiples: (1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17)a = 81a = 1 ⇒ a = 1/81.",
+        "(ii) P(X < 3) = P(X=0) + P(X=1) + P(X=2) = (1 + 3 + 5)/81 = 9/81 = 1/9.",
+        "(iii) P(0 < X < 3) = P(X=1) + P(X=2) = (3 + 5)/81 = 8/81.",
+        "(iv) Cumulative sums F(x_i) = (i+1)² / 81 for x = 0..8 (see table below); F(x) = 0 for x < 0 and 1 for x ≥ 8."
+      ]
+    },
+    {
+      "id": "Q6",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Tchebycheff's Inequality",
+      "question": "A fair die is tossed 720 times. Use Tchebycheff's inequality to find a lower bound for the probability of getting 100 to 140 sixes.",
+      "answer_points": [
+        "Let X = number of sixes in n = 720 tosses; success probability p = 1/6, q = 5/6.",
+        "Mean μ = np = 720 × (1/6) = 120; Variance σ² = npq = 720 × (1/6) × (5/6) = 100 ⇒ σ = 10.",
+        "Event 100 ≤ X ≤ 140 ⇔ |X − 120| ≤ 20 ⇔ |X − μ| ≤ kσ with kσ = 20 ⇒ k = 2.",
+        "By Tchebycheff's inequality: P(|X − μ| ≤ kσ) ≥ 1 − 1/k² = 1 − 1/4 = 3/4 = 0.75 (75%)."
+      ]
+    },
+    {
+      "id": "Q7",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Moments",
+      "question": "What is the first raw moment about the origin μ'₁?",
+      "answer_points": [
+        "μ'₁ = E(X) = Mean of the random variable X."
+      ]
+    },
+    {
+      "id": "Q8",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Discrete PMF",
+      "question": "State the two necessary and sufficient conditions for p(x) to be a valid PMF.",
+      "answer_points": [
+        "(1) Non-negativity: p(x_i) ≥ 0 for all i. (2) Normalization: Σ_i p(x_i) = 1."
+      ]
+    },
+    {
+      "id": "Q9",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Variance",
+      "question": "State the formula for Var(aX + b) for constants a and b.",
+      "answer_points": [
+        "Var(aX + b) = a² · Var(X)."
+      ]
+    },
+    {
+      "id": "Q10",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Random Variable",
+      "question": "Define a random variable.",
+      "answer_points": [
+        "A real-valued function X : S → R defined on the sample space S of a random experiment."
+      ]
+    },
+    {
+      "id": "Q11",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Discrete PMF & Conditional",
+      "question": "A discrete random variable X has values 0, 1, 2, 3, 4, 5, 6, 7 with probabilities 0, a, 2a, 2a, 3a, a², 2a², 7a² + a. Find (i) a, (ii) P(1.5 < X < 4.5 | X > 2), and (iii) F(x).",
+      "answer_points": [
+        "(i) Σ p(x) = 1 ⇒ 10a² + 9a − 1 = 0 ⇒ (10a − 1)(a + 1) = 0. Since a ≥ 0, a = 1/10 = 0.1.",
+        "Probabilities: 0, 0.1, 0.2, 0.2, 0.3, 0.01, 0.02, 0.17 (sum = 1.00).",
+        "(ii) P(1.5 < X < 4.5 | X > 2) = P(X=3 or X=4) / P(X ≥ 3) = (0.2 + 0.3) / (0.2 + 0.3 + 0.01 + 0.02 + 0.17) = 0.5 / 0.7 = 5/7 ≈ 0.7143.",
+        "(iii) CDF F(x): 0 (x=0), 0.1 (1), 0.3 (2), 0.5 (3), 0.8 (4), 0.81 (5), 0.83 (6), 1.0 (x ≥ 7)."
+      ]
+    },
+    {
+      "id": "Q12",
+      "year": "2025",
+      "paper": "MAY 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Tchebycheff's Inequality",
+      "question": "If X has PDF f(x) = e^(−x) for x ≥ 0 (0 otherwise), find the upper bound on P(|X − 1| ≥ 2) using Tchebycheff's inequality and compare with the exact probability.",
+      "answer_points": [
+        "X ~ Exp(λ=1) ⇒ Mean μ = E(X) = 1, Variance σ² = Var(X) = 1.",
+        "Tchebycheff bound: P(|X − μ| ≥ c) ≤ σ² / c². For c = 2: P(|X − 1| ≥ 2) ≤ 1 / 2² = 1/4 = 0.25.",
+        "Exact probability: |X − 1| ≥ 2 ⇒ X ≤ −1 or X ≥ 3. Since x ≥ 0, P(X ≤ −1) = 0.",
+        "P(X ≥ 3) = ∫[3 to ∞] e^(−x) dx = e^(−3) ≈ 0.0498. Clearly 0.0498 ≤ 0.25, confirming the inequality."
+      ]
+    },
+    {
+      "id": "Q13",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "CDF to PMF",
+      "question": "For a discrete RV with sorted values x₁ < x₂ < …, express P(X = xᵢ) using CDF F.",
+      "answer_points": [
+        "P(X = xᵢ) = F(xᵢ) − F(xᵢ₋₁)."
+      ]
+    },
+    {
+      "id": "Q14",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Continuous CDF",
+      "question": "If f(x) = 3x² for 0 < x < 1 (0 otherwise), find F(x).",
+      "answer_points": [
+        "F(x) = ∫[0 to x] 3t² dt = x³ for 0 < x < 1; 0 for x ≤ 0; 1 for x ≥ 1."
+      ]
+    },
+    {
+      "id": "Q15",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Central Moments",
+      "question": "What does the second central moment μ₂ equal?",
+      "answer_points": [
+        "μ₂ = E[(X − μ)²] = Variance Var(X) = σ²."
+      ]
+    },
+    {
+      "id": "Q16",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Function of RV",
+      "question": "If X has PDF f_X(x) = 1/2 for −1 < x < 1, find the PDF of Y = sin(πX/2).",
+      "answer_points": [
+        "x = (2/π) sin⁻¹(y) ⇒ |dx/dy| = 2 / (π √(1 − y²)).",
+        "f_Y(y) = f_X(x) |dx/dy| = 1 / (π √(1 − y²)), for −1 < y < 1."
+      ]
+    },
+    {
+      "id": "Q17",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "MGF & Moments",
+      "question": "The moments of a random variable X about the origin are μ'_r = (r + 1)! · 2^r. Find (i) MGF M_X(t), (ii) mean, (iii) variance, and (iv) third central moment μ₃.",
+      "answer_points": [
+        "(i) M_X(t) = Σ[r=0 to ∞] μ'_r t^r / r! = Σ (r+1) (2t)^r = (1 − 2t)^(−2), valid for |t| < 1/2.",
+        "(ii) μ'_1 = 2! · 2¹ = 4 ⇒ Mean μ = 4.",
+        "(iii) μ'_2 = 3! · 2² = 24 ⇒ Variance μ₂ = μ'_2 − (μ'_1)² = 24 − 16 = 8.",
+        "(iv) μ'_3 = 4! · 2³ = 192 ⇒ μ₃ = μ'_3 − 3μ'_2 μ'_1 + 2(μ'_1)³ = 192 − 3(24)(4) + 2(64) = 192 − 288 + 128 = 32."
+      ]
+    },
+    {
+      "id": "Q18",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Tchebycheff's Inequality",
+      "question": "If X is the number obtained in a single throw of a fair die, find the upper bound for P(|X − μ| > 2.5) using Tchebycheff's inequality and compare with the actual probability.",
+      "answer_points": [
+        "X ∈ {1,2,3,4,5,6}, each with probability 1/6.",
+        "μ = E(X) = 21/6 = 3.5; E(X²) = (1+4+9+16+25+36)/6 = 91/6 ⇒ σ² = 91/6 − (3.5)² = 35/12 ≈ 2.9167.",
+        "Tchebycheff bound: P(|X − μ| > 2.5) ≤ σ² / (2.5)² = (35/12) / 6.25 = 7/15 ≈ 0.4667.",
+        "Actual: for |X − 3.5| ≥ 2.5, X ∈ {1, 6} gives P = 2/6 = 0.3333 ≤ 0.4667 (for strict > 2.5, P = 0 ≤ 0.4667)."
+      ]
+    },
+    {
+      "id": "Q19",
+      "year": "2022",
+      "paper": "CLAT-1 A1 ODD",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Continuous PDF & Moments",
+      "question": "Let X be a continuous RV with PDF f(x) = k(x − x²), 0 ≤ x ≤ 1 (0 otherwise). Find (i) k, (ii) μ'_r, and hence the mean.",
+      "answer_points": [
+        "(i) ∫[0 to 1] k(x − x²) dx = k(1/2 − 1/3) = k/6 = 1 ⇒ k = 6.",
+        "(ii) μ'_r = 6 ∫[0 to 1] (x^(r+1) − x^(r+2)) dx = 6[1/(r+2) − 1/(r+3)] = 6 / [(r+2)(r+3)].",
+        "Mean (r = 1): μ'_1 = 6 / (3 × 4) = 1/2 = 0.5."
+      ]
+    },
+    {
+      "id": "Q20",
+      "year": "2022",
+      "paper": "CLAT-1 A1 ODD",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "MGF (Discrete)",
+      "question": "If RV X takes values −1, 0, 1 with equal probabilities 1/3, find the MGF of X and hence find the mean and variance.",
+      "answer_points": [
+        "M_X(t) = E(e^(tX)) = (1/3)(e^(−t) + 1 + e^t) = (1 + 2 cosh t) / 3.",
+        "M'_X(t) = (e^t − e^(−t))/3 ⇒ Mean = M'_X(0) = 0.",
+        "M''_X(t) = (e^t + e^(−t))/3 ⇒ E(X²) = M''_X(0) = 2/3 ⇒ Var(X) = 2/3 − 0 = 2/3."
+      ]
+    },
+    {
+      "id": "Q21",
+      "year": "2022",
+      "paper": "CLAT-1 A1 ODD",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Function of RV",
+      "question": "If X has PDF f(x) = e^(−x) for x > 0 (0 otherwise), find the PDF of Y = 3X + 5.",
+      "answer_points": [
+        "y = 3x + 5 ⇒ x = (y − 5)/3, dx/dy = 1/3. Range: x > 0 ⇒ y > 5.",
+        "f_Y(y) = f_X(x) |dx/dy| = (1/3) e^(−(y−5)/3), for y > 5 (0 otherwise)."
+      ]
+    },
+    {
+      "id": "Q22",
+      "year": "2022",
+      "paper": "CLAT-1 A1 ODD",
+      "marks": "7M",
+      "unit": "U1",
+      "topic": "Discrete PMF & CDF",
+      "question": "A discrete RV X has x = 1, 2, 3, 4 with p(x) = 15k, 10k, 30k, 6k. Find (i) k, (ii) E(X), (iii) P(X > 2 | X < 4), and (iv) F(x).",
+      "answer_points": [
+        "(i) (15 + 10 + 30 + 6)k = 61k = 1 ⇒ k = 1/61.",
+        "(ii) E(X) = [1(15) + 2(10) + 3(30) + 4(6)] / 61 = 149/61 ≈ 2.4426.",
+        "(iii) P(X > 2 | X < 4) = P(X=3) / P(X ≤ 3) = 30k / 55k = 6/11 ≈ 0.5455.",
+        "(iv) F(x): 0 (x<1), 15/61 (1≤x<2), 25/61 (2≤x<3), 55/61 (3≤x<4), 1 (x≥4)."
+      ]
+    },
+    {
+      "id": "Q23",
+      "year": "2022",
+      "paper": "CLAT-1 A1 ODD",
+      "marks": "6M",
+      "unit": "U1",
+      "topic": "Tchebycheff's Inequality",
+      "question": "A fair die is tossed 300 times. Use Tchebycheff's inequality to find a lower bound for the probability of getting 40 to 60 fours.",
+      "answer_points": [
+        "μ = np = 300 × (1/6) = 50; σ² = npq = 300 × (5/36) = 125/3 ≈ 41.6667.",
+        "Event 40 ≤ X ≤ 60 ⇔ |X − 50| ≤ 10 (c = 10).",
+        "P(|X − μ| ≤ c) ≥ 1 − σ² / c² = 1 − (125/3)/100 = 1 − 5/12 = 7/12 ≈ 0.5833 (58.33%)."
+      ]
+    },
+    {
+      "id": "Q24",
+      "year": "2022",
+      "paper": "CLAT-1 A1 EVEN",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "MGF to Central Moments",
+      "question": "If a random variable X has MGF M_X(t) = 3 / (3 − t), obtain the mean, variance, and third central moment μ₃.",
+      "answer_points": [
+        "Rewrite M_X(t) = (1 − t/3)^(−1) = 1 + (t/3) + (t/3)² + (t/3)³ + … (Exp with λ = 3).",
+        "Raw moments: μ'_1 = 1/3, μ'_2 = 2/9, μ'_3 = 6/27 = 2/9.",
+        "Mean = 1/3; Variance μ₂ = 2/9 − 1/9 = 1/9; μ₃ = 2/9 − 3(2/9)(1/3) + 2(1/27) = 2/27."
+      ]
+    },
+    {
+      "id": "Q25",
+      "year": "2022",
+      "paper": "CLAT-1 A1 EVEN",
+      "marks": "4M",
+      "unit": "U1",
+      "topic": "Function of RV",
+      "question": "If X has PDF f(x) = 2x for 0 < x < 1 (0 otherwise), find the PDF of Y = 2X³.",
+      "answer_points": [
+        "x = (y/2)^(1/3), dx/dy = (1/6)(y/2)^(−2/3). Range: 0 < y < 2.",
+        "f_Y(y) = 2(y/2)^(1/3) · (1/6)(y/2)^(−2/3) = (1/3)(y/2)^(−1/3), 0 < y < 2."
+      ]
+    },
+    {
+      "id": "Q26",
+      "year": "2022",
+      "paper": "CLAT-1 A2 ODD",
+      "marks": "6M",
+      "unit": "U1",
+      "topic": "Tchebycheff's Inequality",
+      "question": "A fair die is tossed 720 times. Use Tchebycheff's inequality to find a lower bound for getting 90 to 150 fives.",
+      "answer_points": [
+        "μ = 720 × (1/6) = 120; σ² = 720 × (1/6)(5/6) = 100 ⇒ σ = 10.",
+        "90 ≤ X ≤ 150 ⇔ |X − 120| ≤ 30 = 3σ (k = 3).",
+        "P(|X − μ| ≤ 3σ) ≥ 1 − 1/3² = 8/9 ≈ 0.8889 (88.89%)."
+      ]
+    },
+    {
+      "id": "Q27",
+      "year": "2022",
+      "paper": "CLAT-1 A2 EVEN",
+      "marks": "7M",
+      "unit": "U1",
+      "topic": "Continuous CDF",
+      "question": "The CDF of X is F(x) = 0 (x<0), x² (0≤x≤1), 1 (x>1). Find (i) f(x), (ii) E(X), (iii) P(X > 1/4 | X < 3/4), and (iv) P(X ≤ 1/2).",
+      "answer_points": [
+        "(i) f(x) = F'(x) = 2x for 0 ≤ x ≤ 1 (0 otherwise).",
+        "(ii) E(X) = ∫[0 to 1] 2x² dx = 2/3 ≈ 0.6667.",
+        "(iii) P(1/4 < X < 3/4) / P(X < 3/4) = [(3/4)² − (1/4)²] / (3/4)² = (8/16)/(9/16) = 8/9 ≈ 0.8889.",
+        "(iv) P(X ≤ 1/2) = F(1/2) = (1/2)² = 1/4 = 0.25."
+      ]
+    },
+    {
+      "id": "Q28",
+      "year": "2022",
+      "paper": "CLAT-1 A2 EVEN",
+      "marks": "6M",
+      "unit": "U1",
+      "topic": "Tchebycheff's Inequality",
+      "question": "A discrete RV takes values 1, 2, 3 with probabilities 1/18, 16/18, 1/18. Evaluate P(|X − μ| ≥ 2σ) using Tchebycheff's inequality.",
+      "answer_points": [
+        "μ = (1 + 32 + 3)/18 = 2. E(X²) = (1 + 64 + 9)/18 = 74/18 = 37/9.",
+        "σ² = 37/9 − 4 = 1/9 ⇒ σ = 1/3.",
+        "By Tchebycheff's inequality with k = 2: P(|X − μ| ≥ 2σ) ≤ 1/2² = 1/4 = 0.25 (actual = 2/18 = 1/9)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Course Code: 21MAB204T
+Course Title: Probability and Queueing Theory
+Regulation: R2021
+Unit 1: Random Variables
+
+S1: Probability axioms, conditional probability, total probability and Bayes' theorem
+S2: Random variables — discrete vs continuous classification, support, PMF vs PDF conditions
+S3: Discrete PMF and right-continuous step CDF
+S4: Continuous PDF, smooth CDF, normalization, F'(x)=f(x)
+S5: Mathematical expectation, variance, linearity and scaling properties
+S6: Raw moments and central moments up to r=4, skewness and kurtosis
+S7: Moment Generating Function (MGF) — definition, properties and uniqueness
+S8: Worked MGF and moment recovery problems (power series and differentiation)
+S9: Tchebycheff's inequality — statement and proof outline
+S10: Tchebycheff's inequality applications (fair die tosses, exponential and discrete RVs)
+S11: Function of a random variable — change-of-variable method and Jacobian |dx/dy|
+S12: Worked transformations (linear, cubic, trigonometric, many-to-one)

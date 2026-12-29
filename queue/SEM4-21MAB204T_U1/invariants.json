@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "course_code": "21MAB204T",
+  "course_title": "Probability and Queueing Theory",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U1",
+  "unit_title": "Random Variables",
+  "sessions": [
+    {
+      "id": "S1",
+      "type": "L",
+      "title": "Probability axioms, conditional probability and Bayes' theorem",
+      "keywords": ["Kolmogorov", "conditional probability", "Bayes", "sample space"]
+    },
+    {
+      "id": "S2",
+      "type": "L",
+      "title": "Random variables: discrete vs continuous",
+      "keywords": ["discrete", "continuous", "PMF", "PDF", "random variable"]
+    },
+    {
+      "id": "S3",
+      "type": "L",
+      "title": "Discrete PMF and step CDF",
+      "keywords": ["step function", "sum p(x) = 1", "cumulative distribution"]
+    },
+    {
+      "id": "S4",
+      "type": "L",
+      "title": "Continuous PDF and smooth CDF",
+      "keywords": ["dF(x)/dx", "F'(x)", "smooth CDF"]
+    },
+    {
+      "id": "S5",
+      "type": "L",
+      "title": "Mathematical expectation and variance",
+      "keywords": ["expectation", "Var(aX + b)", "linearity", "standard deviation"]
+    },
+    {
+      "id": "S6",
+      "type": "L",
+      "title": "Raw and central moments",
+      "keywords": ["raw moment", "central moment", "skewness", "kurtosis"]
+    },
+    {
+      "id": "S7",
+      "type": "L",
+      "title": "Moment Generating Function (MGF)",
+      "keywords": ["moment generating function", "MGF", "uniqueness"]
+    },
+    {
+      "id": "S8",
+      "type": "L",
+      "title": "Worked MGF and moment recovery",
+      "keywords": ["Maclaurin", "coefficient", "3 / (3 - t)"]
+    },
+    {
+      "id": "S9",
+      "type": "L",
+      "title": "Tchebycheff's inequality statement and proof",
+      "keywords": ["Tchebycheff", "Chebyshev", "1 / k^2", "distribution-free"]
+    },
+    {
+      "id": "S10",
+      "type": "L",
+      "title": "Tchebycheff's inequality applications",
+      "keywords": ["720 times", "300 times", "lower bound", "upper bound"]
+    },
+    {
+      "id": "S11",
+      "type": "L",
+      "title": "Function of a random variable (Jacobian)",
+      "keywords": ["Jacobian", "dx/dy", "change-of-variable", "transformation"]
+    },
+    {
+      "id": "S12",
+      "type": "L",
+      "title": "Worked transformations and support mapping",
+      "keywords": ["3X + 5", "2X^3", "many-to-one", "sin(pi*X/2)"]
+    }
+  ],
+  "canonical_formulas": {
+    "variance_scaling": "Var(aX + b) = a^2 * Var(X)",
+    "expectation_scaling": "E(aX + b) = a * E(X) + b",
+    "central_moments": "mu2 = mu'2 - (mu'1)^2; mu3 = mu'3 - 3*mu'2*mu'1 + 2*(mu'1)^3",
+    "mgf": "M_X(t) = E(e^(tX)), M_{aX+b}(t) = e^(bt) * M_X(at)",
+    "tchebycheff_tail": "P(|X - mu| >= k*sigma) <= 1 / k^2",
+    "tchebycheff_center": "P(|X - mu| <= k*sigma) >= 1 - 1 / k^2",
+    "transformation_1d": "f_Y(y) = f_X(x) * |dx / dy|"
+  },
+  "banned_confusions": [
+    {
+      "id": "variance_linear_shift_bug",
+      "context": "Var(aX + b)",
+      "banned_patterns": ["Var(aX + b) = a * Var(X) + b", "Var(aX + b) = a*Var(X) + b", "Var(2X + 3) = 2*Var(X) + 3"],
+      "reason": "Adding constant b does not change variance, and scaling by a multiplies variance by a^2: Var(aX + b) = a^2 * Var(X)."
+    },
+    {
+      "id": "pdf_max_one_myth",
+      "context": "PDF",
+      "banned_patterns": ["PDF f(x) cannot exceed 1", "f(x) <= 1 always"],
+      "reason": "A continuous PDF value f(x) can exceed 1; only its total integral must equal 1."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2026",
+    "R2025",
+    "R2024"
+  ]
+}

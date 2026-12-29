@@ -1,0 +1,496 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Raw & Central Moments and Moment Generating Functions",
+  "subtitle": "21MAB204T Unit 1 (S6-S8) · R2021 · mu'_r, mu_r, MGF Series, Uniqueness & Q17/Q20/Q24",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "2 * 2",
+      "expected": 4
+    },
+    {
+      "expr": "6 * 4",
+      "expected": 24
+    },
+    {
+      "expr": "24 * 8",
+      "expected": 192
+    },
+    {
+      "expr": "24 - 16",
+      "expected": 8
+    },
+    {
+      "expr": "192 - 3 * 24 * 4 + 2 * 64",
+      "expected": 32
+    },
+    {
+      "expr": "2/9 - 1/9",
+      "expected": 0.1111
+    },
+    {
+      "expr": "2/9 - 3*(2/9)*(1/3) + 2/27",
+      "expected": 0.0741
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Summarizing Every Distribution Shape with Moments & MGF",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "One function **M_X(t)** encodes **ALL moments forever!**",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S6, S7 & S8",
+            "Covers Q7, Q15, Q17 (8M), Q20 (4M) & Q24 (4M)"
+          ],
+          "equation": "M_X(t) = E(e^(tX)) = sum (mu'_r * t^r / r!)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 1, Random Variables, video 3 of 5, Regulation R2021. Mean and variance tell you where a distribution sits and how wide it spreads, but they cannot tell you whether it leans left, leans right, or carries heavy outlier tails. Moments measure every single shape feature — and the Moment Generating Function packages infinitely many raw moments into one tiny algebraic expression. Today we master sessions S6, S7, and S8, solving the high-yield 8-mark Q17, 4-mark Q20, and 4-mark Q24 cleanly."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Raw Moments (mu'_r)** vs **Central Moments (mu_r)**",
+          "sub_points": [
+            "r-th Raw Moment (about origin): mu'_r = E(X^r)",
+            "r-th Central Moment (about mean): mu_r = E[(X - mu)^r]",
+            "Q7 (1M): mu'_1 = E(X) = Mean  |  Q15 (1M): mu_2 = Var(X)"
+          ],
+          "equation": "mu'_r = E(X^r)   |   mu_r = E[(X - mu)^r]",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Two families of moments appear in every textbook: raw moments about the origin, denoted mu prime r and equal to E of X to the r, and central moments about the mean mu, denoted mu r and equal to E of X minus mu to the power r. Lock down the two guaranteed 1M questions right away: Q7 states the first raw moment mu prime 1 equals the mean E of X, and Q15 states the second central moment mu 2 equals the variance sigma squared. Always keep the prime notation clear on your answer script: mu prime with an apostrophe marks raw moments measured from the origin zero, while plain mu marks central moments measured from the mean."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S6",
+      "title": "Must-Memorize Raw-to-Central Moment Formulas (r = 0..4)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "RAW -> CENTRAL MOMENT CONVERSIONS",
+        "left_title": "Central Moment",
+        "right_title": "Exact Formula & Shape Meaning",
+        "rows": [
+          {
+            "left": "mu_0 = 1",
+            "right": "Total probability"
+          },
+          {
+            "left": "mu_1 = 0  (always!)",
+            "right": "Deviations around mean cancel"
+          },
+          {
+            "left": "mu_2 = mu'_2 - (mu'_1)^2",
+            "right": "Variance sigma^2 (spread)"
+          },
+          {
+            "left": "mu_3 = mu'_3 - 3 mu'_2 mu'_1 + 2(mu'_1)^3",
+            "right": "Skewness: gamma_1 = mu_3 / sigma^3"
+          },
+          {
+            "left": "mu_4 = mu'_4 - 4mu'_3 mu'_1 + 6mu'_2(mu'_1)^2 - 3(mu'_1)^4",
+            "right": "Kurtosis: beta_2 = mu_4 / sigma^4"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Learn the **exact binomial sign pattern** (+, -, +, -)",
+          "sub_points": [
+            "mu_2: 1, -1  (mu'_2 - mu'_1^2)",
+            "mu_3: 1, -3, +2  (mu'_3 - 3*mu'_2*mu'_1 + 2*mu'_1^3)",
+            "mu_4: 1, -4, +6, -3  (mu'_4 - 4*mu'_3*mu'_1 + 6*mu'_2*mu'_1^2 - 3*mu'_1^4)"
+          ],
+          "equation": "mu_3 = mu'_3 - 3*mu'_2*mu'_1 + 2*(mu'_1)^3",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorizing central moment formulas is effortless once you spot the alternating binomial coefficient trick: the coefficients of mu 2 are 1 and minus 1; for mu 3 they are 1, minus 3, plus 2; and for mu 4 they are 1, minus 4, plus 6, minus 3. Notice the sum of coefficients in mu 2, mu 3, and mu 4 always equals zero — check that 1 minus 3 plus 2 equals 0, and 1 minus 4 plus 6 minus 3 equals 0! That one-second test catches sign typos instantly."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Skewness (gamma_1)** & **Kurtosis (beta_2)** benchmarks",
+          "sub_points": [
+            "Symmetric (Normal): mu_3 = 0  |  Right-skewed (Exp): mu_3 > 0",
+            "Left-skewed: mu_3 < 0",
+            "Normal kurtosis: beta_2 = 3 (mesokurtic); >3 heavy, <3 flat"
+          ],
+          "equation": "gamma_1 = mu_3 / sigma^3   |   beta_2 = mu_4 / sigma^4",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The third central moment controls skewness: zero for symmetric distributions like the Normal curve, positive for right-tailed distributions like the Exponential, and negative for left-skewed curves. The fourth central moment controls kurtosis, or tail heaviness: beta 2 equals 3 for a Normal bell curve, greater than 3 for sharply peaked heavy-tailed leptokurtic curves, and less than 3 for flatter platykurtic curves. Notice why skewness and kurtosis use dimensionless ratios divided by sigma cubed and sigma to the fourth: scaling X from meters to centimeters leaves both shape numbers completely unchanged!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "Moment Generating Function (MGF): Properties & Methods",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "TWO WAYS TO EXTRACT MOMENTS FROM M_X(t)",
+        "nodes": [
+          {
+            "label": "M_X(t) = E(e^tX)",
+            "sublabel": "Check M_X(0) = 1",
+            "color": "cyan"
+          },
+          {
+            "label": "Method A: d/dt",
+            "sublabel": "mu'_r = M^(r)(0)",
+            "color": "amber"
+          },
+          {
+            "label": "Method B: Series",
+            "sublabel": "Coeff of t^r / r!",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "differentiate",
+            "color": "amber"
+          },
+          {
+            "from_idx": 0,
+            "to_idx": 2,
+            "label": "Maclaurin",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Definition: **M_X(t) = E(e^(tX))** (dummy variable t near 0)",
+          "sub_points": [
+            "Discrete: sum e^(tx) * p(x)  |  Continuous: int e^(tx) * f(x) dx",
+            "Maclaurin expansion: 1 + mu'_1*t + mu'_2*(t^2/2!) + mu'_3*(t^3/3!) + ...",
+            "Always passes the check M_X(0) = E(1) = 1"
+          ],
+          "equation": "M_X(t) = sum_{r=0}^inf (mu'_r * t^r / r!)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The Moment Generating Function M sub X of t equals the expectation of e to the power t X, defined in an open interval around t equals zero. Expanding e to the t X in a Maclaurin power series lets us take expectation term by term: 1 plus mu prime 1 times t, plus mu prime 2 times t squared over 2 factorial, plus mu prime 3 times t cubed over 3 factorial, and so on forever. Remember the subtle convergence condition too: the MGF exists only if the expectation integral or sum stays finite on some open interval containing zero. That is why every exam answer for a rational MGF states the valid interval like modulus t less than 1/2."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "3 Core **MGF Properties** + **Uniqueness Theorem**",
+          "sub_points": [
+            "1. Scaling/Shift: M_{aX+b}(t) = e^(bt) * M_X(a*t)",
+            "2. Independent Sum: M_{X+Y}(t) = M_X(t) * M_Y(t)",
+            "3. Uniqueness: identical MGFs near 0 => identical distribution!"
+          ],
+          "equation": "M_{aX+b}(t) = e^(bt) * M_X(at)   |   M_{X+Y}(t) = M_X(t)*M_Y(t)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Three theorems make MGFs remarkably powerful: linear transformation pulls constants out as e to the b t times M sub X of a t; for independent random variables, the MGF of a sum factors into the product of the individual MGFs; and by the Uniqueness Theorem, if two random variables share the same MGF near t equals zero, they follow the exact same probability distribution."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Speed Tip: **Series > Repeated Quotient Rule!**",
+          "sub_points": [
+            "When M_X(t) = (1 - a*t)^(-k), expand geometrically/binomially",
+            "Read coefficient of t^r / r! directly as mu'_r — zero algebra mess!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "In timed exams, never differentiate a rational function three times using the quotient rule when a two-line geometric series gives mu prime 1, mu prime 2, and mu prime 3 directly in seconds!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 8M",
+      "title": "Worked PYQ: Q17 (8M Raw Moments -> MGF -> mu_3)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q17 (8M)**: Given **mu'_r = (r + 1)! * 2^r**",
+          "sub_points": [
+            "Substitute into M_X(t) = sum [mu'_r / r!] * t^r",
+            "Cancel r! -> (r+1)!/r! = (r+1) -> sum (r+1) * (2t)^r",
+            "Recognize binomial series: (1 - 2t)^(-2)   (|t| < 1/2)"
+          ],
+          "equation": "M_X(t) = sum (r+1)*(2t)^r = (1 - 2t)^(-2),   |t| < 1/2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Solve the flagship eight-mark problem Q17 cleanly. We are given raw moments mu prime r equals r plus 1 factorial times 2 to the r. Plug this directly into the Maclaurin series for M sub X of t: r plus 1 factorial divided by r factorial cancels down cleanly to r plus 1, leaving the sum of r plus 1 times quantity 2t to the r. Recall the classic binomial expansion 1 plus 2 u plus 3 u squared plus dot dot dot equals 1 minus u to the power minus 2 for modulus u less than 1. Setting u equals 2t yields M sub X of t equals quantity 1 minus 2t to the power minus 2, valid for modulus t less than 1/2. Check M of 0 equals 1 — verified!"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q17 ii-iv**): Find **Mean, Var & mu_3**!",
+          "sub_points": [
+            "Plug r = 1, 2, 3 into mu'_r = (r + 1)! * 2^r",
+            "Then compute mu_2 = mu'_2 - mu'_1^2 and mu_3"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and plug r equals 1, 2, and 3 into mu prime r to calculate the mean, variance, and third central moment."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **Mean = 4 | Var = 8 | mu_3 = 32**!",
+          "sub_points": [
+            "mu'_1 = 2!*2 = 4  |  mu'_2 = 3!*4 = 24  |  mu'_3 = 4!*8 = 192",
+            "mu_2 = 24 - 4^2 = 24 - 16 = 8",
+            "mu_3 = 192 - 3(24)(4) + 2(64) = 192 - 288 + 128 = 32"
+          ],
+          "equation": "mu = 4   |   sigma^2 = 8   |   mu_3 = 32",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check every number cleanly: for r equals 1, 2 factorial times 2 equals 4. For r equals 2, 3 factorial times 4 equals 24. For r equals 3, 4 factorial times 8 equals 192. Subtracting gives variance mu 2 equals 24 minus 16 equals 8. Plugging into mu 3 gives 192 minus 3 times 24 times 4, which is 288, plus 2 times 64, which is 128 — yielding exactly 32. Because mu 3 is positive, the distribution is right-skewed!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED 4M",
+      "title": "Worked PYQs: Q24 (MGF = 3/(3-t)) & Q20 (Discrete MGF)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q24 (4M)**: **M_X(t) = 3 / (3 - t) = (1 - t/3)^(-1)**",
+          "sub_points": [
+            "Expand: 1 + (t/3) + (t/3)^2 + (t/3)^3 + ...",
+            "Read coeff of t^r/r!: mu'_1 = 1/3, mu'_2 = 2/9, mu'_3 = 6/27 = 2/9",
+            "Mean = 1/3  |  Var = 2/9 - 1/9 = 1/9  |  mu_3 = 2/27"
+          ],
+          "equation": "mu = 1/3  |  sigma^2 = 1/9  |  mu_3 = 2/27  (Exp, lambda=3!)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how fast four-mark problem Q24 solves via geometric series: rewrite 3 over 3 minus t as 1 minus t over 3 to the power minus 1. Expand as 1 plus t/3 plus t squared over 9 plus t cubed over 27 plus dot dot dot. Matching coefficients of t to the r over r factorial multiplies each term by r factorial: mu prime 1 equals 1 times 1/3 equals 1/3, mu prime 2 equals 2 factorial times 1/9 equals 2/9, and mu prime 3 equals 3 factorial times 1/27 equals 6/27 or 2/9. Hence variance is 2/9 minus 1/9 equals 1/9, and mu 3 is 2/9 minus 3 times 2/9 times 1/3 plus 2/27 equals 2/27. Pro shortcut: recognize 3 over 3 minus t immediately as an Exponential distribution with lambda equals 3! Verify that exponential shortcut mentally: for Exp with rate lambda, mean equals 1 over lambda, variance equals 1 over lambda squared, and third central moment equals 2 over lambda cubed. Setting lambda equals 3 gives 1/3, 1/9, and 2/27 — matching our series calculation to the last digit!"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q20 (4M)**: X in **{-1, 0, 1}**, each prob. **1/3**",
+          "sub_points": [
+            "M_X(t) = (1/3)*[e^(-t) + 1 + e^(t)] = (1 + 2*cosh(t)) / 3",
+            "M'_X(0) = (1/3)*(-1 + 0 + 1) = 0  ->  Mean = 0",
+            "M''_X(0) = (1/3)*(1 + 0 + 1) = 2/3  ->  Var = 2/3 - 0 = 2/3"
+          ],
+          "equation": "M_X(t) = (e^-t + 1 + e^t)/3  |  Mean = 0  |  Var = 2/3",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For discrete four-mark problem Q20, sum e to the t x times p of x directly over x equals minus 1, 0, and 1 to get one third times e to the minus t plus 1 plus e to the t. Differentiating once and setting t equals zero gives mean 0; differentiating twice and setting t equals zero gives E of X squared equals 2/3, so variance equals 2/3."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q7, Q15, Q17, Q20, Q24",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q7 (mu'_1 = Mean) & Q15 (mu_2 = Variance)",
+          "sub_points": [
+            "Also check M_X(0) = 1 and mu_1 = 0 always",
+            "Symmetry test: mu_3 = 0 for symmetric curves"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Know both definitions cold: mu prime 1 is mean, mu 1 is always zero, mu 2 is variance, and M of 0 always equals one."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Don't drop r! when reading series coeff!**",
+          "sub_points": [
+            "Coefficient of t^r is mu'_r / r!, NOT mu'_r!",
+            "Multiply by 2! = 2 for mu'_2 and 3! = 6 for mu'_3!"
+          ],
+          "equation": "mu'_r = r! * [coeff of t^r in M_X(t)]",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Catch the single costliest MGF series mistake: the raw coefficient in front of t squared is mu prime 2 divided by 2 factorial, not mu prime 2 itself! Always multiply the coefficient of t squared by 2 and the coefficient of t cubed by 6."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**4M & 8M Part B** — Q17 (mu=4, Var=8, mu_3=32), Q20, Q24",
+          "sub_points": [
+            "Show binomial identity clearly for Q17: |t| < 1/2",
+            "Check coefficient sums: 1-3+2 = 0 for mu_3"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Verify your region of convergence such as modulus t less than 1/2 and always run the M of 0 equals 1 sanity check before boxing your final answer."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Moments & MGF",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Moments capture mean, variance, skewness, and kurtosis; MGF M_X(t) = E(e^(tX)) uniquely identifies a distribution and generates all raw moments.",
+        "core_formula": "mu_2=mu'_2-mu'_1^2 | mu_3=mu'_3-3mu'_2mu'_1+2mu'_1^3 | M_X(t)=sum(mu'_r t^r/r!)",
+        "mini_flow": [
+          "Raw mu'_r",
+          "MGF M_X(t)",
+          "Coeff * r!",
+          "Central mu_r"
+        ],
+        "top_exam_trap": "Coeff of t^r is mu'_r / r! — ALWAYS multiply by 2! for mu'_2 and 3! for mu'_3!"
+      },
+      "beats": [
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Moments & MGF** cheat sheet",
+          "sub_points": [
+            "mu_2: (1, -1)  |  mu_3: (1, -3, +2)  |  mu_4: (1, -4, +6, -3)",
+            "M_{aX+b}(t) = e^(bt) * M_X(at)  |  M_X(0) = 1"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet covering raw moments, central moments, skewness, kurtosis, and MGF formulas."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Shortcut: **3/(3-t) = Exp(lambda = 3)**",
+          "sub_points": [
+            "Mean = 1/lambda = 1/3  |  Var = 1/lambda^2 = 1/9",
+            "Quick cross-check against full series expansion!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep that exponential MGF recognition shortcut ready — it checks Q24 in under two seconds."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 5**: Tchebycheff's Inequality",
+          "sub_points": [
+            "Never forget to multiply by r! when reading Maclaurin terms",
+            "Next: universal bounds & 6 guaranteed PYQs (Q6, Q12, Q18, Q23, Q26, Q28)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 4 of 5, we conquer Unit 1's most guaranteed Part B question: Tchebycheff's inequality across fair die tosses, exponential distributions, and discrete tables."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Coefficient sum check: **1 - 3 + 2 = 0**",
+          "sub_points": [
+            "Works on mu_2 (1-1=0), mu_3 (1-3+2=0) and mu_4 (1-4+6-3=0)",
+            "Instant defense against sign mistakes!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the zero-sum test on central moment coefficients so you never miss a single sign in exams."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Kurtosis quick check: **Normal beta_2 = 3**",
+          "sub_points": [
+            "beta_2 > 3: leptokurtic (heavy tails)",
+            "beta_2 < 3: platykurtic (flat peak)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down kurtosis beta 2 equals 3 for the Normal curve, and jump straight into video 4!"
+        }
+      ]
+    }
+  ]
+}

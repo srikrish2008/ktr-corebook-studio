@@ -1,0 +1,492 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "Probability Axioms, Random Variables & Discrete PMF/CDF",
+  "subtitle": "21MAB204T Unit 1 (S1-S3) · R2021 · Axioms, Bayes, Discrete vs Continuous & Worked 8M PMF",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 + 2 + 5 + 7",
+      "expected": 15
+    },
+    {
+      "expr": "1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17",
+      "expected": 81
+    },
+    {
+      "expr": "(1 + 3 + 5) / 81",
+      "expected": 0.1111
+    },
+    {
+      "expr": "(3 + 5) / 81",
+      "expected": 0.0988
+    },
+    {
+      "expr": "15 + 10 + 30 + 6",
+      "expected": 61
+    },
+    {
+      "expr": "(1*15 + 2*10 + 3*30 + 4*6) / 61",
+      "expected": 2.4426
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Random Variables: Turning Outcomes into Numbers",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **21MAB204T Unit 1**: Random Variables",
+          "sub_points": [
+            "R2021 · SEM4 · Syllabus S1, S2 & S3",
+            "8M Part B staple + 1M guaranteed MCQs!"
+          ],
+          "equation": "X : S -> R   (Sample space to Real numbers)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 1, Probability and Queueing Theory — Random Variables, video 1 of 5, Regulation R2021. Every queue length, server latency, packet drop, and exam score is modeled mathematically using a random variable. In Unit 1, discrete PMF tables appear almost every single semester as an eight-mark Part B question alongside guaranteed one-mark MCQs. Today we build from Kolmogorov's axioms and Bayes' theorem straight through discrete versus continuous random variables and full worked 8-mark discrete PMF and CDF problems."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Kolmogorov Axioms** & **Sample Space S**",
+          "sub_points": [
+            "1. Non-negativity: 0 <= P(A) <= 1 for every event A",
+            "2. Certainty: P(S) = 1 and P(empty) = 0",
+            "3. Countable additivity (mutually exclusive): P(U A_i) = sum P(A_i)"
+          ],
+          "equation": "P(A U B) = P(A) + P(B) - P(A n B)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "A random experiment has an outcome you cannot predict exactly in advance even under identical conditions, such as tossing two coins or measuring server response time. The set of all possible outcomes is the sample space S. Kolmogorov's three axioms anchor every formula in this entire course: first, every event probability lies between zero and one inclusive; second, the certain event S has probability one while the impossible event has probability zero; and third, for mutually exclusive events that cannot happen together, the probability of their union equals the sum of their individual probabilities."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Conditional Probability**, **Total Prob.** & **Bayes' Theorem**",
+          "sub_points": [
+            "Conditional: P(A|B) = P(A n B) / P(B)  (P(B) > 0)",
+            "Independent: P(A n B) = P(A)*P(B)  |  Exclusive: P(A n B) = 0",
+            "Bayes: P(B_k|A) = P(B_k)P(A|B_k) / sum P(B_i)P(A|B_i)"
+          ],
+          "equation": "P(B_k | A) = [P(B_k) * P(A | B_k)] / P(A)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Conditional probability updates our belief once event B is known to have occurred: P of A given B equals P of A intersect B divided by P of B, provided P of B is positive. Never confuse independent events with mutually exclusive events: independent events satisfy P of A intersect B equals P of A times P of B, whereas mutually exclusive events satisfy P of A intersect B equals zero. When mutually exclusive events B1 through Bn partition the whole sample space S, the Law of Total Probability computes P of A by summing P of B i times P of A given B i, and Bayes' theorem reverses that conditioning to find P of B k given A."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Random Variables: Discrete vs Continuous",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "DISCRETE VS CONTINUOUS RANDOM VARIABLES",
+        "left_title": "Discrete RV (PMF p(x))",
+        "right_title": "Continuous RV (PDF f(x))",
+        "rows": [
+          {
+            "left": "Countable values (0, 1, 2, ...)",
+            "right": "Uncountable interval (a, b) or (0, inf)"
+          },
+          {
+            "left": "p(x_i) >= 0 and sum p(x_i) = 1",
+            "right": "f(x) >= 0 and int f(x) dx = 1"
+          },
+          {
+            "left": "P(X = x_i) = p(x_i) > 0 possible",
+            "right": "P(X = c) = 0 ALWAYS"
+          },
+          {
+            "left": "Strict vs inclusive matters!",
+            "right": "P(a < X < b) == P(a <= X <= b)"
+          },
+          {
+            "left": "Defects, sixes, arrivals",
+            "right": "Waiting time, height, voltage"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Definition (**Q10, 1M**): What is a **Random Variable**?",
+          "sub_points": [
+            "Real-valued function X : S -> R",
+            "Assigns a unique real number to every outcome in S",
+            "Converts verbal outcomes (H, T) into computable numbers"
+          ],
+          "equation": "X : S -> R",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "A random variable is a real-valued function X mapping the sample space S to the real numbers R, assigning a unique real number to every possible outcome. For instance, tossing two coins yields verbal outcomes like Head-Tail or Tail-Tail; defining X as the number of heads maps them neatly into zero, one, and two so we can compute averages, variances, and distributions algebraically."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "PMF Conditions (**Q8, 1M**): **p(x) >= 0** & **sum p(x) = 1**",
+          "sub_points": [
+            "Discrete RV takes finite or countably infinite values",
+            "Continuous RV integrates f(x) >= 0 over real line to 1",
+            "Key PDF note: f(x) CAN exceed 1; only total area equals 1!"
+          ],
+          "equation": "sum p(x_i) = 1   |   int_-inf^+inf f(x) dx = 1",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look at question Q8 from the PYQ bank: the two necessary and sufficient conditions for p of x to be a valid Probability Mass Function are, first, p of x i is greater than or equal to zero for every i, and second, the sum of all p of x i equals exactly one. For continuous random variables, summation turns into integration of the Probability Density Function f of x, and the probability at any single exact point P of X equals c is strictly zero. Also note a classic misconception: a continuous PDF height f of x can exceed one — for instance f of x equals 2 on the interval 0 to 0 point 5 still has total area equal to one."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S3",
+      "title": "Cumulative Distribution Function (Step CDF)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "4-STEP 8M DISCRETE PMF EXAM BLUEPRINT",
+        "nodes": [
+          {
+            "label": "1. Find a / k",
+            "sublabel": "sum p(x) = 1 (drop -ve)",
+            "color": "cyan"
+          },
+          {
+            "label": "2. Intervals",
+            "sublabel": "Watch < vs <= signs",
+            "color": "amber"
+          },
+          {
+            "label": "3. Build F(x)",
+            "sublabel": "Step sum up to x",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "plug in",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "accumulate",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Universal **CDF**: **F(x) = P(X <= x)** (Step Function!)",
+          "sub_points": [
+            "Right-continuous staircase jumping by height p(x_i) at each x_i",
+            "Starts at 0 for x < x_1, ends at 1 for x >= x_max",
+            "Inverse (**Q13, 1M**): P(X = x_i) = F(x_i) - F(x_{i-1})"
+          ],
+          "equation": "F(x) = sum_{t <= x} p(t)   |   p(x_i) = F(x_i) - F(x_{i-1})",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The Cumulative Distribution Function F of x is defined identically for every random variable as P of X less than or equal to x. For a discrete random variable, F of x traces a right-continuous step function that stays flat between support points and jumps upward at each x i by exactly the probability mass p of x i. Going backward answers 1M question Q13 cleanly: for sorted discrete values, the point probability P of X equals x i equals F of x i minus F of x i minus 1."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Strict (<) vs Inclusive (<=)** on discrete X!",
+          "sub_points": [
+            "P(0 < X < 3) sums ONLY X = 1, 2 (excludes 0 & 3!)",
+            "P(X < 3) sums X = 0, 1, 2 (includes 0!)",
+            "P(1.5 < X < 4.5) for integer X means ONLY {2, 3, 4}"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "This single boundary trap costs students more marks than anything else in Unit 1: for discrete random variables, strict and inclusive inequalities produce completely different sums. P of 0 strictly less than X strictly less than 3 includes only 1 and 2, whereas P of X strictly less than 3 includes 0, 1, and 2. Always list the exact integer set inside curly braces before you add a single fraction."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Conditional Rule: **Intersect BEFORE dividing!**",
+          "sub_points": [
+            "P(A | B) = P(A n B) / P(B)",
+            "List set A, list set B, take intersection, then sum p(x)"
+          ],
+          "equation": "P(A | B) = sum_{x in A n B} p(x) / sum_{x in B} p(x)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For conditional probabilities on discrete tables, always write out set A and set B explicitly, intersect them to get the numerator set, and divide its probability sum by the sum of set B. Because the denominator k or a cancels cleanly, the final fraction simplifies fast."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 8M",
+      "title": "Worked PYQ: Odd-Coefficients Table (Q5) & Q1",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Warm-up (**Q1, 1M**): x = 0,1,2,3 with **a, 2a, 5a, 7a**",
+          "sub_points": [
+            "Sum: a + 2a + 5a + 7a = 15a = 1",
+            "Result: a = 1 / 15"
+          ],
+          "equation": "15a = 1   ->   a = 1 / 15",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Start with the fast 1M warm-up Q1: probabilities are a, 2a, 5a, and 7a. Adding the coefficients gives 1 plus 2 plus 5 plus 7 equals 15a equals 1, so a equals 1 over 15."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q5 (8M)**: x = 0..8, p(x) = **a, 3a, 5a, ..., 17a**",
+          "sub_points": [
+            "(i) Sum of first 9 odd integers = 9^2 = 81 -> 81a = 1 -> a = 1/81",
+            "(ii) P(X < 3) = p(0) + p(1) + p(2) = (1+3+5)/81 = 9/81 = 1/9",
+            "(iii) P(0 < X < 3) = p(1) + p(2) = (3+5)/81 = 8/81"
+          ],
+          "equation": "a = 1/81  |  P(X<3) = 1/9  |  P(0<X<3) = 8/81",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now solve the classic eight-mark problem Q5 step by step. For x equal to 0 through 8, the probabilities are the first nine odd multiples of a: a, 3a, 5a, 7a, 9a, 11a, 13a, 15a, and 17a. Recall the sum of the first n odd integers is n squared, so 9 squared gives 81a equals 1, hence a equals 1 over 81. Part two asks P of X strictly less than 3, which adds x equals 0, 1, and 2: 1 plus 3 plus 5 equals 9 over 81, simplifying to 1 over 9. Part three asks P of 0 strictly less than X strictly less than 3, which drops x equals 0 to leave 3 plus 5 equals 8 over 81. Finally, the cumulative distribution table F of x accumulates cleanly as 1/81, 4/81, 9/81, 16/81, 25/81, 36/81, 49/81, 64/81, and 81/81 equals 1 — notice every step is a perfect square! Writing that cumulative table in two aligned rows — x on top and F of x below — makes it effortless for the examiner to verify every single jump height against p of x."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q11, 8M**): **10a^2 + 9a - 1 = 0** -> valid a?",
+          "sub_points": [
+            "Factor into (10a - 1)(a + 1) = 0",
+            "Two roots: a = 1/10 and a = -1 — which one survives?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds on Q11: summing the probabilities gives the quadratic 10 a squared plus 9 a minus 1 equals zero. Which root must you reject and why?"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **a = 1 / 10** (discard **a = -1** since p(x) >= 0!)",
+          "sub_points": [
+            "For Q11: P(1.5 < X < 4.5 | X > 2) = P(X=3,4) / P(X=3,4,5,6,7)",
+            "Numerator = 2a+3a = 5a = 0.5  |  Denominator = 1 - (0+a+2a) = 0.7",
+            "Result: 0.5 / 0.7 = 5 / 7"
+          ],
+          "equation": "a = 1/10   |   P(1.5 < X < 4.5 | X > 2) = 5 / 7",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always discard negative root a equals minus 1 because probability mass can never be negative. Keeping a equals 1 over 10 gives P of 1 point 5 to 4 point 5 given X greater than 2: intersecting with integer values gives only x equals 3 and 4, whose probabilities 2a plus 3a equal 5a or 0 point 5. The denominator P of X greater than 2 equals 1 minus p of 0, 1, 2, which is 1 minus 3a equals 0 point 7. Dividing yields 5 over 7."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED 7M",
+      "title": "Worked PYQ: Q22 (7M Discrete Table + Mean + Conditional)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q22 (7M)**: x = 1, 2, 3, 4 with **15k, 10k, 30k, 6k**",
+          "sub_points": [
+            "(i) Sum: (15 + 10 + 30 + 6)k = 61k = 1 -> k = 1 / 61",
+            "(ii) E(X) = [1(15)+2(10)+3(30)+4(6)] / 61 = 149 / 61 ≈ 2.44"
+          ],
+          "equation": "k = 1/61   |   E(X) = 149/61 = 2.44",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us verify one more seven-mark exam table, Q22. Summing 15k, 10k, 30k, and 6k gives 61k equals 1, so k equals 1 over 61. Next compute the mean E of X by multiplying each value by its probability: 15 plus 20 plus 90 plus 24 equals 149, divided by 61 gives approximately 2 point 4 4."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Conditional & CDF for **Q22**: P(X > 2 | X < 4)",
+          "sub_points": [
+            "Intersection {X > 2} n {X < 4} = {3} -> P(X=3) = 30k",
+            "Denominator {X < 4} = {1, 2, 3} -> (15+10+30)k = 55k",
+            "Result: 30 / 55 = 6 / 11  |  F(x): 15/61, 25/61, 55/61, 1"
+          ],
+          "equation": "P(X > 2 | X < 4) = 30/55 = 6/11",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For part three, the intersection of X greater than 2 and X less than 4 is solely the single integer 3, with probability 30k. The denominator X less than 4 sums 1, 2, and 3 to get 55k. Dividing cancels k and simplifies 30 over 55 to 6 over 11. Part four builds the step CDF cleanly: 15/61, 25/61, 55/61, and 61/61 equals 1."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q1, Q5, Q8, Q10, Q11, Q13, Q22",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q1 (a=1/15), Q8 (PMF), Q10 (RV), Q13 (F diff)",
+          "sub_points": [
+            "Always verify p(x) >= 0 and sum p(x) = 1",
+            "Recover single point mass: p(x_i) = F(x_i) - F(x_{i-1})"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Four one-mark MCQs come straight from these foundations: solving a linear constant, stating the two PMF conditions, defining a random variable, and recovering p of x i by subtracting consecutive CDF steps."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**7M & 8M Part B** — Q5 (odd coeffs), Q11 (quadratic), Q22",
+          "sub_points": [
+            "Check your last CDF row ALWAYS equals exactly 1",
+            "Reject negative roots on quadratic PMFs before continuing!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every eight-mark discrete PMF question checks the exact same four habits: solve the constant and discard negative roots, read strict versus inclusive boundaries carefully, intersect sets before conditional division, and verify the final CDF step equals exactly one."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Axioms, RVs & Discrete PMF/CDF",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A random variable maps sample space S to real numbers R; discrete RVs use PMF p(x) >= 0 summing to 1 and a right-continuous step CDF F(x).",
+        "core_formula": "sum p(x)=1 | P(A|B)=P(A n B)/P(B) | p(x_i)=F(x_i)-F(x_{i-1})",
+        "mini_flow": [
+          "Axioms & Bayes",
+          "RV X: S->R",
+          "Solve Constant",
+          "Step CDF F(x)"
+        ],
+        "top_exam_trap": "For discrete X, P(0 < X < 3) excludes 0 & 3 while P(X < 3) includes 0! Always discard negative roots for a."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Discrete PMF & Step CDF** cheat sheet",
+          "sub_points": [
+            "PMF: p(x) >= 0 and sum p(x) = 1",
+            "Step CDF: F(x) = P(X <= x), final step = 1"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for probability axioms, random variables, and discrete PMF and CDF problems."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **Q5 (a=1/81)** & **Q11 (a=1/10)** patterns handy",
+          "sub_points": [
+            "Continuous PDF f(x) can exceed 1 (area = 1!)",
+            "Discrete P(X=x_i) = F(x_i) - F(x_{i-1})"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep those two verified exam constants in mind — a equals 1 over 81 for the odd-multiple table and a equals 1 over 10 for the quadratic table."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 2 of 5**: Continuous PDF, CDF & Variance",
+          "sub_points": [
+            "Always list integer values inside { } for strict inequalities",
+            "Next: F'(x)=f(x), E(aX+b) & Var(aX+b) = a^2 Var(X)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 2 of 5, we shift into continuous probability density functions, smooth CDFs, and the linearity and scaling laws of expectation and variance."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check: **Bayes reverses conditioning cleanly**",
+          "sub_points": [
+            "Independent: P(A n B) = P(A)P(B)",
+            "Mutually exclusive: P(A n B) = 0"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the crisp distinction between independent and mutually exclusive events before moving right into video 2!"
+        }
+      ]
+    }
+  ]
+}

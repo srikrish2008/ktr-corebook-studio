@@ -1,0 +1,229 @@
+{
+  "unit": "SEM4-21MAB204T_U1",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 6477,
+  "est_duration_min": 46.93,
+  "session_coverage": {
+    "S1": {
+      "title": "Probability axioms, conditional probability and Bayes' theorem",
+      "covered_by": [
+        "EP01"
+      ],
+      "matched_keywords": [
+        "Bayes",
+        "Kolmogorov",
+        "conditional probability",
+        "sample space"
+      ]
+    },
+    "S2": {
+      "title": "Random variables: discrete vs continuous",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "PDF",
+        "PMF",
+        "continuous",
+        "discrete",
+        "random variable"
+      ]
+    },
+    "S3": {
+      "title": "Discrete PMF and step CDF",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "cumulative distribution",
+        "step function",
+        "sum p(x) = 1"
+      ]
+    },
+    "S4": {
+      "title": "Continuous PDF and smooth CDF",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "dF(x)/dx",
+        "smooth CDF"
+      ]
+    },
+    "S5": {
+      "title": "Mathematical expectation and variance",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Var(aX + b)",
+        "expectation",
+        "linearity",
+        "standard deviation"
+      ]
+    },
+    "S6": {
+      "title": "Raw and central moments",
+      "covered_by": [
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "central moment",
+        "kurtosis",
+        "raw moment",
+        "skewness"
+      ]
+    },
+    "S7": {
+      "title": "Moment Generating Function (MGF)",
+      "covered_by": [
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "MGF",
+        "moment generating function",
+        "uniqueness"
+      ]
+    },
+    "S8": {
+      "title": "Worked MGF and moment recovery",
+      "covered_by": [
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "3 / (3 - t)",
+        "Maclaurin",
+        "coefficient"
+      ]
+    },
+    "S9": {
+      "title": "Tchebycheff's inequality statement and proof",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "1 / k^2",
+        "Chebyshev",
+        "Tchebycheff",
+        "distribution-free"
+      ]
+    },
+    "S10": {
+      "title": "Tchebycheff's inequality applications",
+      "covered_by": [
+        "EP04"
+      ],
+      "matched_keywords": [
+        "720 times",
+        "lower bound",
+        "upper bound"
+      ]
+    },
+    "S11": {
+      "title": "Function of a random variable (Jacobian)",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Jacobian",
+        "change-of-variable",
+        "dx/dy",
+        "transformation"
+      ]
+    },
+    "S12": {
+      "title": "Worked transformations and support mapping",
+      "covered_by": [
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "2X^3",
+        "3X + 5",
+        "many-to-one",
+        "sin(pi*X/2)"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1307,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.47,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1286,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.32,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1282,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.29,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1293,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.37,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1309,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.49,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

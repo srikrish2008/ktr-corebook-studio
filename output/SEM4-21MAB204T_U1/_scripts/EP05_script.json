@@ -1,0 +1,480 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "Functions of a Random Variable & Jacobian Method",
+  "subtitle": "21MAB204T Unit 1 (S11-S12) · R2021 · f_Y(y) = f_X(x)|dx/dy|, Many-to-One & Q16/Q21/Q25",
+  "course_code": "21MAB204T",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 / 3",
+      "expected": 0.3333
+    },
+    {
+      "expr": "3 * 0 + 5",
+      "expected": 5
+    },
+    {
+      "expr": "2 * 1**3",
+      "expected": 2
+    },
+    {
+      "expr": "3 * 1 + 1",
+      "expected": 4
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Finding the PDF of Any Transformed Random Variable Y = g(X)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Master **Y = g(X)** in **4 simple Jacobian steps!**",
+          "sub_points": [
+            "21MAB204T · R2021 · Syllabus S11 & S12",
+            "Covers Q16 (1M), Q21 (4M), Q25 (4M) & many-to-one Y = X^2"
+          ],
+          "equation": "f_Y(y) = f_X(x) * |dx / dy|",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21MAB204T Unit 1, Random Variables, video 5 of 5, Regulation R2021. Suppose you know the distribution of input voltage X, and a circuit outputs Y equals 3X plus 5, or Y equals 2X cubed, or Y equals sine of pi X over 2. How do you find the exact probability density function of Y? Using the clean four-step change-of-variable Jacobian formula! In this final Unit 1 video we master sessions S11 and S12, solve Q16, Q21, and Q25 completely, handle many-to-one transformations like Y equals X squared, and close with your full Unit 1 exam checklist."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why do we need the **absolute Jacobian |dx / dy|**?",
+          "sub_points": [
+            "Probability in tiny strip stays conserved: f_Y(y) dy = f_X(x) |dx|",
+            "Divide by dy -> f_Y(y) = f_X(x) * |dx / dy|",
+            "Absolute value bars keep PDF strictly non-negative (>= 0)!"
+          ],
+          "equation": "f_Y(y) = f_X(g^(-1)(y)) * |d(g^(-1)(y)) / dy|",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "The intuition behind the Jacobian is pure area conservation. Stretching or compressing the horizontal axis changes the width dy of a tiny strip relative to dx. For total probability inside that strip to stay equal, the new density height f sub Y must scale by the ratio magnitude of dx over dy. Taking the absolute value guarantees the resulting PDF never turns negative even when g of X is a decreasing function whose derivative is negative. Remember the calculus intuition: dx over dy is simply the reciprocal of dy over dx. When g of X stretches a small interval to triple its width — like Y equals 3 X plus 5 — the probability density height must shrink to one third so the total area remains strictly preserved."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S11",
+      "title": "The Exact 4-Step Change-of-Variable Algorithm",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "4-STEP JACOBIAN ALGORITHM",
+        "nodes": [
+          {
+            "label": "1. Invert",
+            "sublabel": "x = g^(-1)(y)",
+            "color": "cyan"
+          },
+          {
+            "label": "2. |dx / dy|",
+            "sublabel": "Take abs derivative",
+            "color": "amber"
+          },
+          {
+            "label": "3. Sub & Map",
+            "sublabel": "f_X(x)|dx/dy| + y-range",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "diff wrt y",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "new limits",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Steps 1-4: **Invert -> Differentiate -> Substitute -> Map Range**",
+          "sub_points": [
+            "Step 1: Solve y = g(x) to express x purely in terms of y",
+            "Step 2: Compute dx/dy and take absolute value |dx/dy|",
+            "Step 3: Replace x in f_X(x) and multiply by |dx/dy|",
+            "Step 4: Convert x-interval into exact y-interval ('0 otherwise'!)"
+          ],
+          "equation": "Always write the exact new y-range!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Follow these four steps robotically on every single transformation problem and you will never drop a mark. Step one: invert y equals g of x to write x purely as a function of y. Step two: differentiate x with respect to y and apply absolute value bars to get modulus dx over dy. Step three: substitute your expression for x into f sub X of x and multiply by modulus dx over dy. Step four — the one examiners deduct a full mark for skipping! — convert the original support interval of x into the exact new support interval of y and write 'zero otherwise'. If you ever get stuck finding dx over dy for a complicated inverse expression, compute dy over dx first, take its reciprocal, and replace x in terms of y — both routes give the exact same Jacobian."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Missing y-support costs 1 full mark!**",
+          "sub_points": [
+            "0 < x < 1 under Y = 2X^3 becomes 0 < y < 2 (NOT 0 < y < 1!)",
+            "Always verify mentally: int f_Y(y) dy = 1 over the new y-range"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Never copy the old x limits onto f sub Y of y! Always plug both endpoints of x into y equals g of x — and if the function is decreasing, flip the lower and upper limits so the interval stays written from smaller number to larger number."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S12",
+      "title": "Worked Linear & Cubic Maps: Q21 (4M) & Q25 (4M)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q21 (4M)**: **f(x) = e^(-x)** (x > 0), **Y = 3X + 5**",
+          "sub_points": [
+            "Step 1 (Invert): y = 3x + 5  ->  x = (y - 5) / 3",
+            "Step 2 (Jacobian): dx / dy = 1 / 3  ->  |dx/dy| = 1/3",
+            "Step 3-4: f_Y(y) = (1/3) * e^(-(y - 5)/3),   y > 5 (0 otherwise)"
+          ],
+          "equation": "f_Y(y) = (1/3) * e^(-(y-5)/3),   y > 5",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Solve four-mark problem Q21 cleanly. Given f of x equals e to the minus x for x greater than zero, and Y equals 3 X plus 5. Step one: invert to get x equals y minus 5 divided by 3. Step two: differentiate with respect to y to get modulus dx over dy equals 1/3. Step three: substitute into f sub X and multiply by 1/3 to get one third times e to the minus quantity y minus 5 over 3. Step four: when x is greater than 0, y equals 3 X plus 5 is strictly greater than 5. Quick check: integrating from 5 to infinity gives exactly 1!"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q25, 4M**): **f(x) = 2x** (0<x<1), **Y = 2X^3**",
+          "sub_points": [
+            "Invert: x = (y / 2)^(1/3)",
+            "Differentiate dx/dy and map 0 < x < 1 to y-range!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and solve Q25: find x, dx over dy, and the exact new y range for Y equals 2 X cubed."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **f_Y(y) = (1/3)*(y/2)^(-1/3)**, **0 < y < 2**!",
+          "sub_points": [
+            "dx/dy = (1/3)*(1/2)*(y/2)^(-2/3) = (1/6)*(y/2)^(-2/3)",
+            "Multiply f_X(x) = 2*(y/2)^(1/3) by dx/dy -> (2/6)*(y/2)^(-1/3)",
+            "Range check: x=0 -> y=0, x=1 -> y=2 (0 < y < 2!)"
+          ],
+          "equation": "f_Y(y) = (1/3) * (y/2)^(-1/3),   0 < y < 2",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Inverting Y equals 2 X cubed gives x equals y over 2 to the power 1/3. Differentiating via the chain rule yields 1/3 times y over 2 to the minus 2/3 times inner derivative 1/2, equal to 1/6 times y over 2 to the minus 2/3. Substituting x into f sub X equals 2x gives 2 times y over 2 to the 1/3. Multiplying them together adds exponents 1/3 minus 2/3 equals minus 1/3, and multiplies coefficients 2 times 1/6 equals 1/3. Finally, x from 0 to 1 maps to y from 0 to 2. Verify mentally: integrating from 0 to 2 gives exactly 1!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S12",
+      "title": "Trig Map (Q16, 1M) & Many-to-One Case (Y = X^2)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q16 (1M)**: **f_X(x) = 1/2** (-1<x<1), **Y = sin(pi*X / 2)**",
+          "sub_points": [
+            "Invert: x = (2 / pi) * sin^(-1)(y)  (monotonic on [-1, 1]!)",
+            "Jacobian: dx / dy = 2 / (pi * sqrt(1 - y^2))",
+            "Multiply by 1/2 -> f_Y(y) = 1 / (pi * sqrt(1 - y^2)),  -1 < y < 1"
+          ],
+          "equation": "f_Y(y) = 1 / (pi * sqrt(1 - y^2)),   -1 < y < 1",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check one-mark gem Q16: X is uniform on minus 1 to 1 with f sub X equals 1/2, and Y equals sine of pi X over 2. Because pi X over 2 runs from minus pi/2 to plus pi/2, sine is strictly increasing and invertible! Inverting gives x equals 2 over pi times arcsine of y. Differentiating yields 2 over pi square root of 1 minus y squared. Multiplying by 1/2 cancels the 2 cleanly to leave the famous arcsine density: 1 over pi square root of 1 minus y squared for minus 1 less than y less than 1."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Many-to-One Case** (e.g., **Y = X^2**): **Sum ALL branches!**",
+          "sub_points": [
+            "If y = g(x) has multiple roots x1, x2, ..., add every branch:",
+            "f_Y(y) = sum_i f_X(x_i) * |dx_i / dy|",
+            "For Y = X^2 on (-a, a): x = +/- sqrt(y) -> [f_X(sqrt(y))+f_X(-sqrt(y))] / (2*sqrt(y))"
+          ],
+          "equation": "f_Y(y) = sum f_X(x_i) * |dx_i / dy|",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "What happens when a transformation is NOT one-to-one, such as Y equals X squared on a symmetric interval minus a to plus a? Each positive value y corresponds to two distinct roots: x 1 equals plus square root of y and x 2 equals minus square root of y. Simply sum the Jacobian formula across every branch! Both branches share modulus dx over dy equal to 1 over 2 square root of y, yielding f sub Y of y equals f sub X of plus root y plus f sub X of minus root y, all divided by 2 square root of y, for 0 less than y less than a squared. Note that for a symmetric input distribution like a standard Normal curve, f sub X of plus root y equals f sub X of minus root y, so the two branch terms simply combine into 2 times f sub X of root y divided by 2 root y, canceling the 2 cleanly!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "MASTER TABLE",
+      "title": "All 4 Worked Transformations Side by Side",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "WORKED TRANSFORMATIONS MASTER TABLE",
+        "left_title": "Given f_X(x) & Y = g(X)",
+        "right_title": "Resulting f_Y(y) & Exact Range",
+        "rows": [
+          {
+            "left": "e^(-x), x>0  |  Y = 3X + 5  (Q21)",
+            "right": "(1/3)e^(-(y-5)/3), y > 5"
+          },
+          {
+            "left": "2x, 0<x<1  |  Y = 2X^3  (Q25)",
+            "right": "(1/3)(y/2)^(-1/3), 0 < y < 2"
+          },
+          {
+            "left": "1/2, -1<x<1  |  Y = sin(piX/2)  (Q16)",
+            "right": "1/(pi*sqrt(1-y^2)), -1 < y < 1"
+          },
+          {
+            "left": "3x^2, 0<x<1  |  Y = 3X + 1",
+            "right": "(y-1)^2 / 9, 1 < y < 4"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Bonus Check: **f_X = 3x^2 (0<x<1)**, **Y = 3X + 1**",
+          "sub_points": [
+            "x = (y - 1) / 3  |  dx/dy = 1/3",
+            "f_Y(y) = 3 * [(y-1)/3]^2 * (1/3) = (y-1)^2 / 9,  1 < y < 4",
+            "Sanity check: int_1^4 (y-1)^2/9 dy = [27/27] = 1!"
+          ],
+          "equation": "int_1^4 [(y - 1)^2 / 9] dy = 1",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Verify row four in ten seconds: for Y equals 3 X plus 1, x equals y minus 1 over 3, and dx over dy equals 1/3. Substituting into 3 x squared times 1/3 cancels the 3 cleanly to give y minus 1 squared over 9 on y from 1 to 4. Integrating y minus 1 squared over 9 from 1 to 4 yields 3 cubed over 27 equals 1 — confirmed!"
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **decreasing maps** too (e.g. **Y = -X + 5**)",
+          "sub_points": [
+            "dx/dy = -1  ->  |dx/dy| = +1 (drop the minus sign!)",
+            "Swap endpoints so range is written low < y < high"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever g of X is strictly decreasing, dx over dy is negative — the absolute value bars turn it positive automatically, and you simply flip the endpoints so the interval runs from smallest to largest."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "UNIT CHECKLIST",
+      "title": "Unit 1 Complete: Final 4-Point Pre-Submit Checklist",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check 1 & 2: **Transformations** & **MGF**",
+          "sub_points": [
+            "1. Mentally integrate f_Y(y) -> equals 1? Wrote 'y-range, 0 otherwise'?",
+            "2. MGF: verified M_X(0) = 1? Multiplied coeff of t^r by r!?"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Before turning in any Unit 1 exam paper, run this ten-second four-point checklist. Check one: on every transformation question, did you write the new y support interval and 'zero otherwise', and verify total area equals one? Check two: on every MGF question, did you verify M of 0 equals 1 and multiply the t to the r coefficient by r factorial?"
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check 3 & 4: **Tchebycheff** & **PMF / CDF**",
+          "sub_points": [
+            "3. Tchebycheff: stated mu, sigma^2, c/k & right sign (<= tail, >= ctr)?",
+            "4. PMF/CDF: rejected negative roots? Checked strict < vs <=? F(+inf)=1?"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check three: on Tchebycheff problems, did you state mu, variance, and c or k clearly, and pick less-than-or-equal for tails versus greater-than-or-equal for center intervals? Check four: on discrete PMF and continuous CDF problems, did you reject negative roots, verify strict versus inclusive integer sets, and confirm the final CDF equals one?"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "4M",
+          "text": "**21MAB204T Unit 1 Complete** — All **28 PYQs** Covered!",
+          "sub_points": [
+            "EP01: Axioms, Discrete PMF & Step CDF (7 PYQs)",
+            "EP02: Continuous PDF, Smooth CDF & Variance (7 PYQs)",
+            "EP03: Moments & MGF (5) | EP04: Tchebycheff (6) | EP05: Jacobian (3)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That completes all five episodes, all twelve syllabus topics, and all twenty-eight authentic 2025 End-Sem and CLAT exam questions for 21MAB204T Unit 1 Random Variables!"
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick comparison: **CDF Method** vs **Jacobian Method**",
+          "sub_points": [
+            "Jacobian is fastest for smooth monotonic Y = g(X)",
+            "CDF method F_Y(y) = P(g(X) <= y) works nicely for non-smooth maps"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever a problem asks for the PDF of a tricky non-monotonic map, you can always double-check your Jacobian answer using the CDF method: compute P of g of X less than or equal to y and differentiate once with respect to y."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Transformations & Unit 1 Wrap",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "For smooth monotonic Y = g(X), the transformed PDF equals f_X(x) multiplied by the absolute Jacobian |dx/dy| over the mapped y-support.",
+        "core_formula": "f_Y(y) = f_X(x) * |dx/dy| | Many-to-one: sum f_X(x_i) * |dx_i/dy|",
+        "mini_flow": [
+          "Invert x(y)",
+          "Abs |dx/dy|",
+          "Sub f_X(x)",
+          "Map y-range"
+        ],
+        "top_exam_trap": "Always write the transformed y-range (e.g. 0 < y < 2, 0 otherwise) — never reuse the old x-range!"
+      },
+      "beats": [
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this final **Jacobian & Unit 1** cheat sheet",
+          "sub_points": [
+            "1. Invert x = g^(-1)(y)  |  2. |dx/dy|  |  3. Sub  |  4. New y-range",
+            "Many-to-one (Y = X^2): sum across ALL inverse roots!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final cheat sheet for functions of a random variable and the Jacobian change-of-variable method."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **all 3 PYQs**: Q16, Q21 & Q25",
+          "sub_points": [
+            "Q16: 1/(pi*sqrt(1-y^2)), -1<y<1",
+            "Q21: (1/3)e^(-(y-5)/3), y>5  |  Q25: (1/3)(y/2)^(-1/3), 0<y<2"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Verify all three exact transformation answers one last time before closing your notebook."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**21MAB204T Unit 1 Complete!** — Score Full Marks!",
+          "sub_points": [
+            "Never drop absolute value bars on |dx/dy|",
+            "Review all 5 cheat sheets right before your exam!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never drop the absolute value bars on modulus dx over dy, and never forget the new y support interval. Congratulations on completing 21MAB204T Unit 1 Random Variables!"
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Exam-morning formula sprint: **60-second review**",
+          "sub_points": [
+            "Var(aX+b) = a^2 Var(X)  |  mu_2 = mu'_2 - mu'_1^2",
+            "P(|X-mu| >= k*sigma) <= 1/k^2  |  f_Y(y) = f_X(x)|dx/dy|"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Review those four powerhouse formulas for sixty seconds right before entering the exam hall — they power nearly every single question in Unit 1."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "All **5 Cheat Sheets** ready — see you in **Unit 2!**",
+          "sub_points": [
+            "Standard Discrete & Continuous Distributions coming next",
+            "Good luck with 21MAB204T!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep all five cheat sheets saved cleanly, practise one timed 8M problem per topic, and ace Probability and Queueing Theory!"
+        }
+      ]
+    }
+  ]
+}
