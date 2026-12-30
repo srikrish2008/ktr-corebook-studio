@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "course_code": "21CSC204J",
+  "course_title": "Design and Analysis of Algorithms",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U2",
+  "unit_title": "Divide and Conquer",
+  "sessions": [
+    {"id": "S1", "type": "L", "title": "Divide and Conquer paradigm", "keywords": ["Divide", "Conquer", "Combine", "independent subproblems"]},
+    {"id": "S2", "type": "L", "title": "Master Theorem statement", "keywords": ["Master Theorem", "Case 1", "Case 2", "Case 3"]},
+    {"id": "S3", "type": "L", "title": "Worked Master Theorem examples", "keywords": ["4T(n/2)", "8T(n/2)", "2T(n/4)"]},
+    {"id": "S4", "type": "L", "title": "Binary Search", "keywords": ["Binary Search", "A[mid]", "sorted array"]},
+    {"id": "S5", "type": "L", "title": "Merge Sort trace and stability", "keywords": ["Merge Sort", "S, O, R, T, I, N, G", "stable"]},
+    {"id": "S6", "type": "L", "title": "Merge Sort recurrence C(n)", "keywords": ["2C(n/2) + n - 1", "n log2 n - n + 1", "auxiliary"]},
+    {"id": "S7", "type": "L", "title": "Quick Sort partition and analysis", "keywords": ["Quick Sort", "Lomuto", "pivot", "13, 7, 25"]},
+    {"id": "S8", "type": "L", "title": "Merge Sort vs Quick Sort", "keywords": ["in-place", "cache locality", "linked lists"]},
+    {"id": "S9", "type": "L", "title": "Nuts and Bolts problem", "keywords": ["Nuts and Bolts", "nut-nut", "bolt-bolt"]},
+    {"id": "S10", "type": "L", "title": "Maximum Subarray problem", "keywords": ["Maximum Subarray", "crossing subarray", "Kadane"]},
+    {"id": "S11", "type": "L", "title": "Strassen's Matrix Multiplication", "keywords": ["Strassen", "7T(n/2)", "2.807"]},
+    {"id": "S12", "type": "L", "title": "Max and Min simultaneously", "keywords": ["3n/2", "148", "198", "tournament"]},
+    {"id": "S13", "type": "L", "title": "Closest Pair of Points", "keywords": ["Closest Pair", "vertical strip", "2d"]},
+    {"id": "S14", "type": "L", "title": "Closest Pair 7-point proof", "keywords": ["7 other points", "4 points", "d x d"]},
+    {"id": "S15", "type": "L", "title": "Convex Hull (Quickhull)", "keywords": ["Convex Hull", "Quickhull", "rubber band"]}
+  ],
+  "canonical_formulas": {
+    "master_theorem": "T(n)=aT(n/b)+f(n), compare f(n) vs n^(log_b a)",
+    "merge_sort": "Theta(n log n) ALL cases, stable, Theta(n) extra space, C(n)=n*log2(n)-n+1",
+    "quick_sort": "Best/Avg Theta(n log n), Worst Theta(n^2), in-place O(log n) avg stack, unstable",
+    "strassen": "T(n)=7T(n/2)+cn^2 -> Theta(n^log2(7)) = Theta(n^2.807)",
+    "max_min": "ceil(3n/2) - 2 worst-case comparisons",
+    "closest_pair": "T(n)=2T(n/2)+O(n)=O(n log n), max 7 comparisons per strip point"
+  },
+  "banned_confusions": [
+    {
+      "id": "mergesort_in_place_myth",
+      "context": "Merge Sort",
+      "banned_patterns": ["Merge Sort is in-place with O(1) space"],
+      "reason": "Standard array Merge Sort requires Theta(n) auxiliary space."
+    },
+    {
+      "id": "quicksort_worst_nlogn_myth",
+      "context": "Quick Sort",
+      "banned_patterns": ["Quick Sort worst case is O(n log n)"],
+      "reason": "Quick Sort worst-case time complexity (already sorted input with bad pivot) is Theta(n^2)."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2026",
+    "R2025",
+    "R2024"
+  ]
+}

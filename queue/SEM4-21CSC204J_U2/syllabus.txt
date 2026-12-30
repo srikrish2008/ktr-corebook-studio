@@ -1,0 +1,20 @@
+Course Code: 21CSC204J
+Course Title: Design and Analysis of Algorithms
+Regulation: R2021
+Unit 2: Divide and Conquer
+
+S1: Divide and Conquer paradigm (Divide, Conquer, Combine) and recurrence form
+S2: Master Theorem statement and all 3 cases
+S3: Worked Master Theorem examples and failure cases
+S4: Binary Search algorithm and complexity analysis
+S5: Merge Sort algorithm, recursion tree, trace and stability
+S6: Merge Sort worst-case comparison recurrence C(n)=2C(n/2)+n-1
+S7: Quick Sort algorithm, Lomuto partition trace and complexity
+S8: Merge Sort vs Quick Sort comparison
+S9: Nuts and Bolts problem (randomized Quicksort variant)
+S10: Maximum Subarray problem (divide-and-conquer crossing sum)
+S11: Strassen's Matrix Multiplication (8 -> 7 multiplications, O(n^2.81))
+S12: Finding Maximum and Minimum simultaneously (ceil(3n/2) - 2)
+S13: Closest Pair of Points in 2-D
+S14: Closest Pair 7-point strip proof
+S15: Convex Hull problem (Quickhull) and Unit 2 recap

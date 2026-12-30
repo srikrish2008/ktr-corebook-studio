@@ -1,0 +1,213 @@
+{
+  "course_code": "21CSC204J",
+  "course_title": "Design and Analysis of Algorithms",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U2",
+  "title": "Divide and Conquer",
+  "count": 15,
+  "questions": [
+    {
+      "id": "Q1",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Strassen Matrix",
+      "question": "Which recurrence relation accurately represents Strassen's Matrix Multiplication for two N×N matrices?",
+      "answer_points": [
+        "Option (D): T(N) = 7T(N/2) + O(N²) ⇒ reduces O(N³) to O(N^(log₂7)) ≈ O(N^2.81)."
+      ]
+    },
+    {
+      "id": "Q2",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Master Theorem",
+      "question": "For T(N) = 2T(N/2) + O(N) (largest sub-array sum), what is the time complexity?",
+      "answer_points": [
+        "Option (A): O(N log N) (Master Theorem Case 2: a=2, b=2, f(N)=N = Θ(N¹))."
+      ]
+    },
+    {
+      "id": "Q3",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Quick Sort",
+      "question": "Which statement about the worst-case time complexity of Quick Sort is TRUE?",
+      "answer_points": [
+        "Option (B): It is O(N²) when pivot selection consistently creates highly unbalanced partitions (e.g., 1 and N−1)."
+      ]
+    },
+    {
+      "id": "Q4",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Max-Min Problem",
+      "question": "What is the minimum worst-case comparisons to find BOTH max and min of N elements?",
+      "answer_points": [
+        "Option (C): ⌈3N/2⌉ − 2 (pair elements first, compare within pairs, then with running max/min)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Merge Sort Trace",
+      "question": "Apply Merge Sort to sort S, O, R, T, I, N, G alphabetically. Is it stable? Solve T(n) = 2T(n/2) + n − 1 for n = 2^k.",
+      "answer_points": [
+        "Divide: [S,O,R,T] and [I,N,G] → [S,O], [R,T], [I,N], [G] → singletons.",
+        "Merge back: [O,S] & [R,T] → [O,R,S,T]; [I,N] & [G] → [G,I,N]; final merge → [G, I, N, O, R, S, T].",
+        "Stability: YES — Merge Sort is stable if merge takes from left subarray when L[i] ≤ R[j] (preserves relative order of equal keys).",
+        "Recurrence: C(2^k) = 2C(2^(k−1)) + 2^k − 1 with C(1)=0 ⇒ C(n) = n log₂n − n + 1 = Θ(n log n)."
+      ]
+    },
+    {
+      "id": "Q6",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Closest Pair of Points",
+      "question": "Explain the divide-and-conquer closest-pair algorithm and prove why each point in the 2d_min vertical strip needs to be compared with at most 7 following points.",
+      "answer_points": [
+        "Sort points by x (and maintain y-order). Divide at median x = x_mid; recurse to find d_L and d_R; set d = min(d_L, d_R).",
+        "Build strip S of all points within |x − x_mid| < d, sorted by y-coordinate.",
+        "Proof of 7-point bound: Consider the d × 2d rectangle above point p (split into two d × d squares left & right of x_mid).",
+        "In each d × d square, any two points are at distance ≥ d (by definition of d_L, d_R), so at most 4 points fit in each square (at its 4 corners) ⇒ at most 8 total points in the entire rectangle.",
+        "Excluding p itself leaves at most 7 other points to check ⇒ strip merge takes O(n) ⇒ T(n) = 2T(n/2) + O(n) = O(n log n)."
+      ]
+    },
+    {
+      "id": "Q7",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "15M",
+      "unit": "U2",
+      "topic": "Nuts and Bolts (Quicksort)",
+      "question": "Design a Quicksort-based algorithm to match n distinct bolts with n corresponding nuts (no nut-nut or bolt-bolt comparisons allowed) in expected O(n log n) time.",
+      "answer_points": [
+        "Key rule: compare nut against bolt only (<, =, >).",
+        "Step 1: Pick a random bolt b as pivot. Partition the nuts array around b into {nuts < b}, {matching nut n*}, {nuts > b}.",
+        "Step 2: Use the matched nut n* as pivot to partition the bolts array into {bolts < n*}, {b}, {bolts > n*}.",
+        "Step 3: Recurse independently on (left bolts, left nuts) and (right bolts, right nuts).",
+        "Recurrence: Average T(n) = 2T(n/2) + Θ(n) ⇒ O(n log n) expected time; Worst-case O(n²) if pivots are consistently extreme (avoided via random pivot)."
+      ]
+    },
+    {
+      "id": "Q8",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Divide & Conquer",
+      "question": "Which paradigm breaks a problem into smaller independent subproblems and combines results?",
+      "answer_points": [
+        "Option (C): Divide and Conquer."
+      ]
+    },
+    {
+      "id": "Q9",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Quick Sort",
+      "question": "What is the worst-case time complexity of Quick Sort?",
+      "answer_points": [
+        "Option (D): Θ(n²)."
+      ]
+    },
+    {
+      "id": "Q10",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Maximum Subarray",
+      "question": "What does the Maximum Subarray Problem aim to find?",
+      "answer_points": [
+        "Option (B): A contiguous subarray within a 1-D array with the largest sum."
+      ]
+    },
+    {
+      "id": "Q11",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Convex Hull",
+      "question": "Which problem finds the smallest convex polygon enclosing all given 2-D points?",
+      "answer_points": [
+        "Option (B): Convex Hull Problem."
+      ]
+    },
+    {
+      "id": "Q12",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Merge Sort Guaranteed O(n log n)",
+      "question": "John wants to sort [3, 5, 4, 6, 9, 8, 2, 1] in O(n log n) time in ALL cases. Suggest an algorithm, trace it, and solve its recurrence.",
+      "answer_points": [
+        "(i) Algorithm: Merge Sort (guarantees Θ(n log n) in best, average, AND worst cases, unlike Quick Sort).",
+        "(ii) Divide: [3,5,4,6] | [9,8,2,1] → [3,5] | [4,6] | [9,8] | [2,1] → singletons. Merge: [3,5] & [4,6] → [3,4,5,6]; [8,9] & [1,2] → [1,2,8,9]; final → [1,2,3,4,5,6,8,9].",
+        "(iii) Recurrence: T(n) = 2T(n/2) + cn ⇒ by Master Theorem Case 2, T(n) = Θ(n log n)."
+      ]
+    },
+    {
+      "id": "Q13",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Master Theorem",
+      "question": "State the Master Theorem and solve: (i) T(n)=2T(n/2)+n, (ii) T(n)=4T(n/2)+n², (iii) T(n)=2T(n/4)+n, (iv) T(n)=8T(n/2)+n³.",
+      "answer_points": [
+        "For T(n) = aT(n/b) + f(n) (a≥1, b>1), compare f(n) with n^(log_b a): Case 1 (smaller) ⇒ Θ(n^(log_b a)); Case 2 (equal × log^k n) ⇒ Θ(n^(log_b a) log^(k+1) n); Case 3 (larger + regularity) ⇒ Θ(f(n)).",
+        "(i) T(n)=2T(n/2)+n: n^(log₂2)=n¹ ⇒ Case 2 ⇒ Θ(n log n).",
+        "(ii) T(n)=4T(n/2)+n²: n^(log₂4)=n² ⇒ Case 2 ⇒ Θ(n² log n).",
+        "(iii) T(n)=2T(n/4)+n: n^(log₄2)=√n; f(n)=n dominates ⇒ Case 3 ⇒ Θ(n).",
+        "(iv) T(n)=8T(n/2)+n³: n^(log₂8)=n³ ⇒ Case 2 ⇒ Θ(n³ log n)."
+      ]
+    },
+    {
+      "id": "Q14",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "15M",
+      "unit": "U2",
+      "topic": "Quick Sort Trace & Derivation",
+      "question": "Apply Quick Sort to A = {13, 7, 25, 3, 18, 10, 5} showing partition steps clearly, and derive best-case and worst-case recurrences.",
+      "answer_points": [
+        "Using last element as pivot (Lomuto): pivot=5 ⇒ [3] | 5 | [7, 25, 18, 10, 13].",
+        "Right part pivot=13 ⇒ [7, 10] | 13 | [18, 25].",
+        "Sub-parts: [7,10] (pivot=10) ⇒ [7] | 10; [18,25] (pivot=25) ⇒ [18] | 25. Final sorted: [3, 5, 7, 10, 13, 18, 25].",
+        "Best case (balanced split): T(n) = 2T(n/2) + Θ(n) ⇒ Θ(n log n).",
+        "Worst case (sorted/reverse array, split 0 and n−1): T(n) = T(n−1) + Θ(n) = Σ i ⇒ Θ(n²)."
+      ]
+    },
+    {
+      "id": "Q15",
+      "year": "2024",
+      "paper": "CT-1 Set C",
+      "marks": "5M",
+      "unit": "U2",
+      "topic": "Strassen vs Standard D&C",
+      "question": "Compare the recurrence and time complexity of standard D&C matrix multiplication versus Strassen's algorithm.",
+      "answer_points": [
+        "Standard D&C splits into 8 sub-multiplications of size n/2: T(n) = 8T(n/2) + Θ(n²) ⇒ Θ(n³).",
+        "Strassen uses clever additions/subtractions to reduce 8 recursive multiplications to 7 (M₁..M₇): T(n) = 7T(n/2) + Θ(n²) ⇒ Θ(n^(log₂7)) ≈ Θ(n^2.81)."
+      ]
+    }
+  ]
+}

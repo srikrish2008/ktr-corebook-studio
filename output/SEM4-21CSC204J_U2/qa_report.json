@@ -1,0 +1,269 @@
+{
+  "unit": "SEM4-21CSC204J_U2",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 6464,
+  "est_duration_min": 46.84,
+  "session_coverage": {
+    "S1": {
+      "title": "Divide and Conquer paradigm",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Combine",
+        "Conquer",
+        "Divide",
+        "independent subproblems"
+      ]
+    },
+    "S2": {
+      "title": "Master Theorem statement",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Case 1",
+        "Case 2",
+        "Case 3",
+        "Master Theorem"
+      ]
+    },
+    "S3": {
+      "title": "Worked Master Theorem examples",
+      "covered_by": [
+        "EP01",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "2T(n/4)",
+        "4T(n/2)",
+        "8T(n/2)"
+      ]
+    },
+    "S4": {
+      "title": "Binary Search",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Binary Search",
+        "sorted array"
+      ]
+    },
+    "S5": {
+      "title": "Merge Sort trace and stability",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Merge Sort",
+        "S, O, R, T, I, N, G",
+        "stable"
+      ]
+    },
+    "S6": {
+      "title": "Merge Sort recurrence C(n)",
+      "covered_by": [
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "2C(n/2) + n - 1",
+        "auxiliary",
+        "n log2 n - n + 1"
+      ]
+    },
+    "S7": {
+      "title": "Quick Sort partition and analysis",
+      "covered_by": [
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "13, 7, 25",
+        "Lomuto",
+        "Quick Sort",
+        "pivot"
+      ]
+    },
+    "S8": {
+      "title": "Merge Sort vs Quick Sort",
+      "covered_by": [
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "cache locality",
+        "in-place",
+        "linked lists"
+      ]
+    },
+    "S9": {
+      "title": "Nuts and Bolts problem",
+      "covered_by": [
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Nuts and Bolts",
+        "bolt-bolt",
+        "nut-nut"
+      ]
+    },
+    "S10": {
+      "title": "Maximum Subarray problem",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Kadane",
+        "Maximum Subarray",
+        "crossing subarray"
+      ]
+    },
+    "S11": {
+      "title": "Strassen's Matrix Multiplication",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "2.807",
+        "7T(n/2)",
+        "Strassen"
+      ]
+    },
+    "S12": {
+      "title": "Max and Min simultaneously",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "148",
+        "198",
+        "3n/2",
+        "tournament"
+      ]
+    },
+    "S13": {
+      "title": "Closest Pair of Points",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "2d",
+        "Closest Pair",
+        "vertical strip"
+      ]
+    },
+    "S14": {
+      "title": "Closest Pair 7-point proof",
+      "covered_by": [
+        "EP05"
+      ],
+      "matched_keywords": [
+        "4 points",
+        "7 other points",
+        "d x d"
+      ]
+    },
+    "S15": {
+      "title": "Convex Hull (Quickhull)",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Convex Hull",
+        "Quickhull",
+        "rubber band"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1281,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.28,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1288,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.33,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1300,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.42,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1294,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.38,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1301,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.43,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

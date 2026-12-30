@@ -1,0 +1,498 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Quick Sort, Merge vs Quick & Nuts and Bolts (15M)",
+  "subtitle": "21CSC204J Unit 2 (S7-S9) · R2021 · Q14 ({13,7,25,3,18,10,5}), Merge vs Quick & Q7 (15M)",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "10 * 9 / 2",
+      "expected": 45
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Quick Sort: Fast In-Place Sorting & Two 15M PYQs",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Quick Sort powers **TWO 15M PYQs** in Unit 2!",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S7, S8 & S9",
+            "Covers Q3 (1M), Q9 (1M), Q14 (15M Quick Sort) & Q7 (15M Nuts & Bolts)"
+          ],
+          "equation": "Avg/Best: Theta(n log n)  |  Worst: Theta(n^2)  |  In-place!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 2, Divide and Conquer, video 3 of 5, Regulation R2021. Whereas Merge Sort splits effortlessly and works hard during Combine, Quick Sort flips that philosophy completely upside down: it does all the hard work during the Divide step via in-place partitioning, so Combine costs literally zero! That gives blazing cache locality and O of log n average stack space. Today we cover both massive fifteen-mark exam questions — Lomuto Quick Sort trace on 13, 7, 25, 3, 18, 10, 5 with derivations, and the clever Nuts and Bolts matching algorithm — plus the classic Merge Sort versus Quick Sort table."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Lomuto Partition** Pseudocode (`pivot = A[high]`)",
+          "sub_points": [
+            "pivot = A[high];   i = low - 1",
+            "for j = low to high - 1:",
+            "    if A[j] <= pivot:  i = i + 1;  swap(A[i], A[j])",
+            "swap(A[i + 1], A[high]);   return i + 1"
+          ],
+          "equation": "Output invariant: [ <= pivot | pivot | > pivot ]",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Write those four super-clean Lomuto partition lines directly in your fifteen-mark Q14 answer: choose the last element A of high as pivot, start boundary index i at low minus 1, scan j from low to high minus 1 swapping every element less than or equal to pivot into the growing left zone, and finish by swapping pivot into slot i plus 1! That single linear Theta of n pass drops the pivot permanently into its exact final sorted index. Keep track of the two pointers cleanly when hand-tracing Lomuto: index j explores every unseen element left to right, while index i guards the right edge of the smaller-or-equal region. Whenever element A of j fits at or below the pivot, increment i and swap!"
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "WORKED 15M",
+      "title": "MAY 2026 Q14 (15M): Lomuto Trace on {13, 7, 25, 3, 18, 10, 5}",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q14 (15M) — EXACT LOMUTO PARTITION STEPS",
+        "left_title": "Range [lo..hi]  |  Pivot",
+        "right_title": "Placed idx  |  Array After Partition",
+        "rows": [
+          {
+            "left": "[0..6]  pivot = 5",
+            "right": "idx 1  |  [3, 5, 25, 13, 18, 10, 7]"
+          },
+          {
+            "left": "[2..6]  pivot = 7",
+            "right": "idx 2  |  [3, 5, 7, 13, 18, 10, 25]"
+          },
+          {
+            "left": "[3..6]  pivot = 25",
+            "right": "idx 6  |  [3, 5, 7, 13, 18, 10, 25]"
+          },
+          {
+            "left": "[3..5]  pivot = 10",
+            "right": "idx 3  |  [3, 5, 7, 10, 18, 13, 25]"
+          },
+          {
+            "left": "[4..5]  pivot = 13",
+            "right": "idx 4  |  [3, 5, 7, 10, 13, 18, 25]!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Step-by-step **Partition 1 & 2** (`pivot = 5`, then `7`)",
+          "sub_points": [
+            "Pass 1 [0..6], pivot = 5: only 3 <= 5! Swap 3 to idx 0, then 5 to idx 1",
+            "Array: [3, 5, 25, 13, 18, 10, 7] (left [3] done!)",
+            "Pass 2 [2..6], pivot = 7: no element <= 7! Swap 7 to idx 2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Walk carefully through every Lomuto partition step of MAY 2026 Q14 on 13, 7, 25, 3, 18, 10, 5! Pass 1 takes pivot equals 5: scanning left to right, only 3 is less than or equal to 5, so 3 swaps with 13 to sit at index 0. Finishing with swap of pivot into index 1 gives 3, 5, 25, 13, 18, 10, 7. Now pivot 5 sits permanently locked at index 1, and left subarray index 0 holding just 3 is already sorted! Pass 2 recurses on indices 2 through 6 with pivot equals 7: zero elements in 25, 13, 18, 10 are at most 7, so pivot 7 swaps straight into index 2, giving 3, 5, 7, 13, 18, 10, 25! Always draw a vertical bar right next to the newly placed pivot index after each partition pass — that visually proves the pivot NEVER moves again in any future recursive call!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Finish **Partitions 3, 4 & 5** -> **[3, 5, 7, 10, 13, 18, 25]**",
+          "sub_points": [
+            "Pass 3 [3..6], pivot = 25: all <= 25 -> 25 stays at idx 6!",
+            "Pass 4 [3..5], pivot = 10: none <= 10 -> 10 locks at idx 3!",
+            "Pass 5 [4..5], pivot = 13: none <= 13 -> 13 locks at idx 4, 18 at idx 5!"
+          ],
+          "equation": "Final sorted array: [3, 5, 7, 10, 13, 18, 25]",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pass 3 works on indices 3 through 6 with pivot equals 25: every element is smaller, so 25 locks right at index 6! Pass 4 takes indices 3 through 5 with pivot equals 10: none are smaller, so 10 swaps into index 3 giving 18, 13 to its right. Finally Pass 5 takes indices 4 through 5 with pivot equals 13, placing 13 at index 4 and leaving 18 at index 5 — completely sorted: 3, 5, 7, 10, 13, 18, 25! Check the final array element by element: 3, 5, 7, 10, 13, 18, 25 — all seven original numbers are present, zero lost, zero duplicated, and strictly increasing!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "Quick Sort Best, Average & Worst-Case Recurrences",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Best & Average** vs **Worst-Case** (Q3, Q9 & Q14!)",
+          "sub_points": [
+            "Best (exact 50:50 split): T(n) = 2T(n/2) + Theta(n) -> Theta(n log n)",
+            "Average (even 9:1 split!): T(n) = T(9n/10) + T(n/10) + Theta(n) -> Theta(n log n)",
+            "Worst (0 : n-1 split, sorted input!): T(n) = T(n-1) + Theta(n) -> Theta(n^2)!"
+          ],
+          "equation": "Worst: sum_{i=1}^n i = n(n+1)/2 = Theta(n^2)  [Q3, Q9!]",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch how cleanly all three Quick Sort cases derive for Q14! In the best case, every pivot lands dead center, giving 2 T of n over 2 plus Theta of n — Master Theorem Case 2 gives Theta of n log n. Remarkably, even a lopsided 9-to-1 split still achieves depth O of log n with linear work per level, keeping average-case runtime tightly Theta of n log n! In the worst case — such as already sorted or reverse sorted input when picking the last element as pivot — one partition is empty and the other has n minus 1 elements, yielding T of n equals T of n minus 1 plus Theta of n, summing to Theta of n squared! That directly answers both 1M questions Q3 and Q9. Randomized pivot selection fixes that worst case in practice. To see why a 9-to-1 split stays O of n log n, follow the longest branch: n multiplies by 0 point 9 each step, hitting 1 in log base 10/9 of n levels — still pure logarithmic depth times linear n work per level!"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Quick Sort IS O(n^2) worst-case & UNSTABLE!**",
+          "sub_points": [
+            "Space: O(log n) average call stack, O(n) worst-case stack",
+            "Standard swap partition jumps equal keys -> NOT stable!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never forget those two favorite MCQ traps: Quick Sort's worst case is Theta of n squared (for example on already sorted input with first/last pivot), and standard Quick Sort is NOT stable because long-distance swaps can reorder duplicate keys!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S8",
+      "title": "Merge Sort vs Quick Sort (Classic Comparison Table)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "MERGE SORT VS QUICK SORT (EXAM FAVORITE!)",
+        "left_title": "Merge Sort",
+        "right_title": "Quick Sort",
+        "rows": [
+          {
+            "left": "Theta(n log n) in ALL cases",
+            "right": "Avg n log n, Worst Theta(n^2)"
+          },
+          {
+            "left": "Theta(n) auxiliary array",
+            "right": "O(log n) avg stack (in-place!)"
+          },
+          {
+            "left": "STABLE (YES)",
+            "right": "UNSTABLE (NO — swap partition)"
+          },
+          {
+            "left": "Work in COMBINE (Merge)",
+            "right": "Work in DIVIDE (Partition)"
+          },
+          {
+            "left": "Best for linked lists & disk",
+            "right": "Best for RAM arrays (cache locality!)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "5 Crisp Points Comparing **Merge Sort vs Quick Sort**",
+          "sub_points": [
+            "Guaranteed worst-case or stability needed? Pick Merge Sort!",
+            "Tight RAM & fast cache performance? Pick Randomized Quick Sort!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize all five rows cleanly: Merge Sort guarantees n log n worst case, is stable, uses Theta of n extra memory, works in Combine, and excels on linked lists and external disk sorting. Quick Sort averages n log n with n squared worst case, is unstable, sorts in-place with O of log n stack, works in Divide, and dominates in-memory arrays thanks to superb CPU cache locality! That exact comparison table answers dozens of university exam and interview questions: whenever you hear 'linked list' or 'guaranteed worst-case' or 'stable', say Merge Sort; whenever you hear 'in-place RAM array', say Randomized Quick Sort!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "WORKED 15M",
+      "title": "DEC 2025 Q7 (15M): Nuts and Bolts Problem",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "NUTS & BOLTS (QUICKSORT VARIANT, Q7 15M)",
+        "nodes": [
+          {
+            "label": "Pick bolt b",
+            "sublabel": "Partition nuts vs b",
+            "color": "cyan"
+          },
+          {
+            "label": "Match nut n*",
+            "sublabel": "Partition bolts vs n*",
+            "color": "amber"
+          },
+          {
+            "label": "Recurse L & R",
+            "sublabel": "Expected O(n log n)",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "finds n*",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "aligned!",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The Rule: **NO nut-nut** & **NO bolt-bolt** comparisons!",
+          "sub_points": [
+            "Given n distinct nuts & n matching bolts (1-to-1 bijection!)",
+            "You can ONLY test whether a nut is <, =, or > a bolt",
+            "Naive brute force tests all pairs -> Theta(n^2)!"
+          ],
+          "equation": "Can only compare: (nut, bolt) -> {<, =, >}",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Read DEC 2025 fifteen-mark question Q7 carefully! You have n distinct nuts and n matching bolts of different sizes, jumbled separately. You are strictly forbidden from comparing two nuts directly or two bolts directly — you can only try screwing a nut onto a bolt to see if it is too small, exact fit, or too big. Brute force takes quadratic n squared trials. How do we hit expected O of n log n?"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: How do we pivot **without nut-nut tests?**",
+          "sub_points": [
+            "Hint: use a BOLT to split NUTS, then use its matching NUT..."
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and figure out the two-step cross-partitioning trick that matches nuts and bolts like Quick Sort! Pause to appreciate why the constraint makes this problem famous: without comparing two nuts, you still sort both arrays simultaneously simply by letting each bolt borrow its matching nut as the mirror pivot!"
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Exact **3-Step Cross-Partition Algorithm**!",
+          "sub_points": [
+            "1. Pick random bolt b; partition ALL nuts into {<b}, {n*==b}, {>b}",
+            "2. Use matching nut n* as pivot; partition ALL bolts into {<n*}, {b}, {>n*}",
+            "3. Pair (b, n*) matched! Recurse on (left B, left N) & (right B, right N)!",
+            "Complexity: Expected O(n log n) | Worst-case O(n^2) | Space O(log n) avg"
+          ],
+          "equation": "T(n) = T(k) + T(n-k-1) + Theta(n)  ->  Expected O(n log n)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Pure algorithmic elegance! Step one: pick a random bolt b and partition all nuts against b into smaller nuts, the exact matching nut n-star, and larger nuts — zero nut-nut comparisons! Step two: use that freshly discovered matching nut n-star as the pivot to partition all bolts into smaller bolts, b itself, and larger bolts — zero bolt-bolt comparisons! Now pair (b, n-star) is matched permanently, AND the smaller bolts correspond one-to-one with the smaller nuts, while the larger bolts match the larger nuts! Step three: recurse on left pairs and right pairs. Choosing the pivot bolt uniformly at random gives expected O of n log n time, worst-case O of n squared, matching randomized Quick Sort identically!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q3, Q7 (15M), Q9 & Q14 (15M)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**Q3 & Q9 (1M)**: Worst-case Quick Sort = **O(n^2)**",
+          "sub_points": [
+            "Triggered when pivot is always min or max (e.g. sorted array!)",
+            "Random pivot avoids systematic worst-case inputs"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both 1M MCQs lock down immediately — Quick Sort worst case is Theta of n squared."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**Q14 (15M)** Full-Marks Checklist",
+          "sub_points": [
+            "1. Lomuto partition pseudocode (3M)",
+            "2. All 5 exact partition passes on {13,7,25,3,18,10,5} (6M)",
+            "3. Best 2T(n/2)+n -> n log n & Worst T(n-1)+n -> n^2 (6M)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Hitting pseudocode, all 5 exact array snapshots, and both best and worst derivations makes Q14 an effortless 15 out of 15."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**Q7 (15M)** Nuts & Bolts Full-Marks Checklist",
+          "sub_points": [
+            "1. State constraint (no nut-nut / bolt-bolt) + brute force O(n^2)",
+            "2. Write MatchPairs + cross-Partition pseudocode",
+            "3. Include a tiny 4-pair dry-run trace + expected O(n log n) proof!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Adding a quick 4-element dry-run trace with sizes like 4, 2, 1, 3 shows the examiner instantly that your left and right subarrays stay perfectly aligned. Double-check both constraints whenever designing your own Nuts and Bolts test case: every test must pass one nut and one bolt to the comparator, never two items of the same kind."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note: **Pivot randomization guarantees O(n log n) expected**",
+          "sub_points": [
+            "Swap a random index with A[high] before Lomuto partition",
+            "Eliminates adversary-crafted sorted worst-case inputs!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "One extra line — swapping a random element into A of high before partitioning — protects both Quick Sort and Nuts and Bolts against bad input orderings."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **Worst-Case Stack Space**: `O(n)` vs `O(log n)`",
+          "sub_points": [
+            "Unbalanced 0 : n-1 splits create recursion depth n!",
+            "Average balanced splits keep depth tightly O(log n)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that Quick Sort is in-place regarding arrays, yet still uses call-stack frames — O of log n on average, O of n in the unguarded worst case."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Note **Quick Sort on 10 sorted elements**: **45 comparisons!**",
+          "sub_points": [
+            "9 + 8 + 7 + ... + 1 = 10*9 / 2 = 45 (exact worst case!)"
+          ],
+          "equation": "sum_{i=1}^9 i = 45",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "On 10 already sorted elements with last-element pivot, Quick Sort hits 9 plus 8 plus dot dot dot plus 1 equals 45 comparisons — proving its quadratic worst case concretely!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Quick Sort & Nuts and Bolts",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Quick Sort partitions in-place around a pivot in Divide step (zero Combine); Nuts & Bolts cross-partitions nuts with a bolt, then bolts with the matched nut.",
+        "core_formula": "Best/Avg: Theta(n log n) | Worst: Theta(n^2) | Nuts & Bolts: Expected O(n log n)",
+        "mini_flow": [
+          "Pick Pivot",
+          "Partition",
+          "Lock Index",
+          "Recurse L & R"
+        ],
+        "top_exam_trap": "Quick Sort worst case is Theta(n^2) (NOT O(n log n)!) and standard swap partition is UNSTABLE."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Quick Sort & Nuts/Bolts** sheet",
+          "sub_points": [
+            "Lomuto: pivot = A[high], place in [<= | piv | >]",
+            "Q14 final: [3, 5, 7, 10, 13, 18, 25]"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for Quick Sort, Merge vs Quick, and Nuts and Bolts."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Nuts & Bolts = Random Bolt -> Match Nut -> Align!**",
+          "sub_points": [
+            "Zero nut-nut or bolt-bolt comparisons ever used!",
+            "Expected O(n log n) time, worst-case O(n^2)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That single cross-partition insight nails Q7 for a clean 15 out of 15."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 5**: Max Subarray, Strassen & Max-Min",
+          "sub_points": [
+            "Never call Quick Sort stable or O(n log n) worst-case!",
+            "Next: Q10, Strassen 7T(n/2)+cn^2 (Q1, Q15) & ceil(3n/2)-2 (Q4)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 4 of 5, we cover three classic divide-and-conquer speedups: Maximum Subarray, Strassen's matrix multiplication, and finding Max and Min simultaneously."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Jump right into **Video 4**!",
+          "sub_points": [
+            "3 high-yield algorithms & 4 PYQs coming up",
+            "Keep your D&C cheat sheets handy!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "See you right inside video 4!"
+        }
+      ]
+    }
+  ]
+}

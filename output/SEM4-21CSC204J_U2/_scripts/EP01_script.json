@@ -1,0 +1,508 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "D&C Paradigm, Master Theorem & Binary Search",
+  "subtitle": "21CSC204J Unit 2 (S1-S4) · R2021 · 3 Steps, 3 Master Cases, Q13 (8M) & Binary Search",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "2 * 2",
+      "expected": 4
+    },
+    {
+      "expr": "2 * 4",
+      "expected": 8
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "The Divide & Conquer Blueprint (3 Clean Phases)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "DIVIDE & CONQUER 3-PHASE ENGINE",
+        "nodes": [
+          {
+            "label": "1. Divide",
+            "sublabel": "a subprobs of n/b  [D(n)]",
+            "color": "cyan"
+          },
+          {
+            "label": "2. Conquer",
+            "sublabel": "Recurse  [a*T(n/b)]",
+            "color": "amber"
+          },
+          {
+            "label": "3. Combine",
+            "sublabel": "Merge results  [C(n)]",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "smaller",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "base solved",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **21CSC204J Unit 2**: Divide and Conquer",
+          "sub_points": [
+            "R2021 · SEM4 · Syllabus S1, S2, S3 & S4",
+            "Covers Q2 (1M), Q8 (1M) & Q13 (8M MAY 2026 Master Theorem!)"
+          ],
+          "equation": "T(n) = a * T(n / b) + f(n),   where f(n) = D(n) + C(n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 2, Design and Analysis of Algorithms — Divide and Conquer, video 1 of 5, Regulation R2021. If you have a giant problem of size n, solving it head-on might take quadratic or cubic time. Divide and Conquer breaks that giant input into smaller independent subproblems of the exact same type, solves each recursively down to a trivial base case, and merges the sub-answers back into the final solution. That directly answers 1M question Q8! Today we cover the three-phase paradigm, the complete Master Theorem with all four MAY 2026 eight-mark recurrences, and Binary Search."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "3 Exact Phases: **Divide -> Conquer -> Combine**",
+          "sub_points": [
+            "Divide: split size n into a independent subproblems of size n/b",
+            "Conquer: solve each recursively (base case solved directly!)",
+            "Combine: merge partial answers -> total local work f(n) = D(n) + C(n)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the one crucial adjective separating Divide and Conquer from Dynamic Programming: the subproblems are INDEPENDENT — they do not overlap! When Merge Sort splits an array into left and right halves, sorting the left half never needs any element from the right half until the final Combine step. Counting divide time D of n plus combine time C of n gives the non-recursive work f of n, yielding our famous Master Theorem recurrence: T of n equals a T of n over b plus f of n."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **a >= 1, b > 1** before applying Master Theorem!",
+          "sub_points": [
+            "a = number of recursive subproblems (constant integer >= 1)",
+            "b = size reduction factor (constant > 1, so n/b shrinks!)",
+            "Watershed function: n^(log_b a) = leaf work of recursion tree!"
+          ],
+          "equation": "Compare f(n)  vs  n^(log_b a)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "In every recursion tree from Unit 1, n to the log base b of a counts the total leaf work. The entire Master Theorem is simply a tug-of-war between the root work f of n and the leaf work n to the log base b of a: whichever side wins by a polynomial factor decides the final Theta bound, and if both tie, multiply by log n! Because every recursive call shrinks input size by a fixed fraction b, the tree height collapses logarithmically to log base b of n, turning brutal quadratic scans into crisp linearithmic speed!"
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "Master Theorem: Statement & All 3 Cases",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "MASTER THEOREM FOR T(n) = aT(n/b) + f(n)",
+        "left_title": "Case & Tug-of-War Winner",
+        "right_title": "Condition on f(n)  ->  Tight Bound T(n)",
+        "rows": [
+          {
+            "left": "Case 1 (Leaves win!)",
+            "right": "f(n) = O(n^(log_b a - eps))  ->  Theta(n^(log_b a))"
+          },
+          {
+            "left": "Case 2 (Exact tie!)",
+            "right": "f(n) = Theta(n^(log_b a) * log^k n)  ->  Theta(n^(log_b a) * log^(k+1) n)"
+          },
+          {
+            "left": "Case 3 (Root wins!)",
+            "right": "f(n) = Omega(n^(log_b a + eps)) + reg.  ->  Theta(f(n))"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Read **Case 1, Case 2 & Case 3** with zero confusion!",
+          "sub_points": [
+            "Case 1: f(n) is POLYNOMIALLY smaller than n^(log_b a) -> Leaves win!",
+            "Case 2: f(n) ties n^(log_b a) (even times log^k n!) -> add one log n!",
+            "Case 3: f(n) is POLYNOMIALLY larger + regularity -> Root wins!"
+          ],
+          "equation": "Regularity condition (Case 3): a * f(n/b) <= c * f(n)  (c < 1)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize all three cases cleanly for eight-mark question Q13. In Case 1, f of n is polynomially smaller than the watershed n to the log base b of a — meaning smaller by at least a factor of n to the epsilon for some positive constant epsilon. Then the leaves dominate and T of n equals Theta of n to the log base b of a. In Case 2, f of n ties the watershed up to a factor of log to the k of n with k greater than or equal to zero — usually k equals zero — so every level contributes equally and we multiply by one extra factor of log n, giving Theta of n to the log base b of a times log to the k plus 1 of n. In Case 3, f of n is polynomially larger than the watershed AND satisfies the regularity condition a times f of n over b is at most c times f of n for some constant c strictly less than 1. Then the root dominates and T of n equals Theta of f of n."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **When does Master Theorem FAIL?**",
+          "sub_points": [
+            "1. Non-polynomial gap: e.g., T(n) = 2T(n/2) + n / log n (gap is only log n!)",
+            "2. Variable branching factor a (not constant), or b <= 1",
+            "3. Negative f(n) or failing regularity condition in Case 3"
+          ],
+          "equation": "Fails: 2T(n/2) + n / log n   (no epsilon > 0 exists!)",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch this classic conceptual trap: being simply smaller than n to the log base b of a is NOT enough for Case 1 — it must be smaller by a full polynomial factor n to the epsilon! Consider T of n equals 2 T of n over 2 plus n over log n. The watershed is linear n, and n over log n is smaller than n, yet the ratio is only log n, which grows slower than n to the epsilon for EVERY positive epsilon. Therefore the Master Theorem does not apply — you must fall back to a Recursion Tree!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "WORKED 8M",
+      "title": "MAY 2026 Q13 (8M): Solve All 4 Recurrences!",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q13 (8M) — 4 VERIFIED MASTER THEOREM SOLUTIONS",
+        "left_title": "Recurrence  |  a, b, n^(log_b a)",
+        "right_title": "Case  ->  Exact Tight Bound",
+        "rows": [
+          {
+            "left": "(i) 2T(n/2) + n  |  a=2, b=2, n^1",
+            "right": "Tie (k=0) -> Case 2: Theta(n log n)"
+          },
+          {
+            "left": "(ii) 4T(n/2) + n^2  |  a=4, b=2, n^2",
+            "right": "Tie (k=0) -> Case 2: Theta(n^2 log n)"
+          },
+          {
+            "left": "(iii) 2T(n/4) + n  |  a=2, b=4, n^0.5",
+            "right": "Root wins -> Case 3: Theta(n)"
+          },
+          {
+            "left": "(iv) 8T(n/2) + n^3  |  a=8, b=2, n^3",
+            "right": "Tie (k=0) -> Case 2: Theta(n^3 log n)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Solve **(i) 2T(n/2)+n** & **(ii) 4T(n/2)+n^2**",
+          "sub_points": [
+            "(i) a=2, b=2 -> n^(log2 2) = n^1 = f(n) -> Case 2 (k=0) -> Theta(n log n) [also Q2!]",
+            "(ii) a=4, b=2 -> n^(log2 4) = n^2 = f(n) -> Case 2 (k=0) -> Theta(n^2 log n)"
+          ],
+          "equation": "(i) Theta(n log n)   |   (ii) Theta(n^2 log n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Work through all four sub-parts of MAY 2026 eight-mark question Q13 cleanly! Part one: T of n equals 2 T of n over 2 plus n — notice this also solves 1M question Q2 for maximum subarray! Here a equals 2, b equals 2, so the watershed is n to the log base 2 of 2, which is linear n. Comparing against f of n equals n gives an exact Case 2 tie with k equals 0, yielding Theta of n log n! Part two: T of n equals 4 T of n over 2 plus n squared. Here a equals 4, b equals 2, so log base 2 of 4 equals 2, giving watershed n squared. Exact tie with f of n equals n squared — Case 2 yields Theta of n squared log n!"
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Solve **(iii) 2T(n/4) + n** & **(iv) 8T(n/2) + n^3**!",
+          "sub_points": [
+            "Compute log4(2) for (iii) and log2(8) for (iv)",
+            "Check regularity condition for Case 3 in (iii)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and classify both part three and part four of Q13 before I reveal the exact answers."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Results: **(iii) Theta(n)** & **(iv) Theta(n^3 log n)!**",
+          "sub_points": [
+            "(iii) a=2, b=4 -> n^(log4 2) = n^(0.5) = sqrt(n) << n (eps = 0.5!)",
+            "Check regularity: a*f(n/b) = 2*(n/4) = (1/2)*n <= c*n (c = 1/2 < 1 OK!)",
+            "(iv) a=8, b=2 -> n^(log2 8) = n^3 = f(n) -> Case 2 -> Theta(n^3 log n)!"
+          ],
+          "equation": "(iii) Theta(n) [Case 3]   |   (iv) Theta(n^3 log n) [Case 2]",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In part three, a equals 2 and b equals 4, so log base 4 of 2 equals 1/2, giving watershed square root of n! Linear f of n equals n beats square root of n polynomially with epsilon equals 0 point 5. Checking regularity: 2 times n over 4 equals 1/2 n, which is at most c n with c equals 1/2 strictly less than 1! Case 3 fires cleanly: Theta of n. In part four, a equals 8 and b equals 2, so log base 2 of 8 equals 3, giving watershed n cubed. Exact tie with f of n equals n cubed — Case 2 fires immediately: Theta of n cubed log n!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S4",
+      "title": "Binary Search: Classic D&C Algorithm & Analysis",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "BINARY SEARCH ON SORTED ARRAY (DISCARD HALF!)",
+        "segments": [
+          {
+            "label": "Left A[low..mid-1]",
+            "color": "cyan"
+          },
+          {
+            "label": "A[mid]",
+            "color": "amber"
+          },
+          {
+            "label": "Right (DISCARDED!)",
+            "color": "red"
+          }
+        ],
+        "result_label": "Only 1 recursive call on n/2 -> T(n) = T(n/2) + Theta(1) = Theta(log n)"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Precondition: Array **MUST be sorted**!",
+          "sub_points": [
+            "Compute mid = low + (high - low) / 2  (prevents integer overflow!)",
+            "Compare target key with A[mid] -> discard HALF the array every step",
+            "Recurrence: T(n) = 1 * T(n/2) + Theta(1)  (a = 1, b = 2!)"
+          ],
+          "equation": "n^(log2 1) = n^0 = 1 = f(n)  ->  Case 2  ->  Theta(log n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Binary Search is the simplest, purest example of Divide and Conquer in computer science! Given a strictly sorted array, compare the target key against the middle element A of mid. If equal, return mid immediately — that is the best case O of 1. If the key is smaller, recurse purely on the left half; if larger, recurse purely on the right half. Because we make only ONE recursive call on half the size with constant work, a equals 1, b equals 2, and f of n equals Theta of 1. Look how neatly Master Theorem solves it: n to the log base 2 of 1 equals n to the 0 equals 1, tying f of n equals 1 for Case 2 with k equals 0 — yielding Theta of log n!"
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Iterative vs Recursive **Space Complexity**",
+          "sub_points": [
+            "Best: O(1) (hit at first midpoint!) | Avg & Worst: Theta(log n)",
+            "Iterative Space: O(1)  |  Recursive Space: O(log n) call stack!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how huge logarithmic speed is: searching one billion sorted records takes at most thirty comparisons — log base 2 of a billion is only about 30! And the iterative version uses just O of 1 extra space while the recursive version uses O of log n stack frames."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "PRACTICE",
+      "title": "Quick Contrast: Standard Matrix vs Master Theorem Case 1",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Check **Case 1** example: **T(n) = 8T(n/2) + n^2**",
+          "sub_points": [
+            "a = 8, b = 2 -> watershed n^(log2 8) = n^3",
+            "f(n) = n^2 = O(n^(3 - 1)) -> eps = 1 > 0 -> Leaves win!",
+            "Result: Theta(n^3)  (compare with Q13 iv where f(n) = n^3 -> n^3 log n!)"
+          ],
+          "equation": "8T(n/2)+n^2 = Theta(n^3)   vs   8T(n/2)+n^3 = Theta(n^3 log n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how sharply contrasting two look-alike recurrences locks in Case 1 versus Case 2 forever! In standard matrix multiplication, T of n equals 8 T of n over 2 plus n squared: watershed n cubed crushes n squared by a factor of n, so Case 1 gives Theta of n cubed. Bump f of n up to n cubed like Q13 part four, and suddenly it ties the watershed — Case 2 adds log n to give Theta of n cubed log n!"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Also remember: **f(n) = Theta(n^d * log^k n)** shortcut",
+          "sub_points": [
+            "When f(n) = n * log n and a=2, b=2 (watershed n^1):",
+            "Matches Case 2 with k = 1 -> Theta(n * log^2 n)!"
+          ],
+          "equation": "k = 1   =>   log^(k+1)(n) = log^2(n)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never forget the k parameter in Case 2: if f of n already carries one log n and ties the watershed, the final answer carries log squared n!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q2, Q8 & Q13",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**1M MCQs** — Q2 (Theta(n log n)) & Q8 (Divide & Conquer)",
+          "sub_points": [
+            "Independent subproblems + recursive solve + combine = D&C",
+            "T(N) = 2T(N/2) + O(N) -> Theta(N log N)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both 1M questions solve instantly — remember independence of subproblems is the hallmark of Divide and Conquer."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**Q13 (8M)**: 4-Line Template for Full Marks",
+          "sub_points": [
+            "1. State a, b, and f(n) explicitly",
+            "2. Compute watershed n^(log_b a)",
+            "3. State exact Case (1, 2, or 3) + epsilon or k value",
+            "4. For Case 3, ALWAYS verify regularity a*f(n/b) <= c*f(n)!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Examiners look straight for that regularity check line whenever Case 3 applies — never skip writing c equals 1/2 strictly less than 1!"
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check on **mid overflow formula**",
+          "sub_points": [
+            "Use mid = low + (high - low) / 2 instead of (low + high) / 2",
+            "Prevents 32-bit signed integer overflow on massive arrays!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Writing low plus high minus low over 2 shows real engineering polish on both exams and coding interviews."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Always remember **Binary Search requires sorted input**",
+          "sub_points": [
+            "On unsorted data, you must scan linearly O(n) — or sort first!",
+            "Sorting takes O(n log n), paying off after multiple searches"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "One quick search on unsorted data uses linear scan, whereas many searches pay off handsomely after sorting once!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: D&C, Master Theorem & Binary Search",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Divide and Conquer splits input into independent subproblems, solves recursively, and combines; Master Theorem compares f(n) against n^(log_b a).",
+        "core_formula": "C1: Theta(n^(log_b a)) | C2: Theta(n^(log_b a) log^(k+1) n) | C3: Theta(f(n))",
+        "mini_flow": [
+          "Find a, b, f",
+          "n^(log_b a)",
+          "Pick Case 1-3",
+          "Box Theta"
+        ],
+        "top_exam_trap": "Master Theorem needs a POLYNOMIAL gap (n^eps) for Cases 1 & 3 — fails on 2T(n/2) + n/log n!"
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Master Theorem & Binary Search** sheet",
+          "sub_points": [
+            "Q13: n log n | n^2 log n | n | n^3 log n",
+            "Binary Search: T(n/2)+c = Theta(log n)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for the Divide and Conquer paradigm, Master Theorem, and Binary Search."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Always check **Case 3 regularity**: **a*f(n/b) <= c*f(n)**",
+          "sub_points": [
+            "For Q13(iii): 2*(n/4) = 0.5*n <= c*n (c=0.5 < 1)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep that one-line regularity verification memorized — it protects full marks on every Case 3 problem."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 2 of 5**: Merge Sort & Traces",
+          "sub_points": [
+            "Never apply Master Theorem to n / log n non-polynomial gaps",
+            "Next: [S,O,R,T,I,N,G], [3,5,4,6,9,8,2,1], stability & C(n)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 2 of 5, we master Merge Sort completely — tracing both authentic eight-mark arrays and solving its exact worst-case comparison recurrence."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick recall: **30 steps searches 1 billion sorted items!**",
+          "sub_points": [
+            "Power of logarithmic divide-and-conquer",
+            "See you right inside Video 2!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Jump straight into video 2 for Merge Sort!"
+        }
+      ]
+    }
+  ]
+}

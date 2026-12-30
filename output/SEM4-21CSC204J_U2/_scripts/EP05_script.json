@@ -1,0 +1,498 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "Closest Pair (7-Point Proof), Convex Hull & Unit 2 Recap",
+  "subtitle": "21CSC204J Unit 2 (S13-S15) · R2021 · Q6 (8M DEC 2025), Q11 (1M) & Complete Unit 2 Sheet",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "4 + 4 - 1",
+      "expected": 7
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "2-D Computational Geometry via Divide & Conquer",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Why only **7 checks** per point in the **2d strip?** (Q6, 8M!)",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S13, S14 & S15",
+            "Covers Q6 (8M DEC 2025) & Q11 (1M Convex Hull)"
+          ],
+          "equation": "Closest Pair: T(n) = 2T(n/2) + O(n) = O(n log n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 2, Divide and Conquer, video 5 of 5, Regulation R2021. Suppose air-traffic control tracks n planes on a 2-D radar screen and needs the closest pair before a collision occurs. Checking every pair takes quadratic O of n squared time. Divide and Conquer drops that cleanly to O of n log n — powered by one of the slickest geometric packing proofs in all of computer science: showing each point inside the center vertical strip needs to be compared with AT MOST 7 other points! Today we master that exact 8-mark proof, Quickhull for Convex Hull, and our complete Unit 2 recap. That exact 7-point geometric bound is one of the most celebrated exam questions in all of DAA because it blends geometry, recursion, and pigeonhole reasoning into just ten crisp lines of proof!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Exact **4-Step Closest Pair Algorithm** (**S13**)",
+          "sub_points": [
+            "1. Pre-sort all n points by x-coordinate -> P_x (O(n log n))",
+            "2. Split at vertical median line x_mid into P_L and P_R",
+            "3. Recurse: d_L = Closest(P_L), d_R = Closest(P_R) -> d = min(d_L, d_R)",
+            "4. Build vertical strip |x - x_mid| < d sorted by y -> check <= 7 ahead!"
+          ],
+          "equation": "d = min(d_L, d_R)   |   Strip: |x - x_mid| < d",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Walk cleanly through the four steps of Closest Pair. First pre-sort the points by x-coordinate (and maintain a y-sorted list). Second, draw a vertical median line x-mid splitting the plane into left half P sub L and right half P sub R. Third, recurse on both halves to obtain minimum left distance d sub L and minimum right distance d sub R, setting d equals min of d sub L and d sub R. Fourth — the Combine step! Any cross-pair beating d MUST have one point on the left and one on the right, both lying strictly inside the vertical strip of width 2d centered at x-mid. Sort or filter that strip by y-coordinate and scan only the next 7 neighbors upward! Always check the base case cleanly: when a recursive call contains only 2 or 3 points, simply compute the pairwise Euclidean distances directly in constant O of 1 time and return the smallest distance immediately."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S14",
+      "title": "DEC 2025 Q6 (8M): Exact 7-Point Strip Packing Proof!",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "d x 2d RECTANGLE PACKING PROOF (Q6, 8M)",
+        "nodes": [
+          {
+            "label": "d x 2d Box",
+            "sublabel": "Two d x d squares",
+            "color": "cyan"
+          },
+          {
+            "label": "Max 4 / square",
+            "sublabel": "Corners at dist >= d",
+            "color": "amber"
+          },
+          {
+            "label": "8 - 1 = 7 Max!",
+            "sublabel": "Exclude point p itself",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "pigeonhole",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "drop p",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step 1: Draw the **d x 2d Bounding Rectangle** above point `p`",
+          "sub_points": [
+            "Any candidate closer than d to p MUST have y-gap < d",
+            "Width = 2d (d left of x_mid + d right of x_mid) | Height = d",
+            "Split rectangle down x_mid into TWO identical d x d squares!"
+          ],
+          "equation": "Left d x d square  +  Right d x d square  =  d x 2d rectangle",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the exact geometric proof examiners love in DEC 2025 Q6! Pick any point p in the y-sorted strip. Any point q appearing AFTER p in the strip that is closer than d to p MUST have y-coordinate within distance d above p, AND x-coordinate inside the width-2d strip! That traps all candidate partners inside a single rectangle of height d and width 2d sitting directly above p. Split that rectangle down the dividing line x-mid into two identical d by d squares — one on the left, one on the right. Why do we only look UPWARD above point p inside the y-sorted strip? Because every point q sitting BELOW p already checked its distance against p earlier during its own turn — avoiding duplicate work cuts comparisons right in half!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: **Max points inside ONE d x d square?**",
+          "sub_points": [
+            "Every pair inside the SAME square is >= d apart!",
+            "Where must points sit to pack the maximum number?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds: if every pair of points inside the same d by d square must stay at least distance d apart, what is the maximum number of points that can fit?"
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **4 corners x 2 squares = 8 -> Exclude p -> MAX 7!**",
+          "sub_points": [
+            "Subdivide each d x d square into four (d/2) x (d/2) sub-squares",
+            "Diagonal of sub-square = d / sqrt(2) ≈ 0.707*d < d -> max 1 pt per sub-square!",
+            "So <= 4 points per d x d square -> <= 8 total in d x 2d box!",
+            "Excluding point p itself leaves AT MOST 8 - 1 = 7 other points!"
+          ],
+          "equation": "Diagonal = d / sqrt(2) < d  =>  4 + 4 - 1 = 7 max comparisons!",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Divide each d by d square into four tiny d/2 by d/2 sub-squares! The longest possible distance inside one tiny sub-square is its diagonal, d divided by root 2 — approximately 0 point 7 0 7 d — which is strictly smaller than d! By the pigeonhole principle, no tiny sub-square can hold two points from the same side, so each d by d square holds at most 4 points (at its four corners!). Two squares together hold at most 4 plus 4 equals 8 points! Excluding point p itself leaves AT MOST 7 other points to check! Because each of the n strip points does at most 7 constant-time checks, the strip scan is strictly O of n — giving recurrence T of n equals 2 T of n over 2 plus O of n, which solves to O of n log n! Check that diagonal inequality with Pythagoras cleanly: a sub-square of side d/2 has diagonal square root of d squared over 4 plus d squared over 4, which equals square root of d squared over 2, equal to d over root 2, about 0 point 7 0 7 d — strictly smaller than d! Therefore two points inside the same tiny sub-square would violate d being the minimum left or right distance!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S15",
+      "title": "Convex Hull Problem — Quickhull (Q11, 1M)",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "QUICKHULL 3-STEP D&C ALGORITHM",
+        "segments": [
+          {
+            "label": "Find min-x A & max-x B",
+            "color": "cyan"
+          },
+          {
+            "label": "Pick farthest C -> triangle ABC",
+            "color": "amber"
+          },
+          {
+            "label": "Discard inside & recurse!",
+            "color": "green"
+          }
+        ],
+        "result_label": "Avg: Theta(n log n)   |   Worst: O(n^2) (all points on circle)"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Definition (**Q11, 1M**): **Smallest Convex Polygon Enclosing All Points**",
+          "sub_points": [
+            "Analogy: stretching a rubber band tightly around nails on a board!",
+            "Every point lies inside or on the boundary of the hull",
+            "Used in collision detection, GIS maps & computer graphics!"
+          ],
+          "equation": "Leftmost A & Rightmost B are ALWAYS guaranteed hull vertices!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Answering 1M question Q11 directly: the Convex Hull problem finds the smallest convex polygon enclosing a given set of 2-D points — picture stretching a tight rubber band around pegs hammered into a wooden board! Quickhull solves it just like Quick Sort: pick the leftmost point A and rightmost point B (both guaranteed to lie on the hull!). Draw line AB to partition all remaining points into an upper set and a lower set. Quick check on the line-side test used in Quickhull: compute the 2-D cross product between vector AB and vector AP. A positive sign puts point P strictly above line AB, a negative sign puts it strictly below, and the magnitude directly measures perpendicular distance from line AB!"
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Triangle Pruning & **Quickhull Complexity**",
+          "sub_points": [
+            "In upper set, pick point C farthest perpendicularly from line AB",
+            "Form triangle ABC -> DISCARD all points strictly inside ABC!",
+            "Recurse on outer sides AC & CB -> Avg Theta(n log n), Worst O(n^2)!"
+          ],
+          "equation": "Avg: Theta(n log n)   |   Worst: O(n^2) [circle]",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Inside each half, pick the point C farthest from line AB to form triangle ABC — C is guaranteed to be a hull vertex, and every point trapped inside triangle ABC can never be on the outer boundary, so prune them all immediately! Recurse only on points outside edges AC and CB. Just like Quick Sort, balanced pruning gives average Theta of n log n, while putting every point on a circle eliminates zero points per step for worst-case O of n squared. Because the cross product gives both side classification AND distance comparison using only multiplications and subtractions — zero square roots or trigonometry needed — Quickhull runs extraordinarily fast on typical point clouds!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "MASTER RECAP",
+      "title": "Unit 2 Complete Master Table (All 7 D&C Algorithms)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "UNIT 2 ONE-GLANCE RECURRENCE & COMPLEXITY MATRIX",
+        "left_title": "Algorithm  |  Recurrence",
+        "right_title": "Time  |  Key Exam Fact",
+        "rows": [
+          {
+            "left": "Binary Search | T(n/2) + c",
+            "right": "Theta(log n)  |  Sorted input only"
+          },
+          {
+            "left": "Merge Sort | 2T(n/2) + cn",
+            "right": "Theta(n log n) ALL  |  Stable, Theta(n) space"
+          },
+          {
+            "left": "Quick Sort | 2T(n/2)+n / T(n-1)+n",
+            "right": "Avg n log n, Worst n^2  |  In-place"
+          },
+          {
+            "left": "Max Subarray | 2T(n/2) + cn",
+            "right": "Theta(n log n)  |  Crossing sum"
+          },
+          {
+            "left": "Strassen | 7T(n/2) + cn^2",
+            "right": "Theta(n^2.807)  |  7 mults vs 8"
+          },
+          {
+            "left": "Max & Min | 2T(n/2) + 2",
+            "right": "ceil(3n/2) - 2 comps  |  -25%"
+          },
+          {
+            "left": "Closest Pair | 2T(n/2) + O(n)",
+            "right": "O(n log n)  |  Max 7 strip checks"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "One single matrix locks down **100% of Unit 2!**",
+          "sub_points": [
+            "Notice 2T(n/2) + O(n) drives FOUR algorithms: Merge, Avg Quick, Subarray, Closest Pair!",
+            "Reproduce all 7 rows blank in 60 seconds before exams!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice a gorgeous pattern uniting all of Unit 2: Merge Sort, Average Quick Sort, Maximum Subarray, and Closest Pair ALL share the exact same Master Theorem recurrence 2 T of n over 2 plus O of n — all yielding O of n log n! Remember the clean decision checklist for all seven Unit 2 algorithms: sorted lookup means Binary Search; guaranteed stable n log n means Merge Sort; fast in-place RAM sort means Randomized Quick Sort; huge matrices mean Strassen; 2-D proximity means Closest Pair; and outer polygon boundary means Quickhull!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "EXAM PREP",
+      "title": "Common Mistakes Across Unit 2 Geometry & Sorting",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Trap 1: **Re-sorting strip by y inside recursion!**",
+          "sub_points": [
+            "Sorting strip from scratch costs O(n log n) -> makes total O(n log^2 n)!",
+            "Fix: pre-sort by y ONCE (or merge y-order linearly) -> keeps O(n log n)!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Subtle 8M grading point: if you call a full sort on the strip inside every recursive call, your combine step becomes O of n log n instead of O of n, raising total time to O of n log squared n! Mention passing a pre-sorted y-list to preserve pure O of n log n. To avoid re-sorting inside recursion, simply filter the pre-sorted y-list linearly in O of n time into left-y and right-y sublists preserving their exact y-order — keeping every single Combine step strictly linear!"
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Trap 2: **Don't forget both squares can hold points on the border!**",
+          "sub_points": [
+            "In Closest Pair proof, points sitting ON line x_mid may count on either side",
+            "Still <= 4 per d x d square -> 8 total -> 7 other points max!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Even if two points from opposite sides sit right on the dividing line, the 8-minus-1 equals 7 bound holds strictly because each square's four corners already account for the maximum packing."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "COVERAGE",
+      "title": "Unit 2 Complete: All 15 Authentic PYQs Covered",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Complete **EP01..EP05** Coverage Map (**15 / 15 PYQs**)",
+          "sub_points": [
+            "EP01: D&C, Master Theorem & Binary Search (Q2, Q8, Q13)",
+            "EP02: Merge Sort Traces & C(n) (Q5, Q12)",
+            "EP03: Quick Sort & Nuts/Bolts (Q3, Q7, Q9, Q14)",
+            "EP04-05: Subarray, Strassen, Max-Min, Closest Pair, Hull (Q1, Q4, Q6, Q10, Q11, Q15)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single syllabus session S1 through S15 and all fifteen authentic exam questions — including both 15-mark giants — for 21CSC204J Unit 2 Divide and Conquer are now 100 percent covered!"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Full-Marks Sketch for **Q6 (Closest Pair)**:",
+          "sub_points": [
+            "Draw vertical line x_mid, strip boundaries x_mid - d and x_mid + d",
+            "Draw d x 2d box above p split into 8 sub-squares of size d/2 x d/2!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Sketching that neat 2-by-4 grid of tiny d/2 by d/2 sub-squares earns instant visual clarity and full marks from every grader."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Note **Base Case of Closest Pair**: `n <= 3`",
+          "sub_points": [
+            "When only 2 or 3 points remain, compute brute-force Euclidean distance",
+            "Takes O(1) constant time (just 1 or 3 distance checks!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Explicitly state base case n less than or equal to 3 using Euclidean distance — clean, complete pseudocode every time."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Quickhull Worst Case = All Points on Circle**",
+          "sub_points": [
+            "Every point sits on the hull -> 0 points pruned inside triangles",
+            "Matches Quick Sort's O(n^2) degenerate split!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That direct parallel between Quick Sort's sorted array and Quickhull's circle makes remembering both worst cases effortless."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check: **Euclidean distance needs `sqrt` only at end!**",
+          "sub_points": [
+            "Compare squared distances (dx^2 + dy^2) inside loops to avoid slow sqrt",
+            "Take sqrt once when returning final minimum distance d!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Comparing squared distances keeps practical implementations noticeably faster while preserving the exact same ordering."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Unit 2 Exam Strategy: **Pick Master Theorem + Merge/Quick!**",
+          "sub_points": [
+            "Practice 1 trace each: Merge Sort, Quick Sort & Closest Pair proof",
+            "Check stability, space & exact recurrence closed forms!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "You now hold complete mastery over all of Divide and Conquer!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Closest Pair, Hull & Unit 2 Wrap",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Closest Pair achieves O(n log n) because each point in the 2d vertical strip compares with at most 7 others; Quickhull prunes interior points recursively.",
+        "core_formula": "Closest Pair: 2T(n/2)+O(n)=O(n log n), d/sqrt(2)<d => 4+4-1=7 | Hull: Avg O(n log n)",
+        "mini_flow": [
+          "Pre-sort x,y",
+          "Split x_mid",
+          "2d Strip",
+          "Max 7 Checks"
+        ],
+        "top_exam_trap": "Do NOT re-sort the strip by y inside recursion (that costs O(n log^2 n)!). Sub-square diagonal is d/sqrt(2) < d."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this final **Geometry & Unit 2** cheat sheet",
+          "sub_points": [
+            "4 points per d x d square -> 8 in d x 2d -> 7 other points max!",
+            "Quickhull: rubber band hull, Avg O(n log n), Worst O(n^2)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final cheat sheet for Closest Pair, Convex Hull, and Unit 2."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**21CSC204J Unit 2 Complete!** — All 5 Videos Done",
+          "sub_points": [
+            "100% of Syllabus S1-S15 & 15/15 PYQs covered",
+            "Review all 5 cheat sheets before entering the exam hall!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Congratulations on finishing 21CSC204J Unit 2 Divide and Conquer across all five videos!"
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Final Trap Check: **Pre-sort y once** to keep O(n log n)!",
+          "sub_points": [
+            "Re-sorting inside recursion degrades to O(n log^2 n)",
+            "Same check on Quick Sort worst-case Theta(n^2)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep those two crisp traps in mind and drop zero marks on any Unit 2 question."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Next Up: **Unit 3 — Greedy & Dynamic Programming!**",
+          "sub_points": [
+            "Huffman, Prim, Kruskal, 0/1 Knapsack, LCS & MCM",
+            "Good luck with 21CSC204J!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Practise Q6, Q7, Q13, and Q14 once closed-book and score full marks in Design and Analysis of Algorithms!"
+        }
+      ]
+    }
+  ]
+}

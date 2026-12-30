@@ -1,0 +1,96 @@
+{
+  "unit_title": "Divide and Conquer",
+  "semester": "SEM4",
+  "subject_code": "21CSC204J",
+  "unit_tag": "U2",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1: Divide and Conquer paradigm (Divide, Conquer, Combine) and recurrence form\nS2: Master Theorem statement and all 3 cases\nS3: Worked Master Theorem examples and failure cases\nS4: Binary Search algorithm and complexity analysis\nS5: Merge Sort algorithm, recursion tree, trace and stability\nS6: Merge Sort worst-case comparison recurrence C(n)=2C(n/2)+n-1\nS7: Quick Sort algorithm, Lomuto partition trace and complexity\nS8: Merge Sort vs Quick Sort comparison\nS9: Nuts and Bolts problem (randomized Quicksort variant)\nS10: Maximum Subarray problem (divide-and-conquer crossing sum)\nS11: Strassen's Matrix Multiplication (8 -> 7 multiplications, O(n^2.81))\nS12: Finding Maximum and Minimum simultaneously (ceil(3n/2) - 2)\nS13: Closest Pair of Points in 2-D\nS14: Closest Pair 7-point strip proof\nS15: Convex Hull problem (Quickhull) and Unit 2 recap",
+  "base_material_name": "unit_ppt.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "D&C Paradigm, Master Theorem & Binary Search",
+      "pdf_pages": "Pages 2-4",
+      "in_syllabus_pages": [2, 3, 4],
+      "scope_summary": "S1-S4: 3-phase D&C pattern, Master Theorem (all 3 cases + Q13 4 worked recurrences + failure cases), Binary Search analysis, and PYQs (Q2, Q8, Q13).",
+      "key_terms": ["Divide", "Conquer", "Combine", "independent subproblems", "Master Theorem", "Case 1", "Case 2", "Case 3", "4T(n/2)", "8T(n/2)", "2T(n/4)", "Binary Search", "A[mid]", "sorted array"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: Merge Sort Traces & Worst-Case Recurrence",
+        "EP 03: Quick Sort Trace, Comparison & Nuts and Bolts",
+        "EP 04: Max Subarray, Strassen Matrix & Simultaneous Max-Min",
+        "EP 05: Closest Pair 7-Point Proof & Convex Hull"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "Merge Sort: Traces, Stability & Recurrence C(n)",
+      "pdf_pages": "Pages 5",
+      "in_syllabus_pages": [5],
+      "scope_summary": "S5-S6: Merge Sort pseudocode, recursion tree, traces on [S,O,R,T,I,N,G] (Q5) and [3,5,4,6,9,8,2,1] (Q12), stability, Theta(n) buffer, and C(n)=2C(n/2)+n-1 = n log2 n - n + 1.",
+      "key_terms": ["Merge Sort", "S, O, R, T, I, N, G", "stable", "2C(n/2) + n - 1", "n log2 n - n + 1", "auxiliary"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Master Theorem & Binary Search",
+        "EP 03: Quick Sort Trace, Comparison & Nuts and Bolts",
+        "EP 04: Max Subarray, Strassen Matrix & Simultaneous Max-Min",
+        "EP 05: Closest Pair 7-Point Proof & Convex Hull"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Quick Sort, Merge vs Quick & Nuts and Bolts (15M)",
+      "pdf_pages": "Pages 6-8",
+      "in_syllabus_pages": [6, 7, 8],
+      "scope_summary": "S7-S9: Lomuto partition trace on {13,7,25,3,18,10,5} (Q14), best/avg/worst recurrences, Merge vs Quick comparison table, Nuts & Bolts 15M (Q7), and PYQs (Q3, Q7, Q9, Q14).",
+      "key_terms": ["Quick Sort", "Lomuto", "pivot", "13, 7, 25", "in-place", "cache locality", "linked lists", "Nuts and Bolts", "nut-nut", "bolt-bolt"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Master Theorem & Binary Search",
+        "EP 02: Merge Sort Traces & Worst-Case Recurrence",
+        "EP 04: Max Subarray, Strassen Matrix & Simultaneous Max-Min",
+        "EP 05: Closest Pair 7-Point Proof & Convex Hull"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "Max Subarray, Strassen Matrix & Simultaneous Max-Min",
+      "pdf_pages": "Pages 9-11",
+      "in_syllabus_pages": [9, 10, 11],
+      "scope_summary": "S10-S12: Crossing-sum Maximum Subarray (Q10), Strassen's 7-mult matrix multiplication vs standard D&C (Q1, Q15), and pair/D&C Max-Min ceil(3n/2) - 2 (Q4).",
+      "key_terms": ["Maximum Subarray", "crossing subarray", "Kadane", "Strassen", "7T(n/2)", "2.807", "3n/2", "148", "198", "tournament"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Master Theorem & Binary Search",
+        "EP 02: Merge Sort Traces & Worst-Case Recurrence",
+        "EP 03: Quick Sort Trace, Comparison & Nuts and Bolts",
+        "EP 05: Closest Pair 7-Point Proof & Convex Hull"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "Closest Pair (7-Point Proof), Convex Hull & Unit 2 Recap",
+      "pdf_pages": "Pages 12-13",
+      "in_syllabus_pages": [12, 13],
+      "scope_summary": "S13-S15: 2-D Closest Pair algorithm & exact 7-point strip packing proof (Q6), Quickhull Convex Hull (Q11), and complete Unit 2 complexity sheet & checklist.",
+      "key_terms": ["Closest Pair", "vertical strip", "2d", "7 other points", "4 points", "d x d", "Convex Hull", "Quickhull", "rubber band"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Master Theorem & Binary Search",
+        "EP 02: Merge Sort Traces & Worst-Case Recurrence",
+        "EP 03: Quick Sort Trace, Comparison & Nuts and Bolts",
+        "EP 04: Max Subarray, Strassen Matrix & Simultaneous Max-Min"
+      ]
+    }
+  ]
+}

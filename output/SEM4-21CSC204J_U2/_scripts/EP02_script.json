@@ -1,0 +1,509 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "Merge Sort: Traces, Stability & Recurrence C(n)",
+  "subtitle": "21CSC204J Unit 2 (S5-S6) · R2021 · Q5 (S,O,R,T,I,N,G), Q12 ([3,5,4,6,9,8,2,1]) & C(n)",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "8 * 3 - 8 + 1",
+      "expected": 17
+    },
+    {
+      "expr": "4 * 2 - 4 + 1",
+      "expected": 5
+    },
+    {
+      "expr": "16 * 4 - 16 + 1",
+      "expected": 49
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Guaranteed O(n log n) in EVERY Case!",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Need **guaranteed O(n log n)** in ALL cases? Pick **Merge Sort!**",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S5 & S6",
+            "Covers Q5 (8M DEC 2025) & Q12 (8M MAY 2026)"
+          ],
+          "equation": "Best = Avg = Worst = Theta(n log n)   |   Space = Theta(n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 2, Divide and Conquer, video 2 of 5, Regulation R2021. Look at MAY 2026 question Q12: John wants to sort an array with guaranteed O of n log n performance in ALL cases — best, average, AND worst. Quick Sort can degrade to quadratic time on bad pivots, so Merge Sort is the exact right answer! Unlike Quick Sort, Merge Sort does all its heavy lifting during the Combine step, guaranteeing balanced splits every single time regardless of input order. Today we trace both authentic eight-mark arrays — S-O-R-T-I-N-G and 3-5-4-6-9-8-2-1 — prove stability, and solve Merge Sort's exact comparison recurrence."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Clean **Merge Sort Pseudocode** (2 Functions)",
+          "sub_points": [
+            "MergeSort(A, low, high): if low < high:",
+            "    mid = (low + high) / 2",
+            "    MergeSort(A, low, mid);  MergeSort(A, mid+1, high)",
+            "    Merge(A, low, mid, high)   // linear Theta(n) combine!"
+          ],
+          "equation": "Divide: O(1)   |   Conquer: 2*T(n/2)   |   Combine: Theta(n)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how remarkably clean Merge Sort's structure is: Divide takes constant O of 1 time simply computing the midpoint index mid. Conquer makes two balanced recursive calls on the left half and right half. Combine executes the two-finger Merge procedure, zipping two already-sorted halves into a single sorted run in strictly linear Theta of n time using a temporary buffer array. Watch how clean the base case is: when low equals high, the subarray contains a single element, which is automatically sorted without doing any comparison or copy at all! That stops recursion cleanly at depth log base 2 of n."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S5",
+      "title": "Why Merge Sort Is Stable & Costs Theta(n) Extra Space",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "TWO-POINTER MERGE PROCEDURE (STABLE!)",
+        "nodes": [
+          {
+            "label": "Left Sorted L[]",
+            "sublabel": "pointer i",
+            "color": "cyan"
+          },
+          {
+            "label": "Compare L[i] <= R[j]",
+            "sublabel": "Tie -> take LEFT!",
+            "color": "amber"
+          },
+          {
+            "label": "Buffer B[] -> A[]",
+            "sublabel": "Theta(n) space",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "scan",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "copy min",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Stability Proof**: Why **`<=`** (NOT `<`) Matters!",
+          "sub_points": [
+            "Suppose two equal keys appear: left copy in L[i], right copy in R[j]",
+            "Using `if L[i] <= R[j]`: ALWAYS emit the LEFT copy first!",
+            "Preserves original relative order -> Merge Sort IS STABLE!"
+          ],
+          "equation": "L[i] <= R[j]  =>  take L[i] first  =>  STABLE!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Question Q5 specifically asks whether Merge Sort is stable — always state YES and prove it in one crisp line! During the merge step, when the front element of the left subarray equals the front element of the right subarray, the left copy appeared earlier in the original input. Because our merge writes if L of i less than or equal to R of j, it always emits the left copy first, keeping equal records in their exact original relative order! Real-world example of why stability matters: imagine sorting a student database first by roll number and then by department. A stable Merge Sort guarantees students inside the same department stay sorted neatly in ascending roll-number order!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Merge Sort is NOT in-place!**",
+          "sub_points": [
+            "Requires a Theta(n) auxiliary buffer array during merging",
+            "Total space: Theta(n) buffer + O(log n) recursion stack = Theta(n)",
+            "Huge advantage on LINKED LISTS (merges with O(1) pointer swaps!)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Keep Merge Sort's single biggest tradeoff crystal clear: standard array Merge Sort requires Theta of n extra auxiliary memory to hold the merged elements before copying them back. Never call array Merge Sort in-place! On linked lists, however, merging simply re-links pointers with zero extra array needed. Even when sorting linked lists where random indexing is slow, Merge Sort shines effortlessly because finding the middle takes fast-slow pointers and relinking merged nodes requires zero extra buffer array."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "WORKED 8M",
+      "title": "DEC 2025 Q5 (8M): Trace on S, O, R, T, I, N, G",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q5 (8M) — MERGE SORT ON [S, O, R, T, I, N, G]",
+        "left_title": "Phase & Subarrays",
+        "right_title": "Sorted Result After Merge",
+        "rows": [
+          {
+            "left": "Split (n = 7)",
+            "right": "[S, O, R, T]   and   [I, N, G]"
+          },
+          {
+            "left": "Left leaves",
+            "right": "[S],[O] -> [O,S]   |   [R],[T] -> [R,T]"
+          },
+          {
+            "left": "Merge Left",
+            "right": "[O,S] + [R,T]  ->  [O, R, S, T]"
+          },
+          {
+            "left": "Right leaves",
+            "right": "[I],[N] -> [I,N]   |   [G] -> [G]"
+          },
+          {
+            "left": "Merge Right",
+            "right": "[I,N] + [G]  ->  [G, I, N]"
+          },
+          {
+            "left": "Final Merge",
+            "right": "[O,R,S,T] + [G,I,N] -> [G, I, N, O, R, S, T]!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Trace **Divide** & **Conquer** on **[S, O, R, T, I, N, G]**",
+          "sub_points": [
+            "n = 7 -> left half has 4 letters [S, O, R, T], right has 3 [I, N, G]",
+            "Split down to 7 single-element base cases (each trivially sorted!)",
+            "Notice left-to-right split: [I, N] and [G] on the right branch"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Trace December 2025 question Q5 cleanly! Start with the seven letters S, O, R, T, I, N, G. Using mid equals floor of 0 plus 6 over 2 equals 3, the left half holds four elements S, O, R, T and the right half holds three elements I, N, G. Split the left half into S, O and R, T, then down to single letters S, O, R, T. Merge S and O to get O, S; merge R and T to get R, T; then merge those two pairs: compare O versus R taking O, R versus S taking R, S versus T taking S, then copy trailing T to get O, R, S, T! Always draw small horizontal arrows linking each pair of merged subarrays on your answer sheet so the grader can trace both the top-down Divide phase and the bottom-up Combine phase in two seconds."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Final Merge: **[O,R,S,T] + [G,I,N] -> [G,I,N,O,R,S,T]**",
+          "sub_points": [
+            "G < O -> G | I < O -> I | N < O -> N (right exhausted!)",
+            "Copy remaining left tail: O, R, S, T in one sweep!",
+            "Result: [G, I, N, O, R, S, T] — verified alphabetically!"
+          ],
+          "equation": "Alphabetical check: G < I < N < O < R < S < T",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "On the right branch, I and N merge to I, N, which merges with single G to produce G, I, N. Now run the final merge between O, R, S, T and G, I, N: G beats O, I beats O, and N beats O — exhausting the entire right subarray in just three comparisons! Copy the remaining left elements O, R, S, T straight through to finish with G, I, N, O, R, S, T! Notice why checking alphabetical order once after merging takes only two seconds and guarantees you never dropped a single letter from the original seven-letter input S, O, R, T, I, N, G!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 8M",
+      "title": "MAY 2026 Q12 (8M): Trace on [3, 5, 4, 6, 9, 8, 2, 1]",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q12 (8M) — MERGE SORT ON [3, 5, 4, 6, 9, 8, 2, 1]",
+        "left_title": "Bottom-Up Level",
+        "right_title": "Sorted Runs After Merge",
+        "rows": [
+          {
+            "left": "Leaves (size 1)",
+            "right": "[3] [5] [4] [6] [9] [8] [2] [1]"
+          },
+          {
+            "left": "Merge pairs (size 2)",
+            "right": "[3,5]  [4,6]  [8,9]  [1,2]"
+          },
+          {
+            "left": "Merge quads (size 4)",
+            "right": "[3,4,5,6]    [1,2,8,9]"
+          },
+          {
+            "left": "Final Merge (size 8)",
+            "right": "[1, 2, 3, 4, 5, 6, 8, 9]!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Merge **[3,4,5,6]** & **[1,2,8,9]**!",
+          "sub_points": [
+            "How many comparisons occur in this final 8-element merge?",
+            "Remember worst-case merge of two size-4 runs is (4+4-1) = 7!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and trace the final merge between 3, 4, 5, 6 and 1, 2, 8, 9 — counting exact key comparisons!"
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **[1, 2, 3, 4, 5, 6, 8, 9]** (**6 comparisons** in final merge!)",
+          "sub_points": [
+            "1<3 (1), 2<3 (2), 3<8 (3), 4<8 (4), 5<8 (5), 6<8 (6) -> copy 8, 9!",
+            "Total sorted output verified: 1 < 2 < 3 < 4 < 5 < 6 < 8 < 9!"
+          ],
+          "equation": "Depth = log2(8) = 3 levels  ->  8 * 3 - 8 + 1 = 17 max comps",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Trace every comparison cleanly: 1 beats 3, 2 beats 3, then 3, 4, 5, and 6 each beat 8 — six comparisons total! The left array empties completely, so we simply append trailing 8 and 9 to obtain 1, 2, 3, 4, 5, 6, 8, 9. Notice the worst-case formula for n equals 8 predicts at most 17 comparisons total! Notice that in Q12's final merge, the worst-case count for merging two size-4 runs is 7 comparisons, yet our actual input finished in just 6 because the left half ran dry slightly early!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S6",
+      "title": "Exact Worst-Case Recurrence: C(n) = 2C(n/2) + n - 1",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Solve **C(n) = 2C(n/2) + n - 1** for **n = 2^k** (**Q5, 8M!**)",
+          "sub_points": [
+            "Base case: C(1) = 0  (a single element needs 0 comparisons!)",
+            "Unroll 1: 2[2C(n/4) + n/2 - 1] + n - 1 = 4C(n/4) + 2n - (1 + 2)",
+            "Unroll k (n = 2^k): 2^k * C(1) + k*n - (1 + 2 + ... + 2^(k-1))",
+            "Substitute 2^k = n, k = log2(n), geom sum = n - 1:"
+          ],
+          "equation": "C(n) = n*log2(n) - n + 1 = Theta(n log n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch how effortlessly Q5's exact comparison recurrence solves by unrolling for n equals 2 to the k! Each merge of two sorted halves of size n/2 takes at most n minus 1 comparisons because once one element wins, at least the very last element gets copied without comparing. Starting from C of 1 equals 0, expand once to get 4 C of n over 4 plus 2 n minus quantity 1 plus 2. After k expansions where 2 to the k equals n, we have 2 to the k times C of 1 — which is 0! — plus k times n, minus the geometric sum 1 plus 2 plus dot dot dot plus 2 to the k minus 1, which equals 2 to the k minus 1 equals n minus 1! Simplify carefully: k n minus quantity n minus 1 gives exact closed form C of n equals n log base 2 of n minus n plus 1! Note the exact Master Theorem cross-check too: for a equals 2, b equals 2, and f of n equals n minus 1, which is Theta of n, the watershed n to the 1 ties f of n, confirming Case 2 Theta of n log n immediately!"
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Sanity Check Your Closed Form on **n = 4, 8, 16!**",
+          "sub_points": [
+            "n = 4 (k=2): 4*2 - 4 + 1 = 5 max comparisons",
+            "n = 8 (k=3): 8*3 - 8 + 1 = 17 max comparisons",
+            "n = 16 (k=4): 16*4 - 16 + 1 = 49 max comparisons!"
+          ],
+          "equation": "C(4) = 5   |   C(8) = 17   |   C(16) = 49",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always test n equals 4 on your scratchpad: merging two pairs of 1 takes 1 comparison each (2 total), then merging two pairs of 2 takes at most 3 comparisons — 2 plus 3 equals 5, matching our closed form identically! Testing n equals 16 gives 16 times 4 minus 16 plus 1 equals 49 comparisons — compare that with Insertion Sort's worst case on 16 elements, 16 times 15 over 2 equals 120 comparisons!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q5 & Q12",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**Q5 (8M) & Q12 (8M)** — Full-Marks Checklist",
+          "sub_points": [
+            "1. Name Merge Sort (guaranteed O(n log n) in ALL cases)",
+            "2. Draw balanced top-down split & bottom-up merge tree",
+            "3. State Stability = YES (using L[i] <= R[j]) & Space = Theta(n)",
+            "4. Unroll C(n) = 2C(n/2) + n - 1 -> n log2 n - n + 1!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both eight-mark Merge Sort questions hit the exact same four scoring blocks — hitting all four cleanly secures 8 out of 8 every single time."
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note: **Best-case Merge Sort comparisons = (n/2)*log2(n)**",
+          "sub_points": [
+            "When all left elements are smaller than all right elements",
+            "Still Theta(n log n) — does NOT drop to O(n) like Insertion Sort!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Even on an already sorted array, Merge Sort still splits every level down to size 1 and merges every level back up — so its best, average, and worst cases are all tightly Theta of n log n! Comparing best-case against worst-case Merge Sort also highlights why it feels so predictable in production: latency never spikes unexpectedly even on adversarial reverse-sorted arrays!"
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Note **External Sorting** Real-World Use",
+          "sub_points": [
+            "When data exceeds RAM (terabytes on disk/SSD):",
+            "Merge Sort streams sequentially -> king of external disk sorting!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Because merging reads both halves sequentially from front to back with zero random jumps, Merge Sort dominates external disk sorting and database query engines."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Double-check **odd length split** on **[S,O,R,T,I,N,G]**",
+          "sub_points": [
+            "n = 7 -> left = 4 [S,O,R,T], right = 3 [I,N,G]",
+            "Midpoint index always uses integer floor division!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember integer floor division keeps left size 4 and right size 3 — both branches still converge cleanly to the exact same sorted list."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick recall: **Why is 2T(n/2) + n - 1 = Theta(n log n)?**",
+          "sub_points": [
+            "Master Theorem: a=2, b=2 -> n^1 ties f(n)=n-1 = Theta(n)",
+            "Case 2 immediately yields Theta(n log n)!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Both the exact unrolling and the Master Theorem agree 100 percent — Theta of n log n!"
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Watch **minus sign** in **-(n - 1) = -n + 1**!",
+          "sub_points": [
+            "Classic slip: writing n log2 n - n - 1 instead of + 1",
+            "Check n = 2: 2(1) - 2 + 1 = 1 comparison (exact!)"
+          ],
+          "equation": "C(2) = 2*1 - 2 + 1 = 1  (check!)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Test n equals 2 on your final line: two elements take exactly 1 comparison, catching the minus-versus-plus sign error instantly!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Merge Sort & Recurrence C(n)",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Merge Sort divides input into equal halves, sorts recursively, and merges stably using Theta(n) auxiliary space in Theta(n log n) ALL cases.",
+        "core_formula": "C(n) = 2C(n/2) + n - 1 = n*log2(n) - n + 1 = Theta(n log n) | Space: Theta(n)",
+        "mini_flow": [
+          "Split at mid",
+          "Sort Halves",
+          "Merge (<=)",
+          "Copy Back"
+        ],
+        "top_exam_trap": "Array Merge Sort is NOT in-place (uses Theta(n) extra space). Use L[i] <= R[j] (NOT <) to guarantee stability!"
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Merge Sort** cheat sheet",
+          "sub_points": [
+            "Best = Avg = Worst = Theta(n log n) | Stable: YES",
+            "C(n) = n*log2(n) - n + 1 | Space: Theta(n)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for Merge Sort."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Both traces verified: **Q5 [G..T]** & **Q12 [1..9]**",
+          "sub_points": [
+            "Q5: [G, I, N, O, R, S, T]",
+            "Q12: [1, 2, 3, 4, 5, 6, 8, 9]"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Verify your closed-book trace against both exact outputs right before exams."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 5**: Quick Sort & Nuts and Bolts",
+          "sub_points": [
+            "Don't forget +1 at the end of n*log2(n) - n + 1!",
+            "Next: TWO massive 15M PYQs (Q14 Quick Sort & Q7 Nuts & Bolts)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 3 of 5, we tackle the two biggest fifteen-mark questions in Unit 2: Quick Sort partition trace with derivations, and the Nuts and Bolts algorithm!"
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick recall: **Work happens in COMBINE (Merge)!**",
+          "sub_points": [
+            "Opposite of Quick Sort (work happens in DIVIDE/Partition)",
+            "See you right inside Video 3!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Jump straight into video 3 for Quick Sort and Nuts and Bolts!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "Max Subarray, Strassen Matrix & Simultaneous Max-Min",
+  "subtitle": "21CSC204J Unit 2 (S10-S12) · R2021 · Q1, Q4, Q10, Q15 (5M) & 25% Comparison Savings",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "2 * 100 - 2",
+      "expected": 198
+    },
+    {
+      "expr": "3 * 100 / 2 - 2",
+      "expected": 148
+    },
+    {
+      "expr": "8 * 8 * 8",
+      "expected": 512
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Beating Brute Force with Clever Divide & Conquer",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "3 Famous **D&C Speedups** — **Q1, Q4, Q10 & Q15!**",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S10, S11 & S12",
+            "Max Subarray | Strassen 7T(n/2)+cn^2 | Max-Min ceil(3n/2)-2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 2, Divide and Conquer, video 4 of 5, Regulation R2021. Up to now we applied Divide and Conquer purely to searching and sorting. Today we watch the exact same three-phase pattern smash naive bounds across three iconic problems: Maximum Subarray Sum, Strassen's Matrix Multiplication — dropping cubic n cubed down to n to the 2 point 8 0 7 — and finding both Maximum and Minimum simultaneously using 25 percent fewer comparisons! In real software systems, those exact three speedups appear everywhere: financial chart engines find peak gain windows using Maximum Subarray, scientific GPU libraries accelerate giant linear algebra using Strassen-style block algorithms, and streaming analytics track min and max bounds cheaply in pairs!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Quick Preview of All **3 Speedup Jumps**",
+          "sub_points": [
+            "Max Subarray: O(n^2) brute force -> O(n log n) D&C (O(n) Kadane!)",
+            "Matrix Mult: 8 mults O(n^3) -> 7 mults Strassen O(n^2.807)!",
+            "Max & Min: 2n - 2 naive -> ceil(3n/2) - 2 D&C / pair tournament!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice the beauty of all three upgrades: each one beats the obvious textbook loop by eliminating redundant work during either the recursive split or the combine step. Check the exact asymptotic gains side by side: dropping n squared to n log n turns one million seconds into a few milliseconds; dropping the matrix exponent from 3 to 2 point 8 0 7 saves huge clusters of multiplications at massive matrix sizes; and saving 25 percent of comparisons keeps real-time sensors lean."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S10",
+      "title": "Maximum Subarray Problem (Q10, 1M & D&C Setup)",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "3 POSSIBLE LOCATIONS OF MAX SUBARRAY",
+        "segments": [
+          {
+            "label": "1. Left [low..mid]",
+            "color": "cyan"
+          },
+          {
+            "label": "2. Crossing mid!",
+            "color": "amber"
+          },
+          {
+            "label": "3. Right [mid+1..high]",
+            "color": "green"
+          }
+        ],
+        "result_label": "Crossing scan is Theta(n) -> T(n) = 2T(n/2) + Theta(n) = Theta(n log n)"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Goal (**Q10, 1M**): Find **contiguous subarray with maximum sum**",
+          "sub_points": [
+            "Used for max profit buy-sell window on stock price changes!",
+            "Brute force checks all O(n^2) pairs (i, j)",
+            "D&C splits at mid: answer is max(leftSum, rightSum, crossSum)"
+          ],
+          "equation": "MaxSum = max( Left_Max,  Right_Max,  Crossing_Max )",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Answering 1M question Q10 directly: the Maximum Subarray Problem finds the contiguous subarray A of low through high with the largest possible sum — especially meaningful when arrays contain negative numbers, such as daily stock price changes. Splitting at the midpoint mid creates three mutually exclusive cases: the optimal subarray lies entirely inside the left half, entirely inside the right half, or crosses straight over the midpoint. Picture a concrete stock-change array like minus 2, 1, minus 3, 4, minus 1, 2, 1, minus 5, 4: the winning window is 4, minus 1, 2, 1 summing to 6. Notice how that window may cross straight over the midpoint, which is why the third crossing-subarray check is essential!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "How **FindMaxCrossingSubarray** runs in **Theta(n)**",
+          "sub_points": [
+            "Scan LEFT from mid down to low -> track best left_sum",
+            "Scan RIGHT from mid+1 up to high -> track best right_sum",
+            "Return left_sum + right_sum -> T(n) = 2T(n/2) + Theta(n) = Theta(n log n)!"
+          ],
+          "equation": "Note: Kadane's DP algorithm lowers this further to Theta(n)!",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Because every crossing subarray MUST touch index mid and index mid plus 1, simply accumulate the best suffix ending at mid scanning left, plus the best prefix starting at mid plus 1 scanning right! That takes just one linear Theta of n pass, giving recurrence 2 T of n over 2 plus Theta of n — Master Theorem Case 2 gives Theta of n log n! Bonus interview note: Kadane's dynamic programming scan solves the same problem in linear Theta of n time and O of 1 space. Make sure you clearly write the three-step return comparison inside FindMaxSubarray: compare left_sum, right_sum, and cross_sum, returning whichever triple of low index, high index, and sum is largest."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S11",
+      "title": "Strassen's Matrix Multiplication (Q1, 1M & Q15, 5M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "STANDARD D&C VS STRASSEN (Q15, 5M)",
+        "left_title": "Standard D&C Matrix Mult.",
+        "right_title": "Strassen's Algorithm",
+        "rows": [
+          {
+            "left": "8 recursive mults of size n/2",
+            "right": "7 recursive mults (M1..M7) of size n/2"
+          },
+          {
+            "left": "4 matrix additions  [Theta(n^2)]",
+            "right": "18 additions/subtractions  [Theta(n^2)]"
+          },
+          {
+            "left": "T(n) = 8T(n/2) + Theta(n^2)",
+            "right": "T(n) = 7T(n/2) + Theta(n^2)   (Q1!)"
+          },
+          {
+            "left": "n^(log2 8) = Theta(n^3)",
+            "right": "n^(log2 7) ≈ Theta(n^2.807)  (≈ n^2.81)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The Genius Tradeoff: **8 mults -> 7 mults (+ extra adds)**",
+          "sub_points": [
+            "Partition n x n matrices A, B into four (n/2) x (n/2) quadrants",
+            "Standard D&C computes 8 recursive products -> Theta(n^3) (same as 3 loops!)",
+            "Strassen forms 7 clever products M1..M7 + 18 adds/subs!"
+          ],
+          "equation": "T(n) = 7*T(n/2) + Theta(n^2)   [Q1, 1M!]",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Standard matrix multiplication using three nested loops takes Theta of n cubed. Naively applying Divide and Conquer splits each matrix into four n/2 by n/2 blocks and performs 8 recursive sub-matrix multiplications — giving recurrence 8 T of n over 2 plus Theta of n squared. By Master Theorem Case 1, n to the log base 2 of 8 is STILL n cubed — zero speedup! In 1969 Volker Strassen shocked the math world by rearranging terms into just 7 clever recursive products M1 through M7 at the cost of 18 cheap matrix additions and subtractions. Because matrix multiplication grows far faster than matrix addition, Master Theorem Case 1 now drops the exponent from 3 down to log base 2 of 7, approximately 2 point 8 0 7! Pause to verify the algebraic intuition behind Strassen's M1 through M7: each product multiplies one linear combination of A's four quadrants with one linear combination of B's four quadrants, and carefully adding and subtracting those seven products cancels every cross term to recover all four output quadrants C11, C12, C21, and C22 identically!"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Why don't we use Strassen for tiny matrices?**",
+          "sub_points": [
+            "18 matrix additions + extra temporary buffers create big constant overhead",
+            "Practical libraries use Strassen ONLY for huge matrices (switch back at small n!)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always include that practical nuance in Q15: Strassen wins asymptotically for huge matrices, yet for small matrices the overhead of 18 additions and extra memory allocations makes the simple 3-loop algorithm faster! Remember the padding detail too: if matrix dimension n is NOT an exact power of 2, pad extra rows and columns with zeros up to the next power of 2 before applying Strassen recursively — zero padding leaves the true product completely unchanged!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S12",
+      "title": "Finding Max & Min Simultaneously: ceil(3n/2) - 2 (Q4, 1M)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "OPTIMAL PAIR TOURNAMENT (25% FEWER COMPARISONS!)",
+        "nodes": [
+          {
+            "label": "Pair Elements",
+            "sublabel": "1 comp per pair",
+            "color": "cyan"
+          },
+          {
+            "label": "Winners Pool",
+            "sublabel": "Compare for MAX",
+            "color": "amber"
+          },
+          {
+            "label": "Losers Pool",
+            "sublabel": "Compare for MIN",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "bigger",
+            "color": "amber"
+          },
+          {
+            "from_idx": 0,
+            "to_idx": 2,
+            "label": "smaller",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Naive vs **D&C / Pair Tournament** (Q4, 1M!)",
+          "sub_points": [
+            "Naive two scans: (n-1) for max + (n-1) for min = 2n - 2 comps",
+            "D&C recurrence: T(n) = 2*T(n/2) + 2, with T(2) = 1, T(1) = 0",
+            "Closed form: EXACT worst-case = ceil(3n / 2) - 2 comparisons!"
+          ],
+          "equation": "Naive: 2n - 2   vs   Optimal: ceil(3n / 2) - 2",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Finding both the maximum and minimum of an unsorted array of n elements naively checks each element against current max AND current min — costing 2n minus 2 comparisons. Divide and Conquer splits the array into halves, finds max and min of each half, and combines them with just 2 comparisons: compare left max with right max, and left min with right min! That yields recurrence T of n equals 2 T of n over 2 plus 2, with crucial base case T of 2 equals 1 comparison — giving exact optimal count ceiling of 3n over 2 minus 2, a crisp 25 percent reduction! Check the exact algebra for odd n versus even n: when n is even, pair up all n elements using n/2 comparisons, then find max among n/2 winners using n/2 minus 1 comparisons and min among n/2 losers using n/2 minus 1 comparisons. Adding gives 3n/2 minus 2 exactly! When n is odd, initialize both max and min to the first element and pair the remaining n minus 1 elements, yielding ceiling of 3n/2 minus 2!"
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: For **n = 100**, how many comparisons **saved?**",
+          "sub_points": [
+            "Naive = 2(100) - 2 = ?",
+            "Optimal D&C = ceil(300 / 2) - 2 = ?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and compare naive versus optimal D&C comparison counts for n equals 100 elements."
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Result: **198 naive -> 148 optimal (50 comparisons saved!)**",
+          "sub_points": [
+            "Naive: 2(100) - 2 = 198 comparisons",
+            "Optimal: 150 - 2 = 148 comparisons (~25% faster!)",
+            "Also works cleanly iteratively by processing elements in PAIRS!"
+          ],
+          "equation": "n = 100:  198  ->  148  (-25%!)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Naive takes 198 comparisons while Divide and Conquer takes just 148 — saving 50 comparisons! Think of a tournament: pair neighbors using 1 comparison per pair; only winners ever compete to become the overall max, and only losers ever compete to become the overall min!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "RECAP TABLE",
+      "title": "Exact Recurrence Check: All 3 Problems Side by Side",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Notice how **Master Theorem** solves all 3 instantly!",
+          "sub_points": [
+            "Max Subarray: 2T(n/2) + n  ->  Case 2  ->  Theta(n log n)",
+            "Strassen: 7T(n/2) + n^2  ->  Case 1  ->  Theta(n^2.807)",
+            "Max-Min: 2T(n/2) + 2  ->  exact T(2)=1  ->  ceil(3n/2) - 2 = Theta(n)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Notice a subtle detail on Max-Min: Master Theorem tells you it is Theta of n, which hides the exact constant factor — solving the recurrence explicitly with base case T of 2 equals 1 is what reveals the sharp optimal constant 3/2 n minus 2! Write both the exact recurrence and the base case T of 2 equals 1 whenever a 4M or 8M theory question asks you to derive the Max-Min comparison count from scratch."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Check **n = 8** for Strassen vs Standard **512**",
+          "sub_points": [
+            "Standard 8x8 matrix: 8^3 = 512 scalar multiplications",
+            "Strassen reduces recursive branching from 8 to 7 at every level!"
+          ],
+          "equation": "8^3 = 512   vs   7^3 = 343  (saves 169 products at depth 3!)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how fast that exponent gap widens: at just three levels of recursion, 8 cubed equals 512 recursive calls while 7 cubed drops to 343 — saving 169 calls already, and millions at large n! Compare n equals 1024 too: standard 3-loop multiplication performs over a billion scalar multiplications, whereas Strassen performs far fewer recursive multiplications — and real libraries tune the crossover threshold empirically around n equals 64 to 256!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q1, Q4, Q10 & Q15 (5M)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**3 Guaranteed 1M MCQs** — Q1, Q4 & Q10",
+          "sub_points": [
+            "Q1: Strassen recurrence = 7T(n/2) + O(n^2)",
+            "Q4: Max-Min worst-case comparisons = ceil(3n/2) - 2",
+            "Q10: Max Subarray finds max-sum contiguous subarray"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Three crisp one-mark recall wins — every single formula verified cleanly."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "4M",
+          "text": "**Q15 (5M)**: Standard D&C vs Strassen Checklist",
+          "sub_points": [
+            "1. Compare 8 vs 7 recursive calls + 4 vs 18 additions",
+            "2. Write both recurrences side by side",
+            "3. Apply Master Theorem Case 1 -> Theta(n^3) vs Theta(n^2.807)",
+            "4. Mention practical small-n crossover overhead!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Presenting those four crisp rows in a side-by-side table wins an effortless 5 out of 5 on Q15. Adding a tiny two-by-two block matrix diagram directly above your recurrence table makes Q15 stand out visually and helps the grader award every single mark immediately!"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note on **base case of Max-Min**",
+          "sub_points": [
+            "Stopping at n=2 gives 1 comp -> 3n/2 - 2",
+            "Stopping blindly at n=1 wastes extra comps!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That n equals 2 base case is the exact secret behind saving 25 percent of all comparisons! If an exam ever asks for the iterative Max-Min code, simply compare incoming elements two at a time first, update global max with the winner, and update global min with the loser."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Why Strassen Works**: **Block Matrix Algebra**",
+          "sub_points": [
+            "Additions cost Theta(n^2) while mults dominate leaf count",
+            "Trading 1 mult for 14 extra adds is ALWAYS a huge win as n -> inf!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Trading one expensive recursive multiplication for 14 cheap matrix additions slashes the asymptotic branching factor from 8 down to 7!"
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **All-Negative Arrays** in Max Subarray",
+          "sub_points": [
+            "Correct D&C initializes best_sum = -infinity (NOT 0!)",
+            "Returns the least-negative single element instead of empty sum"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always initialize left_sum and right_sum to minus infinity inside FindMaxCrossingSubarray so arrays of purely negative numbers return the right answer!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Max Subarray, Strassen & Max-Min",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Three classic D&C speedups: crossing-sum Max Subarray, Strassen's 7-product matrix multiplication, and pair-tournament simultaneous Max-Min.",
+        "core_formula": "Subarray: Theta(n log n) | Strassen: 7T(n/2)+cn^2=Theta(n^2.807) | Max-Min: ceil(3n/2)-2",
+        "mini_flow": [
+          "Crossing Sum",
+          "Strassen 7M",
+          "Pair Max-Min",
+          "25% Saved"
+        ],
+        "top_exam_trap": "Max-Min uses base case T(2) = 1 to achieve ceil(3n/2) - 2! Standard D&C Matrix stays Theta(n^3)."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **3 D&C Speedups** cheat sheet",
+          "sub_points": [
+            "Max Subarray: 2T(n/2)+n = Theta(n log n)",
+            "Strassen: 7T(n/2)+cn^2 = Theta(n^2.807)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for Maximum Subarray, Strassen, and Max-Min."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **n=100: 198 -> 148 (-25%)** ready for viva!",
+          "sub_points": [
+            "Naive 2n-2 vs Optimal ceil(3n/2)-2"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That clean 198-to-148 example proves the Max-Min speedup instantly in any exam or viva."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 5 of 5**: Closest Pair & Convex Hull",
+          "sub_points": [
+            "Always remember Strassen adds overhead for small n",
+            "Next: final Unit 2 video — exact 7-point proof (Q6) & Quickhull (Q11)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 5 of 5 — our grand finale of Unit 2 — we conquer computational geometry: Closest Pair of Points with the famous 7-point packing proof, plus Quickhull Convex Hull!"
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Jump right into **Video 5** to complete Unit 2!",
+          "sub_points": [
+            "15/15 Unit 2 PYQs & S1-S15 wrap-up coming right up!",
+            "See you there!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "See you right inside video 5 for Closest Pair and Convex Hull!"
+        }
+      ]
+    }
+  ]
+}
