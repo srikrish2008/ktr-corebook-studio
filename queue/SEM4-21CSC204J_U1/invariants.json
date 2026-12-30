@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "course_code": "21CSC204J",
+  "course_title": "Design and Analysis of Algorithms",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U1",
+  "unit_title": "Introduction to Algorithm Design",
+  "sessions": [
+    {"id": "S1", "type": "L", "title": "Fundamentals of algorithms", "keywords": ["algorithm", "unambiguous", "finite"]},
+    {"id": "S2", "type": "L", "title": "Five characteristics of good algorithms", "keywords": ["Definiteness", "Finiteness", "Effectiveness", "Randomness"]},
+    {"id": "S3", "type": "L", "title": "Correctness proofs and loop invariants", "keywords": ["loop invariant", "Initialization", "Maintenance", "Termination"]},
+    {"id": "S4", "type": "L", "title": "Line count and operation count method", "keywords": ["operation count", "harmonic", "nested loop"]},
+    {"id": "S5", "type": "L", "title": "Insertion Sort algorithm", "keywords": ["Insertion Sort", "in-place", "stable"]},
+    {"id": "S6", "type": "L", "title": "Insertion Sort trace and case analysis", "keywords": ["[3, 6, 1, 10, 2, 5]", "best case", "worst case", "average case"]},
+    {"id": "S7", "type": "L", "title": "Asymptotic notations", "keywords": ["Big-O", "Big-Omega", "Big-Theta", "Little-o"]},
+    {"id": "S8", "type": "L", "title": "Formal asymptotic proofs and properties", "keywords": ["n^3 / 1000", "Transitivity", "Reflexivity"]},
+    {"id": "S9", "type": "L", "title": "Growth hierarchy", "keywords": ["log log n", "2^n", "n^(log n)"]},
+    {"id": "S10", "type": "L", "title": "Algorithm design paradigms", "keywords": ["Divide and Conquer", "Greedy", "Dynamic Programming", "Backtracking"]},
+    {"id": "S11", "type": "L", "title": "Recurrence relations setup", "keywords": ["recurrence", "Strassen", "Binary Search"]},
+    {"id": "S12", "type": "L", "title": "Substitution method", "keywords": ["substitution", "mathematical induction"]},
+    {"id": "S13", "type": "L", "title": "Lower-order term subtraction", "keywords": ["lower-order", "dk^2 - bk"]},
+    {"id": "S14", "type": "L", "title": "Recursion tree method and worked problems", "keywords": ["recursion tree", "4T(n/2)", "2T(n/4)"]},
+    {"id": "S15", "type": "L", "title": "Unit 1 traps and checklist", "keywords": ["checklist", "leaf count", "n^(log_b a)"]}
+  ],
+  "canonical_formulas": {
+    "insertion_sort": "Best O(n), Avg/Worst Theta(n^2), Space O(1), Stable",
+    "harmonic_loop": "for i=1..n for j=1..n j+=i -> Theta(n log n)",
+    "recurrence_4T": "T(n) = 4T(n/2) + cn -> Theta(n^2)",
+    "recurrence_2T": "T(n) = 2T(n/4) + n/2 -> Theta(n)"
+  },
+  "banned_confusions": [
+    {
+      "id": "harmonic_loop_n2_bug",
+      "context": "harmonic",
+      "banned_patterns": ["harmonic loop is Theta(n^2)", "j+=i is O(n^2)"],
+      "reason": "The inner loop runs n/i times, summing to n*H_n = Theta(n log n), NOT Theta(n^2)."
+    },
+    {
+      "id": "randomness_mandatory_myth",
+      "context": "characteristics",
+      "banned_patterns": ["randomness is a mandatory characteristic"],
+      "reason": "The 5 mandatory characteristics are Input, Output, Definiteness, Finiteness, and Effectiveness (not Randomness)."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2026",
+    "R2025",
+    "R2024"
+  ]
+}

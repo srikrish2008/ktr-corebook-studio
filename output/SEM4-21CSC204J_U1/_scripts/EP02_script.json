@@ -1,0 +1,481 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "Insertion Sort: Pseudocode, Trace & Case Analysis",
+  "subtitle": "21CSC204J Unit 1 (S5-S6) · R2021 · Best/Avg/Worst Cases, [3,6,1,10,2,5] Trace & Q1/Q5/Q12",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "6 * 5 / 2",
+      "expected": 15
+    },
+    {
+      "expr": "6 - 1",
+      "expected": 5
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Sorting Cards in Your Hand: Why Insertion Sort Matters",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**Insertion Sort** — **2 full 8M PYQs** in Unit 1!",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S5 & S6",
+            "Covers Q1 (1M), Q5 (8M DEC 2025) & Q12 (8M MAY 2026)"
+          ],
+          "equation": "Best: Theta(n)  |  Avg: Theta(n^2)  |  Worst: Theta(n^2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 1, Design and Analysis of Algorithms, video 2 of 5, Regulation R2021. Think about how you naturally sort playing cards in your hand: you hold a sorted left hand, pick up one new card at a time from the right, slide larger cards over by one slot, and drop the new card into its exact sorted place. That intuitive idea is Insertion Sort — and it appeared as a full eight-mark question in both December 2025 and May 2026! Today we master its pseudocode, prove its loop invariant, trace array 3, 6, 1, 10, 2, 5 pass by pass, and derive best, average, and worst-case complexities cleanly."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Clean **Pseudocode** (Always Write in 8M Answers!)",
+          "sub_points": [
+            "for i = 1 to n - 1:",
+            "    key = A[i];   j = i - 1",
+            "    while j >= 0 and A[j] > key:  A[j+1] = A[j];  j = j - 1",
+            "    A[j + 1] = key"
+          ],
+          "equation": "Space: O(1) (in-place)   |   Stable: YES (strict '>'!)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Write those four crisp lines of pseudocode cleanly at the start of every Insertion Sort exam answer. The outer loop index i walks from 1 to n minus 1, picking up key equals A of i. The inner while loop scans left from j equals i minus 1: as long as j stays non-negative and A of j is strictly greater than key, it shifts A of j right into A of j plus 1 and decrements j. Finally it drops key into A of j plus 1. Notice two important properties: it uses only constant O of 1 extra space, making it in-place, and because the condition uses strict greater-than rather than greater-or-equal, equal keys never swap past each other, making Insertion Sort stable! Remember why we save A of i into a temporary variable key first: as larger elements slide right into A of j plus 1, the original slot A of i gets overwritten safely without losing its value!"
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S5",
+      "title": "Loop Invariant Proof for Insertion Sort",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "ARRAY PARTITION DURING PASS i",
+        "segments": [
+          {
+            "label": "Sorted A[0..i-1]",
+            "color": "green"
+          },
+          {
+            "label": "key = A[i]",
+            "color": "amber"
+          },
+          {
+            "label": "Unsorted A[i+1..n-1]",
+            "color": "cyan"
+          }
+        ],
+        "result_label": "Invariant: A[0..i-1] holds original first i elements in sorted order"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Prove **Correctness** with the **3-Part Invariant**",
+          "sub_points": [
+            "Init (i=1): A[0..0] has 1 element -> trivially sorted!",
+            "Maint: shifting elements > key opens exact slot for A[i] -> A[0..i] sorted",
+            "Term (i=n): A[0..n-1] is the entire array, completely sorted!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Connect directly back to video 1's loop invariant method! The invariant states that at the start of iteration i, the left prefix subarray A of 0 through i minus 1 contains the original first i elements already in sorted order. Initialization: when i equals 1, the subarray contains just one element A of 0, which is trivially sorted. Maintenance: the inner while loop shifts every element strictly larger than key one slot right until it finds the exact gap, inserting key so A of 0 through i stays sorted. Termination: when the outer loop ends at i equals n, the sorted prefix covers the entire array A of 0 through n minus 1! Always verify the exact index boundary in Maintenance: if we stop shifting when A of j is less than or equal to key, or when j hits minus 1, then dropping key into A of j plus 1 places it cleanly between smaller values on the left and larger values on the right."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "WORKED 8M",
+      "title": "Full Step-by-Step Trace: a[] = [3, 6, 1, 10, 2, 5] (Q12)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "EXACT INSERTION SORT TRACE (Q12, 8M)",
+        "left_title": "Pass  (key = A[i])",
+        "right_title": "Array State After Pass",
+        "rows": [
+          {
+            "left": "Start (n = 6)",
+            "right": "[3, 6, 1, 10, 2, 5]"
+          },
+          {
+            "left": "i = 1  (key = 6)",
+            "right": "[3, 6, 1, 10, 2, 5]   (0 shifts)"
+          },
+          {
+            "left": "i = 2  (key = 1)",
+            "right": "[1, 3, 6, 10, 2, 5]   (2 shifts)"
+          },
+          {
+            "left": "i = 3  (key = 10)",
+            "right": "[1, 3, 6, 10, 2, 5]   (0 shifts)"
+          },
+          {
+            "left": "i = 4  (key = 2)",
+            "right": "[1, 2, 3, 6, 10, 5]   (3 shifts)"
+          },
+          {
+            "left": "i = 5  (key = 5)",
+            "right": "[1, 2, 3, 5, 6, 10]   (2 shifts) -> DONE!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Trace Passes **i = 1, 2, 3** on **[3, 6, 1, 10, 2, 5]**",
+          "sub_points": [
+            "i=1 (key=6): compare 3 > 6? FALSE -> 0 shifts -> [3, 6, 1, 10, 2, 5]",
+            "i=2 (key=1): 6>1 shift, 3>1 shift -> drop at idx 0 -> [1, 3, 6, 10, 2, 5]",
+            "i=3 (key=10): compare 6 > 10? FALSE -> 0 shifts -> [1, 3, 6, 10, 2, 5]"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Walk through MAY 2026 eight-mark question Q12 slowly so every single array state matches 100 percent! Start with 3, 6, 1, 10, 2, 5 where n equals 6. Pass i equals 1 picks key equals 6: compare with 3 — not greater, so zero shifts happen and the array stays 3, 6, 1, 10, 2, 5. Pass i equals 2 picks key equals 1: 6 is greater than 1, shift 6 right; 3 is greater than 1, shift 3 right; j hits minus 1 so drop 1 at index 0, giving 1, 3, 6, 10, 2, 5! Pass i equals 3 picks key equals 10: compare with 6 — not greater, zero shifts, array stays 1, 3, 6, 10, 2, 5."
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Trace **i = 4 (key = 2)** & **i = 5 (key = 5)**!",
+          "sub_points": [
+            "How many elements shift right to make room for 2?",
+            "How many elements shift right to make room for 5?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and count the exact shifts for pass 4 with key equals 2 and pass 5 with key equals 5."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Final: **[1, 2, 3, 5, 6, 10]** (**11 comps, 7 shifts total!**)",
+          "sub_points": [
+            "i=4 (key=2): shift 10, 6, 3 (3 shifts), stop at 1 -> [1, 2, 3, 6, 10, 5]",
+            "i=5 (key=5): shift 10, 6 (2 shifts), stop at 3 -> [1, 2, 3, 5, 6, 10]",
+            "Total: 0 + 2 + 0 + 3 + 2 = 7 shifts | 11 key comparisons!"
+          ],
+          "equation": "Shifts = 2 + 3 + 2 = 7   |   Comparisons = 11",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In pass 4 with key equals 2, we shift 10, 6, and 3 right — three shifts — stopping when we compare against 1, placing 2 at index 1 to give 1, 2, 3, 6, 10, 5. In pass 5 with key equals 5, we shift 10 and 6 right — two shifts — stopping at 3, placing 5 at index 3 to finish cleanly with sorted array 1, 2, 3, 5, 6, 10! Adding across all five passes gives 7 shifts and 11 comparisons. Doing one final left-to-right eyeball scan of your finished array catches any swapped pair instantly — 1 is less than 2, less than 3, less than 5, less than 6, less than 10!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S6",
+      "title": "Exact Best, Average & Worst Case Analysis (Q5, 8M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "INSERTION SORT CASE SUMMARY",
+        "left_title": "Case & Input Order",
+        "right_title": "Comparisons / Shifts  |  Bound",
+        "rows": [
+          {
+            "left": "Best Case (Already sorted)",
+            "right": "n - 1 comps, 0 shifts  |  Omega(n) / O(n) (Q1!)"
+          },
+          {
+            "left": "Average Case (Random order)",
+            "right": "~ n^2 / 4 comps & shifts  |  Theta(n^2)"
+          },
+          {
+            "left": "Worst Case (Reverse sorted)",
+            "right": "n(n - 1)/2 comps & shifts  |  O(n^2) / Theta(n^2)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Best Case (Q1, 1M)**: Already Sorted -> **O(n) / Theta(n)**",
+          "sub_points": [
+            "Every single while-check fails on the VERY FIRST comparison!",
+            "Total: exactly (n - 1) comparisons and 0 shifts",
+            "Example for n = 6: just 5 comparisons -> linear!"
+          ],
+          "equation": "Best: T(n) = c1*n + c2 = Theta(n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Question Q1 asks the best-case time complexity of Insertion Sort: when the array is already sorted ascending, every key is already greater than its left neighbor, so the inner while loop exits immediately after just one comparison and zero shifts! Across n minus 1 passes, that totals exactly n minus 1 comparisons — purely linear O of n, or tightly Theta of n. That makes Insertion Sort blazing fast on nearly sorted data!"
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Worst Case**: Reverse Sorted -> **n(n-1)/2 = Theta(n^2)**",
+          "sub_points": [
+            "Pass i compares & shifts ALL i previous elements!",
+            "Sum: 1 + 2 + ... + (n - 1) = n(n - 1) / 2",
+            "Example for n = 6: 6 * 5 / 2 = 15 comparisons & 15 shifts!"
+          ],
+          "equation": "Worst: sum_{i=1}^{n-1} i = n(n - 1)/2 = Theta(n^2)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In the worst case, when the input array arrives sorted completely backward in descending order, pass i must shift every single one of the i elements in the sorted left half before dropping key at index 0. Summing 1 plus 2 plus dot dot dot plus n minus 1 gives exact triangular count n times n minus 1 over 2 — for n equals 6, that is 15 comparisons and 15 shifts — growing quadratically as Theta of n squared. Compare that worst-case number against n equals 1000: Insertion Sort does roughly half a million comparisons, whereas an n log n algorithm like Merge Sort does only about ten thousand — a fifty-fold speedup on large inputs!"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Average Case**: Random Input -> **~n^2 / 4 = Theta(n^2)**",
+          "sub_points": [
+            "On average, each key moves halfway back: ~i / 2 comparisons",
+            "Sum: sum_{i=1}^{n-1} (i / 2) = n(n - 1) / 4 ≈ n^2 / 4 -> Theta(n^2)!"
+          ],
+          "equation": "Avg: n(n - 1) / 4 = Theta(n^2)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "For a randomly shuffled input, on average each new key travels roughly halfway back through the sorted left prefix, doing about i over 2 comparisons and shifts on pass i. Summing from 1 to n minus 1 yields n times n minus 1 over 4 — dropping the constant factor 1/4 leaves quadratic complexity Theta of n squared!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "NOTATION LINK",
+      "title": "Relating Best/Avg/Worst Cases to O, Omega & Theta (Q5)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Best Case != Omega** and **Worst Case != Big-O**!",
+          "sub_points": [
+            "Best/Avg/Worst describe INPUT scenarios (sorted, random, reverse)",
+            "O / Omega / Theta are MATHEMATICAL bounds (upper, lower, tight)!",
+            "You can write: Best-case = Theta(n) | Worst-case = Theta(n^2)!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Do NOT fall into the number one conceptual trap tested in DEC 2025 question Q5! Students often think Big-O means 'worst case' and Big-Omega means 'best case'. That is false. Best, average, and worst cases describe different INPUT distributions, whereas Big-O, Big-Omega, and Big-Theta describe mathematical upper, lower, and tight bounds on ANY function. So Insertion Sort's overall running time across all inputs is Omega of n (never faster than linear) and O of n squared (never slower than quadratic) — while its specific best case is tightly Theta of n and its specific worst case is tightly Theta of n squared!"
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why Hybrid Sorts (Timsort, Introsort) **love Insertion Sort**",
+          "sub_points": [
+            "Tiny constant overhead + O(1) space + stable!",
+            "Beats Merge/Quick Sort on tiny arrays (n <= 16..32) & nearly sorted data"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Even today, real-world standard libraries like Python's Timsort and C++'s Introsort switch to Insertion Sort at the bottom of recursion whenever a subarray shrinks below about 16 to 32 elements, because its tiny constant overhead, cache locality, and linear speed on nearly sorted runs make it unbeatable at small scale."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q1, Q5 & Q12",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**Q1 (1M)**: Best-case of Insertion Sort = **O(n)**",
+          "sub_points": [
+            "Occurs when input array is already sorted ascending",
+            "n - 1 comparisons, 0 shifts!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down Q1 in half a second: best-case Insertion Sort is O of n, occurring on an already sorted array."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "12M",
+          "text": "**Q5 (8M) & Q12 (8M)** — Full-Marks Structure",
+          "sub_points": [
+            "Q5: Deriving best/avg/worst + clear O/Omega/Theta distinction",
+            "Q12: Pseudocode (2M) + 5-pass trace table (4M) + complexity (2M)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "On both 8M questions, write clean indented pseudocode, align every array pass vertically in your trace table showing which key moved, and finish with a neat 3-row Best/Average/Worst complexity summary stating space O of 1 and stability."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick comparison: **Insertion Sort vs Bubble/Selection Sort**",
+          "sub_points": [
+            "Selection Sort: ALWAYS Theta(n^2) even on sorted input!",
+            "Insertion Sort: adapts down to Theta(n) on sorted input!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that Insertion Sort is adaptive: unlike Selection Sort, which blindly checks every remaining element every time, Insertion Sort stops shifting immediately when the array is already ordered."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why **strict `>`** matters for **Stability**",
+          "sub_points": [
+            "If A[j] == key, while loop STOPS -> key lands AFTER equal A[j]",
+            "Preserves original relative order of duplicate records!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Changing greater-than to greater-or-equal would destroy stability and cause unnecessary extra shifts — always write strict A of j greater than key!"
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick pass count check: **n elements => (n - 1) passes!**",
+          "sub_points": [
+            "i starts at 1 (element 0 is already sorted by itself!)",
+            "For [3, 6, 1, 10, 2, 5]: n = 6 -> exactly 5 passes (i = 1..5)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never waste a pass on i equals 0 — start i at 1 so an array of length 6 executes cleanly across five passes."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Insertion Sort & Case Analysis",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Insertion Sort builds a sorted left prefix one key at a time using shifts — adaptive, stable, and in-place with O(1) extra space.",
+        "core_formula": "Best: Theta(n) | Avg: ~n^2/4 = Theta(n^2) | Worst: n(n-1)/2 = Theta(n^2) | Space: O(1)",
+        "mini_flow": [
+          "Pick key=A[i]",
+          "Shift A[j]>key",
+          "Insert A[j+1]",
+          "All n sorted"
+        ],
+        "top_exam_trap": "Do NOT confuse Best/Worst case (input types) with Omega/O (math bounds). Use strict '>' to keep stability!"
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Insertion Sort** cheat sheet",
+          "sub_points": [
+            "Best: O(n) (sorted) | Avg/Worst: Theta(n^2)",
+            "Space: O(1) in-place | Stable: YES (strict '>')"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for Insertion Sort."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Trace verified: **[3,6,1,10,2,5] -> [1,2,3,5,6,10]**",
+          "sub_points": [
+            "5 passes (i = 1..5) | 11 comparisons | 7 shifts"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Verify your closed-book trace against those exact counts: 5 passes, 11 comparisons, and 7 shifts."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 3 of 5**: Asymptotics & Theta Proof",
+          "sub_points": [
+            "Cases != Bounds (Best is Theta(n), Worst is Theta(n^2))",
+            "Next: O, Omega, Theta, o, omega, Q15 proof & growth ranking!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 3 of 5, we formalize all five asymptotic notations, solve the exact 5-mark Theta proof from Q15, rank tricky growth functions, and map all six algorithm design paradigms."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember: **In-place = O(1) extra space!**",
+          "sub_points": [
+            "Only key, i, j used alongside input array A",
+            "See you right inside Video 3!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Jump straight into video 3 for Asymptotic Notations!"
+        }
+      ]
+    }
+  ]
+}

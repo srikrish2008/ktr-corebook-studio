@@ -1,0 +1,504 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "Algorithm Fundamentals, Loop Invariants & Operation Count",
+  "subtitle": "21CSC204J Unit 1 (S1-S4) · R2021 · 5 Criteria, Correctness Proofs, Nested & Harmonic Loops",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "10 * 11 / 2",
+      "expected": 55
+    },
+    {
+      "expr": "100 * 101 / 2",
+      "expected": 5050
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "What Makes a Procedure a True Algorithm?",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **21CSC204J Unit 1**: Algorithm Design",
+          "sub_points": [
+            "R2021 · SEM4 · Syllabus S1, S2, S3 & S4",
+            "Covers Q2, Q7, Q9, Q13 & Q16 (5 guaranteed 1M MCQs!)"
+          ],
+          "equation": "T(n) ≈ c_op * C(n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 1, Design and Analysis of Algorithms — Introduction to Algorithm Design, video 1 of 5, Regulation R2021. Every fast search engine, shortest-path map, and sorting library starts with two fundamental questions: first, is this procedure guaranteed to terminate with the right answer? Second, how fast does its running time grow as input size n explodes? In this opening lecture we cover syllabus sessions S1 through S4 — the five mandatory characteristics of an algorithm, three-part loop invariant correctness proofs, and the operation count method for nested and harmonic loops."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Definition: **Finite, Unambiguous Step-by-Step Procedure**",
+          "sub_points": [
+            "Transforms valid inputs into desired outputs in finite time",
+            "Independent of programming language, compiler, or CPU speed",
+            "Recursion note (Q9): factorial is the classic recursive example!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Formally, an algorithm is a finite, unambiguous, step-by-step computational procedure that transforms valid inputs into desired outputs in finite time. Notice that algorithms exist above any specific language like C, Java, or Python — we express them in clean pseudocode so analysis measures intrinsic efficiency rather than CPU clock speed. Note quick 1M question Q9 too: factorial is the classic textbook example of a recursive algorithm because n factorial equals n times n minus 1 factorial with base case 0 factorial equal to 1. Think of algorithm analysis like measuring fuel efficiency before buying a car: instead of timing one test drive on a bumpy road, we count exact basic operations so the rating holds true across every machine on earth."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S2",
+      "title": "The 5 Mandatory Characteristics of a Good Algorithm",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "5 MANDATORY CRITERIA (KNUTH)",
+        "left_title": "Characteristic",
+        "right_title": "Exact Requirement  |  Exam Trap",
+        "rows": [
+          {
+            "left": "1. Input",
+            "right": "Zero or more external inputs  (0 IS allowed!)"
+          },
+          {
+            "left": "2. Output",
+            "right": "At least ONE quantity produced  (>= 1)"
+          },
+          {
+            "left": "3. Definiteness",
+            "right": "Clear & unambiguous (no vague steps)"
+          },
+          {
+            "left": "4. Finiteness",
+            "right": "Terminates after finite steps (no inf. loop)"
+          },
+          {
+            "left": "5. Effectiveness (Q16)",
+            "right": "Doable by pencil & paper in finite time"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Memorize all **5 Characteristics**: **I - O - D - F - E**",
+          "sub_points": [
+            "Input: 0 or more allowed (e.g., generating constant pi takes 0 inputs)",
+            "Output: strictly >= 1 output required",
+            "Definiteness: every single line has exactly one meaning"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize the five classic Knuth criteria using the crisp acronym I-O-D-F-E: Input, Output, Definiteness, Finiteness, and Effectiveness. Zero inputs are perfectly legal — for example, a procedure that prints the first 100 digits of pi requires no external input. Output, however, must produce at least one result. Definiteness forbids vague statements like 'divide by a small number' or 'add a little bit' — every operation must be rigorously clear and unambiguous. Also check Effectiveness closely: a step like 'find the exact decimal value of pi' is impossible in finite time, so it violates both Finiteness and Effectiveness. Every instruction must be genuinely executable with finite resources."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "EX",
+          "text": "**1M PYQs**: **Q7** (Randomness) & **Q16** (Effectiveness)",
+          "sub_points": [
+            "Q7: Randomness is NOT one of the 5 mandatory characteristics!",
+            "Q16: 'Doable with pencil & paper in finite time' = Effectiveness",
+            "Finiteness: infinite server loops are programs, NOT algorithms!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Look how directly two authentic 1M exam questions hit this table: question Q7 asks which option is NOT a mandatory characteristic of a good algorithm — pick Randomness immediately, because deterministic algorithms have zero randomness yet satisfy all five rules. And question Q16 asks which criterion states every step must be doable in principle with pencil and paper in a finite amount of time — that exact definition is Effectiveness!"
+        },
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Program != Algorithm**",
+          "sub_points": [
+            "An operating system runs forever -> violates Finiteness",
+            "Algorithms MUST halt after a finite number of steps!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never mix up a software program with a mathematical algorithm: a web server or operating system event loop intentionally runs forever, whereas a valid algorithm must strictly terminate on every legal input."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S3",
+      "title": "Correctness Proofs & 3-Part Loop Invariants",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "3-PART LOOP INVARIANT PROOF",
+        "nodes": [
+          {
+            "label": "Initialization",
+            "sublabel": "True before 1st iter",
+            "color": "cyan"
+          },
+          {
+            "label": "Maintenance",
+            "sublabel": "True -> stays true",
+            "color": "amber"
+          },
+          {
+            "label": "Termination",
+            "sublabel": "Loop ends -> proved!",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "base case",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "induction",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why testing alone is **NOT enough**",
+          "sub_points": [
+            "Testing can only show the presence of bugs, never their absence",
+            "Loop invariants prove correctness for ALL valid inputs (like induction!)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Running ten test cases can catch a bug immediately, yet passing ten test cases never proves your code works for all infinitely many possible inputs. To prove correctness rigorously, computer scientists use loop invariants — logical statements that stay true before and after every single iteration of a loop, mirroring mathematical induction directly. In exams, loop invariants are especially prized on sorting algorithms and searching algorithms because they make hidden off-by-one bugs impossible to overlook. Always state the exact index bounds inside your invariant sentence."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The **3 Mandatory Proof Steps**",
+          "sub_points": [
+            "1. Initialization: invariant holds BEFORE the 1st iteration",
+            "2. Maintenance: if true before iter i, remains true before iter i+1",
+            "3. Termination: when loop finishes, invariant guarantees desired output!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Every loop invariant proof must write three labeled steps. First, Initialization proves the statement holds right before the loop starts — that is your base case. Second, Maintenance assumes it holds at the start of an arbitrary iteration and proves the loop body keeps it true entering the next iteration — that is your inductive step. Third, Termination evaluates the invariant at the exact moment the loop exit condition triggers, confirming the final answer is mathematically guaranteed!"
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Quick Example: **Summing Array A[0..n-1]**",
+          "sub_points": [
+            "Invariant: at start of iter i, sum equals A[0] + ... + A[i-1]",
+            "Init (i=0): empty sum = 0 | Maint: adds A[i] -> holds for i+1",
+            "Term (i=n): sum equals A[0] + ... + A[n-1] -> proved!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how clean this reads on a simple array-sum loop: before iteration i begins, variable sum equals the total of elements 0 through i minus 1. Initially i equals 0 and sum equals 0, so the empty sum holds trivially. Adding A of i inside the loop preserves the invariant for i plus 1. When the loop stops at i equals n, sum holds the exact total of all n elements!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S4",
+      "title": "Line Count & Operation Count Method",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "5 CLASSIC LOOP PATTERNS TO MEMORIZE",
+        "left_title": "Loop Structure",
+        "right_title": "Operation Count C(n)  ->  Complexity",
+        "rows": [
+          {
+            "left": "for (i=1; i<=n; i++)",
+            "right": "n  ->  Theta(n)"
+          },
+          {
+            "left": "for (i=1; i<=n; i*=2)",
+            "right": "floor(log2 n) + 1  ->  Theta(log n)"
+          },
+          {
+            "left": "for (i=1..n) for (j=1..n)",
+            "right": "n^2  ->  Theta(n^2)"
+          },
+          {
+            "left": "for (i=1..n) for (j=1..i)",
+            "right": "n(n+1)/2  ->  Theta(n^2)"
+          },
+          {
+            "left": "for (i=1..n) for (j=1; j<n; j+=i)",
+            "right": "n * H_n  ->  Theta(n log n)  (Q13!)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "What is **Operation Count** (**Q2, 1M**)?",
+          "sub_points": [
+            "Counts executions of the MOST frequent basic operation as f(n)",
+            "Basic op: key comparison (sorting), multiplication (matrix), printf",
+            "T(n) ≈ c_op * C(n) — ignores machine speed & constant overhead!"
+          ],
+          "equation": "T(n) ≈ c_op * C(n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Answering 1M question Q2 cleanly: operation count refers to counting how many times the innermost, most frequently executed basic operation runs as a function of input size n. Whether a program executes on a smartphone or a supercomputer, the basic operation count C of n stays identical! For sorting we count key comparisons; for matrix multiplication we count scalar multiplications; for a triangular double loop from j equals 1 to i, summing 1 plus 2 plus dot dot dot plus n yields n times n plus 1 over 2 — for example n equals 10 gives 55, and n equals 100 gives 5050 — clearly quadratic Theta of n squared."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q13, 1M**): **for(i=1..n) for(j=1; j<n; j+=i)**",
+          "sub_points": [
+            "Inner step size is i -> runs ~n/i times for each outer i!",
+            "Sum total: n/1 + n/2 + n/3 + ... + n/n = ?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and find the exact time complexity of question Q13: outer loop runs i from 1 to n, inner loop increments j by i every step. Is it n squared or something faster?"
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Answer: **Theta(n log n)** — NOT Theta(n^2)!",
+          "sub_points": [
+            "When i=1: n steps | i=2: n/2 steps | i=3: n/3 steps | ... | i=n: 1 step",
+            "Factor out n: n * (1 + 1/2 + 1/3 + ... + 1/n) = n * H_n",
+            "Harmonic number H_n ≈ ln(n) + 0.577  ->  Theta(n log n)!"
+          ],
+          "equation": "sum_{i=1}^n (n / i) = n * H_n = Theta(n log n)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Never glance at two nested loops and shout n squared blindly! In Q13, when i equals 1 the inner loop takes n steps; when i equals 2 it takes n/2 steps; when i equals 3 it takes n/3 steps; all the way down to 1 step when i equals n. Factoring out n leaves the famous harmonic series H sub n, equal to 1 plus 1/2 plus 1/3 plus dot dot dot plus 1/n, which grows tightly as natural log of n. Multiplying by n gives exact tight complexity Theta of n log n! Double-check that harmonic sum intuitively for n equals 1000: natural log of 1000 is only about 6 point 9, so n times H sub n is roughly 7000 steps — vastly faster than n squared, which would be one million steps!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "DEEP DIVE",
+      "title": "Step-Count Table & Space Complexity Quick Note",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "How a **Line-by-Line Step-Count Table** works",
+          "sub_points": [
+            "Assignment / return / comparison = 1 step per execution",
+            "Loop header runs (k + 1) times (extra final FALSE check!)",
+            "Loop body runs exactly k times -> sum (cost * freq) = T(n)"
+          ],
+          "equation": "T(n) = sum (steps per execution * frequency)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "When a professor asks for a line-count table, assign cost 1 to simple assignments, comparisons, and returns. Count every loop header as running k plus 1 times because of the final failing check that breaks out of the loop, while statements inside the loop body run k times. Multiply cost by frequency and sum every row to get an exact polynomial like c1 n plus c2 — then drop constants and lower-order terms! Remember that for a simple loop running from i equals 1 to n, the loop condition checks i less than or equal to n exactly n plus 1 times, while the inner body executes exactly n times. Combining both still simplifies directly to Theta of n."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note: **Auxiliary Space Complexity**",
+          "sub_points": [
+            "Measures extra memory used BEYOND the input array itself",
+            "O(1) extra space = 'in-place' algorithm (just a few temp vars)",
+            "Recursive algorithms also spend O(recursion depth) call-stack space!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always distinguish total space from auxiliary space: an algorithm using only a handful of temporary variables like i, j, and key runs in O of 1 auxiliary space and is called in-place. Recursive functions like factorial add one stack frame per active call, costing O of n call-stack space. Keep that mental split crystal clear on every programming exam: iterative loops that update just a few scalar variables spend constant O of 1 auxiliary space, while recursive functions allocate one stack frame per active nested call, so a depth-n chain like factorial consumes linear O of n call-stack memory even without creating a single array!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q2, Q7, Q9, Q13 & Q16",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "2M",
+          "text": "5 Guaranteed **1M MCQs** from S1-S4!",
+          "sub_points": [
+            "Q2: Operation count = basic op execution count as f(n)",
+            "Q7: Randomness is NOT mandatory | Q16: Effectiveness",
+            "Q9: Factorial = classic recursion | Q13: Theta(n log n)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single one of these five 1M questions comes straight out of our four boards — zero guesswork required."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check on **Logarithmic Loop** (`i *= 2`)",
+          "sub_points": [
+            "After k iterations: i = 2^k <= n -> k <= log2(n)",
+            "Multiplying or dividing loop counter = Theta(log n)!"
+          ],
+          "equation": "2^k = n   =>   k = log2(n)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever a loop counter multiplies by 2 or divides by 2 each iteration, the counter races exponentially toward n, finishing in only logarithmic log base 2 of n steps."
+        },
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Spot **0-input valid algorithms** vs **non-terminating loops**",
+          "sub_points": [
+            "0 inputs + >= 1 output = VALID algorithm",
+            "Infinite loop (even with 5 inputs) = NOT an algorithm"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that crisp pair for MCQ eliminations: zero inputs are allowed, at least one output is mandatory, and termination is non-negotiable."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Fundamentals & Operation Count",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "An algorithm is a finite, unambiguous, effective procedure satisfying Input (>=0), Output (>=1), Definiteness, Finiteness, and Effectiveness.",
+        "core_formula": "T(n)≈c_op*C(n) | Triangular: n(n+1)/2=Theta(n^2) | Harmonic: n*H_n=Theta(n log n)",
+        "mini_flow": [
+          "5 Criteria",
+          "Loop Invariant",
+          "Op. Count",
+          "Growth Class"
+        ],
+        "top_exam_trap": "Harmonic nested loop (j += i) is Theta(n log n), NOT Theta(n^2)! And Randomness is NOT one of the 5 criteria."
+      },
+      "beats": [
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Fundamentals & Loop Count** sheet",
+          "sub_points": [
+            "5 Criteria: Input, Output, Definiteness, Finiteness, Effectiveness",
+            "Loop Invariant: Initialization -> Maintenance -> Termination"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for algorithm fundamentals, loop invariants, and operation counts."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **Q13 harmonic loop = Theta(n log n)** locked!",
+          "sub_points": [
+            "Doubling loop (i*=2): Theta(log n)",
+            "Triangular loop (j<=i): Theta(n^2)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always trace how the inner loop counter actually moves before writing a complexity class."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 2 of 5**: Insertion Sort & Trace",
+          "sub_points": [
+            "Never call j+=i quadratic (it's n*H_n = Theta(n log n))",
+            "Next: pseudocode, full [3,6,1,10,2,5] trace & case analysis!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 2 of 5, we put our loop invariant and line-count skills straight to work on Insertion Sort — tracing every single shift and deriving best, average, and worst cases."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check: **3 steps = Init, Maint, Term**",
+          "sub_points": [
+            "Direct mirror of mathematical induction",
+            "Guarantees correctness across all valid input sizes n!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "See you right inside video 2 for Insertion Sort!"
+        }
+      ]
+    }
+  ]
+}

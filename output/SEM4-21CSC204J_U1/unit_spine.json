@@ -1,0 +1,96 @@
+{
+  "unit_title": "Introduction to Algorithm Design",
+  "semester": "SEM4",
+  "subject_code": "21CSC204J",
+  "unit_tag": "U1",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1: Fundamentals of algorithms\nS2: Five characteristics of good algorithms (Input, Output, Definiteness, Finiteness, Effectiveness)\nS3: Correctness proofs and loop invariants (Initialization, Maintenance, Termination)\nS4: Line count and operation count method, nested loops and harmonic series\nS5: Insertion Sort algorithm and pseudocode\nS6: Insertion Sort trace and best/average/worst case complexity analysis\nS7: Asymptotic notations (O, Omega, Theta, o, omega)\nS8: Formal asymptotic proofs and growth properties\nS9: Asymptotic growth hierarchy and ranking functions\nS10: Algorithm design paradigms overview (D&C, Greedy, DP, Backtracking, B&B, Randomized)\nS11: Recurrence relations setup from recursive pseudocode\nS12: Substitution method (guess and strong induction)\nS13: Strengthening inductive hypotheses (lower-order term subtraction)\nS14: Recursion tree method and worked recurrences (4T(n/2)+cn, 2T(n/4)+n/2)\nS15: Unit 1 exam checklist and common complexity traps",
+  "base_material_name": "unit_ppt.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "Algorithm Fundamentals, Loop Invariants & Operation Count",
+      "pdf_pages": "Pages 2-4",
+      "in_syllabus_pages": [2, 3, 4],
+      "scope_summary": "S1-S4: Algorithm definition, 5 mandatory criteria, 3-part loop invariant proofs, line/operation count method, nested & harmonic loops, and PYQs (Q2, Q7, Q9, Q13, Q16).",
+      "key_terms": ["algorithm", "unambiguous", "finite", "Definiteness", "Finiteness", "Effectiveness", "Randomness", "loop invariant", "Initialization", "Maintenance", "Termination", "operation count", "harmonic", "nested loop"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: Insertion Sort Full Trace & Case Analysis",
+        "EP 03: Asymptotic Notations, Theta Proof & Paradigms",
+        "EP 04: Recurrence Setup & Substitution Method",
+        "EP 05: Recursion Tree Method & Worked Recurrences"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "Insertion Sort: Pseudocode, Trace & Case Analysis",
+      "pdf_pages": "Pages 5",
+      "in_syllabus_pages": [5],
+      "scope_summary": "S5-S6: Insertion Sort pseudocode, in-place & stability, full step-by-step trace on [3, 6, 1, 10, 2, 5], best/average/worst cases, and PYQs (Q1, Q5, Q12).",
+      "key_terms": ["Insertion Sort", "in-place", "stable", "[3, 6, 1, 10, 2, 5]", "best case", "worst case", "average case"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Algorithm Fundamentals & Operation Count",
+        "EP 03: Asymptotic Notations, Theta Proof & Paradigms",
+        "EP 04: Recurrence Setup & Substitution Method",
+        "EP 05: Recursion Tree Method & Worked Recurrences"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Asymptotic Notations, Theta Proof & Design Paradigms",
+      "pdf_pages": "Pages 6-8",
+      "in_syllabus_pages": [6, 7, 8],
+      "scope_summary": "S7-S10: O, Omega, Theta, o, omega formal definitions, Q15 formal Theta proof, algebraic properties, growth hierarchy, 6 design paradigms, and PYQs (Q4, Q8, Q14, Q15, Q17).",
+      "key_terms": ["Big-O", "Big-Omega", "Big-Theta", "Little-o", "n^3 / 1000", "Transitivity", "Reflexivity", "log log n", "2^n", "n^(log n)", "Divide and Conquer", "Greedy", "Dynamic Programming", "Backtracking"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Algorithm Fundamentals & Operation Count",
+        "EP 02: Insertion Sort Full Trace & Case Analysis",
+        "EP 04: Recurrence Setup & Substitution Method",
+        "EP 05: Recursion Tree Method & Worked Recurrences"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "Recurrence Relations Setup & Substitution Method",
+      "pdf_pages": "Pages 9-10",
+      "in_syllabus_pages": [9, 10],
+      "scope_summary": "S11-S13: Converting recursive pseudocode to T(n), standard recurrence table, guess & strong induction, lower-order term subtraction (dk^2 - bk), and PYQ Q3.",
+      "key_terms": ["recurrence", "Strassen", "Binary Search", "substitution", "mathematical induction", "lower-order", "dk^2 - bk"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Algorithm Fundamentals & Operation Count",
+        "EP 02: Insertion Sort Full Trace & Case Analysis",
+        "EP 03: Asymptotic Notations, Theta Proof & Paradigms",
+        "EP 05: Recursion Tree Method & Worked Recurrences"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "Recursion Tree Method & Worked Exam Recurrences",
+      "pdf_pages": "Pages 11-13",
+      "in_syllabus_pages": [11, 12, 13],
+      "scope_summary": "S14-S15: Balanced/increasing/decreasing recursion trees, worked DEC 2025 T(n)=4T(n/2)+cn & MAY 2026 T(n)=2T(n/4)+n/2, Unit 1 traps/checklist, and PYQs (Q6, Q10, Q11).",
+      "key_terms": ["recursion tree", "4T(n/2)", "2T(n/4)", "checklist", "leaf count", "n^(log_b a)"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Algorithm Fundamentals & Operation Count",
+        "EP 02: Insertion Sort Full Trace & Case Analysis",
+        "EP 03: Asymptotic Notations, Theta Proof & Paradigms",
+        "EP 04: Recurrence Setup & Substitution Method"
+      ]
+    }
+  ]
+}

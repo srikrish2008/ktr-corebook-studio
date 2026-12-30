@@ -1,0 +1,496 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Asymptotic Notations, Theta Proof & Design Paradigms",
+  "subtitle": "21CSC204J Unit 1 (S7-S10) · R2021 · O, Omega, Theta, o, omega, Q15 Proof & Paradigms",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 / 2000",
+      "expected": 0.0005
+    },
+    {
+      "expr": "1 / 1000",
+      "expected": 0.001
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Measuring Growth Rates Independently of Hardware",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "The **5 Asymptotic Notations** that power all of DAA!",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S7, S8, S9 & S10",
+            "Covers Q4 (1M), Q8 (1M), Q14 (1M), Q15 (5M) & Q17 (1M)"
+          ],
+          "equation": "O (<=)   |   Omega (>=)   |   Theta (=)   |   o (<)   |   omega (>)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 1, Design and Analysis of Algorithms, video 3 of 5, Regulation R2021. Asymptotic notation is the universal language computer scientists use to compare algorithms as input size n grows toward infinity, stripping away CPU speed, compiler quirks, and minor lower-order terms. Today we formalize all five notations — Big-O, Big-Omega, Big-Theta, Little-o, and Little-omega — prove CT-1 Set C's exact five-mark Theta question Q15, rank tricky growth functions, and survey all six algorithm design paradigms across the entire semester. Think of asymptotic notation like zooming far out on a graph: up close at n equals 5, constants and lower terms bounce around wildly, yet zoomed out to n equals one million, only the highest-order term decides which algorithm finishes first and which one stalls forever."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Quick Analogy: Think of **Real-Number Inequalities**",
+          "sub_points": [
+            "Big-O: like <= (upper bound — Q8, 1M!)",
+            "Big-Omega: like >= (lower bound — Q4, 1M!)",
+            "Big-Theta: like = (tight sandwich bound)"
+          ],
+          "equation": "o (<)  and  omega (>)  are STRICT versions!",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember this intuitive analogy and you will never confuse a single symbol: Big-O works like less-than-or-equal, giving an asymptotic upper bound. Big-Omega works like greater-than-or-equal, giving an asymptotic lower bound — directly answering Q4 where Omega of n squared means running time grows at least as fast as a constant times n squared for sufficiently large n. Big-Theta works like equality, sandwiching f of n tightly from both below and above. Meanwhile Little-o and Little-omega act like strict less-than and strict greater-than. Remember one crisp real-world example of loose versus tight bounds: a linear function 5n plus 3 belongs to O of n, O of n squared, and O of n cubed — all three are valid upper bounds — yet only Theta of n gives the tight, honest growth rate!"
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S7",
+      "title": "Formal Definitions Table: O, Omega, Theta, o & omega",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ALL 5 ASYMPTOTIC NOTATIONS (exists c, n0 > 0, all n >= n0)",
+        "left_title": "Notation & Meaning",
+        "right_title": "Formal Mathematical Definition",
+        "rows": [
+          {
+            "left": "Big-O  O(g(n))  [Upper]",
+            "right": "0 <= f(n) <= c * g(n)"
+          },
+          {
+            "left": "Big-Omega  Omega(g(n))  [Lower]",
+            "right": "0 <= c * g(n) <= f(n)"
+          },
+          {
+            "left": "Big-Theta  Theta(g(n))  [Tight]",
+            "right": "0 <= c1*g(n) <= f(n) <= c2*g(n)"
+          },
+          {
+            "left": "Little-o  o(g(n))  [Strict Upper]",
+            "right": "lim_{n->inf} f(n) / g(n) = 0"
+          },
+          {
+            "left": "Little-omega  omega(g(n))  [Strict Lower]",
+            "right": "lim_{n->inf} f(n) / g(n) = infinity"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Always write the **3 Magic Quantifiers** in every proof!",
+          "sub_points": [
+            "There exist positive constants c (or c1, c2) > 0",
+            "There exists a threshold integer n0 > 0",
+            "Inequality holds for ALL n >= n0!"
+          ],
+          "equation": "exists c1, c2, n0 > 0   such that   all n >= n0",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every formal proof requires naming explicit positive constants c1 and c2 plus an explicit threshold n zero, then showing the inequality holds for every n greater than or equal to n zero. Notice also how clean the limit rules are for strict bounds: Little-o requires the ratio f of n divided by g of n to approach zero, while Little-omega requires it to blow up to infinity. Always pick the easiest valid constants when writing a proof: you do not need to hunt for the smallest possible n zero in the universe. Choosing a clean round threshold that makes the arithmetic obvious earns full credit every single time."
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Algebraic Properties: **Transitivity, Reflexivity & Symmetry**",
+          "sub_points": [
+            "Transitivity: f=O(g) & g=O(h) => f=O(h) (holds for ALL 5!)",
+            "Reflexivity: f = Theta(f), O(f), Omega(f) (NOT o or omega!)",
+            "Symmetry: f = Theta(g) <=> g = Theta(f) | Transpose: f=O(g) <=> g=Omega(f)",
+            "Sum Rule: O(f) + O(g) = O(max(f, g))"
+          ],
+          "equation": "O(f) + O(g) = O(max(f, g))",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "All five notations obey transitivity. Big-O, Big-Omega, and Big-Theta obey reflexivity, whereas Little-o and Little-omega do NOT because a function cannot be strictly smaller than itself. Only Big-Theta is symmetric, while Big-O and Big-Omega satisfy transpose symmetry. And the Sum Rule lets you drop every lower-order term cleanly! Quick check on transpose symmetry: writing f of n equals O of g of n conveys the exact same mathematical relationship as writing g of n equals Omega of f of n — just reading the sandwich from the opposite direction!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "WORKED 5M",
+      "title": "Formal Theta Proof: Q15 (5M, CT-1 Set C)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "EX",
+          "text": "PYQ **Q15 (5M)**: Prove **f(n) = n^3/1000 - 100n^2 - 100n + 3 = Theta(n^3)**",
+          "sub_points": [
+            "Goal: find c1, c2, n0 > 0 with c1*n^3 <= f(n) <= c2*n^3",
+            "Upper bound (easy!): drop negative terms, bound +3 <= n^3 for n>=2",
+            "Actually for n >= 1: -100n^2 - 100n + 3 <= 0 -> c2 = 1/1000!"
+          ],
+          "equation": "Upper: f(n) <= (1/1000) * n^3   for all n >= 1  (c2 = 1/1000)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Solve five-mark CT-1 proof question Q15 step by step! We must find positive constants c1, c2, and n zero such that c1 n cubed is at most n cubed over 1000 minus 100 n squared minus 100 n plus 3, which is at most c2 n cubed. Start with the easy upper bound: for every integer n greater than or equal to 1, minus 100 n squared minus 100 n plus 3 is strictly negative! So dropping those terms gives f of n less than or equal to 1 over 1000 times n cubed immediately, giving c2 equals 1 over 1000. Verify that upper bound quickly at n equals 1: 1 over 1000 minus 100 minus 100 plus 3 equals minus 196 point 9 9 9, which is clearly below 1 over 1000! Even easier, for any n greater than or equal to 1, the negative quadratic and linear terms crush the tiny plus 3 instantly."
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: Pick **c1 = 1 / 2000** — what **n0** works?",
+          "sub_points": [
+            "Need n^3/2000 >= 100n^2 + 100n - 3",
+            "Test n = 200,000 vs n = 201,000!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and pick threshold n zero so that half of n cubed over 1000 dominates 100 n squared plus 100 n."
+        },
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Verified: **c1 = 1/2000, c2 = 1/1000, n0 = 201,000!**",
+          "sub_points": [
+            "At n = 200,000: n^3/2000 = 100*n^2 -> falls short by 100n - 3!",
+            "At n = 201,000: f(n) / n^3 = 0.0005025 > 0.0005 = c1!",
+            "Therefore c1*n^3 <= f(n) <= c2*n^3 for all n >= 201,000! (QED)"
+          ],
+          "equation": "c1 = 1/2000,  c2 = 1/1000,  n0 = 201,000   =>   Theta(n^3)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Sharp catch! At n equals 200,000, n cubed over 2000 equals 100 n squared, falling just tiny hair short because of the extra minus 100 n term! Stepping up to n zero equals 201,000 makes f of n over n cubed equal 0 point 0 0 0 5 0 2 5, comfortably above c1 equals 0 point 0 0 0 5 and below c2 equals 0 point 0 0 1. Stating those exact three constants completes a bulletproof 5 out of 5 proof! Double-check the ratio at n equals 201,000 on your exam scratchpad: 1 over 1000 minus 100 over 201,000 equals 0 point 0 0 1 minus 0 point 0 0 0 4 9 7 5, giving 0 point 0 0 0 5 0 2 5, which stays strictly above 0 point 0 0 0 5 for every larger n!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S9",
+      "title": "Asymptotic Growth Hierarchy (Q14 & Q17)",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "GROWTH HIERARCHY (FASTEST LEFT -> SLOWEST RIGHT)",
+        "segments": [
+          {
+            "label": "1 < log log n",
+            "color": "green"
+          },
+          {
+            "label": "log n < (log n)^2",
+            "color": "cyan"
+          },
+          {
+            "label": "sqrt(n) < n < n log n",
+            "color": "amber"
+          },
+          {
+            "label": "n^2 < n^(log n) < 2^n < n!",
+            "color": "red"
+          }
+        ],
+        "result_label": "Always compare logarithms when bases or exponents look tricky!"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "EX",
+          "text": "**1M Gems**: **Q14** (fastest) & **Q17** (rank logs!)",
+          "sub_points": [
+            "Q17: O(1) < O(log log n) < O(log n) < O((log n)^2)",
+            "Q14: n^(3/2) < n log n? NO: n log n < n^(3/2) < n^(log n) < 2^n!",
+            "Why 2^n beats n^(log n): take log2 -> n > (log2 n)^2!"
+          ],
+          "equation": "log(n^(log n)) = (log n)^2  <<  n = log(2^n)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever two functions look scary in an MCQ, take log base 2 of both! Look at Q14 comparing n to the 3/2, n to the log n, n log n, and 2 to the n: taking log base 2 turns n to the log n into quantity log n squared, while 2 to the n becomes linear n! Since linear n crushes log n squared eventually, 2 to the n grows strictly fastest of all four. And for Q17, the exact increasing order is O of 1, O of log log n, O of log n, and O of log n squared. Another handy trick in MCQ rankings is plugging a huge clean power of two such as n equals 2 to the 16: log log n is 4, log n is 16, log n squared is 256, square root n is 256, wait — for n equals 2 to the 1024, log n squared is 1,048,576 while square root n explodes past 2 to the 512!"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **n^(log n) is quasi-polynomial, NOT exponential!**",
+          "sub_points": [
+            "Any polynomial n^k < n^(log n) < any true exponential c^n (c > 1)",
+            "And c^n < n! < n^n!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep that golden separator fixed: n to the log n beats every fixed polynomial like n cubed or n to the 100, yet loses decisively to every true exponential like 2 to the n!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S10",
+      "title": "The 6 Algorithm Design Paradigms (Full Course Map)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "6 DESIGN PARADIGMS ACROSS 21CSC204J",
+        "left_title": "Paradigm & Unit",
+        "right_title": "Core Idea  |  Classic Problems",
+        "rows": [
+          {
+            "left": "Divide & Conquer  [U2]",
+            "right": "Split independent -> Merge/Quick Sort, Strassen"
+          },
+          {
+            "left": "Greedy Method  [U3]",
+            "right": "Locally optimal -> Huffman, Prim, Kruskal"
+          },
+          {
+            "left": "Dynamic Prog. (DP)  [U3]",
+            "right": "Overlapping table -> 0/1 Knapsack, LCS, MCM"
+          },
+          {
+            "left": "Backtracking  [U4]",
+            "right": "DFS + prune -> N-Queens, Subset Sum"
+          },
+          {
+            "left": "Branch & Bound  [U4]",
+            "right": "Numeric bound prune -> TSP, 0/1 Knapsack"
+          },
+          {
+            "left": "Randomized / Approx. [U5]",
+            "right": "Random / poly bound -> Rand. QS, Rabin-Karp"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Preview of **Units 2–5** in One Clean Table",
+          "sub_points": [
+            "D&C: independent subproblems | DP: OVERLAPPING subproblems",
+            "Backtracking: feasibility pruning | B&B: optimization bound pruning"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep this one-screen map for the rest of 21CSC204J! Divide and Conquer splits a problem into independent pieces like Merge Sort and Strassen's matrix multiplication. Greedy picks the best local step hoping it yields a global optimum, powering Huffman coding, Prim's, and Kruskal's algorithms. Dynamic Programming stores results of overlapping subproblems in a table to solve 0/1 Knapsack and Longest Common Subsequence. Backtracking explores state-space trees with DFS pruning for constraint problems like N-Queens, while Branch and Bound uses numeric bounds for optimization problems like TSP. Finally, Randomized and Approximation algorithms tackle massive or NP-hard challenges in Unit 5! Knowing which paradigm matches each problem saves hours in technical interviews too: optimal substructure plus greedy choice points to Greedy; optimal substructure plus overlapping subproblems points to Dynamic Programming; and constraint satisfaction points directly to Backtracking."
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Crisp pair to remember: **D&C vs DP**",
+          "sub_points": [
+            "Same recursive subproblem solved ONCE -> Divide & Conquer",
+            "Same subproblem solved MANY times -> cache it with DP!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That single word — overlapping — draws the razor line between Divide and Conquer and Dynamic Programming!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q4, Q8, Q14, Q15 & Q17",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**4 Real 1M MCQs** — Q4, Q8, Q14 & Q17",
+          "sub_points": [
+            "Q4: Omega(n^2) = lower bound (at least c*n^2)",
+            "Q8: Big-O = upper bound (worst-case growth)",
+            "Q14: 2^n fastest  |  Q17: 1 < log log n < log n < (log n)^2"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "All four 1M questions solve cleanly in under five seconds each once you lock in the inequalities and the log-trick."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "4M",
+          "text": "**Q15 (5M)**: Formal Theta Proof Checklist",
+          "sub_points": [
+            "1. State definition: 0 <= c1*g(n) <= f(n) <= c2*g(n)",
+            "2. Prove upper bound (c2 = 1/1000, n >= 1)",
+            "3. Prove lower bound (c1 = 1/2000, n >= 201,000)",
+            "4. Verify numerically at n0 -> conclude Theta(n^3)!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always plug your chosen n zero back into f of n as a two-second arithmetic check before boxing your proof!"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick note: **o(g) implies O(g), NOT vice versa**",
+          "sub_points": [
+            "Example: n = o(n^2) AND n = O(n^2)",
+            "Counterexample: 2n^2 = O(n^2) but NOT o(n^2)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember that 2 n squared over n squared approaches 2, not zero — so it belongs to Big-O of n squared, never Little-o of n squared!"
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Constant Base Rule** for Logarithms",
+          "sub_points": [
+            "log_2(n) = Theta(log_10(n)) = Theta(ln(n))",
+            "Constant base changes only multiply by a fixed constant!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That is why we simply write O of log n without worrying whether the base is 2, 10, or e — unless the logarithm sits inside an exponent like 2 to the log n!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Asymptotics & Paradigms",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Asymptotic notations O, Omega, Theta, o, and omega compare function growth rates for n >= n0 independently of hardware constants.",
+        "core_formula": "O: f<=cg | Omega: f>=cg | Theta: c1*g<=f<=c2*g | 1 < log log n < log n < n < n log n < n^2 < 2^n < n!",
+        "mini_flow": [
+          "Formal Defs",
+          "Properties",
+          "Q15 Proof",
+          "Growth Order"
+        ],
+        "top_exam_trap": "Take log2 to compare tricky functions! n^(log n) beats all polynomials but loses to 2^n."
+      },
+      "beats": [
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Asymptotics & Paradigms** cheat sheet",
+          "sub_points": [
+            "O (<=), Omega (>=), Theta (=), o (<), omega (>)",
+            "Q15: c1 = 1/2000, c2 = 1/1000, n0 = 201,000"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for asymptotic notations, formal proofs, and design paradigms."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Growth shortcut: **Take log2 of both functions!**",
+          "sub_points": [
+            "log2(n^(log n)) = (log n)^2 << n = log2(2^n)",
+            "Handles every MCQ ranking question effortlessly!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep the log-base-2 trick sharp whenever exponents look intimidating in MCQs."
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 4 of 5**: Recurrences & Substitution",
+          "sub_points": [
+            "Always name explicit c1, c2 and n0 in Theta proofs",
+            "Next: setting up T(n) & strengthening induction (-bn)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 4 of 5, we convert recursive code into recurrence relations and master the Substitution Method including the lower-order term subtraction trick."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **Sum Rule**: **Drop lower-order terms & constants!**",
+          "sub_points": [
+            "5n^3 + 100n^2 + 7 = Theta(n^3)",
+            "Exact coefficients never affect the asymptotic class"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always double-check that you dropped every non-dominant term cleanly when simplifying."
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "6 Paradigms mapped: **D&C, Greedy, DP, BT, B&B, Rand.**",
+          "sub_points": [
+            "Full preview of Units 2 through 5 in one glance",
+            "Jump right into Video 4 for Recurrences!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Jump straight into video 4 to master recurrence setup and the substitution method!"
+        }
+      ]
+    }
+  ]
+}

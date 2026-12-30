@@ -1,0 +1,263 @@
+{
+  "unit": "SEM4-21CSC204J_U1",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 6542,
+  "est_duration_min": 47.41,
+  "session_coverage": {
+    "S1": {
+      "title": "Fundamentals of algorithms",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "algorithm",
+        "finite",
+        "unambiguous"
+      ]
+    },
+    "S2": {
+      "title": "Five characteristics of good algorithms",
+      "covered_by": [
+        "EP01"
+      ],
+      "matched_keywords": [
+        "Definiteness",
+        "Effectiveness",
+        "Finiteness",
+        "Randomness"
+      ]
+    },
+    "S3": {
+      "title": "Correctness proofs and loop invariants",
+      "covered_by": [
+        "EP01",
+        "EP02"
+      ],
+      "matched_keywords": [
+        "Initialization",
+        "Maintenance",
+        "Termination",
+        "loop invariant"
+      ]
+    },
+    "S4": {
+      "title": "Line count and operation count method",
+      "covered_by": [
+        "EP01",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "harmonic",
+        "nested loop",
+        "operation count"
+      ]
+    },
+    "S5": {
+      "title": "Insertion Sort algorithm",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Insertion Sort",
+        "in-place",
+        "stable"
+      ]
+    },
+    "S6": {
+      "title": "Insertion Sort trace and case analysis",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04"
+      ],
+      "matched_keywords": [
+        "[3, 6, 1, 10, 2, 5]",
+        "average case",
+        "best case",
+        "worst case"
+      ]
+    },
+    "S7": {
+      "title": "Asymptotic notations",
+      "covered_by": [
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Big-O",
+        "Big-Omega",
+        "Big-Theta",
+        "Little-o"
+      ]
+    },
+    "S8": {
+      "title": "Formal asymptotic proofs and properties",
+      "covered_by": [
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Reflexivity",
+        "Transitivity",
+        "n^3 / 1000"
+      ]
+    },
+    "S9": {
+      "title": "Growth hierarchy",
+      "covered_by": [
+        "EP03"
+      ],
+      "matched_keywords": [
+        "2^n",
+        "log log n",
+        "n^(log n)"
+      ]
+    },
+    "S10": {
+      "title": "Algorithm design paradigms",
+      "covered_by": [
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Backtracking",
+        "Divide and Conquer",
+        "Dynamic Programming",
+        "Greedy"
+      ]
+    },
+    "S11": {
+      "title": "Recurrence relations setup",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Binary Search",
+        "Strassen",
+        "recurrence"
+      ]
+    },
+    "S12": {
+      "title": "Substitution method",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "mathematical induction",
+        "substitution"
+      ]
+    },
+    "S13": {
+      "title": "Lower-order term subtraction",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "dk^2 - bk",
+        "lower-order"
+      ]
+    },
+    "S14": {
+      "title": "Recursion tree method and worked problems",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "2T(n/4)",
+        "4T(n/2)",
+        "recursion tree"
+      ]
+    },
+    "S15": {
+      "title": "Unit 1 traps and checklist",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "checklist",
+        "leaf count",
+        "n^(log_b a)"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1300,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.42,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1297,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.4,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1306,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.46,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1313,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.51,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1326,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.61,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

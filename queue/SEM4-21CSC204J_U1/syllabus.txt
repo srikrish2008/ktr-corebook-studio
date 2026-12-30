@@ -1,0 +1,20 @@
+Course Code: 21CSC204J
+Course Title: Design and Analysis of Algorithms
+Regulation: R2021
+Unit 1: Introduction to Algorithm Design
+
+S1: Fundamentals of algorithms
+S2: Five characteristics of good algorithms (Input, Output, Definiteness, Finiteness, Effectiveness)
+S3: Correctness proofs and loop invariants (Initialization, Maintenance, Termination)
+S4: Line count and operation count method, nested loops and harmonic series
+S5: Insertion Sort algorithm and pseudocode
+S6: Insertion Sort trace and best/average/worst case complexity analysis
+S7: Asymptotic notations (O, Omega, Theta, o, omega)
+S8: Formal asymptotic proofs and growth properties
+S9: Asymptotic growth hierarchy and ranking functions
+S10: Algorithm design paradigms overview (D&C, Greedy, DP, Backtracking, B&B, Randomized)
+S11: Recurrence relations setup from recursive pseudocode
+S12: Substitution method (guess and strong induction)
+S13: Strengthening inductive hypotheses (lower-order term subtraction)
+S14: Recursion tree method and worked recurrences (4T(n/2)+cn, 2T(n/4)+n/2)
+S15: Unit 1 exam checklist and common complexity traps

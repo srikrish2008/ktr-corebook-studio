@@ -1,0 +1,478 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "Recurrence Relations Setup & Substitution Method",
+  "subtitle": "21CSC204J Unit 1 (S11-S13) · R2021 · Standard Recurrences, Induction & Lower-Order Subtraction",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "4 / 4",
+      "expected": 1
+    },
+    {
+      "expr": "4 / 2",
+      "expected": 2
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Analyzing Recursive Algorithms with T(n)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "How do you measure a function that **calls itself?**",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S11, S12 & S13",
+            "Covers Q3 (1M) + exact substitution step inside Q6 (8M)!"
+          ],
+          "equation": "T(n) = a * T(n / b) + f(n),   with base case T(1) = c",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 1, Design and Analysis of Algorithms, video 4 of 5, Regulation R2021. Nested loops are easy to count with summations, but how do you measure Merge Sort, Binary Search, or Strassen's matrix multiplication when a function calls itself on smaller inputs? You express its running time as a recurrence relation T of n — an equation defining T of n in terms of smaller calls like T of n over 2. Today we master setting up recurrences from pseudocode and proving exact bounds using the Substitution Method, including the famous lower-order term subtraction trick!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "3 Parts of Every **Recurrence Relation**",
+          "sub_points": [
+            "a = number of recursive subproblems spawned per call",
+            "n / b (or n - k) = size of each smaller subproblem",
+            "f(n) = non-recursive work (split + combine) + base case T(1) = c"
+          ],
+          "equation": "T(n) = (recursive calls) + (local work) + base case",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Converting any recursive pseudocode into T of n takes three fast checks: count how many recursive calls execute per invocation, note how the input size shrinks in each call, and add the local non-recursive work done before and after those calls. Never forget the base case T of 1 equals constant c! For a quick coding example, look at Binary Search: one comparison splits the array in half, throws away the other half, and makes exactly ONE recursive call on size n over 2, giving T of n equals T of n over 2 plus constant c."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S11",
+      "title": "6 Classic Recurrences Every CS Student Must Know",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "STANDARD ALGORITHM RECURRENCES",
+        "left_title": "Algorithm  |  Recurrence T(n)",
+        "right_title": "Tight Asymptotic Bound",
+        "rows": [
+          {
+            "left": "Factorial  |  T(n) = T(n-1) + c",
+            "right": "Theta(n)"
+          },
+          {
+            "left": "Binary Search  |  T(n) = T(n/2) + c",
+            "right": "Theta(log n)"
+          },
+          {
+            "left": "Merge Sort  |  T(n) = 2T(n/2) + cn",
+            "right": "Theta(n log n)"
+          },
+          {
+            "left": "Worst QuickSort  |  T(n) = T(n-1) + cn",
+            "right": "Theta(n^2)"
+          },
+          {
+            "left": "Standard D&C Matrix  |  8T(n/2) + cn^2",
+            "right": "Theta(n^3)"
+          },
+          {
+            "left": "Strassen Matrix  |  7T(n/2) + cn^2",
+            "right": "Theta(n^2.81)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Spot **shrinking by 1** vs **dividing by 2**!",
+          "sub_points": [
+            "Subtract 1 (T(n-1)): linear depth n -> Factorial Theta(n), Worst QS Theta(n^2)",
+            "Divide by 2 (T(n/2)): log depth log2(n) -> Binary Search Theta(log n)",
+            "Strassen drops 8 sub-matrices to 7 -> beats cubic Theta(n^3)!"
+          ],
+          "equation": "log2(7) ≈ 2.807  <  log2(8) = 3",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Scan this six-row table — you will see these exact recurrences in every single unit of this course! Decreasing n by 1 produces a deep chain of n levels: Factorial does constant work per level giving Theta of n, while worst-case QuickSort does linear work per level giving Theta of n squared. Dividing n by 2 slashes depth dramatically to log base 2 of n: Binary Search keeps one half for Theta of log n, while Merge Sort keeps both halves and merges linearly for Theta of n log n. And Strassen's clever algebra drops matrix multiplications from 8 down to 7, cutting cubic Theta of n cubed down to Theta of n to the 2 point 8 1! Think of Merge Sort's recurrence visually: splitting takes constant time, sorting left and right halves takes 2 T of n over 2, and merging the two sorted halves takes linear c n — yielding T of n equals 2 T of n over 2 plus c n, tightly Theta of n log n!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check on **Q3 (1M)**: What is the **Substitution Method**?",
+          "sub_points": [
+            "Method that GUESSES a solution & PROVES it by mathematical induction!",
+            "Works for proving BOTH upper bounds (O) and lower bounds (Omega)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That directly locks down 1M question Q3: the Substitution Method is the exact technique that guesses a solution bound and proves it rigorously using mathematical induction. Notice that substitution works equally well in reverse to prove lower bounds Omega: simply guess T of k greater than or equal to c g of k, substitute, and verify the leftover term pushes the expression upward instead of downward!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S12",
+      "title": "The Substitution Method: Exact 2-Step Blueprint",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "SUBSTITUTION METHOD (STRONG INDUCTION)",
+        "nodes": [
+          {
+            "label": "1. Guess Bound",
+            "sublabel": "e.g., T(n) <= c*n log n",
+            "color": "cyan"
+          },
+          {
+            "label": "2. Induct Step",
+            "sublabel": "Sub k < n into T(n)",
+            "color": "amber"
+          },
+          {
+            "label": "3. Close Exact",
+            "sublabel": "MUST match exact guess!",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "assume < n",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "+ base case",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Exact Example: Prove **T(n) = 2T(n/2) + n = O(n log n)**",
+          "sub_points": [
+            "Guess: T(k) <= c * k * log2(k) for all k < n (c > 0)",
+            "Sub k = n/2: T(n) <= 2*[c*(n/2)*log2(n/2)] + n",
+            "= c*n*(log2 n - 1) + n = c*n*log2 n + (1 - c)*n <= c*n*log2 n!"
+          ],
+          "equation": "Holds for ANY c >= 1!  (Base case: choose n0 = 2, c >= T(2)/2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Work through Merge Sort's exact substitution proof cleanly. Guess T of k is at most c k log base 2 of k for all smaller k less than n. Substitute k equals n over 2: the 2 cancels the 1/2 leaving c n times log base 2 of n over 2, plus n. Because log of n over 2 equals log of n minus 1, expanding yields c n log n minus c n plus n! Whenever c is at least 1, the residual term quantity 1 minus c times n is zero or negative, so we recover the EXACT inductive form c n log n! Finish by checking a valid base case like n equals 2 — note n equals 1 gives log 1 equals 0, which cannot bound positive T of 1, so always pick n equals 2 and 3! Watch carefully how the base case closes for Merge Sort at n equals 2 and n equals 3: since log base 2 of 2 equals 1, choosing c greater than or equal to T of 2 divided by 2 guarantees the base case holds cleanly — and every larger n follows by strong induction!"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Exact Form Rule!** Never accept `c*n^2 + n <= c*n^2`!",
+          "sub_points": [
+            "Inductive step MUST match the EXACT constant c (no extra '+n'!)",
+            "Writing 'c*n^2 + n = O(n^2)' inside induction is INVALID!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Catch the classic substitution grading trap: if your inductive step ends with c n squared PLUS an extra leftover n, you CANNOT wave your hands and say 'oh, that's still O of n squared'! The hypothesis must hold with the exact same constant c — zero leftover positive terms! Examiners mark down sloppy hand-waving immediately! Whenever you hit an extra leftover term, stop and ask: is my guess one term too weak (try subtracting minus b n), or is my asymptotic degree actually wrong?"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S13",
+      "title": "Strengthening the Hypothesis: Lower-Order Term Subtraction",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why weak guess **T(k) <= d*k^2** FAILS on **4T(n/2) + cn**!",
+          "sub_points": [
+            "Try T(k) <= d * k^2:",
+            "T(n) <= 4 * d * (n/2)^2 + cn = d*n^2 + cn  (STUCK with +cn!)",
+            "No choice of d > 0 can ever kill +cn!"
+          ],
+          "equation": "d*n^2 + cn  <=  d*n^2  ???  IMPOSSIBLE for c > 0!",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the exact magic trick taught in CLRS and tested directly inside DEC 2025 question Q6! Try proving T of n equals 4 T of n over 2 plus c n is O of n squared using the naive guess T of k at most d k squared. Plugging in n over 2 gives 4 d times n squared over 4 plus c n, which simplifies to d n squared PLUS c n. No matter how huge you pick constant d, you can never erase that annoying leftover plus c n!"
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict: How do we **kill +cn** inside induction?",
+          "sub_points": [
+            "Counter-intuitive trick: SUBTRACT a lower-order term from the guess!",
+            "Try T(k) <= d*k^2 - b*k  (with b > 0)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds and substitute T of k at most d k squared minus b k into 4 T of n over 2 plus c n. What condition on b kills the extra c n?"
+        },
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Solved! **T(n) <= d*n^2 - b*n** whenever **b >= c!**",
+          "sub_points": [
+            "T(n) <= 4*[d*(n/2)^2 - b*(n/2)] + cn",
+            "= d*n^2 - 2*b*n + c*n",
+            "= (d*n^2 - b*n) - (b - c)*n  <=  d*n^2 - b*n  for ALL b >= c!"
+          ],
+          "equation": "b >= c  =>  -(b - c)*n <= 0  =>  Exact Match! (QED)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Watch how cleanly subtracting a lower-order term saves the entire proof! Substitute d k squared minus b k with k equals n over 2: 4 times d n squared over 4 gives d n squared, and 4 times minus b n over 2 gives minus 2 b n. Add the local plus c n and regroup as exact goal d n squared minus b n, MINUS leftover term quantity b minus c times n! As soon as we choose b greater than or equal to c, that leftover term is negative or zero — closing the induction strictly! Then simply pick d large enough to cover the base case. Subtracting a lower-order term makes the hypothesis stronger, letting the proof snap shut effortlessly! Finally check the base case for n equals 1: we need T of 1 less than or equal to d minus b. Once b greater than or equal to c is locked, we simply pick d greater than or equal to T of 1 plus b — completely legal because b and c are fixed constants!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "PRACTICE",
+      "title": "Second Example: Linear Guess Failing on T(n) = 2T(n/2) + n",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "EX",
+          "text": "What if you try a **WRONG** guess **T(k) <= c*k**?",
+          "sub_points": [
+            "Sub into T(n) = 2T(n/2) + n -> 2*c*(n/2) + n = c*n + n",
+            "Try subtracting -b: 2(c(n/2)-b) + n = cn - 2b + n (constant can't beat n!)",
+            "Proves TRUE answer grows faster than linear -> try n log n!"
+          ],
+          "equation": "Constant -b CANNOT cancel +n  =>  Wrong asymptotic class!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Know the difference between a weak hypothesis and a genuinely wrong guess! On Merge Sort, subtracting a constant minus b still cannot kill a growing linear plus n term — that tells you the true bound is strictly bigger than linear, nudging you straight up to n log n! Whenever you try subtracting a lower-order term that STILL fails to cancel the residual, treat that as a diagnostic gift: the universe is telling you to raise your guess to the next rung on the growth hierarchy!"
+        },
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick Tip: **Subtracting works ONLY when guess matches true degree!**",
+          "sub_points": [
+            "True T(n) = Theta(n^2) -> subtract -bn (linear < quadratic -> works!)",
+            "True T(n) = Theta(n log n) -> linear guess fails even with -b"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That is why pairing a Recursion Tree to find the right guess with Substitution to verify it rigorously is the gold-standard exam combo!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "MODEL PYQ",
+      "title": "Exam Blueprint Recap: Q3 & Substitution Step in Q6",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "2M",
+          "text": "**Q3 (1M)**: Guess + Mathematical Induction = **Substitution**",
+          "sub_points": [
+            "Also used inside Q6 (8M) right after Recursion Tree!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Direct 1M recall: guessing a bound and proving it by mathematical induction is the Substitution Method."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "12M",
+          "text": "4-Line Rubric for **Full Substitution Proof Marks**",
+          "sub_points": [
+            "1. State exact strengthened hypothesis (e.g., dk^2 - bk)",
+            "2. Substitute into T(n) and group exact hypothesis + residual",
+            "3. State explicit constant inequality (b >= c)",
+            "4. Check valid base case (pick d large enough for small n!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Check off all four lines every time you write a substitution proof so examiners award 100 percent of the proof marks."
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Base Case Trick**: skip `n = 1` if `log(1) = 0`!",
+          "sub_points": [
+            "For O(n log n), start base cases at n = 2 and n = 3",
+            "Avoids impossible inequality T(1) <= c * 1 * 0 = 0!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Asymptotic bounds only need to hold for all n greater than or equal to some threshold n zero — so stepping n zero up to 2 or 3 avoids division or log-zero headaches cleanly."
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick check: **What about floor / ceiling `floor(n/2)`?**",
+          "sub_points": [
+            "For upper bounds, drop floors safely when f is increasing",
+            "Note clearly in one line: 'assume n is a power of 2 for simplicity'"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Stating 'assume n is a power of 2' cleanly in your opening line keeps the algebra razor readable on timed exam sheets."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Recurrences & Substitution",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Recurrence relations model recursive running times T(n); the Substitution Method guesses a bound and proves it via strong mathematical induction.",
+        "core_formula": "T(n)=4T(n/2)+cn -> guess dk^2 - bk (b >= c) | T(n)=2T(n/2)+n -> c*n log n (c >= 1)",
+        "mini_flow": [
+          "Setup T(n)",
+          "Guess Bound",
+          "Subtract -bk",
+          "Check Base"
+        ],
+        "top_exam_trap": "Inductive step MUST recover exact constant c — never leave a stray '+cn'! Strengthen the guess by subtracting -bn."
+      },
+      "beats": [
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this **Recurrences & Substitution** sheet",
+          "sub_points": [
+            "Factorial: Theta(n) | Binary Search: Theta(log n) | Merge: Theta(n log n)",
+            "Standard Matrix: Theta(n^3) | Strassen: Theta(n^2.81)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this one-page cheat sheet for standard recurrences and the substitution method."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Keep **dk^2 - bk** trick ready for **Q6 (8M)!**",
+          "sub_points": [
+            "4[d(n/2)^2 - b(n/2)] + cn = dn^2 - bn - (b-c)n <= dn^2 - bn",
+            "Holds cleanly whenever b >= c!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "That exact three-line identity appears right inside video 5's full DEC 2025 solution!"
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Up Next — **Video 5 of 5**: Recursion Tree Method!",
+          "sub_points": [
+            "Always match the exact inductive hypothesis (zero extra +cn)",
+            "Next: final Unit 1 video — 4T(n/2)+cn, 2T(n/4)+n/2 & checklist!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 5 of 5 — our grand finale of Unit 1 — we draw full recursion trees to solve both December 2025 and May 2026 eight-mark recurrences effortlessly."
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick reminder: **Always check 2nd derivative / base!**",
+          "sub_points": [
+            "Pick d large enough so T(n0) <= d*n0^2 - b*n0",
+            "Keep b >= c fixed first, THEN pick d!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the exact order: lock b greater than or equal to c first, then choose d big enough for the base case!"
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Jump right into **Video 5** to finish Unit 1!",
+          "sub_points": [
+            "Master balanced, growing & decaying recursion trees",
+            "Complete 17/17 PYQ coverage coming right up!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "See you right inside video 5 for the Recursion Tree Method!"
+        }
+      ]
+    }
+  ]
+}

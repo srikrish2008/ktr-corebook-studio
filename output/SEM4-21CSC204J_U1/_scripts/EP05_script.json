@@ -1,0 +1,493 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "Recursion Tree Method & Worked Exam Recurrences",
+  "subtitle": "21CSC204J Unit 1 (S14-S15) · R2021 · 4T(n/2)+cn, 2T(n/4)+n/2, Q6/Q10/Q11 & Checklist",
+  "course_code": "21CSC204J",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [
+    {
+      "expr": "1 / (1 - 0.5)",
+      "expected": 2.0
+    },
+    {
+      "expr": "0.5 * 2.0",
+      "expected": 1.0
+    }
+  ],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Turning Any Recurrence into a Visual Cost Tree",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "**Recursion Trees** — Unit 1's **#1 8M Visual Method!**",
+          "sub_points": [
+            "21CSC204J · R2021 · Syllabus S14 & S15",
+            "Covers Q6 (8M DEC 2025), Q10 (1M) & Q11 (8M MAY 2026)"
+          ],
+          "equation": "Leaf Count = a^(log_b n) = n^(log_b a)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC204J Unit 1, Design and Analysis of Algorithms, video 5 of 5, Regulation R2021. If you ever wonder how to produce the exact right guess before running the Substitution Method, the Recursion Tree Method is your secret weapon! Answering 1M question Q10 directly: the purpose of a recursion tree is to visualize recursive call expansion, sum the cost at each level, and derive an accurate tight bound or initial guess for a recurrence. In this grand finale of Unit 1, we solve both December 2025 question Q6 and May 2026 question Q11 step by step, and lock in our final exam checklist."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The **3 Universal Recursion Tree Cases**",
+          "sub_points": [
+            "Geometric INCREASE (r > 1): LEAVES dominate -> Theta(n^(log_b a))",
+            "CONSTANT per level (r = 1): cost * depth -> Theta(f(n) * log n)",
+            "Geometric DECREASE (r < 1): ROOT dominates -> Theta(f(n))"
+          ],
+          "equation": "Total = sum(internal level costs) + (leaf count) * Theta(1)",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every recursion tree falls into one of three gorgeous geometric patterns based on the ratio r between consecutive level costs. When level costs grow geometrically with r greater than 1, the bottom leaves do almost all the work, so total cost equals the leaf count n to the log base b of a! When every level costs the exact same amount with r equal to 1, simply multiply one level's cost by the tree depth log base b of n. When level costs shrink geometrically with r less than 1, the top root does almost all the work, and the infinite geometric series sums cleanly to constant times the root cost! Notice how clean the intuition is: picture the recursion tree as a pyramid of boxes. When boxes widen rapidly toward the bottom, the bottom floor holds nearly all the concrete; when boxes shrink rapidly downward, the top penthouse holds nearly all the work; and when every floor weighs the same, total weight is simply floor weight times number of floors!"
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S14",
+      "title": "Exact 4-Step Recursion Tree Blueprint",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "3 LEVEL-COST PATTERNS AT A GLANCE",
+        "left_title": "Level Cost Pattern",
+        "right_title": "Dominant Term  |  Example",
+        "rows": [
+          {
+            "left": "Increasing  (ratio r > 1)",
+            "right": "Leaves win  |  4T(n/2) + cn -> Theta(n^2)"
+          },
+          {
+            "left": "Constant  (ratio r = 1)",
+            "right": "Level * depth  |  2T(n/2) + cn -> Theta(n log n)"
+          },
+          {
+            "left": "Decreasing  (ratio r < 1)",
+            "right": "Root wins  |  2T(n/4) + n/2 -> Theta(n)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The **4 Metrics** to Compute on Every Tree",
+          "sub_points": [
+            "1. Subproblem size at level i:  n / b^i",
+            "2. Tree height (depth h): solve n / b^h = 1  =>  h = log_b(n)",
+            "3. Nodes at level i: a^i  |  Total leaves: a^h = n^(log_b a)",
+            "4. Level i cost: a^i * f(n / b^i)  ->  sum i = 0..h-1 + leaves!"
+          ],
+          "equation": "h = log_b(n)   |   Leaves = a^(log_b n) = n^(log_b a)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Write these four exact lines right beside your drawn tree on every 8-mark answer: subproblem size at depth i is n divided by b to the i; setting that equal to 1 gives tree depth h equals log base b of n; the number of nodes at depth i is a to the i, giving n to the log base b of a total leaves at the bottom; and total work at level i equals node count times local work at that size. Double-check the famous logarithm identity for leaf count: a raised to log base b of n ALWAYS equals n raised to log base b of a. That swap turns messy exponents into simple powers of n like n squared or square root of n instantly!"
+        },
+        {
+          "beat_num": 4,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Never forget to add the LEAF cost!**",
+          "sub_points": [
+            "Sum of internal levels goes from i = 0 to h - 1 (NOT h!)",
+            "Bottom row has a^h = n^(log_b a) leaves, each costing Theta(1)!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Catch the classic tree mistake: always write the leaf row explicitly! In growing trees like 4 T of n over 2 plus c n, the leaves actually match the dominant term Theta of n squared — dropping them loses 2 full marks."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "WORKED 8M",
+      "title": "DEC 2025 Q6 (8M): T(n) = 4T(n/2) + cn -> Theta(n^2)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "T(n) = 4T(n/2) + cn  (GROWING TREE, r = 2)",
+        "nodes": [
+          {
+            "label": "Level 0: 1 node",
+            "sublabel": "Cost = c*n",
+            "color": "cyan"
+          },
+          {
+            "label": "Level 1: 4 nodes",
+            "sublabel": "4*c(n/2) = 2cn",
+            "color": "amber"
+          },
+          {
+            "label": "Leaves: n^2",
+            "sublabel": "Theta(n^2) total!",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "x 2",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "h=log2 n",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 5,
+          "kind": "line",
+          "tag": "EX",
+          "text": "Expand **T(n) = 4T(n/2) + cn** (DEC 2025 **Q6, 8M**)",
+          "sub_points": [
+            "Level 0: 1 * cn = cn | Level 1: 4 * c(n/2) = 2cn | Level 2: 16 * c(n/4) = 4cn",
+            "General level i: 4^i * c(n / 2^i) = cn * 2^i  (ratio r = 2 > 1!)",
+            "Depth h = log2(n)  |  Leaves = 4^(log2 n) = n^(log2 4) = n^2!"
+          ],
+          "equation": "Total = cn * sum_{i=0}^{log2(n)-1} 2^i + Theta(n^2)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Work through December 2025 eight-mark question Q6 completely. Each node splits into 4 subproblems of size n over 2, doing local work c times its own size. At level 0 there is 1 node costing c n. At level 1 there are 4 nodes each costing c n over 2, summing to 2 c n. At level 2 there are 16 nodes each costing c n over 4, summing to 4 c n. In general, level i costs c n times 2 to the i — doubling every single level! Tree height is log base 2 of n, and the bottom row holds 4 to the log base 2 of n, equal to n squared leaves. Verify every level visually by sketching the first three rows on paper: root c n splits into four boxes of c n over 2, each splitting into four boxes of c n over 4 — so node counts multiply by 4 while each box cost divides by 2, making the row total double every single step!"
+        },
+        {
+          "beat_num": 6,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Sum Levels + **Verify by Substitution (dk^2 - bk)**",
+          "sub_points": [
+            "Internal sum: cn*(2^(log2 n) - 1)/(2 - 1) = cn*(n - 1) = Theta(n^2)",
+            "Wait! cn*(n-1) has n^2 directly — wait: check! cn*n = cn^2 + Theta(n^2) = Theta(n^2)!",
+            "Substitution: 4[d(n/2)^2 - b(n/2)] + cn = dn^2 - bn - (b-c)n <= dn^2 - bn (b>=c)"
+          ],
+          "equation": "T(n) = Theta(n^2)   [Verified by exact induction!]",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Wait a second — watch the geometric sum formula carefully: 1 plus 2 plus 4 plus dot dot dot up to 2 to the log base 2 of n minus 1 equals 2 to the log base 2 of n minus 1, which equals n minus 1! Multiplying by c n yields c n times quantity n minus 1, equal to c n squared minus c n. Adding the Theta of n squared leaves gives tight bound Theta of n squared! Then immediately plug our strengthened guess T of k at most d k squared minus b k from video 4: 4 d n squared over 4 minus 2 b n plus c n regroups cleanly to d n squared minus b n minus quantity b minus c times n, strictly proving O of n squared whenever b is at least c! Note that for the lower bound Omega of n squared, the root and internal levels alone sum to c n squared minus c n, already growing as Omega of n squared — combining both O and Omega nails the exact tight bound Theta of n squared!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "WORKED 8M",
+      "title": "MAY 2026 Q11 (8M): T(n) = 2T(n/4) + n/2 -> Theta(n)",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 7,
+          "kind": "line",
+          "tag": "PAUSE",
+          "text": "Pause & Predict (**Q11, 8M**): **T(n) = 2T(n/4) + n/2**",
+          "sub_points": [
+            "Level 0 = n/2 | Level 1 = 2 * (n/8) = n/4 | Level 2 = 4 * (n/32) = n/8",
+            "What is ratio r? Which term dominates — Root or Leaves?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for two seconds on MAY 2026 question Q11: find the level-cost ratio r and predict whether root or leaves dominate."
+        },
+        {
+          "beat_num": 8,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Decay **r = 1/2 < 1** -> Root wins -> **Theta(n)!**",
+          "sub_points": [
+            "Level i cost: 2^i * [n / (2 * 4^i)] = (n / 2) * (1/2)^i",
+            "Depth h = log4(n)  |  Leaves = 2^(log4 n) = n^(1/2) = sqrt(n)",
+            "Sum <= (n/2) * [1 / (1 - 1/2)] + Theta(sqrt(n)) = n + Theta(sqrt(n)) = Theta(n)!"
+          ],
+          "equation": "sum_{i=0}^inf (1/2)^i = 2   =>   (n/2)*2 = n   =>   Theta(n)",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every level shrinks exactly in half! Level 0 costs n over 2. Level 1 has 2 nodes each costing n over 8, summing to n over 4. Level 2 has 4 nodes each costing n over 32, summing to n over 8. General level i equals n over 2 times 1/2 to the i — geometric decay with r equals 1/2 strictly less than 1! Bounding by the infinite geometric series 1 over 1 minus 1/2 equals 2 gives internal cost at most n over 2 times 2 equals n. Adding only root-n leaves (2 to the log base 4 of n equals n to the 1/2) gives total cost tightly Theta of n! Always check the leaf count carefully in decaying trees too: here 2 to the log base 4 of n equals n to the log base 4 of 2 equals n to the 1/2, or square root of n — completely dwarfed by the linear n work done at the root!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S15",
+      "title": "Unit 1 Final Exam Checklist & 4 Classic Traps",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "4 UNIT 1 TRAPS -> ZERO LOST MARKS",
+        "left_title": "Common Exam Trap",
+        "right_title": "Exact Fix to Apply",
+        "rows": [
+          {
+            "left": "Best/Worst = Omega/O",
+            "right": "Cases = inputs; O/Omega/Theta = math bounds"
+          },
+          {
+            "left": "Harmonic loop = Theta(n^2)",
+            "right": "j+=i sums to n*H_n = Theta(n log n)!"
+          },
+          {
+            "left": "Dropping tree leaves",
+            "right": "ALWAYS write leaves = a^(log_b n) = n^(log_b a)"
+          },
+          {
+            "left": "Stray '+cn' in substitution",
+            "right": "Strengthen guess by subtracting -bn!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 9,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Run all **4 Trap Checks** on every Unit 1 paper!",
+          "sub_points": [
+            "1. Best Insertion Sort is Theta(n); Worst is Theta(n^2)",
+            "2. Harmonic nested loop j += i is Theta(n log n)",
+            "3. Always compute leaf count n^(log_b a) explicitly",
+            "4. Never wave away '+cn' inside mathematical induction!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep these four golden error checks taped to the front of your DAA notebook — they catch nearly every single mark students accidentally throw away in Unit 1! Spending thirty seconds running that Master Theorem sanity check at the end of an exam sheet catches almost every arithmetic or exponent slip before you hand in your booklet."
+        },
+        {
+          "beat_num": 10,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Bonus Sanity Check: **Master Theorem Cross-Check!**",
+          "sub_points": [
+            "T(n) = 4T(n/2) + cn: n^(log2 4) = n^2 >> cn -> Case 1 -> Theta(n^2)!",
+            "T(n) = 2T(n/4) + n/2: n^(log4 2) = sqrt(n) << n -> Case 3 -> Theta(n)!"
+          ],
+          "equation": "Matches our Recursion Tree answers 100%!",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Always cross-check your recursion tree answers mentally with the Master Theorem when allowed: for 4 T of n over 2 plus c n, n squared beats linear c n so Case 1 confirms Theta of n squared; for 2 T of n over 4 plus n over 2, linear n beats root n so Case 3 confirms Theta of n!"
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "COVERAGE",
+      "title": "Unit 1 Complete: All 17 Authentic PYQs Covered",
+      "diagram": null,
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 11,
+          "kind": "line",
+          "tag": "4M",
+          "text": "Complete **EP01..EP05** Map (**17 / 17 PYQs** & **S1..S15**)",
+          "sub_points": [
+            "EP01: Fundamentals & Op Count (Q2, Q7, Q9, Q13, Q16)",
+            "EP02: Insertion Sort & Trace (Q1, Q5, Q12)",
+            "EP03: Asymptotics, Theta & Paradigms (Q4, Q8, Q14, Q15, Q17)",
+            "EP04-05: Substitution & Recursion Trees (Q3, Q6, Q10, Q11)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single syllabus session S1 through S15 and all seventeen authentic December 2025, May 2026, and CT-1 exam questions for 21CSC204J Unit 1 are now completely mastered!"
+        },
+        {
+          "beat_num": 12,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "How to **draw a clean Recursion Tree** in 60 seconds",
+          "sub_points": [
+            "Draw Levels 0, 1, 2 with horizontal arrow -> level sum on RIGHT",
+            "Write dotted vertical lines -> bottom leaf row showing count n^(log_b a)",
+            "Sum internal + leaves cleanly & box the tight Theta bound!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Neat visual presentation earns instant full marks: draw three expanding levels, sum each row horizontally out to the right margin, label the leaf count at the bottom, and box your final Theta expression."
+        },
+        {
+          "beat_num": 13,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Remember **Geometric Series Formula** for exams",
+          "sub_points": [
+            "Finite (r != 1): sum_{i=0}^{k-1} r^i = (r^k - 1) / (r - 1)",
+            "Infinite (0 < r < 1): sum_{i=0}^inf r^i = 1 / (1 - r)"
+          ],
+          "equation": "r = 2: sum = 2^k - 1   |   r = 1/2: sum <= 2",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Keep both geometric sum identities fresh — r equals 2 gives 2 to the k minus 1, and r equals 1/2 sums safely below 2!"
+        },
+        {
+          "beat_num": 14,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Note **Balanced Tree** Quick Example: **Merge Sort**",
+          "sub_points": [
+            "T(n) = 2T(n/2) + cn: EVERY level sums to exactly cn (ratio r = 1!)",
+            "Depth h = log2(n) -> cn * log2(n) = Theta(n log n)!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Together with our two worked trees, you now have all three canonical recursion tree shapes memorized: growing Q6, shrinking Q11, and balanced Merge Sort!"
+        },
+        {
+          "beat_num": 15,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Time Budget Tip: **~15 min per 8M Question**",
+          "sub_points": [
+            "Spend 3 min drawing tree + 5 min summing + 5 min substitution check",
+            "Leaves 2 min for clean boxing & final sanity check!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "With a crisp 15-minute rhythm per eight-mark Part B question, you will finish Unit 1 problems fast and calmly."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "CHEAT SHEET",
+      "title": "1-Page Cheat Sheet: Recursion Trees & Unit 1 Wrap",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Recursion trees expand T(n) level by level to sum internal costs plus n^(log_b a) leaves, yielding tight Theta bounds and induction guesses.",
+        "core_formula": "Leaves = n^(log_b a) | 4T(n/2)+cn = Theta(n^2) | 2T(n/4)+n/2 = Theta(n) | 2T(n/2)+cn = Theta(n log n)",
+        "mini_flow": [
+          "Draw 3 Levels",
+          "Row Sum Ratio",
+          "Add Leaves",
+          "Induct Verify"
+        ],
+        "top_exam_trap": "ALWAYS include leaf cost n^(log_b a) and never forget internal sum stops at h - 1!"
+      },
+      "beats": [
+        {
+          "beat_num": 16,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot this final **Recursion Tree & Unit 1** sheet",
+          "sub_points": [
+            "r > 1: Leaves win | r = 1: level * depth | r < 1: Root wins",
+            "Q6: Theta(n^2)  |  Q11: Theta(n)  |  Merge: Theta(n log n)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Pause and screenshot this final one-page cheat sheet for Recursion Trees and Unit 1."
+        },
+        {
+          "beat_num": 17,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**21CSC204J Unit 1 Complete!** — All 5 Videos Done",
+          "sub_points": [
+            "100% of Syllabus S1-S15 & 17/17 PYQs covered",
+            "All 5 cheat sheets ready for exam-morning sprint!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Congratulations on finishing 21CSC204J Unit 1 Introduction to Algorithm Design across all five videos!"
+        },
+        {
+          "beat_num": 18,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Final Trap Check: **Leaf Count = n^(log_b a)**",
+          "sub_points": [
+            "4T(n/2): log2(4) = 2 -> n^2 leaves",
+            "2T(n/4): log4(2) = 1/2 -> sqrt(n) leaves"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Double-check base b and branching factor a every single time — never swap log base b of a with log base a of b!"
+        },
+        {
+          "beat_num": 19,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Next Up: **Unit 2 — Divide & Conquer**",
+          "sub_points": [
+            "Merge Sort, Quick Sort, Binary Search & Strassen's!",
+            "Our recursion trees transfer straight into Unit 2!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single recursion tree and complexity tool from Unit 1 drops straight into Unit 2 Divide and Conquer!"
+        },
+        {
+          "beat_num": 20,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Review all **5 Cheat Sheets** & ace **21CSC204J!**",
+          "sub_points": [
+            "Practice Q5, Q6, Q11, Q12 & Q15 closed-book once",
+            "Good luck!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Practise Q5, Q6, Q11, Q12, and Q15 closed-book once and walk into the exam hall ready for full marks!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "course_code": "21CSC204J",
+  "course_title": "Design and Analysis of Algorithms",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U1",
+  "title": "Introduction to Algorithm Design",
+  "count": 17,
+  "questions": [
+    {
+      "id": "Q1",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Insertion Sort",
+      "question": "What is the best-case time complexity of Insertion Sort?",
+      "answer_points": [
+        "Option (C): O(n) — occurs when the input array is already sorted (only 1 comparison per pass, 0 shifts)."
+      ]
+    },
+    {
+      "id": "Q2",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Operation Count",
+      "question": "In algorithm analysis, what does 'operation count' refer to?",
+      "answer_points": [
+        "Option (B): Total number of basic instructions/operations executed as a function of input size n."
+      ]
+    },
+    {
+      "id": "Q3",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Recurrences",
+      "question": "Which method guesses a solution to a recurrence and proves it by mathematical induction?",
+      "answer_points": [
+        "Option (C): Substitution Method."
+      ]
+    },
+    {
+      "id": "Q4",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Asymptotic Notation",
+      "question": "If an algorithm's running time is Ω(n²), what does this signify?",
+      "answer_points": [
+        "Option (D): Running time is at least proportional to n² (asymptotic lower bound)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Insertion Sort Analysis",
+      "question": "Illustrate time complexity analysis (best, worst, and average case) using Insertion Sort, and relate O, Ω, and Θ notations to these analyses.",
+      "answer_points": [
+        "Algorithm inserts element A[j] into sorted prefix A[1..j−1] by shifting larger elements right.",
+        "Best case (already sorted): inner while-loop fails immediately ⇒ T(n) = an + b = Ω(n) (linear).",
+        "Worst case (reverse sorted): inner loop shifts all j−1 elements ⇒ Σ(j−1) = n(n−1)/2 ⇒ T(n) = O(n²).",
+        "Average case (random permutation): each element shifts ~j/2 positions ⇒ T(n) ≈ n²/4 = Θ(n²).",
+        "Notation mapping: O gives upper bound (worst-case ≤ cn²), Ω gives lower bound (best-case ≥ cn), Θ gives tight bound when upper and lower match (e.g., Merge Sort Θ(n log n))."
+      ]
+    },
+    {
+      "id": "Q6",
+      "year": "2025",
+      "paper": "DEC 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Recursion Tree & Substitution",
+      "question": "Draw the recursion tree for T(n) = 4T(n/2) + cn, find a tight asymptotic bound, and verify it using the substitution method.",
+      "answer_points": [
+        "Level i has 4^i subproblems each of size n/2^i, contributing 4^i · c(n/2^i) = cn · 2^i.",
+        "Tree depth = log₂n. Total internal cost = cn Σ[i=0..log₂n−1] 2^i = cn(2^(log₂n) − 1) = cn(n − 1).",
+        "Leaves: 4^(log₂n) = n² leaves contributing Θ(n²). Hence tight bound conjecture: T(n) = Θ(n²).",
+        "Substitution proof (upper bound): Assume T(k) ≤ dk² − bk for k < n. Then T(n) ≤ 4[d(n/2)² − b(n/2)] + cn = dn² − 2bn + cn = dn² − bn − (b − c)n ≤ dn² − bn whenever b ≥ c. Therefore T(n) = O(n²)."
+      ]
+    },
+    {
+      "id": "Q7",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Algorithm Properties",
+      "question": "Which of the following is NOT a characteristic of a good algorithm: Input, Output, Randomness, Finiteness?",
+      "answer_points": [
+        "Option (C): Randomness (the 5 classic criteria are Input, Output, Definiteness, Finiteness, Effectiveness)."
+      ]
+    },
+    {
+      "id": "Q8",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Asymptotic Notation",
+      "question": "Which notation represents the worst-case (upper bound) time complexity of an algorithm?",
+      "answer_points": [
+        "Option (B): O (Big-O notation)."
+      ]
+    },
+    {
+      "id": "Q9",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Recursion",
+      "question": "Recursive algorithms are commonly used to compute which problem: sorting arrays, factorial, DB queries, memory allocation?",
+      "answer_points": [
+        "Option (B): Factorial of a number (fact(n) = n · fact(n−1))."
+      ]
+    },
+    {
+      "id": "Q10",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Recursion Tree",
+      "question": "What is the purpose of using the Recursion Tree method?",
+      "answer_points": [
+        "Option (B): To model and sum the costs of a recursive algorithm at each level of recursion."
+      ]
+    },
+    {
+      "id": "Q11",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Recursion Tree",
+      "question": "Solve the recurrence relation T(n) = 2T(n/4) + n/2 using the Recursion Tree method.",
+      "answer_points": [
+        "At level i (i = 0, 1, …): 2^i subproblems, each of size n/4^i, cost per node = (1/2)(n/4^i).",
+        "Cost at level i = 2^i · (n / (2 · 4^i)) = (n/2) · (1/2)^i (geometric decay with ratio r = 1/2 < 1!).",
+        "Depth = log₄n. Total cost = (n/2) Σ[i=0..log₄n−1] (1/2)^i + Θ(2^(log₄n)) = (n/2)(2) + Θ(√n) = Θ(n).",
+        "Confirm by Master Theorem: a=2, b=4 ⇒ n^(log₄2) = n^0.5. Since f(n)=n/2 = Ω(n^(0.5+ε)), Case 3 gives T(n) = Θ(n)."
+      ]
+    },
+    {
+      "id": "Q12",
+      "year": "2026",
+      "paper": "MAY 2026",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Insertion Sort Trace",
+      "question": "Write the Insertion Sort algorithm, trace it on a[] = [3, 6, 1, 10, 2, 5], and state its time complexity.",
+      "answer_points": [
+        "Pseudocode: for i = 1 to n−1: key = a[i]; j = i−1; while j ≥ 0 and a[j] > key: a[j+1] = a[j]; j = j−1; a[j+1] = key.",
+        "Pass i=1 (key=6): [3, 6, 1, 10, 2, 5] | Pass i=2 (key=1): [1, 3, 6, 10, 2, 5].",
+        "Pass i=3 (key=10): [1, 3, 6, 10, 2, 5] | Pass i=4 (key=2): [1, 2, 3, 6, 10, 5] | Pass i=5 (key=5): [1, 2, 3, 5, 6, 10].",
+        "Complexity: Best O(n), Average Θ(n²), Worst O(n²); Space O(1) (in-place & stable)."
+      ]
+    },
+    {
+      "id": "Q13",
+      "year": "2024",
+      "paper": "CT-1 Set C",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Nested Loop Complexity",
+      "question": "What is the time complexity of: for(i=1; i<=n; i++) for(j=1; j<n; j+=i) printf(...)?",
+      "answer_points": [
+        "Inner loop runs n/i times ⇒ total Σ[i=1..n] (n/i) = n · H_n = Θ(n log n) (harmonic series!)."
+      ]
+    },
+    {
+      "id": "Q14",
+      "year": "2024",
+      "paper": "CT-1 Set C",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Growth Order",
+      "question": "Which grows fastest asymptotically: n^(3/2), n^(log n), n log n, or 2^n?",
+      "answer_points": [
+        "2^n (exponential dominates super-polynomial n^(log n) and all polynomials)."
+      ]
+    },
+    {
+      "id": "Q15",
+      "year": "2024",
+      "paper": "CT-1 Set C",
+      "marks": "5M",
+      "unit": "U1",
+      "topic": "Theta Proof",
+      "question": "Prove that f(n) = n³/1000 − 100n² − 100n + 3 = Θ(n³).",
+      "answer_points": [
+        "Need positive constants c₁, c₂, n₀ such that c₁ n³ ≤ f(n) ≤ c₂ n³ for all n ≥ n₀.",
+        "Choose c₂ = 1 (holds for all n ≥ 1) and c₁ = 1/2000 (holds once n³/2000 ≥ 100n² + 100n, i.e., large n₀).",
+        "Hence f(n) = Θ(n³) (leading term dominates lower-order terms)."
+      ]
+    },
+    {
+      "id": "Q16",
+      "year": "2023",
+      "paper": "CT-1 Set B",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Algorithm Criteria",
+      "question": "Which criterion states each step must be doable in principle with pencil and paper in finite time?",
+      "answer_points": [
+        "Effectiveness (distinct from Definiteness = unambiguous, Finiteness = terminates)."
+      ]
+    },
+    {
+      "id": "Q17",
+      "year": "2023",
+      "paper": "CT-1 Set A",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Growth Order",
+      "question": "Arrange in increasing order of growth: O(1), O(log log n), O(log n), O((log n)²).",
+      "answer_points": [
+        "O(1) ≺ O(log log n) ≺ O(log n) ≺ O((log n)²)."
+      ]
+    }
+  ]
+}
