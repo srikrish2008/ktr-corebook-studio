@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "course_code": "21CSC205P",
+  "course_title": "Database Management Systems",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U2",
+  "unit_title": "Relational DBMS & Languages",
+  "sessions": [
+    {"id": "S1", "type": "L", "title": "Relational Model Terminologies", "keywords": ["tuple", "attribute", "domain", "degree", "cardinality"]},
+    {"id": "S2", "type": "L", "title": "Keys Hierarchy & Integrity Constraints", "keywords": ["Super key", "Candidate key", "Primary key", "Foreign key", "Entity Integrity", "Referential Integrity"]},
+    {"id": "S3", "type": "L", "title": "ER-to-Table: Strong, Weak & Multivalued", "keywords": ["Strong entity", "Weak entity", "multivalued", "2 tables"]},
+    {"id": "S4", "type": "L", "title": "ER-to-Table: 1:1, 1:N, M:N & EER", "keywords": ["1:1", "1:N", "M:N", "junction table", "N-side"]},
+    {"id": "S5", "type": "L", "title": "Relational Design Pitfalls & Anomalies", "keywords": ["Insertion anomaly", "Update anomaly", "Deletion anomaly", "Normalization"]},
+    {"id": "S6", "type": "L", "title": "RA Fundamental Unary Operators", "keywords": ["procedural", "Selection", "Projection", "Rename"]},
+    {"id": "S7", "type": "L", "title": "RA Fundamental Binary Operators", "keywords": ["Union", "Set Difference", "Cartesian Product", "union-compatible"]},
+    {"id": "S8", "type": "L", "title": "Derived RA, Outer Joins & Aggregation", "keywords": ["Intersection", "Natural Join", "Division", "Outer Join", "gamma"]},
+    {"id": "S9", "type": "L", "title": "Tuple Relational Calculus (TRC)", "keywords": ["Tuple Relational Calculus", "TRC", "tuple variable", "quantifier"]},
+    {"id": "S10", "type": "L", "title": "Domain Relational Calculus & Completeness", "keywords": ["Domain Relational Calculus", "DRC", "domain variable", "Codd"]},
+    {"id": "S11", "type": "L", "title": "University Schema RA Case Study", "keywords": ["John Smith", "W99", "BOOK_ADOPTION", "BC Publishing"]},
+    {"id": "S12", "type": "L", "title": "Unit 2 Exam Traps & Recap", "keywords": ["trap", "union compatibility", "Codd", "recap"]}
+  ],
+  "canonical_formulas": {
+    "fundamental_ra_6": "sigma (select), pi (project), union, minus (set diff), cartesian product, rho (rename)",
+    "derived_ra": "Intersection: R-(R-S); Theta Join: sigma_theta(R x S); Division: pi_{R-S}(R) - pi_{R-S}((pi_{R-S}(R) x S) - R)",
+    "multivalued_mapping": "Strong entity + 1 multivalued attribute = 2 relational tables",
+    "fk_placement_1N": "In a 1:N relationship, place the PK of the 1-side as FK inside the N-side table",
+    "codd_completeness": "Basic Relational Algebra == Safe TRC == Safe DRC"
+  },
+  "banned_confusions": [
+    {
+      "id": "ra_non_procedural_myth",
+      "context": "Relational Algebra",
+      "banned_patterns": ["Relational algebra is a non-procedural language", "relational algebra is declarative"],
+      "reason": "Relational Algebra is procedural (specifies HOW). TRC and DRC are non-procedural / declarative (specify WHAT)."
+    },
+    {
+      "id": "sigma_rename_swap",
+      "context": "sigma",
+      "banned_patterns": ["sigma is the rename operator", "sigma selects columns"],
+      "reason": "sigma filters rows (Selection), pi selects columns (Projection), rho renames relations/attributes (Rename)."
+    },
+    {
+      "id": "fk_one_side_myth",
+      "context": "1:N",
+      "banned_patterns": ["always put the foreign key on the 1-side"],
+      "reason": "In a 1:N relationship, place the 1-side PK as a foreign key in the N-side table."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2026",
+    "R2025",
+    "R2024"
+  ]
+}

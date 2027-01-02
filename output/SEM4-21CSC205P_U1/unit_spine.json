@@ -1,0 +1,96 @@
+{
+  "unit_title": "Introduction & ER Modeling",
+  "semester": "SEM4",
+  "subject_code": "21CSC205P",
+  "unit_tag": "U1",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1: File Processing System vs DBMS (7 drawbacks)\nS2: Core database terminologies — Database, Metadata, Schema vs Instance, Data Dictionary\nS3: Database users (Naive, Application Programmers, Sophisticated) and DBA responsibilities\nS4: ANSI/SPARC 3-Schema Architecture and Physical vs Logical Data Independence\nS5: DBMS System Architecture components — Query Processor, Storage Manager, Disk Storage\nS6: Traditional Data Models — Hierarchical, Network, Relational, ER\nS7: Modern Data Models — Object-Oriented and NoSQL\nS8: ER Diagram Basics & Chen Notation (Strong vs Weak entity)\nS9: Attributes, Mapping Cardinalities (1:1, 1:N, N:1, M:N), Participation & Descriptive attributes\nS10: Extended ER (EER) — Specialization, Generalization, Disjoint/Overlapping, Total/Partial, Inheritance\nS11: Case Studies — University Database & Banking System ER Design\nS12: Exam Case Studies (Bus Ticketing, TV Reality Shows) & Unit 1 Checklist",
+  "base_material_name": "mastery_notes.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "File Systems vs DBMS, Terminologies & Users",
+      "pdf_pages": "Pages 2-3",
+      "in_syllabus_pages": [2, 3],
+      "scope_summary": "S1-S3: Seven drawbacks of file processing systems vs DBMS, core terminologies (database, metadata, schema vs instance, data dictionary), four user types, and DBA tasks (Q4, Q9, Q12, Q17).",
+      "key_terms": ["file processing", "redundancy", "isolation", "atomicity", "metadata", "schema", "instance", "data dictionary", "naive users", "application programmers", "sophisticated users", "DBA"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: 3-Schema Architecture, Data Independence & DBMS Components",
+        "EP 03: Database Data Models Compared",
+        "EP 04: ER Modeling, Chen Notation, Attributes & Cardinalities",
+        "EP 05: EER Specialization/Generalization & ER Case Studies"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "3-Schema Architecture, Data Independence & Components",
+      "pdf_pages": "Pages 4-5",
+      "in_syllabus_pages": [4, 5],
+      "scope_summary": "S4-S5: ANSI/SPARC 3-schema levels, physical vs logical schema (Q7 8M), physical vs logical data independence (Q13 1M), and DBMS components — Query Processor, 4 Storage Manager parts, Disk Storage (Q1, Q2, Q3).",
+      "key_terms": ["ANSI/SPARC", "physical schema", "logical schema", "data independence", "Query Processor", "Storage Manager", "Buffer manager", "File manager"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: File Processing vs DBMS & Database Users",
+        "EP 03: Database Data Models Compared",
+        "EP 04: ER Modeling, Chen Notation, Attributes & Cardinalities",
+        "EP 05: EER Specialization/Generalization & ER Case Studies"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Database Data Models Compared (8M Blueprint)",
+      "pdf_pages": "Page 6",
+      "in_syllabus_pages": [6],
+      "scope_summary": "S6-S7: Hierarchical, Network, Relational, Entity-Relationship, Object-Oriented, and NoSQL models — structure, advantages, and limitations (Q10 8M).",
+      "key_terms": ["Hierarchical", "Network", "Relational", "tree", "Object-Oriented", "NoSQL", "Key-Value", "Graph"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: File Processing vs DBMS & Database Users",
+        "EP 02: 3-Schema Architecture, Data Independence & DBMS Components",
+        "EP 04: ER Modeling, Chen Notation, Attributes & Cardinalities",
+        "EP 05: EER Specialization/Generalization & ER Case Studies"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "ER Modeling, Chen Notation, Attributes & Cardinalities",
+      "pdf_pages": "Pages 7-9",
+      "in_syllabus_pages": [7, 8, 9],
+      "scope_summary": "S8-S9: Strong vs weak entity sets, discriminators, identifying relationships, six attribute types, 1:1/1:N/N:1/M:N cardinalities, total vs partial participation, and descriptive attributes (Q5, Q6, Q14, Q15).",
+      "key_terms": ["Chen", "strong entity", "weak entity", "identifying relationship", "multivalued", "composite", "derived", "cardinality", "total participation"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: File Processing vs DBMS & Database Users",
+        "EP 02: 3-Schema Architecture, Data Independence & DBMS Components",
+        "EP 03: Database Data Models Compared",
+        "EP 05: EER Specialization/Generalization & ER Case Studies"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "EER Features, Case Studies & Unit 1 Recap",
+      "pdf_pages": "Pages 10-15",
+      "in_syllabus_pages": [10, 11, 12, 13, 14, 15],
+      "scope_summary": "S10-S12: EER specialization vs generalization, disjoint/overlapping, total/partial, attribute inheritance (Q16 12M), University & Banking ER blueprints, Bus Ticketing ER (Q8 15M), TV Reality Shows ER (Q11 8M), and Unit 1 traps.",
+      "key_terms": ["specialization", "generalization", "disjoint", "overlapping", "inheritance", "UNIVERSITY", "SECTION", "ACCOUNT", "SAVINGS", "CURRENT", "Passenger", "regno", "Producer", "Television", "rating"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: File Processing vs DBMS & Database Users",
+        "EP 02: 3-Schema Architecture, Data Independence & DBMS Components",
+        "EP 03: Database Data Models Compared",
+        "EP 04: ER Modeling, Chen Notation, Attributes & Cardinalities"
+      ]
+    }
+  ]
+}

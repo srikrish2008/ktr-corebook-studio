@@ -1,0 +1,578 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "ER Modeling, Chen Notation, Attributes & Cardinalities",
+  "subtitle": "21CSC205P Unit 1 (S8-S9) · R2021 · Strong/Weak Entities, 6 Attributes & Q5, Q6, Q14, Q15",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "ER Diagrams: Turning Plain English into Database Blueprints",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "THREE CORE BUILDING BLOCKS OF CHEN ER NOTATION",
+        "nodes": [
+          {
+            "label": "Entity Set",
+            "sublabel": "Rectangle (Nouns)",
+            "color": "cyan"
+          },
+          {
+            "label": "Attribute",
+            "sublabel": "Oval (Properties)",
+            "color": "amber"
+          },
+          {
+            "label": "Relationship",
+            "sublabel": "Diamond (Verbs)",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "described by",
+            "color": "amber"
+          },
+          {
+            "from_idx": 0,
+            "to_idx": 2,
+            "label": "linked via",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 4 of 5**: ER Modeling & Chen Notation",
+          "sub_points": [
+            "21CSC205P Unit 1 · R2021 · Syllabus S8 & S9",
+            "Covers Q5, Q6 (2025), Q14 (2024) & Q15 (2023)"
+          ],
+          "equation": "Nouns -> Entities  |  Properties -> Attributes  |  Verbs -> Relationships",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 1, video 4 of 5, Regulation R2021. Every fifteen-mark database design problem hands you a paragraph of plain English and asks you to draw an Entity-Relationship diagram. Master Peter Chen's notation today and translating any story into a spotless diagram feels mechanical. We cover strong versus weak entities, all six attribute types, every mapping cardinality, total versus partial participation, and the exact spot to place descriptive attributes — locking down Q5, Q6, Q14, and Q15."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The **Grammar Trick** for Reading Any ER Problem",
+          "sub_points": [
+            "Entities (Rectangle): major nouns like STUDENT, COURSE, BUS",
+            "Attributes (Oval): descriptive fields like RollNo, Title, Color",
+            "Relationships (Diamond): linking verbs like ENROLLS, TEACHES"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Use this foolproof grammar trick whenever you read an exam case study. Underline the major real-world nouns that carry their own identity and multiple properties — those become entity sets drawn as rectangles. Circle the descriptive details attached to each noun — those become attributes drawn as ovals, directly answering Q6 from 2025. Finally, box the action verbs connecting two nouns — those become relationship sets drawn as diamonds linking the rectangles."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Distinguish **Entity** vs **Entity Set** Precisely",
+          "sub_points": [
+            "Entity: one distinguishable object (e.g., student Ravi)",
+            "Entity Set: collection of similar entities (all STUDENT rows)",
+            "Relationship Set: links between entity sets (e.g., ENROLLS)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Keep the terminology razor sharp. An entity is a single distinguishable real-world thing, like student Ravi or course CS201. An entity set is the entire collection of entities sharing the same attributes — STUDENT. Similarly, a relationship connects specific entities, while a relationship set represents all associations of the same type, such as ENROLLS connecting STUDENT and COURSE. In Chen ER diagrams, rectangles always name entity sets in crisp singular nouns."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S8",
+      "title": "Strong Entity vs Weak Entity (Q15a · 2023)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "STRONG ENTITY VS WEAK ENTITY IN CHEN NOTATION",
+        "left_title": "Strong Entity Set",
+        "right_title": "Weak Entity Set",
+        "rows": [
+          {
+            "left": "Has its own full Primary Key",
+            "right": "Lacks a full PK (partial key only)"
+          },
+          {
+            "left": "Exists independently",
+            "right": "Depends on an owner strong entity"
+          },
+          {
+            "left": "Single rectangle symbol",
+            "right": "Double rectangle symbol"
+          },
+          {
+            "left": "Single diamond relationship",
+            "right": "Double diamond (identifying rel.)"
+          },
+          {
+            "left": "Solid underlined PK",
+            "right": "Dashed underlined discriminator"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Strong Entity Set**: Independent & Own Primary Key",
+          "sub_points": [
+            "Drawn as a single rectangle (e.g., EMPLOYEE, LOAN, COURSE)",
+            "Primary key uniquely identifies every row by itself",
+            "Key attribute text gets a solid underline (EmpID, LoanNo)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "A strong entity set is completely self-sufficient: it possesses a sufficient primary key of its own that uniquely distinguishes every single instance inside the set. Take EMPLOYEE with EmpID, LOAN with LoanNo, or COURSE with Ccode. In Chen notation, draw a strong entity with a single rectangle and mark its key attribute with a solid underline. If its owner disappears, nothing forces a strong entity to vanish."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Weak Entity Set**: Double Rectangle + Identifying Rel.",
+          "sub_points": [
+            "Existence-dependent on an owner strong entity (Q15a · 2023)",
+            "Example: PAYMENT(PayNo, Date, Amt) belonging to LOAN",
+            "Uses partial key / discriminator (dashed underline: PayNo)"
+          ],
+          "equation": "Weak Entity PK = Owner Primary Key + Partial Key (Discriminator)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now look at a weak entity set — directly answering part (a) of Q15 from 2023. A weak entity lacks sufficient attributes to form a full primary key on its own and cannot exist independently without its identifying owner entity. Think of PAYMENT inside a bank: Loan 101 has payments 1, 2, 3, and Loan 102 also has payments 1, 2, 3. Alone, PayNo is not globally unique — it is only a partial key, called a discriminator, drawn with a dashed underline! Combine LoanNo plus PayNo and you get uniqueness."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Draw ALL 4 Visual Markers for Any Weak Entity!",
+          "sub_points": [
+            "1. Double rectangle around weak entity (PAYMENT / DEPENDENT)",
+            "2. Double diamond for identifying relationship (LOAN_PAYMENT)",
+            "3. Double line (total participation) on the weak entity side",
+            "4. Dashed underline under the partial key (PayNo / SecNo)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Examiners deduct half marks instantly if you forget even one of the four Chen markers for a weak entity. Always draw: one, a double rectangle around the weak entity like DEPENDENT, SECTION, or PAYMENT; two, a double diamond for the identifying relationship connecting it to its owner; three, a double line showing total participation on the weak entity side because every payment must belong to a loan; and four, a dashed underline beneath the discriminator."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S9",
+      "title": "All 6 Attribute Types in ER Modeling (Q5, Q6, Q14, Q15b)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "SIX ATTRIBUTE TYPES & CHEN SYMBOLS",
+        "left_title": "Attribute Type (Symbol)",
+        "right_title": "Definition & Example",
+        "rows": [
+          {
+            "left": "Simple / Atomic (Single oval)",
+            "right": "Cannot split: RollNo, Salary"
+          },
+          {
+            "left": "Composite (Tree of ovals)",
+            "right": "Splits into parts: Name -> F, M, L"
+          },
+          {
+            "left": "Single-valued (Single oval)",
+            "right": "1 value per entity: DOB, SSN"
+          },
+          {
+            "left": "Multivalued (Double oval)",
+            "right": "Many values: PhoneNo, Skills"
+          },
+          {
+            "left": "Derived (Dashed oval)",
+            "right": "Computed: Age (from DOB)"
+          },
+          {
+            "left": "Key (Underlined oval)",
+            "right": "Unique ID: EmpID, ISBN"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Simple (Atomic)** vs **Composite** Attributes (Q14!)",
+          "sub_points": [
+            "Simple: indivisible single value (RollNo, Salary, Gender)",
+            "Composite: breaks into sub-parts (Name -> first, middle, last)",
+            "Address also splits into street, city, state, pin code"
+          ],
+          "equation": "Name  --->  (first_name, middle_name, last_name)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Every single year SRM tests at least two attribute types for one mark, so nail all six cleanly. First, a simple or atomic attribute cannot be broken into smaller meaningful pieces — RollNo or Salary. Second, a composite attribute branches out into a tree of smaller sub-attributes. Q14 from 2024 literally describes 'name' split into first_name, middle_name, and last_name: that is a Composite attribute. Address splitting into street, city, and pin code is the other classic example."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Single-Valued** vs **Multivalued** Attributes (Q5!)",
+          "sub_points": [
+            "Single-valued: holds strictly one value per entity (DOB, SSN)",
+            "Multivalued: holds a set of values per entity (PhoneNo, Skills)",
+            "Drawn with a DOUBLE OVAL in Chen ER notation!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Third, a single-valued attribute stores exactly one value for each entity — for example, every citizen has one date of birth and one employee ID. Fourth, a multivalued attribute holds multiple simultaneous values for a single entity — like Employee Phone number in Q5 from 2025, because one employee often carries both a personal mobile and an office line. Always draw multivalued attributes inside a double oval so you never drop a mark on case studies."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Derived** (Dashed Oval) & **Key** (Underlined Oval)",
+          "sub_points": [
+            "Derived (Q15b · 2023): computed from stored attribute, NOT saved",
+            "Example: Age derived from DOB; Experience from JoinDate",
+            "Key attribute: uniquely identifies entity (solid underline)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Fifth is a derived attribute, directly answering part (b) of Q15 from 2023. Its value is calculated on the fly from another stored attribute rather than wasting disk space and going stale — classic example: Age computed dynamically from DOB, or total course count computed from enrollments. Draw it with a dashed oval. Sixth is the key attribute, which uniquely identifies each entity inside the entity set and receives a crisp solid underline inside its oval."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S9",
+      "title": "Mapping Cardinalities (1:1, 1:N, N:1, M:N)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FOUR MAPPING CARDINALITIES (MAXIMUM LINKS)",
+        "left_title": "Cardinality",
+        "right_title": "Meaning & Real Example",
+        "rows": [
+          {
+            "left": "1 : 1 (One-to-One)",
+            "right": "Producer - Produces - RealityShow"
+          },
+          {
+            "left": "1 : N (One-to-Many)",
+            "right": "Dept - Offers - Course"
+          },
+          {
+            "left": "N : 1 (Many-to-One)",
+            "right": "Bus - TravelsOn - Route"
+          },
+          {
+            "left": "M : N (Many-to-Many)",
+            "right": "Student - Enrolls - Course"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Mapping Cardinality = **Maximum** Entities Linked",
+          "sub_points": [
+            "1:1 -> each A links to at most 1 B, and each B to at most 1 A",
+            "Example: Producer produces 1 RealityShow (and vice versa)",
+            "Always read the ratio carefully in BOTH directions!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Mapping cardinality specifies the maximum number of entities to which another entity can be associated via a relationship set. Always test the sentence in both directions — left to right, then right to left! For one-to-one, each A links to at most one B, and each B links to at most one A. For instance, in our TV reality show exam problem, one Producer company produces one Show, and each Show is produced by one Producer."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**1:N** (One-to-Many) vs **N:1** (Many-to-One)",
+          "sub_points": [
+            "1:N: one DEPT offers many COURSEs; each COURSE -> 1 DEPT",
+            "N:1: many BUSes travel one ROUTE; each BUS -> 1 ROUTE",
+            "Label 1 and N cleanly right on the connecting lines!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "One-to-many and many-to-one are mirror images depending on which entity sits on the left. One Department offers many Courses, while each Course belongs to at most one Department — that is 1:N. Flip the reading for our Bus Ticketing exam problem: many Buses travel along one Route, while each Bus follows one Route — that is N:1. Always write the exact ratio labels — 1, N, or M — neatly above both arms of the diamond."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**M:N** (Many-to-Many): Unlimited Links on Both Sides",
+          "sub_points": [
+            "One Student enrolls in many Courses",
+            "One Course hosts many Students",
+            "Also: User rates Show (0-10), Customer owns Account"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Finally, many-to-many means one A can link to many Bs and one B can simultaneously link to many As. One Student enrolls in many Courses, and one Course enrolls many Students. In our Banking case study, one Customer can hold multiple Accounts and a joint Account can belong to multiple Customers — another M:N link. Getting cardinality direction right is also crucial later when converting ER diagrams into relational tables."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S9",
+      "title": "Participation Constraints & Descriptive Attributes",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "PARTICIPATION & DESCRIPTIVE ATTRIBUTE RULES",
+        "left_title": "Total Participation (Double Line)",
+        "right_title": "Partial Participation (Single Line)",
+        "rows": [
+          {
+            "left": "EVERY entity must participate",
+            "right": "SOME entities may NOT participate"
+          },
+          {
+            "left": "Minimum cardinality >= 1",
+            "right": "Minimum cardinality = 0"
+          },
+          {
+            "left": "Every LOAN -> must have a CUSTOMER",
+            "right": "A CUSTOMER may hold zero LOANs"
+          },
+          {
+            "left": "All weak entities (double line)",
+            "right": "Optional roles / future records"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Total (Double Line)** vs **Partial (Single Line)**",
+          "sub_points": [
+            "Total: every entity MUST join at least one relationship (min = 1)",
+            "Partial: some entities may sit unlinked (min = 0)",
+            "Example: LOAN total in BORROWER; CUSTOMER partial in BORROWER"
+          ],
+          "equation": "Total = Double Line (mandatory)   |   Partial = Single Line (optional)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "If cardinality caps the maximum number of links, participation constraints state the minimum! Total participation, drawn with a double line, means every single entity in that set MUST appear in at least one relationship — minimum one. Every bank Loan must belong to a Customer, so LOAN participates totally. Partial participation, drawn with a single line, means some entities may skip the relationship — a Customer who only holds a savings account has zero Loans, so CUSTOMER participates partially."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Huge Case-Study Trap: **Descriptive Attributes on M:N!**",
+          "sub_points": [
+            "Grade (Student-Course) belongs on ENROLLS diamond!",
+            "Rating 0-10 (User-Show) belongs on RATES diamond!",
+            "AccessDate (Customer-Account) belongs on DEPOSITOR diamond!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Listen closely to the single biggest error students make in eight-mark and fifteen-mark ER case studies: where does an attribute like Grade, Rating from zero to ten, or AccessDate live? It does NOT belong inside Student, nor inside Course, because a student earns different grades in different courses! A descriptive attribute always attaches directly to the many-to-many relationship diamond — Grade on ENROLLS, Rating zero to ten on RATES, and AccessDate on DEPOSITOR."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Check **Degree of a Relationship** (Quick Recall)",
+          "sub_points": [
+            "Unary (Recursive): links same entity (EMPLOYEE manages EMPLOYEE)",
+            "Binary (most common): links 2 entities (STUDENT enrolls COURSE)",
+            "Ternary: links 3 entities together (Supplier-Part-Project)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "One quick bonus term to complete your vocabulary: degree of a relationship counts how many entity sets participate. Almost all textbook diagrams are binary, linking two entity sets like STUDENT and COURSE. A unary or recursive relationship links an entity set back to itself — for example, EMPLOYEE manages EMPLOYEE using role labels Manager and Subordinate. And a ternary relationship links three entity sets simultaneously when binary links alone would lose meaning, like Supplier, Part, and Project."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q5, Q6, Q14, Q15)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U1 · EP04)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Answer",
+        "rows": [
+          {
+            "left": "Q5 (2025 · 1M): Multivalued attr",
+            "right": "Employee Phone number (double oval)"
+          },
+          {
+            "left": "Q6 (2025 · 1M): Attribute symbol",
+            "right": "Oval (Ellipse)"
+          },
+          {
+            "left": "Q14 (2024 · 1M): Name -> F, M, L",
+            "right": "Composite attribute"
+          },
+          {
+            "left": "Q15 (2023 · 1M): Weak & Derived",
+            "right": "No full PK / computed (dashed)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q5, Q6 (2025)** & **Q14 (2024)**",
+          "sub_points": [
+            "Q5: Multivalued: Name, Emp ID, Phone number, or Join Date?",
+            "Q6: Which symbol represents an attribute in ER?",
+            "Q14: Name split into first, middle, last is called?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and sweep three rapid-fire R2021 one-mark questions straight from our PYQ bank. Q5 from 2025: which is a multivalued attribute — Employee Name, Employee ID, Employee Phone number, or Date of Joining? Q6 from 2025: which symbol represents an attribute in an ER diagram? And Q14 from 2024: an attribute 'name' split into first_name, middle_name, and last_name is called what? Pause two seconds and lock all three."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **Phone number**, **Oval**, **Composite**",
+          "sub_points": [
+            "Q5 -> Employee Phone number (one person, many phones!)",
+            "Q6 -> Oval / Ellipse (never rectangle or diamond)",
+            "Q14 -> Composite attribute (sub-parts tree)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Three for three! Q5 is Employee Phone number, drawn as a double oval because one employee may hold several phone numbers. Q6 is Oval, or ellipse — rectangles are entities and diamonds are relationships. Q14 is Composite attribute, since 'name' decomposes into smaller meaningful sub-components."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "1M",
+          "text": "**Q15 (2023 · 1M)**: Weak Entity & Derived Attribute",
+          "sub_points": [
+            "(a) Weak entity: no own PK, depends on owner via identifying rel.",
+            "(b) Derived attr: computed from stored attr (Age from DOB)",
+            "Add symbol + example in brackets for zero-doubt marks!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Finish with Q15 from 2023. For part (a), define Weak entity set as an entity lacking a sufficient primary key of its own and depending on an owner strong entity via an identifying double-diamond relationship — example: PAYMENT of LOAN. For part (b), define Derived attribute as one computed dynamically from another stored attribute rather than physically saved — example: Age derived from DOB, drawn as a dashed oval."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — ER Modeling & Chen Notation",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "ER modeling visually captures real-world Entities (rectangles), Attributes (ovals), and Relationships (diamonds) before creating relational tables.",
+        "core_formula": "Symbols: Rect=Entity · DblRect=Weak · Diamond=Rel · DblDiamond=IdRel · DblOval=Multival · DashedOval=Derived · DblLine=Total",
+        "mini_flow": [
+          "Strong vs Weak",
+          "6 Attribute Shapes",
+          "1:1 / 1:N / M:N",
+          "Total + Desc Attr"
+        ],
+        "top_exam_trap": "Attach descriptive attributes like Grade or Rating (0-10) directly to the M:N relationship diamond — NEVER inside either entity rectangle."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 1 · EP04 Cheat Sheet**!",
+          "sub_points": [
+            "Weak entity needs ALL 4 markers (dbl rect/diamond/line + dashed key)",
+            "PhoneNo = multivalued (dbl oval); Name = composite; Age = derived",
+            "Read cardinality BOTH ways & put descriptive attrs on M:N diamond"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this complete Chen notation cheat sheet right now. Every single drawing symbol you need for the fifteen-mark case studies sits in one clean row: rectangle for entity, double rectangle for weak entity, diamond for relationship, double diamond for identifying relationship, double oval for multivalued, dashed oval for derived, and double line for total participation."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 5 of 5** — EER (12M) & Big Case Studies!",
+          "sub_points": [
+            "Specialization vs Generalization + banking Q16 (12M)",
+            "Bus Ticketing ER Q8 (15M) & TV Reality Show ER Q11 (8M)",
+            "University & Banking blueprints + complete Unit 1 checklist"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Get ready for the big Unit 1 finale in video 5 of 5! We solve Extended ER specialization and generalization for twelve marks, walk step by step through the fifteen-mark Bus Ticketing ER diagram and eight-mark TV Reality Show ER diagram, plus University and Banking blueprints so you walk into the exam hall completely unstoppable. See you in video 5."
+        }
+      ]
+    }
+  ]
+}

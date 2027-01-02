@@ -1,0 +1,184 @@
+{
+  "course_code": "21CSC205P",
+  "course_title": "Database Management Systems",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U2",
+  "title": "Relational DBMS & Languages",
+  "count": 13,
+  "questions": [
+    {
+      "id": "Q1",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Relational Terminology",
+      "question": "Each row in a relational table is called a:",
+      "answer_points": [
+        "Option (B): Tuple (column = Attribute; count of attributes = Degree; count of tuples = Cardinality)."
+      ]
+    },
+    {
+      "id": "Q2",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Relational Algebra",
+      "question": "Relational algebra is a ___ query language that takes relations as input and outputs a relation.",
+      "answer_points": [
+        "Option (C): Procedural (specifies HOW to compute the result; TRC/DRC are non-procedural!)."
+      ]
+    },
+    {
+      "id": "Q3",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "RA Operators",
+      "question": "Which symbol denotes the Selection operation in Relational Algebra?",
+      "answer_points": [
+        "Option (C): Lowercase sigma (σ). Projection = π; Rename = ρ."
+      ]
+    },
+    {
+      "id": "Q4",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "TRC vs DRC",
+      "question": "Explain Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC) with examples.",
+      "answer_points": [
+        "TRC (non-procedural): Variables range over entire TUPLES: { t | P(t) }. Example: { t.Name | t ∈ STUDENT ∧ t.Dept = 'CSE' }.",
+        "DRC (non-procedural): Variables range over individual ATTRIBUTE DOMAINS: { <x₁, x₂, …, x_n> | P(x₁, …, x_n) }. Example: { <name> | ∃id, dept (<id, name, dept> ∈ STUDENT ∧ dept = 'CSE') }.",
+        "Expressive power: Safe TRC, safe DRC, and basic Relational Algebra all have equivalent expressive power (Codd's completeness)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "Basic RA Operations",
+      "question": "Explain the 6 fundamental operations of Relational Algebra with notation and examples.",
+      "answer_points": [
+        "Select (σ_p(R)): Filters rows satisfying predicate p.",
+        "Project (π_{cols}(R)): Picks specific columns and eliminates duplicate rows.",
+        "Union (R ∪ S): Tuples in R or S (requires union-compatibility: same degree & matching domains).",
+        "Set Difference (R − S): Tuples in R but NOT in S.",
+        "Cartesian Product (R × S): Pairs every tuple of R with every tuple of S.",
+        "Rename (ρ_X(R)): Renames relation/attributes (essential for self-joins!)."
+      ]
+    },
+    {
+      "id": "Q6",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Primary Key",
+      "question": "Which candidate key is chosen by the designer as the principal row identifier (rarely changed)?",
+      "answer_points": [
+        "Option (D): Primary Key."
+      ]
+    },
+    {
+      "id": "Q7",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "DRC Definition",
+      "question": "Which language uses variables that range over attribute domains rather than entire tuples?",
+      "answer_points": [
+        "Option (A): Domain Relational Calculus (DRC)."
+      ]
+    },
+    {
+      "id": "Q8",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U2",
+      "topic": "RA Queries (University)",
+      "question": "Given STUDENT(Ssn,Name,Major,DOB), COURSE(Cnum,Cname,Dept), ENROLL(Ssn,Cnum,Sem,Grade), BOOK_ADOPTION(Cnum,Sem,ISBN), TEXTBOOK(ISBN,Title,Publisher,Author), write RA queries for: (1) Courses taken by 'John Smith' in 'W99'; (2) Textbooks for CS courses; (3) Depts adopting 'BC Publishing'; (4) Students not enrolled in any course.",
+      "answer_points": [
+        "(1) π_{Cnum}( σ_{Name='John Smith' ∧ Sem='W99'}(STUDENT ⋈ ENROLL) ).",
+        "(2) π_{Cnum, ISBN, Title}( σ_{Dept='CS'}(COURSE ⋈ BOOK_ADOPTION ⋈ TEXTBOOK) ).",
+        "(3) π_{Dept}( σ_{Publisher='BC Publishing'}(COURSE ⋈ BOOK_ADOPTION ⋈ TEXTBOOK) ).",
+        "(4) π_{Name}(STUDENT ⋈ (π_{Ssn}(STUDENT) − π_{Ssn}(ENROLL)))."
+      ]
+    },
+    {
+      "id": "Q9",
+      "year": "2024",
+      "paper": "NOV 2024",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Binary RA Operators",
+      "question": "Which of these are ALL binary operations in Relational Algebra: Cartesian product, Union, Set difference?",
+      "answer_points": [
+        "Option (A): Cartesian product (×), Union (∪), and Set difference (−) take two relations (Select/Project/Rename are unary!)."
+      ]
+    },
+    {
+      "id": "Q10",
+      "year": "2024",
+      "paper": "NOV 2024",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "Intersection",
+      "question": "Which RA operation finds customers who have BOTH a loan and an account?",
+      "answer_points": [
+        "Option (D): Set intersection (R ∩ S = R − (R − S))."
+      ]
+    },
+    {
+      "id": "Q11",
+      "year": "2022",
+      "paper": "NOV 2022",
+      "marks": "1M",
+      "unit": "U2",
+      "topic": "ER to Table Rule",
+      "question": "Converting a strong entity set with 1 multivalued attribute into relational tables creates how many tables?",
+      "answer_points": [
+        "Option (B): 2 tables (1 main entity table + 1 separate table with composite PK = EntityPK + multivalued attribute)."
+      ]
+    },
+    {
+      "id": "Q12",
+      "year": "2022",
+      "paper": "NOV 2022",
+      "marks": "10M",
+      "unit": "U2",
+      "topic": "Relational DB Pitfalls",
+      "question": "What are the pitfalls (anomalies) in a poorly designed relational database, and how are they rectified?",
+      "answer_points": [
+        "Repetition of data: wastes storage and causes inconsistency.",
+        "Insertion anomaly: cannot insert valid data without unrelated data (e.g., new dept with zero students).",
+        "Update anomaly: changing one fact requires updating multiple rows (risking partial updates).",
+        "Deletion anomaly: deleting last row of a group unintentionally loses other useful facts.",
+        "Rectification: Apply Functional Dependencies & Normalization (1NF → 2NF → 3NF → BCNF) with lossless-join decomposition."
+      ]
+    },
+    {
+      "id": "Q13",
+      "year": "2024",
+      "paper": "NOV 2024",
+      "marks": "4M",
+      "unit": "U2",
+      "topic": "Keys Hierarchy",
+      "question": "Differentiate Super key, Candidate key, Primary key, and Foreign key.",
+      "answer_points": [
+        "Super Key: Any attribute set that uniquely identifies every tuple (may contain extra attributes).",
+        "Candidate Key: Minimal super key (no proper subset is a super key).",
+        "Primary Key: The one candidate key selected by the designer (NOT NULL + UNIQUE).",
+        "Foreign Key: Attribute(s) referencing the Primary Key of another table (enforces referential integrity)."
+      ]
+    }
+  ]
+}

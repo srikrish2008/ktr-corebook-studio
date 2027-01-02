@@ -1,0 +1,569 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "University Schema RA Queries (8M) & Unit 2 Recap",
+  "subtitle": "21CSC205P Unit 2 (S11-S12) · R2021 · Q8 (2025 · 8M) 4 Queries, Traps & Full Recap",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Decoding the 5-Table University Schema (Q8 · 2025 8M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "UNIVERSITY SCHEMA TABLES & SHARED JOIN KEYS",
+        "left_title": "Relation (Attributes)",
+        "right_title": "Natural Join Bridge",
+        "rows": [
+          {
+            "left": "STUDENT(Ssn, Name, Major, DOB)",
+            "right": "Joins ENROLL via Ssn"
+          },
+          {
+            "left": "ENROLL(Ssn, Cnum, Sem, Grade)",
+            "right": "Bridges STUDENT <-> COURSE"
+          },
+          {
+            "left": "COURSE(Cnum, Cname, Dept)",
+            "right": "Joins BOOK_ADOPTION via Cnum"
+          },
+          {
+            "left": "BOOK_ADOPTION(Cnum, Sem, ISBN)",
+            "right": "Bridges COURSE <-> TEXTBOOK"
+          },
+          {
+            "left": "TEXTBOOK(ISBN, Title, Publisher, Author)",
+            "right": "Joins BOOK_ADOPTION via ISBN"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 5 of 5**: Q8 RA Case Study & Recap",
+          "sub_points": [
+            "21CSC205P Unit 2 · R2021 · Syllabus S11 & S12",
+            "Full walkthrough of ALL 4 queries in Q8 (2025 · 8M)!"
+          ],
+          "equation": "5 Tables: STUDENT - ENROLL - COURSE - BOOK_ADOPTION - TEXTBOOK",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 2, video 5 of 5, Regulation R2021 — our hands-on Unit 2 finale! Examiners love testing whether you can chain Natural Joins, Selection, Projection, and Set Difference on a real multi-table schema. Today we solve all four exact University schema queries from Q8 2025 eight marks, run a sharp Unit 2 exam trap audit, and close with your complete one-page Unit 2 mastery recap."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Step Zero: **Map Every Shared Column Name First!**",
+          "sub_points": [
+            "STUDENT <-> ENROLL share Ssn",
+            "ENROLL <-> COURSE share Cnum (and BOOK_ADOPTION shares Cnum, Sem)",
+            "BOOK_ADOPTION <-> TEXTBOOK share ISBN"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Always start any multi-table RA problem with a thirty-second bridge check: circle identical attribute names connecting the five tables! Notice the straight chain across our University schema: STUDENT connects to ENROLL on Ssn; ENROLL connects to COURSE on Cnum; COURSE connects to BOOK_ADOPTION on Cnum; and BOOK_ADOPTION connects to TEXTBOOK on ISBN. Every query simply picks the shortest path along that chain!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "The **3-Step Inside-Out Method** for Any RA Query",
+          "sub_points": [
+            "Step 1 (Join): connect only the tables holding needed columns",
+            "Step 2 (Filter — sigma): apply WHERE conditions on rows",
+            "Step 3 (Project — pi): slice ONLY the requested output columns!"
+          ],
+          "equation": "pi_requested(  sigma_condition(  TableA |><| TableB  )  )",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Use this foolproof inside-out recipe for every single RA query: first, join only the relations holding either a filter column or an output column — never blindly join all five tables! Second, wrap that join inside sigma to keep only rows meeting every filter condition. Third, wrap the whole expression inside pi to project strictly the requested output columns. Remember: reading inside-out mirrors how the algebra actually executes."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S11",
+      "title": "Q8 Queries 1 & 2: John Smith (W99) & CS Textbooks",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "QUERY 1 & 2 JOIN PATHS",
+        "nodes": [
+          {
+            "label": "Q1: STUDENT |><| ENROLL",
+            "sublabel": "sigma Name='John Smith' & Sem='W99'",
+            "color": "cyan"
+          },
+          {
+            "label": "Q2: COURSE |><| BOOK_ADOPTION",
+            "sublabel": "then |><| TEXTBOOK",
+            "color": "amber"
+          },
+          {
+            "label": "Project Output",
+            "sublabel": "Q1: Cnum  |  Q2: Cnum, ISBN, Title",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "next",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "pi",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "8M",
+          "text": "**Query 1**: Courses Taken by **'John Smith'** in **'W99'**",
+          "sub_points": [
+            "Filter Name -> STUDENT | Filter Sem -> ENROLL | Output -> Cnum",
+            "Join strictly 2 tables: STUDENT NaturalJoin ENROLL (on Ssn)",
+            "Filter Name='John Smith' AND Sem='W99', then project Cnum!"
+          ],
+          "equation": "pi_Cnum( sigma_{Name='John Smith' ∧ Sem='W99'}( STUDENT |><| ENROLL ) )",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Solve Query 1: list the courses taken by John Smith in semester W99! Name lives in STUDENT, Sem and Cnum live in ENROLL — so we only need those two tables joined naturally on Ssn. Filter rows where Name equals 'John Smith' AND Sem equals 'W99', then project Cnum! Write it cleanly inside out during your exam, double-check that single quotes wrap string constants like John Smith and W99, and state explicitly that Natural Join matches Ssn automatically without duplicating the Ssn column. Bonus optimization point: pushing the selections inside before joining shrinks intermediate table sizes drastically while returning the exact same result."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "8M",
+          "text": "**Query 2**: **Textbooks** Adopted for **CS Courses**",
+          "sub_points": [
+            "Filter Dept='CS' -> COURSE | Bridge -> BOOK_ADOPTION | Title -> TEXTBOOK",
+            "3-table natural join: COURSE |><| BOOK_ADOPTION |><| TEXTBOOK",
+            "Project Cnum, ISBN, Title (exact columns from mastery notes!)"
+          ],
+          "equation": "pi_{Cnum, ISBN, Title}( sigma_{Dept='CS'}( COURSE |><| BOOK_ADOPTION |><| TEXTBOOK ) )",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Solve Query 2: find the textbooks used for CS courses! Notice Dept equals 'CS' lives inside COURSE, textbook Title lives inside TEXTBOOK, and BOOK_ADOPTION bridges them on Cnum and ISBN. Chain all three with Natural Join — COURSE, BOOK_ADOPTION, TEXTBOOK — filter with sigma Dept equals 'CS', and project Cnum, ISBN, and Title! Notice every single join happens on exact matching column names, zero manual theta conditions needed. Also watch out for one quiet schema detail: BOOK_ADOPTION carries Sem too, so joining COURSE and BOOK_ADOPTION matches strictly on Cnum, and then joining TEXTBOOK matches strictly on ISBN — giving exact textbook titles for every CS course."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Watch **Exact Join Bridge**: COURSE & TEXTBOOK Don't Share Keys!",
+          "sub_points": [
+            "Never write COURSE |><| TEXTBOOK directly -> Cartesian product bug!",
+            "Always route through BOOK_ADOPTION bridge table (Cnum, Sem, ISBN)",
+            "Same check applies whenever two tables share zero column names"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Catch the sneaky bug students commit on Query 2: forgetting BOOK_ADOPTION and joining COURSE directly with TEXTBOOK! Since COURSE and TEXTBOOK share zero attribute names, a natural join silently degenerates into a giant Cartesian product pairing every course with every book in the entire university. Always walk through the bridge table BOOK_ADOPTION."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S11",
+      "title": "Q8 Queries 3 & 4: BC Publishing & Unenrolled Students",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q8 QUERIES 3 & 4 EXACT RA EXPRESSIONS",
+        "left_title": "Question Goal",
+        "right_title": "Winning RA Formula",
+        "rows": [
+          {
+            "left": "Q3: Depts adopting 'BC Publishing'",
+            "right": "pi_Dept(sigma_Publisher='BC Publishing'(C |><| B |><| T))"
+          },
+          {
+            "left": "Q4: Students NOT enrolled in ANY",
+            "right": "pi_Name(S |><| (pi_Ssn(S) - pi_Ssn(E)))"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "8M",
+          "text": "**Query 3**: Departments Adopting **'BC Publishing'**",
+          "sub_points": [
+            "Exact same 3-table join: COURSE |><| BOOK_ADOPTION |><| TEXTBOOK",
+            "Change sigma filter to Publisher = 'BC Publishing'",
+            "Project Dept (pi removes duplicate department names automatically!)"
+          ],
+          "equation": "pi_Dept( sigma_{Publisher='BC Publishing'}( COURSE |><| BOOK_ADOPTION |><| TEXTBOOK ) )",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Query 3 reuses the exact same three-table chain — instant speed points! Join COURSE, BOOK_ADOPTION, and TEXTBOOK naturally, wrap in sigma where Publisher equals 'BC Publishing', and project Dept. Because Projection enforces pure set semantics, even if Computer Science adopts five different BC Publishing textbooks, 'CS' appears neatly once in the output. Whenever you see two sub-questions sharing the same join path in an eight-mark exam problem, mention that shared three-table chain clearly so the examiner can follow your logic in seconds and award instant full marks."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Query 4**: Students **NOT Enrolled** in Any Course!",
+          "sub_points": [
+            "Step A: pi_Ssn(STUDENT) - pi_Ssn(ENROLL) -> unenrolled Ssns",
+            "Notice both sides are strictly 1-column Ssn (union-compatible!)",
+            "Step B: Natural Join back with STUDENT & project Name!"
+          ],
+          "equation": "pi_Name( STUDENT  |><|  ( pi_Ssn(STUDENT)  -  pi_Ssn(ENROLL) ) )",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Query 4 is the gem of Q8 — finding students NOT enrolled in any course! Whenever you see 'NOT IN' inside Relational Algebra, reach immediately for Set Difference. First project Ssn from STUDENT and subtract projected Ssn from ENROLL: both hold a single Ssn column so they are perfectly union-compatible, giving the exact IDs of students with zero enrollments. Finally, natural-join those IDs back with STUDENT and project Name so the output shows human-readable student names! If you only stopped after the subtraction, you would return bare Social Security numbers instead of student names, so always check what column the prompt actually asks to display."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Why You **Can't** Write `STUDENT - ENROLL` Directly!",
+          "sub_points": [
+            "STUDENT has 4 columns (Ssn, Name, Major, DOB)",
+            "ENROLL has 4 DIFFERENT columns (Ssn, Cnum, Sem, Grade)",
+            "Fails union compatibility -> ALWAYS project matching Ssn first!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Look how cleanly Query 4 tests union compatibility from video 3! Even though STUDENT and ENROLL both happen to have degree four, their columns hold completely different domains — Name and Major versus Cnum and Sem. Subtracting STUDENT minus ENROLL directly is mathematically illegal. Projecting strictly Ssn on both sides fixes compatibility instantaneously!"
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S12",
+      "title": "Top Unit 2 Exam Traps & Instant Fixes Checklist",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ZERO-LOST-MARKS UNIT 2 TRAP CHECKLIST",
+        "left_title": "Common Mistake (Avoid!)",
+        "right_title": "Winning Correct Rule",
+        "rows": [
+          {
+            "left": "Swapping sigma, pi & rho",
+            "right": "sigma=rows, pi=cols, rho=rename"
+          },
+          {
+            "left": "Union / Diff mismatched cols",
+            "right": "Check same degree + domains first!"
+          },
+          {
+            "left": "Putting 1:N FK on 1-side",
+            "right": "ALWAYS put FK on N-side table"
+          },
+          {
+            "left": "Using RA for 'what' / DRC dots",
+            "right": "RA=procedural; DRC=positional <...>"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Trap 1 & Trap 2: **Greek Symbols** & **Union Compatibility**",
+          "sub_points": [
+            "sigma = Selection (filter rows), pi = Projection (cols), rho = Rename",
+            "Before ANY Union, Intersection, or Difference -> check degree + domain!",
+            "Use R - (R - S) if asked to write Intersection fundamentally"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Run through our official Unit 2 exam-morning trap checklist straight from page 13 of our mastery notes! Trap 1: sigma versus rho versus pi. Say it aloud once more: sigma filters rows, pi picks columns and removes duplicates, and rho renames tables or columns. Trap 2: union compatibility. Every time you write Union, Intersection, or Set Difference, verify both sides share identical degree and compatible domains left to right."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Trap 3 & Trap 4: **1:N FK Side** & **Division / Safe Queries**",
+          "sub_points": [
+            "1:N mapping: ALWAYS put '1'-side PK as FK inside 'N'-side table!",
+            "'for ALL' wording -> think Division (R / S) immediately!",
+            "TRC/DRC negation -> anchor in positive table for safety!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Trap 3: foreign key placement in one-to-many mapping. Always place the primary key of the '1'-side as a foreign key inside the 'N'-side table — never the other way around! Trap 4: spotting hidden keywords! 'For ALL' means Division; 'NOT enrolled' means Set Difference on matching key columns; 'BOTH A and B' means Intersection; and unsafe calculus negation must always be anchored inside a positive table membership."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick Optimization Bonus: **Selection Pushdown!**",
+          "sub_points": [
+            "Original: sigma_(Name='John Smith')(STUDENT |><| ENROLL)",
+            "Faster: (sigma_(Name='John Smith')(STUDENT)) |><| ENROLL",
+            "Reduces 5,000 rows to 1 row BEFORE performing the join!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Drop one clever bonus line inside Q8 to earn immediate admiration: note that pushing Selection down inside the Natural Join — filtering John Smith from STUDENT before joining ENROLL — cuts the join input from thousands of rows down to literally one row, matching what a real SQL query optimizer does under the hood! That same equivalence rule works whenever the filter references attributes belonging strictly to one side of the join, proving why Relational Algebra matters directly for database performance engineering."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S12",
+      "title": "Complete Unit 2 One-Page Knowledge Map",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ALL 5 EPISODES OF UNIT 2 AT A GLANCE",
+        "left_title": "Topic Block",
+        "right_title": "One-Line Golden Rule",
+        "rows": [
+          {
+            "left": "Terms & Keys (EP01)",
+            "right": "Degree=cols, Card=rows; PK no NULL"
+          },
+          {
+            "left": "ER -> Table (EP02)",
+            "right": "1:N->N-side FK; Multi/M:N->new table"
+          },
+          {
+            "left": "Anomalies (EP02)",
+            "right": "Insert/Update/Delete -> Normalize!"
+          },
+          {
+            "left": "RA Ops (EP03)",
+            "right": "6 base: sigma, pi, rho, U, -, x"
+          },
+          {
+            "left": "TRC / DRC (EP04)",
+            "right": "Safe TRC == Safe DRC == Basic RA (Codd)"
+          },
+          {
+            "left": "University Q8 (EP05)",
+            "right": "Join bridge -> sigma -> pi; Diff=NOT IN"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Unit 2 Connects **Design -> Rules -> Query Math** Seamlessly",
+          "sub_points": [
+            "EP01-EP02: Build clean, anomaly-free relational tables",
+            "EP03: Procedural algebra (sigma, pi, rho, joins, /, gamma)",
+            "EP04-EP05: Declarative TRC/DRC + real 8M University queries"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Step back and appreciate how tightly all five videos of Unit 2 interlock into one single story. Videos 1 and 2 showed you how to turn Unit 1 ER diagrams into clean, anomaly-free relational tables protected by keys and integrity rules. Video 3 armed you with procedural Relational Algebra. Video 4 revealed declarative Tuple and Domain Relational Calculus plus Codd's completeness equivalence. And right here in Video 5 you applied every piece cleanly to a five-table University case study."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "High-Weight **Exam Frequency Order** (Revise First!)",
+          "sub_points": [
+            "1. Q8 (8M): Multi-table RA queries + NOT IN difference",
+            "2. Q5 (8M): 6 fundamental RA ops + Q4 (8M): TRC vs DRC",
+            "3. Q12 (10M): Anomalies + Q13 (4M): 4-key diff + 1M MCQs"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "When you sit down for last-night revision, prioritize strictly by marks weight! Drill the four Q8 University RA queries on blank paper first, then write the six fundamental RA operator table for Q5 and the TRC-versus-DRC comparison for Q4. Next review the three StudentDept anomalies for Q12 ten marks and the four-key matrix for Q13 four marks. Finish by skimming our one-mark cheat sheets and you are completely bulletproof."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "How Unit 2 Launches **Unit 3 (SQL) & Unit 4 (Normalization)**",
+          "sub_points": [
+            "RA + TRC directly translate into real SQL SELECT / JOIN / EXISTS",
+            "Design anomalies in EP02 motivate formal FDs, 3NF & BCNF",
+            "Master Unit 2 once -> Units 3 & 4 feel twice as easy!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Best part: every minute invested in Unit 2 pays double dividends later in the semester! Relational Algebra and TRC flow directly into hands-on SQL SELECT, JOIN, GROUP BY, and EXISTS queries in Unit 3 — and the insertion, update, and deletion anomalies you mastered in video 2 directly launch functional dependencies and BCNF normalization in Unit 4."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "Final Pause & Predict — Q8 (2025 · 8M) Quick Audit",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ALL 13 R2021 UNIT 2 PYQS COVERED!",
+        "left_title": "Episode",
+        "right_title": "Verified PYQs Covered",
+        "rows": [
+          {
+            "left": "EP01 (Terms & Keys)",
+            "right": "Q1 (1M), Q6 (1M), Q13 (4M)"
+          },
+          {
+            "left": "EP02 (Mapping & Anomalies)",
+            "right": "Q11 (1M), Q12 (10M)"
+          },
+          {
+            "left": "EP03 (Relational Algebra)",
+            "right": "Q2, Q3, Q5 (8M), Q9, Q10"
+          },
+          {
+            "left": "EP04 (TRC / DRC) + EP05 (Q8)",
+            "right": "Q4 (8M), Q7 (1M), Q8 (8M)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "8M",
+          "text": "Pause & Predict — **Q8 Query 4** ('NOT Enrolled')",
+          "sub_points": [
+            "Which operator finds students NOT in ENROLL?",
+            "Why must you project Ssn on both sides first?",
+            "Pause 2 seconds and speak the expression!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Final Pause and Predict check for all of Unit 2! In Q8 Query 4 — finding students NOT enrolled in any course — which Relational Algebra operator does the core subtraction, and why MUST you project Ssn on both sides before subtracting? Pause two seconds."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "8M",
+          "text": "Answer: **Set Difference (-)** + **Union Compatibility**",
+          "sub_points": [
+            "pi_Ssn(STUDENT) - pi_Ssn(ENROLL) enforces matching 1-col domain",
+            "Natural Join back with STUDENT and project Name!",
+            "Clean, 100% textbook-verified R2021 8M answer"
+          ],
+          "equation": "pi_Name( STUDENT |><| ( pi_Ssn(STUDENT) - pi_Ssn(ENROLL) ) )",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Spot on! Set Difference performs the subtraction, and projecting Ssn on both sides guarantees union compatibility so you never illegally subtract incompatible 4-column tables. Natural-joining back with STUDENT and projecting Name delivers the exact final names list."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "DONE",
+          "text": "Complete Coverage: **S1-S12 & All 13 R2021 PYQs!**",
+          "sub_points": [
+            "Zero skipped syllabus sessions · Zero fabricated PYQ years",
+            "Every table, symbol, mapping rule & query verified",
+            "Screenshot Board 7 for your exam-morning Unit 2 recap!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Every single session S1 through S12 and all thirteen verified R2021 past-year questions across Unit 2 of 21CSC205P are now 100% covered! Check our final one-page cheat sheet on board seven right now to grab your complete Unit 2 revision snapshot."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — Unit 2 Final Mastery Recap",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Unit 2 turns ER blueprints into key-protected relational tables and queries them via procedural RA or equivalent declarative safe TRC/DRC (Codd).",
+        "core_formula": "RA 6: sigma, pi, rho, U, -, x  |  Basic RA == Safe TRC == Safe DRC  |  1:N -> FK on N-side",
+        "mini_flow": [
+          "Terms & 5 Keys",
+          "7 Map Rules + Fix",
+          "RA Ops & Division",
+          "TRC, DRC & Q8"
+        ],
+        "top_exam_trap": "Always check union compatibility (same degree + domains) before U, n, or -, never forget BOOK_ADOPTION when joining COURSE & TEXTBOOK, and keep TRC/DRC queries safe."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 2 Final Cheat Sheet (EP05)**!",
+          "sub_points": [
+            "Q8: 2-table join (Q1), 3-table w/ BOOK_ADOPTION (Q2-Q3), Diff (Q4)",
+            "Codd's Completeness: Basic RA == Safe TRC == Safe DRC",
+            "Traps: sigma vs rho, union compatibility, FK on N-side"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Take one clean screenshot of your Unit 2 final cheat sheet! All four University Q8 queries, the six fundamental RA symbols, the seven ER-to-table mapping rules, the three anomalies, and Codd's Relational Completeness theorem sit cleanly right here for exam-morning review."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "DONE",
+          "text": "**Unit 2 Complete!** Ready for **Unit 3: SQL & Advanced Queries**",
+          "sub_points": [
+            "5 crisp videos covering S1-S12 & all 13 R2021 PYQs",
+            "Practice writing Q8 queries + Q12 anomalies once closed-book",
+            "See you in Unit 3 — you've officially mastered Relational Theory!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Congratulations on finishing Unit 2 of 21CSC205P Database Management Systems! Write out those four Q8 University queries and the three StudentDept anomalies once on blank paper before exam day, and you are guaranteed top marks. Great work staying consistent — see you in the next unit!"
+        }
+      ]
+    }
+  ]
+}

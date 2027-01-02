@@ -1,0 +1,96 @@
+{
+  "unit_title": "Relational DBMS & Languages",
+  "semester": "SEM4",
+  "subject_code": "21CSC205P",
+  "unit_tag": "U2",
+  "locked_high_model": "direct-author",
+  "used_model": "direct-author",
+  "official_syllabus_text": "S1: Relational Model Terminologies — Relation, Tuple, Attribute, Domain, Degree (Arity), and Cardinality\nS2: Keys Hierarchy & Integrity Constraints — Super key, Candidate key, Primary key, Alternate key, Foreign key, Entity Integrity, and Referential Integrity\nS3: ER-to-Relational Mapping Rules (Entities & Attributes) — Strong entity, Weak entity, Composite attribute flattening, and Multivalued attribute (separate table)\nS4: ER-to-Relational Mapping Rules (Relationships & EER) — 1:1, 1:N (FK on N-side), M:N (junction table), and Specialization/Generalization mapping\nS5: Design Issues & Pitfalls in Poorly Designed Relational Databases — Redundancy, Insertion anomaly, Update anomaly, Deletion anomaly, and Normalization fix\nS6: Relational Algebra Basics & Unary Fundamental Operators — Closure property, Selection (sigma), Projection (pi), and Rename (rho)\nS7: Binary Fundamental Relational Algebra Operators — Union, Set Difference, Cartesian Product, and Union Compatibility\nS8: Derived & Extended Relational Algebra Operators — Intersection, Theta Join, Natural Join, Division ('for ALL'), Outer Joins (Left/Right/Full), and Grouping/Aggregation (gamma)\nS9: Tuple Relational Calculus (TRC) — Declarative notation, tuple variables, existential and universal quantifiers, examples, and safety\nS10: Domain Relational Calculus (DRC) & Equivalence — Domain variables, examples, safe queries, Relational Algebra vs Calculus, and Codd's Relational Completeness\nS11: Case Study: University Schema Relational Algebra Queries (STUDENT, COURSE, ENROLL, BOOK_ADOPTION, TEXTBOOK)\nS12: Unit 2 Exam Traps, Operator Reference & Complete Recap",
+  "base_material_name": "mastery_notes.pdf",
+  "page_classifications": [],
+  "in_syllabus_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "out_of_syllabus_pages": [],
+  "syllabus_gaps": [],
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "Relational Model Terminologies, Keys & Integrity",
+      "pdf_pages": "Pages 2-3",
+      "in_syllabus_pages": [2, 3],
+      "scope_summary": "S1-S2: Relation, tuple, attribute, domain, degree, cardinality, Keys hierarchy (Super, Candidate, Primary, Alternate, Foreign), Entity & Referential Integrity, and PYQs (Q1, Q6, Q13 4M).",
+      "key_terms": ["tuple", "attribute", "domain", "degree", "cardinality", "Super key", "Candidate key", "Primary key", "Foreign key", "Entity Integrity", "Referential Integrity"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 02: ER-to-Relational Mapping & Design Anomalies",
+        "EP 03: Relational Algebra Operators & Joins",
+        "EP 04: TRC, DRC & Codd's Relational Completeness",
+        "EP 05: University RA Case Study & Unit 2 Recap"
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "ER-to-Relational Mapping & Design Anomalies (10M)",
+      "pdf_pages": "Pages 4-5",
+      "in_syllabus_pages": [4, 5],
+      "scope_summary": "S3-S5: All 7 ER-to-table mapping rules (strong, weak, multivalued -> 2 tables, 1:1, 1:N FK on N-side, M:N junction table, EER) plus Insertion, Update & Deletion anomalies and Normalization fix (Q11, Q12 10M).",
+      "key_terms": ["Strong entity", "Weak entity", "multivalued", "2 tables", "1:1", "1:N", "M:N", "junction table", "N-side", "Insertion anomaly", "Update anomaly", "Deletion anomaly", "Normalization"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Relational Terminologies, Keys & Integrity",
+        "EP 03: Relational Algebra Operators & Joins",
+        "EP 04: TRC, DRC & Codd's Relational Completeness",
+        "EP 05: University RA Case Study & Unit 2 Recap"
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Relational Algebra: 6 Fundamental, Derived & Outer Joins",
+      "pdf_pages": "Pages 6-8",
+      "in_syllabus_pages": [6, 7, 8],
+      "scope_summary": "S6-S8: Procedural RA closure property, 6 fundamental ops (sigma, pi, union, minus, cartesian product, rho), derived ops (intersection, theta/natural join, division), outer joins, and gamma aggregation (Q2, Q3, Q5 8M, Q9, Q10).",
+      "key_terms": ["procedural", "Selection", "Projection", "Rename", "Union", "Set Difference", "Cartesian Product", "union-compatible", "Intersection", "Natural Join", "Division", "Outer Join", "gamma"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Relational Terminologies, Keys & Integrity",
+        "EP 02: ER-to-Relational Mapping & Design Anomalies",
+        "EP 04: TRC, DRC & Codd's Relational Completeness",
+        "EP 05: University RA Case Study & Unit 2 Recap"
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "TRC, DRC & Codd's Relational Completeness (8M)",
+      "pdf_pages": "Pages 9-11",
+      "in_syllabus_pages": [9, 10, 11],
+      "scope_summary": "S9-S10: Tuple Relational Calculus (tuple variables, quantifiers, safety), Domain Relational Calculus (domain variables, examples), RA vs Calculus comparison, and Codd's Relational Completeness (Q4 8M, Q7).",
+      "key_terms": ["Tuple Relational Calculus", "TRC", "tuple variable", "quantifier", "Domain Relational Calculus", "DRC", "domain variable", "Codd"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Relational Terminologies, Keys & Integrity",
+        "EP 02: ER-to-Relational Mapping & Design Anomalies",
+        "EP 03: Relational Algebra Operators & Joins",
+        "EP 05: University RA Case Study & Unit 2 Recap"
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "University Schema RA Queries (8M) & Unit 2 Recap",
+      "pdf_pages": "Pages 12-15",
+      "in_syllabus_pages": [12, 13, 14, 15],
+      "scope_summary": "S11-S12: Step-by-step solutions to all 4 University RA queries (Q8 8M: John Smith W99, CS textbooks, BC Publishing, unenrolled students), Unit 2 exam traps, and full recap.",
+      "key_terms": ["John Smith", "W99", "BOOK_ADOPTION", "BC Publishing", "trap", "union compatibility", "Codd", "recap"],
+      "gap_topics": [],
+      "source": "pdf",
+      "forbidden_topics": [
+        "EP 01: Relational Terminologies, Keys & Integrity",
+        "EP 02: ER-to-Relational Mapping & Design Anomalies",
+        "EP 03: Relational Algebra Operators & Joins",
+        "EP 04: TRC, DRC & Codd's Relational Completeness"
+      ]
+    }
+  ]
+}

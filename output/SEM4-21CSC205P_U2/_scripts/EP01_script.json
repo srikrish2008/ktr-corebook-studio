@@ -1,0 +1,572 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "Relational Model Terminologies, Keys & Integrity",
+  "subtitle": "21CSC205P Unit 2 (S1-S2) · R2021 · Terms, Keys Hierarchy, Integrity & Q1, Q6, Q13 (4M)",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "From ER Blueprints to Exact 2-D Relational Tables",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "CONCEPTUAL ER TO RELATIONAL TABLES",
+        "nodes": [
+          {
+            "label": "Relation (Table)",
+            "sublabel": "Columns = Attributes",
+            "color": "cyan"
+          },
+          {
+            "label": "Tuples (Rows)",
+            "sublabel": "Values from Domains",
+            "color": "amber"
+          },
+          {
+            "label": "Keys & Rules",
+            "sublabel": "Entity + Ref. Integrity",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "stores",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "enforces",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **21CSC205P Unit 2**: Relational Model & Algebra",
+          "sub_points": [
+            "R2021 · SEM4 · Syllabus S1 & S2",
+            "Covers Q1 (2025 · 1M), Q6 (2025 · 1M) & Q13 (2024 · 4M)"
+          ],
+          "equation": "Relation R(A1, A2, ..., An)  =  Structured 2-D Table",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 2, Database Management Systems — Relational Model and Algebra, video 1 of 5, Regulation R2021. In Unit 1 we drew clean Entity-Relationship diagrams on paper. Now in Unit 2 we turn those blueprints into mathematical two-dimensional tables powered by keys, integrity rules, Relational Algebra, and Calculus. Today we nail every core relational vocabulary term, climb the complete keys hierarchy from Super Key to Foreign Key, and lock down both Entity and Referential Integrity."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why E. F. Codd Built Databases on **Mathematical Relations**",
+          "sub_points": [
+            "Rows hold unordered records; columns hold named atomic values",
+            "Zero physical pointers exposed to programmers or queries",
+            "Set theory gives exact, unambiguous query languages"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "When Edgar F. Codd proposed the relational model in nineteen seventy, he replaced fragile pointer graphs with the cleanest structure in mathematics: a relation, which programmers picture simply as a two-dimensional table. Because every table is mathematically a set of rows, row order does not matter, duplicate rows are forbidden conceptually, and every cell holds one atomic value from a legal domain. That rock-solid rigor is why SQL, Relational Algebra, and query optimizers work reliably at global scale."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Two Rules Separate **Formal Theory** from **Everyday SQL**",
+          "sub_points": [
+            "Exams use formal words: Relation, Tuple, Attribute, Domain",
+            "SQL apps say: Table, Row, Column, Data Type",
+            "Never swap Degree (columns) with Cardinality (rows)!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "One quick orientation saves silly mistakes across the entire semester: formal university exams speak in relational theory vocabulary, while SQL tools speak in spreadsheet words. Both describe the exact same table! A relation is a table, a tuple is a row, an attribute is a column, and a domain is the column's allowed data type. Master all six pairings right now on board two, because examiners sprinkle them freely into one-mark MCQs and four-mark short answers."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "Six Core Relational Model Terminologies (Q1 · 2025)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FORMAL TERM VS TABLE EQUIVALENT (S1)",
+        "left_title": "Relational Term (Exam Word)",
+        "right_title": "Table Equivalent & Meaning",
+        "rows": [
+          {
+            "left": "Relation",
+            "right": "Table (2-D collection of rows & cols)"
+          },
+          {
+            "left": "Tuple (Q1 · 2025)",
+            "right": "Row / Record (single entity instance)"
+          },
+          {
+            "left": "Attribute",
+            "right": "Column / Field (named property)"
+          },
+          {
+            "left": "Domain",
+            "right": "Data Type / allowed atomic values"
+          },
+          {
+            "left": "Degree (Arity)",
+            "right": "Number of Columns in schema"
+          },
+          {
+            "left": "Cardinality",
+            "right": "Number of Rows at current instant"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Relation**, **Tuple** (Q1!) & **Attribute**",
+          "sub_points": [
+            "Relation = entire table (e.g., STUDENT table)",
+            "Tuple = ONE horizontal row / record (order is irrelevant!)",
+            "Attribute = ONE named vertical column (RollNo, Name, Dept)"
+          ],
+          "equation": "Example: STUDENT(RollNo, Name, Dept, GPA)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down the first three core definitions from session S1. First, a Relation is the whole two-dimensional table — for example, STUDENT. Second, a Tuple — directly answering Q1 from 2025 — is a single row or record representing one specific entity instance, such as RollNo 101, Priya, CSE, 9.1. Remember that in pure relational theory, tuple order carries zero meaning. Third, an Attribute is a named column or property characterizing the relation, such as RollNo, Name, Dept, or GPA."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Domain**: Valid **Atomic** Values for an Attribute",
+          "sub_points": [
+            "Specifies data type + legal range (e.g., GPA in 0.0 to 10.0)",
+            "Values must be atomic (indivisible) — First Normal Form root",
+            "Domain constraint rejects illegal values like GPA = 15.2"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Fourth is Domain: the set of valid, indivisible atomic values permitted for a given attribute. Think of a column's data type paired with its exact real-world boundaries — for instance, Semester must be an integer between one and eight, Gender may come from a fixed code list, and Date of Birth must be a valid calendar date. Every tuple's entry in that column must draw strictly from its domain, rejecting nonsense entries before they pollute the table."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**Degree (Arity)** = Columns  vs  **Cardinality** = Rows",
+          "sub_points": [
+            "STUDENT(RollNo, Name, Dept, GPA) has Degree = 4",
+            "If 500 students are stored today, Cardinality = 500",
+            "Mnemonic: 'D'egree -> schema (rarely changes); 'C'ardinality -> row count"
+          ],
+          "equation": "Degree = |Attributes| (Columns)   |   Cardinality = |Tuples| (Rows)",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Now avoid the number-one confusion inside session S1: swapping Degree and Cardinality! Degree, also called Arity, is the number of attributes — columns — in the table schema. If STUDENT has RollNo, Name, Dept, and GPA, its degree is four, and that stays constant until you run ALTER TABLE. Cardinality is the number of tuples — rows — currently inside the table. Enroll one new student and cardinality jumps from five hundred to five hundred one while degree stays four. Lock that pair tight!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S2",
+      "title": "Keys Hierarchy: Super, Candidate, Primary & Alternate",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "KEYS NARROWING FUNNEL (UNIQUENESS -> MINIMALITY -> CHOSEN)",
+        "segments": [
+          {
+            "label": "Super Key",
+            "color": "amber"
+          },
+          {
+            "label": "Candidate Key",
+            "color": "cyan"
+          },
+          {
+            "label": "Primary Key",
+            "color": "green"
+          },
+          {
+            "label": "Alternate Key",
+            "color": "red"
+          }
+        ],
+        "result_label": "Unique (extras OK) -> Minimal -> Chosen 1 -> Rest"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Super Key**: Any Set Uniquely Identifying Every Row",
+          "sub_points": [
+            "Extra redundant attributes ARE allowed inside a super key",
+            "If RollNo is unique, then RollNo, Name and RollNo, Dept are Super Keys",
+            "Every table has at least one super key (all columns combined)"
+          ],
+          "equation": "Super Key  =  Candidate Key  +  (zero or more extra attributes)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now climb the keys hierarchy from session S2 — essential for Q6, Q13, and every normalization problem in Unit 4. At the widest level sits a Super Key: any attribute or combination of attributes whose values uniquely identify every tuple in the relation. Redundant extras are completely legal! In STUDENT, RollNo alone identifies each student, so adding Name or Dept gives RollNo comma Name, which still identifies each student uniquely — making it a valid Super Key even though Name is unnecessary."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Candidate Key**: A **Minimal** Super Key (Zero Fat!)",
+          "sub_points": [
+            "Drop ANY single attribute and uniqueness immediately breaks!",
+            "Example: RollNo, Email, and AadhaarNo are each Candidate Keys",
+            "A table can hold MULTIPLE candidate keys at the same time"
+          ],
+          "equation": "Candidate Key  =  Minimal Super Key (no redundant attributes)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Shrink a super key down until nothing redundant remains and you get a Candidate Key — defined in one crisp phrase as a minimal super key. Check the minimality test: delete any attribute from a candidate key and the remaining subset stops identifying rows uniquely. A real student table can have several candidate keys simultaneously: RollNo alone, unique Email alone, and government Aadhaar number alone are all minimal super keys, while RollNo combined with Email fails minimality and is merely a super key."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Primary Key** (Chosen 1) vs **Alternate Keys** (Rest)",
+          "sub_points": [
+            "Primary Key (Q6 · 2025): ONE candidate key picked as main ID",
+            "Pick short, numeric, rarely changing keys (e.g., RollNo, NOT Email)",
+            "Alternate Keys: all remaining candidate keys NOT chosen as PK"
+          ],
+          "equation": "All Candidate Keys  =  Primary Key  +  Alternate Keys",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "From the pool of candidate keys, the database designer elects exactly ONE to serve as the Primary Key — directly answering Q6 from 2025. Good designers pick a candidate key that is short, stable, and rarely updated — like RollNo or EmpID rather than an email address or phone number that users change. Every other candidate key that was NOT picked becomes an Alternate Key, also enforced as UNIQUE NOT NULL in SQL so duplicates never sneak in."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S2",
+      "title": "Foreign Key, NULL Rules & Both Integrity Constraints",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ENTITY VS REFERENTIAL INTEGRITY",
+        "left_title": "Entity Integrity (Primary Key)",
+        "right_title": "Referential Integrity (Foreign Key)",
+        "rows": [
+          {
+            "left": "Applies to Primary Key columns",
+            "right": "Applies to Foreign Key columns"
+          },
+          {
+            "left": "NO attribute of PK may be NULL",
+            "right": "FK may be NULL (unless NOT NULL)"
+          },
+          {
+            "left": "Prevents anonymous, duplicate rows",
+            "right": "Prevents orphan / dangling references"
+          },
+          {
+            "left": "Checked inside a single table",
+            "right": "Links Child FK -> Parent PK"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Foreign Key (FK)**: The Glue Connecting Two Tables",
+          "sub_points": [
+            "Column(s) in Child table referencing PK of Parent table",
+            "Example: STUDENT.DeptID references DEPARTMENT.DeptID",
+            "Duplicates & NULLs ARE allowed in a Foreign Key!"
+          ],
+          "equation": "Child(DeptID FK)  ----references---->  Parent(DeptID PK)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now add the fifth key type: the Foreign Key. A foreign key is an attribute — or set of attributes — in one table, called the referencing or child table, whose values point directly to the primary key of another table, called the referenced or parent table. For instance, DeptID inside STUDENT references DeptID inside DEPARTMENT. Unlike a primary key, a foreign key happily allows repeated values — hundreds of students share CSE — and may even hold NULL when a link is optional, like an undeclared freshman."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Entity Integrity**: Primary Key Can **NEVER Be NULL!**",
+          "sub_points": [
+            "Rule: no attribute inside a PK (even composite PK) may be NULL",
+            "Why? NULL means unknown — cannot uniquely identify a tuple!",
+            "SQL enforces automatically via PRIMARY KEY declaration"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Two golden integrity laws protect relational data accuracy. First is Entity Integrity: NO attribute that is part of a table's Primary Key may ever contain a NULL value! Even if a primary key is composite — say RollNo plus CourseID inside ENROLL — neither RollNo nor CourseID may be NULL. Why? Because NULL signifies an unknown or missing value, and if a row's identity is unknown you can no longer distinguish it cleanly from every other entity in the table."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Referential Integrity**: No Orphan Foreign Key Values!",
+          "sub_points": [
+            "Every non-null FK must match an existing Parent PK value",
+            "Blocks inserting STUDENT with DeptID='D99' if D99 doesn't exist",
+            "Parent delete options: RESTRICT, CASCADE, or SET NULL"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Second is Referential Integrity: every non-null foreign key value in a child table must match an actual existing primary key value in the referenced parent table. You cannot enroll a student into department D99 if department D99 does not exist! And if someone tries deleting a parent department that still owns students, the DBMS reacts cleanly according to your policy: RESTRICT blocks the delete, CASCADE removes dependent child rows too, or SET NULL resets their foreign key safely to NULL."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S2",
+      "title": "Complete 5-Key Matrix (NULLs, Uniqueness & Count)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "KEYS QUICK COMPARISON MATRIX (Q13 · 4M)",
+        "left_title": "Key Type",
+        "right_title": "Minimal? · NULL? · Count/Table",
+        "rows": [
+          {
+            "left": "Super Key",
+            "right": "No (extras OK) · NULL possible · >= 1"
+          },
+          {
+            "left": "Candidate Key",
+            "right": "YES (minimal) · NULL possible · >= 1"
+          },
+          {
+            "left": "Primary Key",
+            "right": "YES (minimal) · NO NULL! · Exact 1"
+          },
+          {
+            "left": "Alternate Key",
+            "right": "YES (minimal) · NULL possible · >= 0"
+          },
+          {
+            "left": "Foreign Key",
+            "right": "N/A (ref PK) · NULL & dupes OK · >= 0"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Quick Worked Example: **Find Every Key on EMPLOYEE**",
+          "sub_points": [
+            "EMPLOYEE(EmpID, Email, PAN, Name, DeptID)",
+            "Candidate Keys: EmpID, Email, PAN (each minimal & unique)",
+            "Choose Primary Key = EmpID -> Alternate Keys = Email, PAN"
+          ],
+          "equation": "Super Keys include: (EmpID, Name), (EmpID, Email), (PAN, DeptID), ...",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Test all five definitions on one crisp concrete table: EMPLOYEE with EmpID, Email, PAN, Name, and DeptID. EmpID alone is unique, Email alone is unique, and PAN alone is unique — so those three single attributes are the Candidate Keys. Any larger subset containing at least one of them, like EmpID plus Name or Email plus DeptID, is a Super Key. Pick EmpID as the Primary Key because it is short and permanent; automatically Email and PAN become Alternate Keys, while DeptID serves as the Foreign Key referencing DEPARTMENT."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Every PK Is a Candidate & Super Key!**",
+          "sub_points": [
+            "Strict subset chain: Primary Key <= Candidate Key <= Super Key",
+            "Reverse is FALSE: a Super Key need NOT be minimal!",
+            "A table may have ONLY ONE Primary Key (possibly composite)"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize the one-line subset relationship to crush tricky MCQ phrasing: every Primary Key is a Candidate Key, and every Candidate Key is a Super Key — never the reverse! Also beware one common misconception: saying 'a table has only one primary key' means one primary key CONSTRAINT — that single primary key may still be a composite key made of two or more columns together, such as RollNo plus CourseID inside an enrollment junction table."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why **Surrogate Keys** Win Over Natural Keys in Practice",
+          "sub_points": [
+            "Natural key (Email, Phone) comes from real-world domain",
+            "Users change emails/phones -> painful FK cascades!",
+            "Surrogate key (auto-increment EmpID) stays short & immutable"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "That explains the wording of Q6 from 2025: designers pick the candidate key that is 'rarely changed' as the principal row identifier. In production databases, teams often choose a compact surrogate integer key like EmpID instead of a natural key like Email. Why? Because if an employee changes email addresses, you only update one non-key column instead of cascading updates across twenty child tables referencing it via foreign keys."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q1, Q6, Q13 · 4M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U2 · EP01)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Answer",
+        "rows": [
+          {
+            "left": "Q1 (2025 · 1M): Each row called?",
+            "right": "Tuple (record)"
+          },
+          {
+            "left": "Q6 (2025 · 1M): Principal ID key?",
+            "right": "Primary key"
+          },
+          {
+            "left": "Q13 (2024 · 4M): Diff 4 keys",
+            "right": "Def + Minimal/NULL + EMPLOYEE ex."
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q1 (2025)** & **Q6 (2025)**",
+          "sub_points": [
+            "Q1: Each row in a relational table is called a ___?",
+            "Q6: Candidate key chosen as principal row ID is?",
+            "Bonus: Degree = columns or rows?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and verify both 2025 one-mark questions plus our bonus trap! Q1: each row in a relational table is called a what? Q6: which candidate key is chosen by the designer as the principal row identifier that rarely changes? And bonus: does Degree count columns or rows? Pause two seconds and lock all three."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **Tuple**, **Primary key**, **Columns**",
+          "sub_points": [
+            "Q1 -> Tuple (rows are tuples; columns are attributes)",
+            "Q6 -> Primary key (entity integrity forbids NULLs)",
+            "Bonus -> Degree = number of COLUMNS; Cardinality = ROWS"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Clean sweep! Q1 is Tuple, Q6 is Primary key, and Degree counts columns while Cardinality counts rows. Notice how pairing every formal definition with its table equivalent makes these marks completely automatic."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "4M",
+          "text": "**Q13 (2024 · 4M)**: 4-Key Comparison Table Blueprint",
+          "sub_points": [
+            "Draw 4 rows: Super, Candidate, Primary, Foreign Key",
+            "Columns: Definition | Minimal? | NULL Allowed? | Example",
+            "Mention Entity Integrity (PK) & Referential Integrity (FK)!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For Q13 from 2024 — differentiate Super key, Candidate key, Primary key, and Foreign key for four marks — spend three minutes writing a crisp four-row table with four columns: Definition, Minimality, NULL Allowed, and Example using STUDENT and DEPARTMENT. Add two tiny closing lines naming Entity Integrity for Primary Keys and Referential Integrity for Foreign Keys, and you walk away with a guaranteed four out of four."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — Relational Terms, Keys & Integrity",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A relation is a mathematical 2-D table of named attributes (columns) drawing atomic domain values across unordered tuples (rows).",
+        "core_formula": "PK (subset of) Candidate Key (subset of) Super Key   |   Degree = cols, Cardinality = rows",
+        "mini_flow": [
+          "6 Core Terms",
+          "Super -> Candidate",
+          "Primary & Alternate",
+          "FK & Integrity"
+        ],
+        "top_exam_trap": "Entity Integrity forbids ANY NULL inside a Primary Key (even composite PK). Foreign Keys DO allow NULLs and duplicates unless NOT NULL is added."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 2 · EP01 Cheat Sheet**!",
+          "sub_points": [
+            "Tuple=Row · Attribute=Col · Degree=Cols · Cardinality=Rows",
+            "Super -> Minimal Candidate -> 1 Primary (+ Alternates) + FK",
+            "Entity Integrity: PK != NULL | Referential Integrity: FK in Parent PK"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Capture this cheat sheet to keep all Unit 2 foundations locked in one frame. Formal terms pair cleanly with SQL tables, Degree counts columns while Cardinality counts rows, and the keys funnel moves cleanly from Super Key to minimal Candidate Key to Primary Key plus Alternate Keys, bridged across tables by Foreign Keys under Entity and Referential Integrity."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 2 of 5** — 7 ER-to-Table Rules & Anomalies (10M)",
+          "sub_points": [
+            "Strong, weak, multivalued -> 2 tables (Q11 2022 1M!)",
+            "1:1, 1:N (FK on N-side!), M:N junction table & EER",
+            "Insertion, Update & Deletion anomalies (Q12 2022 10M!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 2 of 5, we learn all seven exact rules that turn any Unit 1 ER diagram into relational tables — including why a strong entity with one multivalued attribute creates two tables — and tackle the ten-mark database design pitfalls question covering insertion, update, and deletion anomalies. See you in the next video."
+        }
+      ]
+    }
+  ]
+}

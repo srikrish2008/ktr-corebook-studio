@@ -1,0 +1,12 @@
+S1 (L): File Processing System vs DBMS — seven critical drawbacks of flat file systems (redundancy & inconsistency, difficulty accessing data, data isolation, integrity constraints, atomicity of updates, concurrent access, security)
+S2 (L): Core database terminologies — Database, Metadata ('data about data'), Schema vs Instance, Data Dictionary (system catalog)
+S3 (L): Database users (Naive users, Application programmers, Sophisticated users) and Database Administrator (DBA) responsibilities
+S4 (L): ANSI/SPARC 3-Schema Architecture (External/View, Conceptual/Logical, Internal/Physical levels) and Physical vs Logical Data Independence
+S5 (L): DBMS System Architecture components — Query Processor (DDL interpreter, DML compiler, query evaluation engine), Storage Manager (Authorization/Integrity, Transaction, File, Buffer managers), Disk Storage (Data files, Data dictionary, Indices, Statistical data)
+S6 (L): Traditional Database Data Models — Hierarchical, Network, Relational, and Entity-Relationship (structure, advantages, limitations)
+S7 (L): Modern Database Data Models — Object-Oriented and NoSQL (Document, Key-Value, Column, Graph) compared against Relational
+S8 (L): ER Diagram Basics & Chen Notation — Strong entity set, Weak entity set (discriminator, identifying relationship, total participation), and Relationship sets
+S9 (L): Types of Attributes (Simple, Composite, Single-valued, Multivalued, Derived, Key), Mapping Cardinalities (1:1, 1:N, N:1, M:N), Total vs Partial Participation, and Descriptive attributes on M:N relationships
+S10 (L): Extended ER (EER) Features — Specialization (top-down), Generalization (bottom-up), Disjoint vs Overlapping, Total vs Partial constraints, Attribute Inheritance, and Banking examples
+S11 (L): ER Case Studies — University Database ER Design and Banking System ER Design
+S12 (L): Exam ER Modeling Case Studies & Unit 1 Checklist — Bus Ticketing System (Passenger, Bus, Route), TV Reality Shows (Show, Producer, Television, User), ER traps and notation recap

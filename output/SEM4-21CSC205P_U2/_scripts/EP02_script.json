@@ -1,0 +1,548 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "ER-to-Relational Mapping & Design Anomalies (10M)",
+  "subtitle": "21CSC205P Unit 2 (S3-S5) · R2021 · 7 Mapping Rules, Q11 (2022 1M) & Q12 (2022 10M)",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Seven Exact Rules That Turn Any ER Diagram into SQL Tables",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "7-RULE ER TO RELATIONAL PIPELINE",
+        "segments": [
+          {
+            "label": "1-3: Entities & Multi",
+            "color": "cyan"
+          },
+          {
+            "label": "4-5: 1:1 & 1:N FKs",
+            "color": "amber"
+          },
+          {
+            "label": "6: M:N Junction",
+            "color": "green"
+          },
+          {
+            "label": "7: EER / ISA",
+            "color": "red"
+          }
+        ],
+        "result_label": "Mechanical, Zero-Guesswork Table Conversion"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 2 of 5**: ER Mapping & Design Pitfalls",
+          "sub_points": [
+            "21CSC205P Unit 2 · R2021 · Syllabus S3, S4 & S5",
+            "Covers Q11 (2022 · 1M) & Q12 (2022 · 10M Anomalies!)"
+          ],
+          "equation": "ER Diagram (Conceptual)  --->  7 Rules  --->  Relational Schema",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 2, video 2 of 5, Regulation R2021. Suppose an examiner hands you a sprawling ER diagram with weak entities, multivalued phone numbers, one-to-many links, many-to-many diamonds, and an ISA hierarchy — and asks how many relational tables you need. Follow the seven exact mapping rules in this lesson and you will never guess again. Then we expose the three fatal design anomalies — insertion, update, and deletion — to nail Q12 for a full ten marks."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Two Questions Every Mapping Step Answers",
+          "sub_points": [
+            "1. Does this ER construct create a NEW table or reuse one?",
+            "2. What is the exact PRIMARY KEY and FOREIGN KEY of each table?",
+            "Master Rules 1-7 in order: Entities -> Multi -> Links -> EER"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Treat ER-to-relational mapping like a clean compiler pass! Run rules one through seven in strict sequence: strong entities first, weak entities second, multivalued attributes third, then one-to-one, one-to-many, many-to-many relationships, and finally EER specialization hierarchies. At every single step, check two things: do we spawn a brand-new table, and which columns become primary and foreign keys?"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Why Relational Tables **Forbid Multivalued Cells**",
+          "sub_points": [
+            "Packing '98401..., 94441...' in one cell breaks atomicity",
+            "Makes SQL filtering, indexing, and updates painful",
+            "Rule 3 fixes it cleanly with a separate child table!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Before jumping into the table rules, remember the core relational promise from video 1: every cell holds ONE atomic value. You cannot stuff three comma-separated phone numbers inside one Phone column, and you cannot glue a list of enrolled courses inside a Student row. That atomicity requirement explains exactly why multivalued attributes and many-to-many relationships always force brand-new tables."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S3",
+      "title": "Rules 1–3: Strong Entity, Weak Entity & Multivalued Attr.",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ER-TO-TABLE MAPPING: RULES 1 TO 3 (S3)",
+        "left_title": "ER Construct",
+        "right_title": "Relational Table Conversion Rule",
+        "rows": [
+          {
+            "left": "1. Strong Entity",
+            "right": "New table w/ simple attrs; flatten composite; PK = key"
+          },
+          {
+            "left": "2. Weak Entity",
+            "right": "New table: OwnerPK (FK) + PartialKey = Composite PK"
+          },
+          {
+            "left": "3. Multivalued Attr.",
+            "right": "NEW table: (OwnerPK FK, multi_attr) — Composite PK!"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Rule 1 — Strong Entity** (Flatten Composite Attributes!)",
+          "sub_points": [
+            "Create 1 table with all simple attributes; PK = underlined key",
+            "Composite Name(F, M, L) flattens into 3 cols: First, Mid, Last",
+            "Skip derived attrs like Age (compute on demand from DOB!)"
+          ],
+          "equation": "STUDENT(Sid PK, First, Mid, Last, DOB)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Rule 1 handles every strong entity set. Create one table containing all of its simple atomic attributes, and make its underlined ER key the Primary Key. If an attribute is composite — like Name split into First, Mid, and Last — flatten out only its leaf sub-components as separate columns! Do not include derived attributes like Age as stored columns unless performance explicitly demands it, because Age can always be calculated cleanly from DOB."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Rule 2 — Weak Entity**: Composite Primary Key!",
+          "sub_points": [
+            "Create 1 table containing all weak entity simple attributes",
+            "Include owner strong entity's PK as a Foreign Key column",
+            "PK = (OwnerPK + Weak Partial Key / Discriminator)"
+          ],
+          "equation": "PAYMENT(LoanNo FK, PayNo, Date, Amt)  ->  PK = (LoanNo, PayNo)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Rule 2 handles every weak entity set. Create a dedicated table with all simple attributes of the weak entity, then pull in the Primary Key of its identifying owner strong entity as a Foreign Key. Together, the owner key plus the weak entity's partial key form the composite Primary Key! In our Banking example, PAYMENT gets LoanNo as foreign key plus PayNo as partial key, giving composite primary key (LoanNo, PayNo) along with Date and Amt."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Rule 3 — Multivalued Attr.** Creates **1 Extra Table** (Q11!)",
+          "sub_points": [
+            "Create NEW table: (OwnerPK FK, multi_value_col)",
+            "Primary Key = BOTH columns combined (no duplicate pairs!)",
+            "Q11 (2022 · 1M): 1 strong entity + 1 multivalued = 2 tables!"
+          ],
+          "equation": "PASSENGER(pid PK, gender)  +  PASSENGER_PHONE(pid FK, phone_no)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Rule 3 is a guaranteed MCQ favorite — Q11 from 2022! For EVERY multivalued attribute, create a brand-new separate table holding only two columns: the owner's primary key as a foreign key, and the multivalued attribute itself. Their combination becomes the composite primary key so the same passenger never stores the same phone twice. Count the tables: PASSENGER itself plus PASSENGER_PHONE equals EXACTLY 2 tables for one strong entity carrying one multivalued attribute!"
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S4",
+      "title": "Rules 4–7: 1:1, 1:N, M:N Relationships & EER Mapping",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ER-TO-TABLE MAPPING: RULES 4 TO 7 (S4)",
+        "left_title": "Relationship / EER",
+        "right_title": "Exact Table & FK Placement",
+        "rows": [
+          {
+            "left": "4. 1 : 1 Relationship",
+            "right": "Put PK as FK on total-participation side"
+          },
+          {
+            "left": "5. 1 : N Relationship",
+            "right": "Put '1'-side PK as FK inside 'N'-side table!"
+          },
+          {
+            "left": "6. M : N Relationship",
+            "right": "NEW junction table: (PK1 FK, PK2 FK, desc attrs)"
+          },
+          {
+            "left": "7. EER / Specialization",
+            "right": "Super + subclass tables sharing PK (or 1 wide table)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Rule 4 (1:1)** & **Rule 5 (1:N — FK on N-Side!)**",
+          "sub_points": [
+            "1:1: no extra table — place PK as FK in total-participation side (fewer NULLs)",
+            "1:N: NO extra table — place '1'-side PK as FK inside 'N'-side table!",
+            "Example: DEPT (1) offers COURSE (N) -> add DeptID FK in COURSE"
+          ],
+          "equation": "COURSE(Ccode PK, Title, Credits, DeptID FK)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Rules 4 and 5 create ZERO extra tables! For a 1:1 relationship, pick the entity with total participation and embed the other entity's primary key as a foreign key there — that avoids piles of NULL cells. For a 1:N relationship, remember the golden law: place the primary key of the '1'-side as a foreign key inside the 'N'-side table! Because one Department offers many Courses, put DeptID inside COURSE. Never put CourseID inside DEPT, because one department cannot cram fifty course IDs into one cell!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Rule 6 — M:N Relationship**: Always a **NEW Junction Table**",
+          "sub_points": [
+            "Cannot embed FK cleanly on either side without multivalued cells",
+            "Create NEW table with (PK1 FK, PK2 FK, descriptive attrs)",
+            "Example: ENROLLS(Sid FK, Ccode FK, Grade) -> PK=(Sid, Ccode)"
+          ],
+          "equation": "RATES(username FK, show_name FK, rating)  ->  PK = (username, show_name)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Rule 6 covers every M:N relationship — and it ALWAYS requires a brand-new junction table, also called a bridge or associative table. Take both participating entities' primary keys, combine them as foreign keys forming the composite primary key, and drop any descriptive attributes from the diamond right alongside them! So Student enrolls in Course with Grade becomes ENROLLS(Sid, Ccode, Grade). And TV Reality Show's User rates Show becomes RATES(username, show_name, rating)."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Rule 7 — EER / Specialization**: Shared PK Tables",
+          "sub_points": [
+            "Cleanest option: Superclass table + 1 table per Subclass",
+            "All subclass tables share the superclass PK (also as FK!)",
+            "Alt option for disjoint total: single wide table w/ NULLs or type flag"
+          ],
+          "equation": "ACCOUNT(AccNo PK, Bal) | SAVINGS(AccNo PK/FK, Rate) | CURRENT(AccNo PK/FK, Limit)",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Finally, Rule 7 maps Extended ER specialization and generalization hierarchies. The cleanest, most general method creates one superclass table holding the shared attributes and primary key, plus one table per subclass holding only its specialized attributes and inheriting the exact same primary key as both PK and FK. For Banking: ACCOUNT stores AccNo and Balance, SAVINGS stores AccNo and InterestRate, and CURRENT stores AccNo and OverdraftLimit. Alternatively, small disjoint hierarchies can merge into one single table with a type column and optional NULLs."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S5",
+      "title": "Design Pitfalls: The Giant Bad Table (Q12 · 2022 10M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "WHY ONE GIANT TABLE FAILS (STUDENTDEPT)",
+        "left_title": "Good Table Design",
+        "right_title": "Poor Design: StudentDept(...)",
+        "rows": [
+          {
+            "left": "STUDENT(Sid, Sname, Did FK)",
+            "right": "STUDENTDEPT(Sid, Sname, Did, Dname, HOD)"
+          },
+          {
+            "left": "DEPT(Did, Dname, HOD)",
+            "right": "CSE + HOD repeated 500 times!"
+          },
+          {
+            "left": "1 fact stored in 1 place",
+            "right": "Redundancy spawns 3 fatal anomalies"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "What Happens When You **Mash Two Entities Into 1 Table**?",
+          "sub_points": [
+            "Bad schema: StudentDept(Sid, Sname, Did, Dname, HOD)",
+            "Student facts + Department facts jammed into every row!",
+            "CSE department name & HOD duplicated across 500 rows"
+          ],
+          "equation": "Redundancy  --->  Insertion, Update & Deletion Anomalies",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now turn to Q12 from 2022 — a huge ten-mark classic! What goes wrong when an inexperienced designer skips ER modeling and jams unrelated facts inside one giant table like StudentDept with Sid, Sname, Did, Dname, and HOD? Imagine five hundred Computer Science students: the exact same department name 'CSE' and the exact same HOD name repeat five hundred times! That massive uncontrolled redundancy triggers three fatal bugs called anomalies."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pitfall 1: **Insertion Anomaly** (Can't Save Valid Data!)",
+          "sub_points": [
+            "Suppose university opens a brand-new 'AI & DS' department",
+            "Zero students enrolled yet -> Sid is NULL!",
+            "Entity Integrity blocks NULL PK -> CANNOT insert the department!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Anomaly one is the Insertion Anomaly — being unable to record a completely valid fact without fabricating another unrelated fact. Suppose the university launches a brand-new AI and Data Science department, appoints an HOD, and announces admissions next month. Zero students have enrolled yet, so Sid is NULL. Because Sid is the Primary Key of StudentDept, Entity Integrity forbids inserting a row with a NULL primary key — forcing you to either leave the new department unrecorded or invent a fake dummy student!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Pitfalls 2 & 3: **Update** & **Deletion Anomalies**",
+          "sub_points": [
+            "Update Anomaly: changing CSE's HOD touches 500 rows (miss 1 = corrupt!)",
+            "Deletion Anomaly: deleting last student wipes out the whole DEPT!",
+            "All 3 stem directly from mixing unrelated themes in one relation"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Anomaly two is the Update Anomaly. When CSE appoints a new HOD, the database must rewrite all five hundred student rows simultaneously. If a crash or careless script updates only four hundred ninety-nine rows, the database now contradicts itself — two different HODs claim CSE! Anomaly three is the Deletion Anomaly. If a tiny honors department currently holds only one student and that student graduates or drops out, deleting that student row accidentally erases the entire department record — its ID, name, and HOD vanish forever!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S5",
+      "title": "Rectifying Poor Design: Decomposition & Normalization",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "HOW NORMALIZATION FIXES ALL 3 ANOMALIES",
+        "nodes": [
+          {
+            "label": "Bad Wide Table",
+            "sublabel": "StudentDept (3 anomalies)",
+            "color": "red"
+          },
+          {
+            "label": "Decompose (Norm.)",
+            "sublabel": "Lossless + FD-preserving",
+            "color": "amber"
+          },
+          {
+            "label": "Clean Tables",
+            "sublabel": "STUDENT + DEPT (FK link)",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "1NF-BCNF",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "verified",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "The Fix: **Normalization** Splits One Bad Table Cleanly",
+          "sub_points": [
+            "STUDENT(Sid PK, Sname, Did FK)",
+            "DEPT(Did PK, Dname, HOD)",
+            "One theme per table — zero duplicated department facts!"
+          ],
+          "equation": "StudentDept  --->  STUDENT(Sid, Sname, Did)  +  DEPT(Did, Dname, HOD)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "How do we rectify every single anomaly for full marks in Q12? Through Decomposition and Normalization, which you will dive deep into during Unit 4! Simply separate distinct entities into their own crisp tables linked by a Foreign Key: STUDENT stores Sid, Sname, and Did as FK; DEPT stores Did, Dname, and HOD. Watch all three anomalies evaporate instantly!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Verify **All 3 Anomalies Disappear** After Splitting",
+          "sub_points": [
+            "Insert AI & DS into DEPT even with zero students -> WORKS!",
+            "Change CSE's HOD in EXACTLY 1 row inside DEPT -> ZERO drift!",
+            "Delete the last student in STUDENT -> DEPT record stays 100% safe!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Test all three operations on the split schema! Want to add a new AI and DS department before admissions open? Insert straight into DEPT — no student needed. Want to update CSE's HOD? Edit literally ONE row inside DEPT instead of five hundred, making inconsistency mathematically impossible. Want to delete the final graduating student in a department? Delete from STUDENT, and the DEPT row sits completely untouched!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Two Rules of **Safe Decomposition** (Bonus 10M Depth!)",
+          "sub_points": [
+            "1. Lossless-Join: joining split tables recovers exact original rows",
+            "2. Dependency-Preserving: business rules stay checkable per table",
+            "Plus: eliminate NULL-heavy columns & enforce PK/FK constraints"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Drop two bonus phrases in your ten-mark conclusion to impress the grader: every good decomposition must be lossless-join — meaning rejoining STUDENT and DEPT reconstructs the exact original rows without inventing fake spurious tuples — and dependency-preserving, meaning functional rules remain checkable inside individual tables without expensive cross-table joins. Mention 1NF, 2NF, 3NF, and BCNF as the formal normalization ladder that guides those splits."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q11 & Q12 · 10M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U2 · EP02)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Answer",
+        "rows": [
+          {
+            "left": "Q11 (2022 · 1M): Strong + 1 multi",
+            "right": "2 tables (Entity + Attr table)"
+          },
+          {
+            "left": "Q12 (2022 · 10M): DB pitfalls & fix",
+            "right": "Bad table + 3 anomalies + norm. fix"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q11 (2022 · 1M)** Table Count",
+          "sub_points": [
+            "1 strong entity set + 1 multivalued attribute = how many tables?",
+            "Bonus: in 1:N, does FK go on the 1-side or N-side?",
+            "Pause 2 seconds and lock both!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and test both high-yield rules right now! Q11 from 2022: converting a strong entity set with one multivalued attribute into relational tables creates how many tables? And bonus check: in a one-to-many relationship, which side receives the foreign key — the one-side or the N-side? Take two seconds."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **2 Tables** & **N-Side** (Always!)",
+          "sub_points": [
+            "Q11 -> 2 tables: StrongEntity(PK, ...) + MultiAttr(PK FK, attr)",
+            "Rule 5 -> Put the '1'-side PK as FK inside the 'N'-side table!",
+            "Think: 1 Dept -> many Courses, so DeptID FK sits in COURSE"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Perfect! Q11 is exactly 2 tables — one for the strong entity and one dedicated table for the multivalued attribute using a composite primary key. And in any 1:N relationship, the foreign key ALWAYS lives inside the N-side table pointing back to the 1-side primary key."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "10M",
+          "text": "**Q12 (2022 · 10M)** Step-by-Step Scoring Blueprint",
+          "sub_points": [
+            "1. Draw tiny sample bad table StudentDept (4 rows, 2 depts)",
+            "2. Explain Redundancy + Insertion, Update & Deletion w/ examples",
+            "3. Fix via Decomposition (STUDENT + DEPT) & lossless/FD-preserving!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "To score a spotless ten out of ten on Q12 from 2022, follow four clean headings: first, sketch a miniature four-row StudentDept table showing duplicated CSE department details; second, define redundancy and demonstrate Insertion, Update, and Deletion anomalies with concrete row operations; third, mention spurious tuples and excessive NULLs as bonus pitfalls; and fourth, rectify the schema by decomposing cleanly into STUDENT and DEPT, verifying that all three anomalies vanish while preserving lossless joins and functional dependencies."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — ER Mapping & Anomalies",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Seven mechanical rules convert ER constructs into atomic relational tables, while normalization eliminates insertion, update, and deletion anomalies.",
+        "core_formula": "Strong+1 Multi = 2 tables  |  1:N -> FK on N-side  |  M:N -> NEW junction table",
+        "mini_flow": [
+          "Strong / Weak / Multi",
+          "1:1, 1:N, M:N & EER",
+          "3 Design Anomalies",
+          "Normalize Cleanly"
+        ],
+        "top_exam_trap": "In a 1:N relationship, place the 1-side PK as a foreign key inside the N-side table — never put the N-side key inside the 1-side table."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 2 · EP02 Cheat Sheet**!",
+          "sub_points": [
+            "Rules 1-3: Strong (flatten), Weak (composite PK), Multi (new table)",
+            "Rules 4-7: 1:1 total side, 1:N N-side, M:N junction, EER shared PK",
+            "Anomalies: Insertion, Update, Deletion -> fix via Normalization"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this cheat sheet to keep all seven ER-to-table mapping rules and all three anomalies at your fingertips. Remember the three fastest MCQ answers: strong entity plus one multivalued attribute equals two tables, 1:N puts the foreign key inside the N-side table, and M:N always spawns a brand-new junction table."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 3 of 5** — Relational Algebra Operators (8M!)",
+          "sub_points": [
+            "6 fundamental ops: sigma, pi, union, minus, product, rho",
+            "Derived ops: intersection, theta/natural join & division ('for ALL')",
+            "Outer joins (Left/Right/Full) & gamma grouping/aggregation"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now the mathematical heart of Unit 2 arrives! In video 3 of 5, we unlock Relational Algebra — all six fundamental operators for eight marks in Q5, derived operators including natural join and the famous division operator, outer joins, and gamma aggregation. Let us head straight into Relational Algebra."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "course_code": "21CSC205P",
+  "course_title": "Database Management Systems",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U1",
+  "title": "Introduction & ER Modeling",
+  "count": 17,
+  "questions": [
+    {
+      "id": "Q1",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Data Abstraction",
+      "question": "Which level of abstraction is used to store data and describe physical storage structures?",
+      "answer_points": [
+        "Option (A): Physical level (lowest level; Logical = what data & relationships; View = user subset)."
+      ]
+    },
+    {
+      "id": "Q2",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Data Abstraction",
+      "question": "Which of the following is NOT a level of data abstraction: physical, logical, view, data mining?",
+      "answer_points": [
+        "Option (D): Data mining."
+      ]
+    },
+    {
+      "id": "Q3",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Architecture",
+      "question": "Which is NOT a storage manager component: Transaction manager, Buffer manager, Logical manager, File manager?",
+      "answer_points": [
+        "Option (C): Logical manager."
+      ]
+    },
+    {
+      "id": "Q4",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Terminology",
+      "question": "The collection of information stored in a database at a particular moment is called:",
+      "answer_points": [
+        "Option (D): Instance (whereas the overall design is the Schema)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "ER Attributes",
+      "question": "Which is a multivalued attribute: Employee Name, Employee ID, Employee Phone number, Date of Joining?",
+      "answer_points": [
+        "Option (C): Employee Phone number (a person can have multiple phone numbers; drawn as double oval)."
+      ]
+    },
+    {
+      "id": "Q6",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "ER Notation",
+      "question": "Which symbol represents an attribute in an ER diagram?",
+      "answer_points": [
+        "Option (B): Oval (Ellipse). Rectangle = Entity, Diamond = Relationship."
+      ]
+    },
+    {
+      "id": "Q7",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Schemas",
+      "question": "Explain physical schema and logical schema with suitable examples.",
+      "answer_points": [
+        "Physical (Internal) Schema: Describes how data is actually stored on disk (files, blocks, B+ tree indexes, hashing). Example: storing STUDENT records in a heap file indexed on RollNo.",
+        "Logical (Conceptual) Schema: Describes what data is stored and relationships/constraints among tables. Example: STUDENT(RollNo PK, Name, DeptID FK).",
+        "Physical data independence lets you change indexes/storage without modifying logical schema or application queries."
+      ]
+    },
+    {
+      "id": "Q8",
+      "year": "2025",
+      "paper": "NOV 2025",
+      "marks": "15M",
+      "unit": "U1",
+      "topic": "ER Diagram Case Study",
+      "question": "Design an ER model for a bus ticketing system: Passenger(pid unique, gender, phone_no multivalued), Bus(regno unique, color), Route(rid unique, distance, rate). Bus has many passengers (1:N); many buses travel one route (N:1).",
+      "answer_points": [
+        "Entities & Keys: PASSENGER (PK: pid, gender, double-oval phone_no); BUS (PK: regno, color); ROUTE (PK: rid, distance, rate).",
+        "Relationships: ASSIGNED_TO between PASSENGER (N) and BUS (1) — total participation on Passenger if every passenger has a bus.",
+        "TRAVELS_ON between BUS (N) and ROUTE (1) — many buses share one route, each bus travels one route.",
+        "Converted relational tables: Route(rid PK, distance, rate); Bus(regno PK, color, rid FK); Passenger(pid PK, gender, regno FK); Passenger_Phone(pid FK, phone_no, PK=(pid, phone_no))."
+      ]
+    },
+    {
+      "id": "Q9",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "DBA Role",
+      "question": "Which of the following is/are tasks of a Database Administrator (DBA)?",
+      "answer_points": [
+        "Option (D): All — schema definition, authorization granting, and physical organization modification."
+      ]
+    },
+    {
+      "id": "Q10",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "Data Models",
+      "question": "Explain the various database data models with advantages and limitations.",
+      "answer_points": [
+        "Hierarchical Model: Tree structure (1:N parent-child). Fast navigation, rigid for M:N links.",
+        "Network Model: Graph structure (supports M:N via pointer sets). Flexible but complex pointer maintenance.",
+        "Relational Model: 2-D tables (relations) with rows (tuples) & columns (attributes). High data independence, SQL support.",
+        "ER Model: Conceptual design model using entities, attributes & relationships.",
+        "Object-Oriented & NoSQL Models: Complex objects / schema-less JSON documents, key-value, column, graph."
+      ]
+    },
+    {
+      "id": "Q11",
+      "year": "2025",
+      "paper": "JUL 2025",
+      "marks": "8M",
+      "unit": "U1",
+      "topic": "ER Diagram (Reality Show)",
+      "question": "Draw an ER design for TV reality shows: Show(name, genre, basic_info, participants multivalued), Producer(company, country, 1:1 with Show), Television(name, start_year, head_office, 1:N broadcasts Show), User(username, password, age, M:N rates Show with rating 0–10).",
+      "answer_points": [
+        "Entities: SHOW (PK: show_name, genre, basic_info, double-oval participants), PRODUCER (PK: company_name, country), TELEVISION (PK: tv_name, start_year, head_office), USER (PK: username, password, age).",
+        "Relationships: PRODUCES (PRODUCER 1 : 1 SHOW, total participation); BROADCASTS (TELEVISION 1 : N SHOW); RATES (USER M : N SHOW with descriptive attribute rating ∈ [0, 10])."
+      ]
+    },
+    {
+      "id": "Q12",
+      "year": "2024",
+      "paper": "NOV 2024",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Users & Independence",
+      "question": "Which users interact with a database by invoking already-written application programs?",
+      "answer_points": [
+        "Option (A): Naive users (e.g., bank tellers, ATM users)."
+      ]
+    },
+    {
+      "id": "Q13",
+      "year": "2024",
+      "paper": "NOV 2024",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Data Independence",
+      "question": "What does Data Independence mean?",
+      "answer_points": [
+        "Option (D): Programs are independent of both physical storage details AND logical schema changes."
+      ]
+    },
+    {
+      "id": "Q14",
+      "year": "2024",
+      "paper": "NOV 2024",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "ER Attributes",
+      "question": "An attribute 'name' split into first_name, middle_name, and last_name is called a:",
+      "answer_points": [
+        "Option (C): Composite attribute."
+      ]
+    },
+    {
+      "id": "Q15",
+      "year": "2023",
+      "paper": "MAY 2023",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Weak Entity & Derived",
+      "question": "Define (a) Weak entity set and (b) Derived attribute.",
+      "answer_points": [
+        "(a) Weak entity set: Lacks sufficient attributes to form its own primary key; depends on an owner strong entity via an identifying relationship.",
+        "(b) Derived attribute: Computed from another attribute (e.g., Age from DOB); shown as dashed oval."
+      ]
+    },
+    {
+      "id": "Q16",
+      "year": "2023",
+      "paper": "DEC 2023",
+      "marks": "12M",
+      "unit": "U1",
+      "topic": "EER Features",
+      "question": "Explain Extended ER (EER) features of specialization and generalization with banking examples and constraints.",
+      "answer_points": [
+        "Specialization (Top-Down): Splitting a higher-level entity (ACCOUNT) into subgroups (SAVINGS, CURRENT) based on distinguishing traits.",
+        "Generalization (Bottom-Up): Combining similar entities (CAR, TRUCK) into a common superclass (VEHICLE) to share attributes.",
+        "Attribute Inheritance: Subclasses inherit ALL attributes and relationships of the superclass.",
+        "Constraints: Disjoint vs Overlapping (membership), and Total vs Partial (completeness)."
+      ]
+    },
+    {
+      "id": "Q17",
+      "year": "2024",
+      "paper": "CT-1 Set 1",
+      "marks": "1M",
+      "unit": "U1",
+      "topic": "Metadata",
+      "question": "What is 'data about data' called in a DBMS?",
+      "answer_points": [
+        "Option (C): Metadata (stored in the Data Dictionary / System Catalog)."
+      ]
+    }
+  ]
+}

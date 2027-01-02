@@ -1,0 +1,581 @@
+{
+  "ep_num": 2,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 2 OF 5",
+  "title": "3-Schema Architecture, Data Independence & Components",
+  "subtitle": "21CSC205P Unit 1 (S4-S5) · R2021 · ANSI/SPARC, Q7 (8M), Q13 & Storage Manager Trap",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Why DBMS Hides Disk Bytes Behind 3 Neat Layers",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "ANSI/SPARC 3-SCHEMA ARCHITECTURE",
+        "nodes": [
+          {
+            "label": "External (View)",
+            "sublabel": "User views (Student/Admin)",
+            "color": "cyan"
+          },
+          {
+            "label": "Conceptual (Logical)",
+            "sublabel": "Tables, keys, constraints",
+            "color": "amber"
+          },
+          {
+            "label": "Internal (Physical)",
+            "sublabel": "Files, B+ trees, blocks",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "Logical indep.",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "Physical indep.",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 2 of 5**: Architecture & Components",
+          "sub_points": [
+            "21CSC205P Unit 1 · R2021 · Syllabus S4 & S5",
+            "Covers Q1, Q2, Q3 (1M), Q13 (1M) & Q7 (8M 2025!)"
+          ],
+          "equation": "View Level <-> Logical Level <-> Physical Level",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 1, video 2 of 5, Regulation R2021. Suppose a university upgrades its hard drives to NVMe SSDs and adds a fresh B-plus tree index on RollNo. Should every student portal and Android app crash or require rewriting? Of course not! That seamless shielding is the whole purpose of the ANSI/SPARC three-schema architecture. Today we break down all three abstraction levels, explain physical versus logical schema for eight marks, and map every DBMS internal component so you crush Q1, Q2, Q3, Q7, and Q13."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three **Levels of Data Abstraction** (Q2 Trap Alert!)",
+          "sub_points": [
+            "External (View): custom slices per user role (hides salary, etc.)",
+            "Conceptual (Logical): whole DB tables, types, keys, constraints",
+            "Internal (Physical): lowest level — disk blocks, B+ trees, hashes"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Remember the exact three levels of data abstraction defined in the ANSI/SPARC model. At the top sits the External, or View, level: different user groups see only the slice they need, such as View 1 for students, View 2 for faculty, and View 3 for admins. In the middle sits the Conceptual, or Logical, level describing what data is stored in tables, columns, relationships, and constraints. At the bottom sits the Internal, or Physical, level describing how raw bytes, blocks, B-plus tree indexes, and hash structures actually sit on disk."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Two Mapping Buffers Enable **Data Independence**",
+          "sub_points": [
+            "External-Conceptual mapping isolates user views",
+            "Conceptual-Internal mapping isolates physical storage",
+            "Changes stay local inside one layer instead of cascading"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how each boundary between layers acts like a shock absorber. The mapping between the external and conceptual layers keeps user apps insulated when the logical tables change. The mapping between the conceptual and internal layers keeps table queries insulated when disk files or indexes change. Because the DBMS maintains both mappings internally, modifying a lower layer updates the mapping transparently without breaking higher-level programs or user screens."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S4",
+      "title": "Physical Schema vs Logical Schema (Q7 · 2025 8M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "PHYSICAL VS LOGICAL SCHEMA (8M SCORING TABLE)",
+        "left_title": "Physical (Internal) Schema",
+        "right_title": "Logical (Conceptual) Schema",
+        "rows": [
+          {
+            "left": "HOW data is stored on disk",
+            "right": "WHAT data & rules are stored"
+          },
+          {
+            "left": "Blocks, B+ trees, hashing, RAID",
+            "right": "Tables, columns, PK, FK, types"
+          },
+          {
+            "left": "Hidden from apps & end users",
+            "right": "Used by devs, analysts & SQL"
+          },
+          {
+            "left": "Tuned for speed & disk space",
+            "right": "Designed for correctness & meaning"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Physical Schema** describes HOW bytes live on disk",
+          "sub_points": [
+            "Defines file organization (heap, sequential, clustered)",
+            "Specifies B+ tree or hash indexes and block sizes",
+            "Handles compression, partitioning, and SSD placement"
+          ],
+          "equation": "Physical = Storage Layout + Indexing + Compression",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Let us build the full eight-mark answer for Q7 from 2025: physical schema versus logical schema with suitable examples. The physical schema, also called the internal schema, sits at the lowest abstraction level and describes HOW the database is physically stored inside secondary storage. It defines block sizes, byte offsets, heap versus sequential file organizations, compression schemes, partitioning, and access paths like B-plus tree or hash indexes. DBAs tune the physical schema to maximize speed and minimize wasted disk I/O."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Logical Schema** describes WHAT entities & rules exist",
+          "sub_points": [
+            "Defines tables, columns, data types, and relationships",
+            "Declares PK, FK, UNIQUE, NOT NULL, and CHECK rules",
+            "Example: STUDENT(RollNo INT PK, Name VARCHAR, Dept FK)"
+          ],
+          "equation": "Logical = Entities + Attributes + Constraints",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "The logical schema, also called the conceptual schema, describes WHAT data is stored across the entire database and how tables relate logically — without mentioning a single disk byte or sector. For example, in a university database, the logical schema states: STUDENT has RollNo as integer primary key, Name as text, and Dept referencing DEPARTMENT. Programmers and analysts write SQL strictly against this clean logical schema, never caring whether rows live inside one file or across ten clustered servers."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Concrete **University Example** Locks All 8 Marks",
+          "sub_points": [
+            "Logical: COURSE(Ccode PK, Title, Credits) linked to DEPT",
+            "Physical: 8 KB pages, B+ tree index on Ccode, Zstd compression",
+            "Bonus: mention External views (Student Transcript vs Faculty Roster)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Whenever an eight-mark question asks for examples, contrast both schemas on the exact same table so the examiner grades you effortlessly. Take COURSE: logically, it declares Ccode as primary key, Title, and Credits linked to DEPT. Physically, those COURSE rows occupy eight-kilobyte disk pages sorted sequentially by department code, with a secondary B-plus tree index on Ccode for millisecond lookups and Zstd page compression enabled. Add one quick sketch of the three-schema stack and mention External views to lock every single mark."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S4",
+      "title": "Physical vs Logical Data Independence (Q13 · 2024)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "TWO TYPES OF DATA INDEPENDENCE",
+        "left_title": "Physical Data Independence",
+        "right_title": "Logical Data Independence",
+        "rows": [
+          {
+            "left": "Change Internal (physical) layer",
+            "right": "Change Conceptual (logical) layer"
+          },
+          {
+            "left": "Logical schema & apps stay safe",
+            "right": "External views & apps stay safe"
+          },
+          {
+            "left": "Add B+ index, swap HDD -> SSD",
+            "right": "Add column, split table via view"
+          },
+          {
+            "left": "EASIER to achieve in real DBMS",
+            "right": "HARDER to achieve in real DBMS"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Data Independence**: change one level without breaking above",
+          "sub_points": [
+            "Formal definition for Q13 (2024 · 1M)",
+            "Shields applications from storage and schema evolution",
+            "Biggest practical win over brittle flat file programs"
+          ],
+          "equation": "Modify Lower Schema -> Higher Schema & Apps Unchanged",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Session S4 directly delivers Q13 from 2024: what does Data Independence mean? It is the capacity to modify a schema definition at one level of the database architecture without requiring changes to the schema or application programs at the next higher level. Think how huge that is in software engineering: databases live for twenty or thirty years, outlasting hardware swaps, storage engines, and evolving business rules. Data independence stops every backend upgrade from turning into a costly rewrite."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Physical Data Independence** (Easier to Achieve)",
+          "sub_points": [
+            "Change internal schema: add B+ tree index, swap SSD, reorganize blocks",
+            "Switch heap file to hash file or move partitions across disks",
+            "Conceptual schema and all SQL queries remain 100% unchanged"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Physical data independence is the ability to modify the internal or physical schema without rewriting the conceptual schema or application code. Examples include adding a fresh B-plus tree index on Student Email, switching from spinning hard drives to SSDs, reorganizing disk blocks to reduce fragmentation, or compressing archive pages. Every modern DBMS achieves strong physical data independence easily because SQL only specifies what rows to return, while the optimizer automatically adapts to whichever physical index exists today."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**Logical Data Independence** (Harder to Achieve!)",
+          "sub_points": [
+            "Change conceptual schema: add a new column or split a table",
+            "External views insulate old apps via SQL CREATE VIEW",
+            "Harder because apps directly depend on logical columns/types"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Logical data independence is the ability to change the conceptual schema — like adding a new attribute, splitting one wide table into two normalized tables, or merging two relations — without breaking existing external user views or apps. DBMS engines preserve old interfaces by defining compatibility views. Notice the exam trap: logical data independence is significantly harder to achieve than physical data independence because application code explicitly references logical table names, column names, and data types in every query."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S5",
+      "title": "DBMS System Architecture: The Query Processor",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "QUERY PROCESSOR SUBSYSTEM",
+        "nodes": [
+          {
+            "label": "DDL Interpreter",
+            "sublabel": "Saves schema to catalog",
+            "color": "cyan"
+          },
+          {
+            "label": "DML Compiler",
+            "sublabel": "Translates & optimizes SQL",
+            "color": "amber"
+          },
+          {
+            "label": "Eval Engine",
+            "sublabel": "Executes low-level plan",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "metadata",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "query plan",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Inside the DBMS: **3 Major Architectural Subsystems**",
+          "sub_points": [
+            "1. Query Processor — parses, optimizes, and executes SQL",
+            "2. Storage Manager — bridges queries to disk pages & locks",
+            "3. Disk Storage — holds actual data files and system catalog"
+          ],
+          "equation": "SQL Text -> Query Processor -> Storage Manager -> Disk Storage",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now turn to session S5: DBMS system architecture components, a classic MCQ goldmine. Inside any full-featured database server, work splits neatly across three big subsystems. At the top sits the Query Processor, which accepts high-level SQL commands and converts them into efficient execution instructions. In the middle sits the Storage Manager, bridging the gap between low-level data stored on disk and the queries submitted above. At the bottom sits Disk Storage, where data files, indexes, and statistics persist safely."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**DDL Interpreter** & **DML Compiler**",
+          "sub_points": [
+            "DDL Interpreter: parses CREATE/ALTER/DROP, writes metadata",
+            "DML Compiler: translates SELECT/INSERT/UPDATE into eval plan",
+            "Query Optimizer picks cheapest plan using disk statistics"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Inside the Query Processor, know all three named parts. First, the DDL Interpreter reads Data Definition Language commands like CREATE TABLE and stores the resulting schema metadata inside the Data Dictionary. Second, the DML Compiler translates Data Manipulation Language commands such as SELECT, INSERT, and UPDATE into a structured evaluation plan made of low-level instructions. Crucially, the compiler also performs query optimization — checking several equivalent ways to execute the join and choosing the one requiring the fewest disk reads."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Query Evaluation Engine** Runs the Winning Plan",
+          "sub_points": [
+            "Executes low-level instructions generated by DML compiler",
+            "Requests specific disk blocks through the Storage Manager",
+            "Returns formatted result tuples straight back to the caller"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Third inside the Query Processor is the Query Evaluation Engine. Think of it as the execution CPU for SQL: it takes the optimal low-level plan emitted by the DML compiler and runs each operator step by step — scanning tables, probing B-plus tree indexes, sorting, and aggregating. Whenever it needs a page of rows, it asks the Storage Manager rather than touching operating system files directly. That clean delegation guarantees security checks, locks, and buffer caching stay enforced automatically."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S5",
+      "title": "Storage Manager (Exact 4 Parts!) & Disk Storage",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "STORAGE MANAGER & DISK STORAGE INVENTORY",
+        "left_title": "Storage Manager (EXACT 4)",
+        "right_title": "Disk Storage (EXACT 4)",
+        "rows": [
+          {
+            "left": "Authorization & Integrity Mgr",
+            "right": "Data Files (actual table rows)"
+          },
+          {
+            "left": "Transaction Manager",
+            "right": "Data Dictionary (metadata)"
+          },
+          {
+            "left": "File Manager (disk space)",
+            "right": "Indices (fast value lookup)"
+          },
+          {
+            "left": "Buffer Manager (RAM cache)",
+            "right": "Statistical Data (optimizer info)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Storage Manager**: Exact 4 Core Components",
+          "sub_points": [
+            "1. Authorization & Integrity Mgr: checks privileges & constraints",
+            "2. Transaction Manager: ensures ACID consistency & concurrency",
+            "3. File Manager: allocates disk space & page structures",
+            "4. Buffer Manager: fetches disk blocks into main-memory RAM"
+          ],
+          "equation": "Storage Mgr = Auth/Integrity + Transaction + File + Buffer",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize the exact four components of the Storage Manager word for word. Number one: the Authorization and Integrity Manager tests satisfaction of integrity constraints and checks whether the user holds authority to access the data. Number two: the Transaction Manager keeps the database consistent across system failures and coordinates concurrent transactions without conflicts. Number three: the File Manager handles allocation of physical disk space and the internal structures holding records. Number four: the Buffer Manager fetches disk blocks into fast main-memory RAM and decides which pages to cache or evict."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Q3 Trap: **Logical manager** is NOT a Storage Manager part!",
+          "sub_points": [
+            "Repeated R2021 MCQ favorite (2025 · 1M)",
+            "Memory mnemonic: 'A-T-F-B' (Auth, Transaction, File, Buffer)",
+            "If an option says 'Logical manager' -> pick it as the outlier!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Watch out for the famous Q3 trap straight from our 2025 exam paper: which of the following is NOT a Storage Manager component — Transaction manager, Buffer manager, Logical manager, or File manager? Logical manager is NOT a Storage Manager component! It is a made-up distractor sneaking in the word 'logical' from the three-schema model. Lock in the tiny acronym A-T-F-B: Authorization and Integrity, Transaction, File, and Buffer manager. Any fifth name on an MCQ list is instantly exposed as fake."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Disk Storage**: 4 Persistent Structures on HDD/SSD",
+          "sub_points": [
+            "Data Files: store the actual database table tuples",
+            "Data Dictionary: stores schema definitions & constraints",
+            "Indices & Statistical Data: fast lookup + cost-based optimization"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Finally, Disk Storage itself holds four persistent structures. Data files store the actual table rows. The data dictionary stores metadata describing the structure of every table and constraint. Indices provide blazing-fast access paths to tuples carrying specific column values — avoiding slow full-table scans. And statistical data tracks table row counts, distinct value counts, and histograms so the Query Processor's optimizer can estimate query costs accurately before touching a single gigabyte."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q1, Q2, Q3, Q7, Q13)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U1 · EP02)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Answer",
+        "rows": [
+          {
+            "left": "Q1 (2025 · 1M): Storage structure level",
+            "right": "Physical (Internal) level"
+          },
+          {
+            "left": "Q2 (2025 · 1M): NOT abstraction level",
+            "right": "Data mining"
+          },
+          {
+            "left": "Q3 (2025 · 1M): NOT storage mgr part",
+            "right": "Logical manager"
+          },
+          {
+            "left": "Q13 (2024 · 1M): Data Independence",
+            "right": "Change lower without upper"
+          },
+          {
+            "left": "Q7 (2025 · 8M): Physical vs Logical",
+            "right": "Table + COURSE example + diagram"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q1, Q2 & Q3 (2025 · 1M each)**",
+          "sub_points": [
+            "Q1: Which level describes physical storage structures?",
+            "Q2: NOT abstraction: physical, logical, view, data mining?",
+            "Q3: NOT storage mgr: Txn, Buffer, Logical, or File mgr?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and test yourself on all three 2025 one-mark questions from this episode. Q1: which level of abstraction describes physical storage structures? Q2: which of physical, logical, view, or data mining is NOT a level of data abstraction? Q3: which of Transaction manager, Buffer manager, Logical manager, or File manager is NOT a Storage Manager component? Take two seconds and answer all three."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **Physical**, **Data mining**, **Logical manager**",
+          "sub_points": [
+            "Q1 -> Physical (Internal) level",
+            "Q2 -> Data mining (analytics task, NOT an abstraction layer!)",
+            "Q3 -> Logical manager (not in A-T-F-B Storage Manager!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Perfect score check! Q1 is the Physical — or Internal — level. Q2 is Data mining, because the three abstraction layers are strictly physical, logical, and view. Q3 is Logical manager, because only Authorization and Integrity, Transaction, File, and Buffer managers belong inside the Storage Manager. All three of those marks take less than thirty seconds to secure in the exam hall."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "8M",
+          "text": "**Q7 (2025 · 8M)** & **Q13 (2024 · 1M)** Answer Blueprint",
+          "sub_points": [
+            "Q13: Modify lower schema without changing higher schema/apps",
+            "Q7: 1) Draw 3-schema stack 2) Contrast HOW vs WHAT in table",
+            "Q7: 3) Add COURSE example (B+ tree vs table) + independence note"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For Q13 from 2024, write one crisp sentence: Data Independence is modifying a schema at one level without altering the schema or programs at the next higher level, and name both Physical and Logical types. For Q7, the eight-mark 2025 question, follow a three-part blueprint: sketch the three-schema stack with both independence arrows, draw the HOW-versus-WHAT table comparing physical and logical schemas, and give the concrete COURSE example contrasting eight-kilobyte pages and B-plus tree indexes against SQL columns and keys."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — 3-Schema & DBMS Components",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "ANSI/SPARC separates External Views, Conceptual (Logical) Schema, and Internal (Physical) Schema to deliver logical and physical data independence.",
+        "core_formula": "Storage Manager (A-T-F-B): Auth/Integrity · Transaction · File · Buffer",
+        "mini_flow": [
+          "External Views",
+          "Logical Schema",
+          "Query Processor",
+          "A-T-F-B & Disk"
+        ],
+        "top_exam_trap": "Logical manager is NOT a Storage Manager part, and data mining is NOT a data abstraction level. Physical independence is easier than logical."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 1 · EP02 Cheat Sheet**!",
+          "sub_points": [
+            "3 levels: External (View), Conceptual (Logical), Internal (Physical)",
+            "Physical = HOW on disk (easier indep.); Logical = WHAT tables (harder)",
+            "Query Processor (3) · Storage Mgr A-T-F-B (4) · Disk Storage (4)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this cheat sheet to lock down every diagram and acronym from sessions S4 and S5. Three schema levels — external, conceptual, internal — power logical and physical data independence. Remember physical schema defines how bytes and B-plus trees live on disk, logical schema defines what tables and keys exist, and the Storage Manager strictly contains A-T-F-B: Authorization and Integrity, Transaction, File, and Buffer managers."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 3 of 5** — All 6 Data Models Compared",
+          "sub_points": [
+            "Hierarchical, Network, Relational & ER models",
+            "Object-Oriented & NoSQL (Doc, KV, Column, Graph)",
+            "Full 8-mark blueprint for Q10 (2025)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 3 of 5, we step back and compare all six database data models — Hierarchical, Network, Relational, Entity-Relationship, Object-Oriented, and NoSQL — with their structures, strengths, and limitations, giving you a ready-made eight-mark table for Q10 from 2025. See you in the next lecture."
+        }
+      ]
+    }
+  ]
+}

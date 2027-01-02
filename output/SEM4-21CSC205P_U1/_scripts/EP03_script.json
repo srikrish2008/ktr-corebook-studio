@@ -1,0 +1,561 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Database Data Models Compared (8M Blueprint)",
+  "subtitle": "21CSC205P Unit 1 (S6-S7) · R2021 · Hierarchical, Network, Relational, ER, OO & NoSQL (Q10)",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "What Is a Data Model & How Did Databases Evolve?",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "EVOLUTION OF DATABASE DATA MODELS",
+        "segments": [
+          {
+            "label": "Hierarchical",
+            "color": "amber"
+          },
+          {
+            "label": "Network",
+            "color": "amber"
+          },
+          {
+            "label": "Relational + ER",
+            "color": "cyan"
+          },
+          {
+            "label": "OO & NoSQL",
+            "color": "green"
+          }
+        ],
+        "result_label": "Trees -> Graphs -> 2D Tables -> Objects & Distributed"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 3 of 5**: Database Data Models",
+          "sub_points": [
+            "21CSC205P Unit 1 · R2021 · Syllabus S6 & S7",
+            "Complete 8-mark blueprint for Q10 (2025)"
+          ],
+          "equation": "Data Model = Structure + Relationships + Constraints + Ops",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 1, video 3 of 5, Regulation R2021. Every database speaks a modeling language — it chooses a shape to organize real-world facts on disk and in your head. Should students and courses live inside a rigid family tree, a tangled pointer graph, neat two-dimensional tables, or flexible JSON documents? That single choice is a data model. Today we walk through all six syllabus models — Hierarchical, Network, Relational, Entity-Relationship, Object-Oriented, and NoSQL — so you crush Q10 for a full eight marks."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Three Jobs of Every **Database Data Model**",
+          "sub_points": [
+            "1. Structure: how data items and links are shaped",
+            "2. Constraints: rules keeping records valid and accurate",
+            "3. Operations: language used to query and update data"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Start your eight-mark answer with a sharp one-line definition: a data model is a collection of conceptual tools for describing data, data relationships, data semantics, and consistency constraints. Across history, databases evolved through three big waves to escape pointer complexity and rigid layouts. First came navigational trees and graphs in the nineteen-sixties. Next came Codd's revolutionary relational tables paired with ER diagrams in the seventies. Finally came Object-Oriented and horizontally scalable NoSQL stores built for multimedia and web-scale apps."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Exam Rule: **Always Give 4 Columns** per Model",
+          "sub_points": [
+            "1) Underlying structure  2) Real-world example",
+            "3) Key advantage (strength)  4) Clear limitation (weakness)",
+            "Examiners grade Q10 straight off a structured checklist!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how examiners award full eight marks on Q10. Do not write vague paragraphs praising every model. For each of the six models, state four crisp points: its core data structure, a tiny visual or concrete example, its standout advantage, and its primary limitation. Let us drill each model one pair at a time so you can draw clean comparison blocks from memory in under six minutes."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S6",
+      "title": "Legacy Navigational Models: Hierarchical & Network",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "HIERARCHICAL VS NETWORK DATA MODEL",
+        "left_title": "Hierarchical (Tree)",
+        "right_title": "Network (Graph)",
+        "rows": [
+          {
+            "left": "Tree: 1 parent -> many children",
+            "right": "Graph: record sets + pointers"
+          },
+          {
+            "left": "1:N strictly (no multi-parent)",
+            "right": "Handles M:N relationships directly"
+          },
+          {
+            "left": "Fast top-down lookup (e.g., IMS)",
+            "right": "Flexible traversal (e.g., CODASYL)"
+          },
+          {
+            "left": "Rigid; poor M:N & dupes needed",
+            "right": "Complex pointer navigation & edits"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Hierarchical Model**: Inverted **Tree (1:N)** Structure",
+          "sub_points": [
+            "Root -> Parent -> Child; every child has EXACTLY ONE parent",
+            "Example: College -> Dept -> Course -> Student (IBM IMS)",
+            "Fast top-down lookup & natural for strict hierarchies"
+          ],
+          "equation": "1 Parent  --->  N Children   (Strict Tree, No Cycles)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First is the Hierarchical Model, pioneered by IBM's IMS system. It arranges records into an inverted tree with a single root at the top. Each parent record may own many child records, forming clean one-to-many links — just like a file folder system or College leading to Department leading to Course. Because navigation follows fixed parent-to-child links straight down the tree, top-down lookups are extremely fast and data integrity between parent and child stays naturally tight."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Limitation of Hierarchical: **Poor Many-to-Many (M:N)**",
+          "sub_points": [
+            "A child cannot directly have TWO parents in a pure tree",
+            "One student taking 5 courses forces duplicated student records",
+            "Schema changes break dependent navigational programs"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Why did the world move past pure trees? Rigidity! In a strict tree, every child can belong to only one parent. That immediately collides with real-world many-to-many scenarios: a single student enrolls in five different courses, and a single course hosts sixty students. To force that into a tree, you must duplicate the student record beneath every course, dragging back redundancy and inconsistency — plus losing physical independence because apps hard-code traversal paths down the tree."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Network Model**: General **Graph** of Record Sets & Pointers",
+          "sub_points": [
+            "Standardized by CODASYL; allows a child MULTIPLE parents",
+            "Strength: handles M:N relationships directly without dupes",
+            "Limitation: complex pointer navigation & painful restructuring"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "The Network Model, standardized by CODASYL, relaxed the tree rule into a general directed graph. Records connect via linked-list pointers called sets, so a single student record can now point directly to multiple course parents — solving many-to-many relationships cleanly without duplicating records. The catch? Developers had to manually follow webs of physical pointers in code just to answer simple queries. Adding a link or restructuring the graph turned maintenance into a fragile pointer-surgery nightmare."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S6",
+      "title": "Relational Model & Entity-Relationship (ER) Model",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "RELATIONAL VS ENTITY-RELATIONSHIP MODEL",
+        "left_title": "Relational Model (Storage/SQL)",
+        "right_title": "ER Model (Design Blueprint)",
+        "rows": [
+          {
+            "left": "2-D tables (rows & columns)",
+            "right": "Entities, attributes, relationships"
+          },
+          {
+            "left": "Links via PK/FK values (no pointers)",
+            "right": "Visual Chen diagram for stakeholders"
+          },
+          {
+            "left": "Simple SQL, high independence",
+            "right": "Best conceptual design tool"
+          },
+          {
+            "left": "Joins cost time for deep trees",
+            "right": "Design-only (not direct storage)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Relational Model** (E. F. Codd, 1970): **2-D Tables**",
+          "sub_points": [
+            "Stores data inside flat relations (tables of rows & columns)",
+            "Connects tables logically via shared PK/FK values — NO raw pointers!",
+            "Powers MySQL, PostgreSQL, Oracle & SQL Server worldwide"
+          ],
+          "equation": "Relation = Table (Attributes = Columns, Tuples = Rows)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Then came Edgar F. Codd's breakthrough in 1970: the Relational Model. Instead of exposing tangled physical pointers, it represents every fact inside simple two-dimensional tables of rows and columns. Relationships between tables are expressed logically through matching primary key and foreign key values. That single abstraction unlocked declarative SQL, rock-solid mathematical foundations, and strong physical and logical data independence — making relational databases the backbone of banking, airlines, universities, and enterprise software worldwide."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Relational **Limitation**: Heavy **Joins** for Deep Hierarchies",
+          "sub_points": [
+            "Reassembling nested graphs/trees needs multi-table JOINs",
+            "Strict tabular schema resists rapidly shifting unstructured JSON",
+            "Still unmatched for transactional accuracy & ACID guarantees"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Is the relational model flawless? Almost, with two honest trade-offs to cite in Q10. First, reconstructing deeply nested objects, bills of materials, or social-network graphs forces the engine to execute many expensive table joins. Second, enforcing a rigid fixed schema up front slows teams storing messy, semi-structured records like IoT logs or evolving product catalogs. Even so, whenever strong consistency and complex ad-hoc reporting matter most, relational remains the undisputed gold standard."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Entity-Relationship (ER) Model**: Conceptual Blueprint",
+          "sub_points": [
+            "Models real world via Entities, Attributes & Relationships",
+            "Strength: intuitive visual diagrams bridging devs & business",
+            "Limitation: design-only tool — mapped to tables to run!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Right beside the relational model sits the Entity-Relationship, or ER, model introduced by Peter Chen. Instead of jumping straight into SQL CREATE TABLE statements, analysts draw clean visual blueprints built from entities, attributes, and relationships. Its strength is communication: non-technical bank managers or hospital directors can verify an ER diagram in minutes. Its limitation is equally clear: an ER model is strictly a conceptual design tool, not a direct physical storage engine — you must translate it into relational tables before deploying."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S7",
+      "title": "Object-Oriented & NoSQL Data Models",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "MODERN MODELS: OBJECT-ORIENTED VS NOSQL",
+        "left_title": "Object-Oriented (OODBMS)",
+        "right_title": "NoSQL (Non-Relational)",
+        "rows": [
+          {
+            "left": "Objects, classes & inheritance",
+            "right": "Doc / Key-Value / Column / Graph"
+          },
+          {
+            "left": "Bundles data + methods together",
+            "right": "Schema-flexible JSON / blobs"
+          },
+          {
+            "left": "Great for CAD, GIS & multimedia",
+            "right": "Easy horizontal scale across nodes"
+          },
+          {
+            "left": "No single universal query standard",
+            "right": "Relaxed ACID & limited joins"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Object-Oriented Model**: Classes, Methods & Inheritance",
+          "sub_points": [
+            "Stores real objects directly (state + behavior together)",
+            "Eliminates 'impedance mismatch' with Java/C++ apps",
+            "Ideal for CAD, 3-D engineering, GIS maps & multimedia"
+          ],
+          "equation": "Object = Attributes (Data) + Methods (Behavior) + OID",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now enter modern wave session S7. First is the Object-Oriented data model, which extends object-oriented programming ideas — encapsulation, classes, object identity, and inheritance — straight into persistent storage. Instead of flattening a complex CAD airplane wing or GIS map polygon across twelve relational tables, an OODBMS stores the object and its attached methods directly as one unit. Its limitation? Poor adoption caused by steep complexity and the lack of one universal standard query language as simple and dominant as SQL."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**NoSQL** = 'Not Only SQL' — Built for **Horizontal Scale**",
+          "sub_points": [
+            "Replaces fixed schemas with flexible documents or blobs",
+            "Scales out cheaply across hundreds of commodity servers",
+            "Trades strict cross-table joins & full ACID for raw throughput"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Second is NoSQL — short for 'Not Only SQL' — born when social media, e-commerce, and global streaming platforms outgrew a single massive relational server. Rather than scaling vertically by buying pricier hardware, NoSQL databases shard data horizontally across clusters of ordinary machines. They let records evolve freely without expensive schema migrations, giving blistering write speed and high availability. The honest limitation: many NoSQL stores relax strict ACID transactions and push complex join logic back onto application developers."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Know the **4 NoSQL Families** (Drop Names in Q10!)",
+          "sub_points": [
+            "Document (MongoDB): nested JSON documents",
+            "Key-Value (Redis): ultra-fast session & cache lookups",
+            "Column-Family (Cassandra) & Graph (Neo4j: social links)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Drop all four NoSQL families briefly inside your exam answer to sound genuinely sharp. Document stores like MongoDB keep rich nested JSON records. Key-Value stores like Redis behave like giant lightning-fast hash maps ideal for logins, carts, and caching. Wide-column stores like Cassandra pack massive write-heavy time-series logs across continents. And Graph databases like Neo4j store nodes and edges natively, powering friend suggestions, route planning, and real-time fraud rings where relational joins would choke."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S6-S7",
+      "title": "Master 6-Model Selection Guide (When to Use Which?)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "ONE-LINE DECISION RULE PER MODEL",
+        "left_title": "Real-World Scenario",
+        "right_title": "Best-Fit Model",
+        "rows": [
+          {
+            "left": "Fixed org tree, legacy mainframe",
+            "right": "Hierarchical (IMS)"
+          },
+          {
+            "left": "Many-to-many legacy linked records",
+            "right": "Network (CODASYL)"
+          },
+          {
+            "left": "Banking, ERP, University exams",
+            "right": "Relational (SQL / ACID)"
+          },
+          {
+            "left": "Early whiteboard blueprint stage",
+            "right": "Entity-Relationship (ER)"
+          },
+          {
+            "left": "CAD/GIS shapes & multimedia",
+            "right": "Object-Oriented"
+          },
+          {
+            "left": "Web-scale logs, JSON, social graph",
+            "right": "NoSQL (Doc/KV/Col/Graph)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "How Do Engineers Pick Between **Relational & NoSQL**?",
+          "sub_points": [
+            "Structured data + strict money/grade consistency -> Relational",
+            "Shifting JSON schema + massive distributed traffic -> NoSQL",
+            "Many real apps use Polyglot Persistence (both together!)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Real architects never worship one model blindly — they match the workload. Need rock-solid financial transfers, exam grading, and flexible ad-hoc SQL reporting? Pick Relational. Need to ingest millions of flexible JSON shopping carts, chat messages, or clickstream events across continents? Pick NoSQL. In fact, large platforms practice polyglot persistence: keeping user billing inside PostgreSQL, fast session tokens inside Redis Key-Value cache, product catalogs inside MongoDB documents, and recommendation graphs inside Neo4j."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Data Independence & M:N Support **Side-by-Side**",
+          "sub_points": [
+            "Hierarchical: LOW independence, POOR M:N support",
+            "Network: LOW independence, GOOD M:N (via complex pointers)",
+            "Relational: HIGH independence, CLEAN M:N (via junction table)"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the sharpest comparative axis to drop at the end of Q10: compare data independence and many-to-many support across generations. Hierarchical scores low on data independence and poor on many-to-many because of strict single-parent trees. Network fixes many-to-many directly but keeps low data independence due to hard-coded pointer traversal. Relational achieves both high data independence and effortless many-to-many modeling using simple junction tables, which explains why it dominated enterprise computing for over fifty years."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Don't Mix Up ER and Network!**",
+          "sub_points": [
+            "Network uses physical record pointers for actual storage",
+            "ER is a conceptual visual diagram drawn BEFORE table design",
+            "NoSQL means 'Not Only SQL' — NOT 'Zero Querying Forever'"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Avoid two subtle wording errors that cost students easy points. First, never describe the ER model as a physical storage database like Network — ER is a conceptual design diagram that gets mapped into relational tables. Second, never expand NoSQL as 'No SQL allowed' without clarifying its modern meaning 'Not Only SQL'; several NoSQL systems even offer SQL-like query layers alongside document or graph APIs."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough: Q10 (2025 · 8M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "Q10 (2025 · 8M) FULL-MARKS ANSWER TEMPLATE",
+        "left_title": "Section",
+        "right_title": "Marks Focus",
+        "rows": [
+          {
+            "left": "1. Define Data Model (2 lines)",
+            "right": "Structure + rules + ops (~1M)"
+          },
+          {
+            "left": "2. Tiny sketch: Tree / Graph / Table",
+            "right": "Visual clarity (~1M)"
+          },
+          {
+            "left": "3. 6-Model table (Struct/Pro/Con)",
+            "right": "Core content (~5M)"
+          },
+          {
+            "left": "4. 2-line conclusion (Relational/NoSQL)",
+            "right": "Modern synthesis (~1M)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "8M",
+          "text": "Pause & Predict — **Q10 (2025 · 8M)** Quick Recall",
+          "sub_points": [
+            "Which model uses a strict 1:N tree with single parent?",
+            "Which model uses pointers to fix M:N?",
+            "Which 4 NoSQL families should you name?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and run a quick closed-book drill for Q10 from 2025 — explain the various database data models with advantages and limitations for eight marks. First, which model forces a strict one-to-many tree? Second, which legacy model uses graph pointers to handle many-to-many directly? Third, name the four NoSQL families. Pause two seconds and lock all three answers."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "8M",
+          "text": "Recall Check: **Hierarchical, Network & 4 NoSQL Families**",
+          "sub_points": [
+            "Strict 1:N tree -> Hierarchical model (IBM IMS)",
+            "Pointers for M:N -> Network model (CODASYL)",
+            "4 NoSQL -> Document, Key-Value, Column-Family, Graph"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Spot on! Strict one-to-many tree is Hierarchical; graph pointers fixing many-to-many is Network; and the four NoSQL families are Document, Key-Value, Column-Family, and Graph. Keep those exact product examples — MongoDB, Redis, Cassandra, and Neo4j — ready in brackets."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "8M",
+          "text": "How to Write Q10 in **6 Minutes for 8/8 Marks**",
+          "sub_points": [
+            "Draw 3 tiny mini-boxes: Tree, Graph, 2-D Table",
+            "Write ONE 4-column table covering all 6 models cleanly",
+            "End with: 'Relational for ACID; NoSQL for horizontal scale'"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Structure your exam page cleanly: start with a crisp two-line definition of a data model, sketch three tiny diagrams comparing a tree, a graph, and a two-dimensional table, present one neat four-column comparison table covering Hierarchical, Network, Relational, ER, Object-Oriented, and NoSQL with structure, strength, and limitation, and wrap up with a two-line conclusion contrasting relational ACID precision against NoSQL horizontal scale. Examiners love structured tables — you will collect all eight marks cleanly."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — Database Data Models",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "A data model defines how data, relationships, semantics, and consistency constraints are organized and manipulated.",
+        "core_formula": "6 Models: Hierarchical (Tree) · Network (Graph) · Relational (Table) · ER (Design) · OO (Objects) · NoSQL (4 Families)",
+        "mini_flow": [
+          "Tree (1:N Rigid)",
+          "Graph (M:N Ptrs)",
+          "Tables + ER Design",
+          "OO & NoSQL Scale"
+        ],
+        "top_exam_trap": "ER is a conceptual design tool (NOT a storage engine), and Hierarchical fails directly on pure M:N links without record duplication."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 1 · EP03 Cheat Sheet**!",
+          "sub_points": [
+            "Hierarchical: tree, fast top-down, poor M:N",
+            "Network: graph, handles M:N, complex pointers",
+            "Relational: tables + SQL; ER: design; OO: objects; NoSQL: scale"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Grab a screenshot of your complete six-model cheat sheet. Remember the one-word mental hook for every single model: Hierarchical is Tree, Network is Graph, Relational is Tables, Entity-Relationship is Design Blueprint, Object-Oriented is Objects with Methods, and NoSQL is Horizontal Scale across Document, Key-Value, Column-Family, and Graph stores."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 4 of 5** — ER Modeling & Chen Notation",
+          "sub_points": [
+            "Strong vs Weak entity sets (double rectangle + diamond)",
+            "All 6 attribute types (oval, double oval, dashed oval)",
+            "Cardinalities 1:1, 1:N, N:1, M:N & descriptive attributes"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now the hands-on drawing section of Unit 1 begins! In video 4 of 5, we master every single symbol of Chen ER notation — strong versus weak entities, all six attribute shapes, mapping cardinalities, total versus partial participation, and exactly where to place descriptive attributes — preparing you for the fifteen-mark ER case studies. See you there."
+        }
+      ]
+    }
+  ]
+}

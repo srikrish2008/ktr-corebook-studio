@@ -1,0 +1,576 @@
+{
+  "ep_num": 5,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 5 OF 5",
+  "title": "EER Features, Case Studies & Unit 1 Recap",
+  "subtitle": "21CSC205P Unit 1 (S10-S12) · R2021 · Q16 (12M), Q8 (15M Bus), Q11 (8M Reality Show) & Recap",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Extended ER (EER): Specialization vs Generalization",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "SPECIALIZATION VS GENERALIZATION (Q16 · 2023 12M)",
+        "left_title": "Specialization (Top-Down)",
+        "right_title": "Generalization (Bottom-Up)",
+        "rows": [
+          {
+            "left": "Superclass -> Subclasses",
+            "right": "Multiple subclasses -> Superclass"
+          },
+          {
+            "left": "Highlight unique subgroup attrs",
+            "right": "Factor out common shared attrs"
+          },
+          {
+            "left": "ACCOUNT -> SAVINGS, CURRENT",
+            "right": "CAR, TRUCK -> VEHICLE"
+          },
+          {
+            "left": "Drawn with ISA triangle down",
+            "right": "Same ISA triangle (bottom-up idea)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 5 of 5**: EER & 15M ER Case Studies",
+          "sub_points": [
+            "21CSC205P Unit 1 · R2021 · Syllabus S10, S11 & S12",
+            "Covers Q16 (12M), Q8 (15M Bus) & Q11 (8M Reality Show)!"
+          ],
+          "equation": "ISA = 'is a' Hierarchy  |  Subclasses inherit ALL superclass attrs",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 1, video 5 of 5, Regulation R2021 — the grand finale covering the biggest long-answer questions in the unit! Today we nail Extended ER specialization and generalization with banking examples for twelve marks, walk through both the University and Banking ER blueprints, and solve both real exam case studies step by step: the fifteen-mark Bus Ticketing ER from 2025 and the eight-mark TV Reality Show ER from 2025."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Specialization** (Top-Down) vs **Generalization** (Bottom-Up)",
+          "sub_points": [
+            "Specialization: split ACCOUNT -> SAVINGS(InterestRate) & CURRENT(OverdraftLimit)",
+            "Generalization: merge CAR & TRUCK -> VEHICLE(RegNo, Color)",
+            "Attribute inheritance: subclasses inherit ALL superclass attrs & links!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Plain ER struggles when subgroups carry specialized attributes — like savings accounts carrying InterestRate while current accounts carry OverdraftLimit. Extended ER solves this with ISA hierarchies built two ways. Specialization works top-down: start with superclass ACCOUNT, then split into specialized subclasses SAVINGS and CURRENT highlighting unique fields. Generalization works bottom-up: start with distinct entities CAR and TRUCK, spot their shared RegNo and Color, and factor them upward into superclass VEHICLE. Crucially, attribute inheritance ensures every subclass automatically inherits ALL attributes and relationships of its superclass."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "EER Constraints: **Disjoint/Overlapping** & **Total/Partial**",
+          "sub_points": [
+            "Disjoint (d): at most ONE subclass (e.g., Savings OR Current)",
+            "Overlapping (o): MULTIPLE subclasses allowed (Student & Employee)",
+            "Total (dbl line): every parent MUST be in a subclass; Partial (single): optional"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "To score all twelve marks in Q16 from 2023, you must state both EER constraint axes inside your banking example. First is disjointness: a disjoint constraint marked 'd' means an entity belongs to at most one subclass — an ACCOUNT is either SAVINGS or CURRENT, never both. An overlapping constraint marked 'o' lets an entity belong to multiple subclasses at once, like a PERSON who is simultaneously both a bank EMPLOYEE and a CUSTOMER. Second is completeness: Total, drawn with a double line, means every superclass entity must belong to some subclass; Partial, drawn with a single line, means it does not have to."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S11",
+      "title": "Case Study 1: University Database ER Blueprint",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "UNIVERSITY ER ENTITIES & RELATIONSHIPS",
+        "left_title": "Entities (Key Underlined)",
+        "right_title": "Relationships & Cardinalities",
+        "rows": [
+          {
+            "left": "STUDENT(Sid, Name(F,L), DOB, Age, {Phone})",
+            "right": "BELONGS_TO: STUDENT N:1 DEPT (total)"
+          },
+          {
+            "left": "DEPT(DeptID, Dname, Location)",
+            "right": "OFFERS: DEPT 1:N COURSE"
+          },
+          {
+            "left": "FACULTY(Fid, Fname, Salary)",
+            "right": "TEACHES: FACULTY 1:N SECTION"
+          },
+          {
+            "left": "COURSE(Ccode, Title, Credits)",
+            "right": "COURSE -> SECTION (identifying 1:N)"
+          },
+          {
+            "left": "SECTION(SecNo[partial], Sem, Year) [WEAK]",
+            "right": "ENROLLS: STUDENT M:N SECTION (Grade)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Core **UNIVERSITY** Entities (Every Attribute Shape Used!)",
+          "sub_points": [
+            "STUDENT: Sid (PK), Name(F,L) composite, Age derived, Phone (multivalued)",
+            "DEPT(DeptID, Dname, Location) & FACULTY(Fid, Fname, Salary)",
+            "COURSE(Ccode, Title, Credits) owns weak entity SECTION"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Walk through Case Study 1: the classic University ER Blueprint. It intentionally showcases every Chen symbol you learned in video 4. STUDENT has key Sid, composite Name split into First and Last, stored DOB with dashed derived Age, and double-oval multivalued Phone. Strong entities DEPT, FACULTY, and COURSE each carry crisp single-rectangle primary keys: DeptID, Fid, and Ccode."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**SECTION** Is a Textbook **Weak Entity** of COURSE",
+          "sub_points": [
+            "SecNo (1, 2, 3) repeats across courses and semesters!",
+            "Double rectangle SECTION + dashed underline on SecNo",
+            "Identifying double-diamond + double line to owner COURSE"
+          ],
+          "equation": "SECTION PK = Ccode (owner PK) + SecNo + Sem + Year",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Spot why SECTION is weak inside every university schema: Section 1 in Semester 1 of 2026 exists inside both CS101 and MA102, so SecNo alone cannot identify a section globally. Draw SECTION inside a double rectangle, underline its partial key SecNo with dashes, connect it to COURSE using a double-diamond identifying relationship, and draw a double line on the SECTION side for total participation."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Key **UNIVERSITY** Relationships & Descriptive Grade",
+          "sub_points": [
+            "BELONGS_TO (STUDENT N:1 DEPT, total on STUDENT)",
+            "OFFERS (DEPT 1:N COURSE) & TEACHES (FACULTY 1:N SECTION)",
+            "ENROLLS (STUDENT M:N SECTION) with Grade on diamond!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Link all five rectangles cleanly: BELONGS_TO connects STUDENT many-to-one with DEPT using total participation because every enrolled student belongs to a department. OFFERS connects DEPT one-to-many with COURSE. TEACHES connects FACULTY one-to-many with SECTION. Finally, ENROLLS connects STUDENT many-to-many with SECTION — and place the descriptive attribute Grade right on the ENROLLS diamond, never inside STUDENT or SECTION."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S11",
+      "title": "Case Study 2: Banking System ER & EER Blueprint",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "BANKING EER SPECIALIZATION & WEAK PAYMENT",
+        "nodes": [
+          {
+            "label": "ACCOUNT (PK: AccNo)",
+            "sublabel": "Balance (superclass)",
+            "color": "cyan"
+          },
+          {
+            "label": "ISA (Disjoint, Total)",
+            "sublabel": "d + double line",
+            "color": "amber"
+          },
+          {
+            "label": "SAVINGS / CURRENT",
+            "sublabel": "InterestRate / OverdraftLimit",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "specialize",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "inherits",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Core **Banking** Entities: BRANCH, CUSTOMER, ACCOUNT, LOAN",
+          "sub_points": [
+            "BRANCH(Bname PK, City, Assets)",
+            "CUSTOMER(Cid PK, Cname, Address, Phone [multivalued])",
+            "ACCOUNT(AccNo PK, Balance) & LOAN(LoanNo PK, Amount)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Case Study 2 is the Banking System blueprint — directly feeding both Q16 and fifteen-mark banking questions. Start with four strong entities: BRANCH with Bname, City, and Assets; CUSTOMER with Cid, Cname, Address, and multivalued Phone; ACCOUNT with AccNo and Balance; and LOAN with LoanNo and Amount. Notice how cleanly every core noun maps straight into a single rectangle with one solid-underlined primary key."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "EER Hierarchy: **ACCOUNT** -> **SAVINGS** & **CURRENT**",
+          "sub_points": [
+            "SAVINGS adds InterestRate; CURRENT adds OverdraftLimit",
+            "Disjoint ('d') & Total (double line) from ACCOUNT to ISA",
+            "PAYMENT(PayNo[partial], Date, Amt) = weak entity of LOAN"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now layer in both advanced features that win top marks. First, specialize ACCOUNT top-down through a disjoint, total ISA hierarchy into SAVINGS — carrying InterestRate — and CURRENT — carrying OverdraftLimit. Both subclasses automatically inherit AccNo and Balance. Second, attach PAYMENT as a weak entity of LOAN via identifying relationship LOAN_PAYMENT with a double diamond, double rectangle, total double line, and dashed discriminator PayNo alongside Date and Amt."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Banking **M:N Relationships** & Descriptive AccessDate",
+          "sub_points": [
+            "DEPOSITOR: CUSTOMER M:N ACCOUNT (attr: AccessDate)",
+            "BORROWER: CUSTOMER M:N LOAN (LOAN total participation)",
+            "LOAN_PAYMENT: identifying 1:N LOAN -> PAYMENT"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Connect CUSTOMER to ACCOUNT using M:N relationship DEPOSITOR and hang AccessDate straight off the DEPOSITOR diamond — joint account holders access the same account on different dates! Connect CUSTOMER to LOAN using M:N relationship BORROWER, marking total participation on LOAN because every issued loan must belong to at least one customer while customers need not borrow. That one blueprint nails both ER and EER exams together."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S12",
+      "title": "Solved Exam ER 1: Bus Ticketing System (Q8 · 2025 15M)",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "BUS TICKETING ER ARCHITECTURE (Q8 · 15M)",
+        "nodes": [
+          {
+            "label": "PASSENGER",
+            "sublabel": "pid PK, gender, {phone_no}",
+            "color": "cyan"
+          },
+          {
+            "label": "BUS",
+            "sublabel": "regno PK, color",
+            "color": "amber"
+          },
+          {
+            "label": "ROUTE",
+            "sublabel": "rid PK, distance, rate",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "N : 1 (TRAVELS_IN)",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "N : 1 (TRAVELS_ON)",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "15M",
+          "text": "Read **Q8 (2025 · 15M)** Line by Line for Zero Misses",
+          "sub_points": [
+            "PASSENGER: pid (PK underlined), gender, phone_no (DOUBLE OVAL!)",
+            "BUS: regno (PK underlined), color",
+            "ROUTE: rid (PK underlined), distance, rate"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now solve Q8 from 2025, a massive fifteen-mark ER design question! Read every single attribute directly from the prompt so zero fields slip away. Entity one is PASSENGER with underlined unique key pid, simple attribute gender, and double-oval multivalued attribute phone_no. Entity two is BUS with underlined unique key regno and simple attribute color. Entity three is ROUTE with underlined unique key rid, distance, and rate."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "15M",
+          "text": "Exact **Cardinalities** & Participation Assumptions",
+          "sub_points": [
+            "BUS 1 : N PASSENGER (1 bus carries many passengers; BOOKED_ON)",
+            "BUS N : 1 ROUTE (many buses travel one route; TRAVELS_ON)",
+            "State assumption: each ticketed passenger rides 1 assigned bus"
+          ],
+          "equation": "PASSENGER --N--> [BOOKS] --1-- BUS --N--> [TRAVELS_ON] --1-- ROUTE",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now lock both diamond relationships and ratios. First, the prompt states 'Bus has many passengers (1:N)' — draw diamond BOOKS connecting BUS (1 side) to PASSENGER (N side). Second, 'many buses travel one route (N:1)' — draw diamond TRAVELS_ON connecting BUS (N side) to ROUTE (1 side). Note your participation assumptions clearly in two bullet lines underneath the diagram: every active Bus should travel on a Route (total participation), while a newly planned Route might not have buses assigned yet (partial)."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "How to Stretch Q8 Cleanly to **Full 15/15 Marks**",
+          "sub_points": [
+            "1. List all Entities, PKs & attribute types in a small table",
+            "2. Draw a BIG, neat Chen ER diagram with legend & ratios",
+            "3. Add brief cardinality + participation justification + optional ticket seat/date"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "To guarantee full fifteen out of fifteen marks, never slap down a tiny cramped sketch alone. Spend one minute listing all three entities, their underlined primary keys, and attribute types — flagging phone_no as multivalued — inside a neat table. Next, draw a generous half-page Chen ER diagram with clean double oval on phone_no, clear 1:N and N:1 labels, and a tiny symbol legend. Close with three lines justifying cardinality, participation, and noting optional descriptive attributes like booking_date or seat_no if extended."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S12",
+      "title": "Solved Exam ER 2: TV Reality Shows (Q11 · 2025 8M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "TV REALITY SHOW ER SPECIFICATION (Q11 · 8M)",
+        "left_title": "Entity (Attributes)",
+        "right_title": "Relationship With SHOW",
+        "rows": [
+          {
+            "left": "SHOW(name PK, genre, basic_info, {participants})",
+            "right": "Central entity (double oval participants)"
+          },
+          {
+            "left": "PRODUCER(company PK, country)",
+            "right": "PRODUCES -> 1 : 1 with SHOW"
+          },
+          {
+            "left": "TELEVISION(name PK, start_year, head_office)",
+            "right": "BROADCASTS -> 1 : N with SHOW"
+          },
+          {
+            "left": "USER(username PK, password, age)",
+            "right": "RATES -> M : N (rating 0-10 on diamond!)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "8M",
+          "text": "Central Entity **SHOW** + **PRODUCER** (1:1) & **TELEVISION** (1:N)",
+          "sub_points": [
+            "SHOW: name, genre, basic_info, participants (DOUBLE OVAL multivalued)",
+            "PRODUCER(company, country) --PRODUCES (1:1)-- SHOW",
+            "TELEVISION(name, start_year, head_office) --BROADCASTS (1:N)-- SHOW"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now solve Q11 from 2025, the eight-mark TV Reality Show ER diagram. Put SHOW right at the center of your page with attributes name, genre, basic_info, and — spot the trap — participants drawn in a double oval because every show features many participants! Connect PRODUCER with company and country to SHOW via diamond PRODUCES labeled 1:1. Connect TELEVISION with name, start_year, and head_office to SHOW via diamond BROADCASTS labeled 1:N, because one TV channel broadcasts many shows."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Place **rating (0-10)** on the **RATES** M:N Diamond!",
+          "sub_points": [
+            "USER(username PK, password, age) --RATES (M:N)-- SHOW",
+            "Descriptive attribute 'rating (0-10)' attaches to RATES diamond",
+            "Putting rating inside USER or SHOW loses marks immediately!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Look at the exact grading checkpoint in Q11: USER with username, password, and age rates SHOW many-to-many with a rating from zero to ten. One user rates multiple shows, and one show collects ratings from millions of users. Hang the oval rating zero to ten straight off the RATES diamond — never inside USER and never inside SHOW! That single detail separates an eight-out-of-eight diagram from a six."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Quick **Unit 1 Pre-Submission ER Audit** (Zero Lost Marks!)",
+          "sub_points": [
+            "All PKs underlined? Multivalued double ovals? Derived dashed?",
+            "Weak entities double rectangle + double diamond + double line?",
+            "Every descriptive attr on M:N diamond + 1:1 / 1:N / M:N labeled?"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Before lifting your pen after ANY ER diagram in Unit 1, run this ten-second audit. One: is every primary key solidly underlined? Two: is every multivalued attribute — like phone_no or participants — drawn as a double oval? Three: is every derived attribute dashed? Four: do weak entities carry double rectangles, double diamonds, double lines, and dashed discriminators? Five: are all descriptive attributes attached to their many-to-many diamonds with ratios labeled cleanly? Pass that checklist and zero marks can escape."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "Unit 1 Final Exam Walkthrough (Q16, Q8, Q11)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "BIG THREE LONG-ANSWER PYQS (U1 · EP05)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Must-Include Scoring Hooks",
+        "rows": [
+          {
+            "left": "Q16 (2023 · 12M): EER features",
+            "right": "Spec vs Gen + Banking + d/o + total/partial"
+          },
+          {
+            "left": "Q8 (2025 · 15M): Bus Ticketing",
+            "right": "3 entities + {phone_no} + 1:N & N:1"
+          },
+          {
+            "left": "Q11 (2025 · 8M): Reality Shows",
+            "right": "{participants} + 1:1 + 1:N + M:N rating"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "12M",
+          "text": "Pause & Predict — **Q16 (2023 · 12M)** & **Q11 (2025 · 8M)**",
+          "sub_points": [
+            "In Q16: is ACCOUNT -> SAVINGS/CURRENT disjoint or overlapping?",
+            "Is Specialization top-down or bottom-up?",
+            "In Q11: where does 'rating (0-10)' attach?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Final Pause and Predict check for Unit 1! First, in Q16 banking EER, is ACCOUNT into SAVINGS and CURRENT disjoint or overlapping, and is Specialization top-down or bottom-up? Second, in Q11 TV Reality Show, exactly where does rating zero to ten attach? Pause two seconds and lock all three."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "12M",
+          "text": "Answers: **Disjoint (d)**, **Top-Down**, **RATES Diamond**",
+          "sub_points": [
+            "SAVINGS vs CURRENT -> Disjoint (d), usually Total (dbl line)",
+            "Specialization = Top-Down; Generalization = Bottom-Up",
+            "rating (0-10) -> attached directly to RATES M:N diamond"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Nailed it! ACCOUNT into SAVINGS and CURRENT is Disjoint ('d') because one account cannot be both at once — and typically Total if every account must be one of those types. Specialization is Top-Down while Generalization is Bottom-Up. And rating zero to ten attaches directly to the RATES many-to-many diamond."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "15M",
+          "text": "Unit 1 Complete! **All 17 PYQs & S1-S12 Covered**",
+          "sub_points": [
+            "EP01: File vs DBMS, Terms, Users | EP02: 3-Schema & A-T-F-B",
+            "EP03: 6 Data Models (Q10 8M) | EP04: Chen ER & Attrs",
+            "EP05: EER (Q16 12M), Bus (Q8 15M), Reality Show (Q11 8M)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "That wraps up every single session S1 through S12 and all seventeen verified R2021 past-year questions across Unit 1 of 21CSC205P. From flat-file drawbacks and A-T-F-B storage manager traps to six data models, Chen notation, EER banking hierarchies, Bus Ticketing, and TV Reality Shows — you are completely exam-ready!"
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — EER, Case Studies & Unit 1 Mastery",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "EER extends Chen ER with top-down Specialization, bottom-up Generalization, attribute inheritance, and disjoint/overlapping + total/partial constraints.",
+        "core_formula": "Spec: ACCOUNT -> SAVINGS, CURRENT (d, total)  |  Gen: CAR, TRUCK -> VEHICLE",
+        "mini_flow": [
+          "Spec vs Gen (ISA)",
+          "Disjoint & Total",
+          "Bus Q8 (15M)",
+          "Show Q11 (8M)"
+        ],
+        "top_exam_trap": "Always draw phone_no and participants as DOUBLE ovals, underline every PK, and place descriptive attributes like Grade or rating (0-10) on the M:N diamond."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 1 Final Cheat Sheet (EP05)**!",
+          "sub_points": [
+            "EER: Top-down Spec vs Bottom-up Gen + inheritance",
+            "Q8 (15M): PASSENGER(pid, gender, phone_no [multi]) - BUS - ROUTE",
+            "Q11 (8M): SHOW(participants [multi]) - PRODUCER(1:1), TV(1:N), USER(M:N)"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Take one final screenshot of this cheat sheet to review the morning of your exam. You now carry every EER rule, disjoint and total constraint, attribute inheritance law, and both full case-study architectures — Bus Ticketing and TV Reality Shows — cleanly in one frame."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "DONE",
+          "text": "**Unit 1 Complete!** Continue to **Unit 2: Relational Model & Algebra**",
+          "sub_points": [
+            "All 5 videos cover S1-S12 & all 17 verified R2021 PYQs",
+            "Next unit maps these exact ER diagrams into relational tables!",
+            "You'll master Keys, Anomalies, RA, TRC, DRC & University queries"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Congratulations on completing Unit 1 of 21CSC205P Database Management Systems! In Unit 2, we take the exact ER diagrams you just mastered, convert them into normalized relational tables using seven crisp mapping rules, and unleash Relational Algebra, Tuple Relational Calculus, and Domain Relational Calculus. Keep pushing hard — you have got this!"
+        }
+      ]
+    }
+  ]
+}

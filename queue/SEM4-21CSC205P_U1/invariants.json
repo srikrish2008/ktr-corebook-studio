@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "course_code": "21CSC205P",
+  "course_title": "Database Management Systems",
+  "regulation": "R2021",
+  "semester": "SEM4",
+  "unit": "U1",
+  "unit_title": "Introduction & ER Modeling",
+  "sessions": [
+    {"id": "S1", "type": "L", "title": "File Processing System vs DBMS", "keywords": ["file processing", "redundancy", "isolation", "atomicity"]},
+    {"id": "S2", "type": "L", "title": "Basic Terminologies & Metadata", "keywords": ["metadata", "schema", "instance", "data dictionary"]},
+    {"id": "S3", "type": "L", "title": "Database Users & DBA Role", "keywords": ["naive users", "application programmers", "sophisticated users", "DBA"]},
+    {"id": "S4", "type": "L", "title": "3-Schema Architecture & Data Independence", "keywords": ["ANSI/SPARC", "physical schema", "logical schema", "data independence"]},
+    {"id": "S5", "type": "L", "title": "DBMS System Components", "keywords": ["Query Processor", "Storage Manager", "Buffer manager", "File manager"]},
+    {"id": "S6", "type": "L", "title": "Traditional Data Models", "keywords": ["Hierarchical", "Network", "Relational", "tree"]},
+    {"id": "S7", "type": "L", "title": "Modern Data Models (OO & NoSQL)", "keywords": ["Object-Oriented", "NoSQL", "Key-Value", "Graph"]},
+    {"id": "S8", "type": "L", "title": "ER Basics & Chen Notation", "keywords": ["Chen", "strong entity", "weak entity", "identifying relationship"]},
+    {"id": "S9", "type": "L", "title": "Attributes, Cardinalities & Participation", "keywords": ["multivalued", "composite", "derived", "cardinality", "total participation"]},
+    {"id": "S10", "type": "L", "title": "EER Specialization & Generalization", "keywords": ["specialization", "generalization", "disjoint", "overlapping", "inheritance"]},
+    {"id": "S11", "type": "L", "title": "University & Banking ER Case Studies", "keywords": ["UNIVERSITY", "SECTION", "ACCOUNT", "SAVINGS", "CURRENT"]},
+    {"id": "S12", "type": "L", "title": "Bus Ticketing, Reality Shows & Unit 1 Recap", "keywords": ["Passenger", "regno", "Producer", "Television", "rating"]}
+  ],
+  "canonical_formulas": {
+    "three_schema": "External (View) <-> Conceptual (Logical) <-> Internal (Physical)",
+    "storage_manager_4": "Authorization/Integrity Mgr, Transaction Mgr, File Mgr, Buffer Mgr (NOT Logical manager)",
+    "weak_entity_key": "Weak Entity PK = Owner Primary Key + Partial Key (Discriminator)",
+    "chen_notation": "Rectangle=Entity, DoubleRect=Weak, Diamond=Rel, DoubleDiamond=Identifying, Oval=Attr, DoubleOval=Multivalued, DashedOval=Derived, DoubleLine=TotalParticipation",
+    "eer_directions": "Specialization = Top-down (Superclass -> Subclasses); Generalization = Bottom-up (Subclasses -> Superclass)"
+  },
+  "banned_confusions": [
+    {
+      "id": "logical_mgr_in_storage_mgr",
+      "context": "Storage Manager",
+      "banned_patterns": ["Logical manager is a storage manager component", "storage manager includes the logical manager"],
+      "reason": "Logical manager is NOT a Storage Manager component. The 4 components are Authorization/Integrity, Transaction, File, and Buffer managers."
+    },
+    {
+      "id": "schema_instance_swap",
+      "context": "Schema vs Instance",
+      "banned_patterns": ["instance is the permanent blueprint", "schema changes every time a row is inserted"],
+      "reason": "Schema is the overall logical blueprint (changes rarely); Instance is the snapshot of data at a particular moment."
+    },
+    {
+      "id": "data_mining_abstraction",
+      "context": "data abstraction",
+      "banned_patterns": ["data mining is a level of data abstraction"],
+      "reason": "The 3 levels of data abstraction are physical, logical (conceptual), and view (external). Data mining is NOT one of them."
+    }
+  ],
+  "banned_tokens": [
+    "R2027",
+    "r2027",
+    "R2026",
+    "R2025",
+    "R2024"
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "ep_num": 4,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 4 OF 5",
+  "title": "TRC, DRC & Codd's Relational Completeness (8M)",
+  "subtitle": "21CSC205P Unit 2 (S9-S10) · R2021 · Q4 (2025 · 8M), Q7 (2025 · 1M) & Safety",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Procedural HOW (Algebra) vs Declarative WHAT (Calculus)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "TWO SIDES OF RELATIONAL QUERYING",
+        "left_title": "Relational Algebra (EP03)",
+        "right_title": "Relational Calculus (EP04)",
+        "rows": [
+          {
+            "left": "Procedural (HOW step-by-step)",
+            "right": "Non-procedural / declarative (WHAT)"
+          },
+          {
+            "left": "Set operators (sigma, pi, join, -)",
+            "right": "First-order predicate logic (exists, forall)"
+          },
+          {
+            "left": "Basis for execution plans",
+            "right": "Basis for SQL WHERE / EXISTS / QBE"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 4 of 5**: TRC, DRC & Completeness",
+          "sub_points": [
+            "21CSC205P Unit 2 · R2021 · Syllabus S9 & S10",
+            "Covers Q4 (2025 · 8M) & Q7 (2025 · 1M) completely!"
+          ],
+          "equation": "Calculus = Specify WHAT rows you want, NOT HOW to compute them",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 2, video 4 of 5, Regulation R2021. In video 3, Relational Algebra forced you to act like a GPS giving turn-by-turn directions: first join these two tables, next filter this column, then project those attributes. Relational Calculus flips the script completely! Instead of describing HOW to fetch rows, you write a crisp logical sentence describing strictly WHAT the desired answer must satisfy — and let the query optimizer choose the fastest path. Today we nail both TRC and DRC for Q4 eight marks plus Q7 one mark."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Why **Two Flavors** of Relational Calculus Exist",
+          "sub_points": [
+            "TRC: variables range over ENTIRE TUPLES (whole rows!)",
+            "DRC: variables range over INDIVIDUAL DOMAIN values (columns!)",
+            "Both are non-procedural & rooted in first-order predicate logic"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Relational Calculus splits into two sibling notations based on a single design choice: what does a variable stand for? In Tuple Relational Calculus — TRC — a variable like t stands for an ENTIRE row inside a table, so you write dot notation like t.Salary. In Domain Relational Calculus — DRC — each variable stands for a single atomic column value from a domain, like a salary number or a student name. Knowing that one distinction immediately unlocks Q7 from 2025."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Real-World Impact: **SQL Grew Straight From Calculus!**",
+          "sub_points": [
+            "SQL SELECT / WHERE / EXISTS echoes Tuple Relational Calculus",
+            "QBE (Query-By-Example) graphical grids echo DRC",
+            "Optimizer translates declarative SQL -> procedural RA plan!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Never treat TRC and DRC as dry exam theory! SQL itself was heavily inspired by Tuple Relational Calculus — notice how SELECT t.Name FROM EMP t WHERE t.Salary > 50000 reads almost word for word like TRC. Meanwhile, visual drag-and-drop query tools like Query-By-Example evolved straight out of Domain Relational Calculus. Behind the scenes, your DBMS converts declarative calculus queries into procedural Relational Algebra execution plans automatically."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S9",
+      "title": "Tuple Relational Calculus (TRC): Syntax & Examples",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "ANATOMY OF A TRC EXPRESSION",
+        "nodes": [
+          {
+            "label": "Target List",
+            "sublabel": "t  or  t.Name, t.Dept",
+            "color": "cyan"
+          },
+          {
+            "label": "Pipe  |",
+            "sublabel": "'such that'",
+            "color": "amber"
+          },
+          {
+            "label": "Formula P(t)",
+            "sublabel": "Predicate w/ AND, OR, NOT",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "filter",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "satisfies",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**TRC Form**: Set of Tuples **t** Satisfying Predicate **P(t)**",
+          "sub_points": [
+            "General syntax: set of ( t | P(t) )  or  ( t.A1, t.A2 | P(t) )",
+            "Read the vertical bar '|' as 'such that'",
+            "Range check 't in EMP' binds t to rows of relation EMP"
+          ],
+          "equation": "{ t.Name  |  t ∈ EMP  ∧  t.Salary > 50000  ∧  t.DeptNo = 10 }",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Read our flagship TRC example from the mastery notes right off the board: find the names of employees earning over fifty thousand in department ten. On the left of the vertical bar sits our desired output attribute, t dot Name. On the right sits our logical predicate P of t: t belongs to EMP, AND t dot Salary is greater than fifty thousand, AND t dot DeptNo equals ten. Notice zero step-by-step instructions — purely a truth test selecting every matching row!"
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Logical **Quantifiers** in TRC: **exists** & **forall**",
+          "sub_points": [
+            "Existential (∃ s): 'there EXISTS a tuple s' — used for JOINS!",
+            "Universal (∀ c): 'for ALL tuples c' — used for Division-style queries!",
+            "Free variable = left of '|' (output); Bound variable = under ∃ or ∀"
+          ],
+          "equation": "{ t.Name | t ∈ EMP ∧ ∃ d ∈ DEPT (d.Did = t.Did ∧ d.Dname = 'CSE') }",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "How do you express a join between two tables inside TRC? Using the existential quantifier — there exists! To return names of employees working in the CSE department, keep t free on the left and write: t belongs to EMP, and there exists a tuple d in DEPT such that d dot Did equals t dot Did and d dot Dname equals CSE. Notice the crisp vocabulary: t is a free variable appearing in the output, while d is a bound variable locked inside the existential quantifier."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Second TRC Pattern: **Universal Quantifier** ('For ALL')",
+          "sub_points": [
+            "Matches Division queries cleanly using implication (->)",
+            "Example: 'all employees earning > every intern'",
+            "Combine ¬∃ (no counterexample) for clean safe formulas!"
+          ],
+          "equation": "∀ x ( P(x) -> Q(x) )   ≡   ¬∃ x ( P(x) ∧ ¬Q(x) )",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "And whenever a query says 'for ALL' — like students enrolled in every CSE course — Tuple Relational Calculus brings in the universal quantifier. Using standard predicate logic, 'for all x, P implies Q' is completely equivalent to 'there does NOT exist an x where P holds and Q fails'. Mentioning both existential joins and universal quantifiers immediately separates an eight-out-of-eight Q4 answer from a rushed paragraph."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S10",
+      "title": "Domain Relational Calculus (DRC): Syntax & Examples",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "ANATOMY OF A DRC EXPRESSION",
+        "nodes": [
+          {
+            "label": "Domain Tuple",
+            "sublabel": "<x1, x2, ..., xn>",
+            "color": "cyan"
+          },
+          {
+            "label": "Pipe  |",
+            "sublabel": "'such that'",
+            "color": "amber"
+          },
+          {
+            "label": "Atomic Predicate",
+            "sublabel": "Bind cols via exists",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "bind",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "check",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**DRC**: Variables Range Over **Attribute Domains** (Q7!)",
+          "sub_points": [
+            "Syntax: set of ( <x1, x2, ..., xn> | P(x1, x2, ..., xn) )",
+            "NO dot notation! Position inside angle brackets matches column order",
+            "Directly answers Q7 (2025 · 1M): Domain Relational Calculus"
+          ],
+          "equation": "{ <n>  |  ∃ id, sal, d ( <id, n, sal, d> ∈ EMP  ∧  sal > 50000 ) }",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now flip to Domain Relational Calculus — directly delivering Q7 from 2025! Instead of one variable holding a whole row, DRC declares individual scalar variables for each column domain: id, n for name, sal for salary, and d for department. Look at the exact same query on screen: return angle-bracket n such that there exist id, sal, and d where the tuple id, n, sal, d belongs to EMP and sal exceeds fifty thousand! Position inside the angle brackets replaces dot notation completely."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Writing a **Two-Table Join** in DRC (Repeat Same Var!)",
+          "sub_points": [
+            "Repeat the EXACT same variable letter in both relation templates",
+            "Example: <id, n, sal, d> in EMP  AND  <d, 'CSE'> in DEPT",
+            "Clean, compact join without writing d1 = d2 explicitly!"
+          ],
+          "equation": "{ <n> | ∃ id, sal, d (<id, n, sal, d> ∈ EMP ∧ <d, 'CSE'> ∈ DEPT) }",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Notice how slick joins look inside DRC! To fetch names of employees working in CSE, simply put the exact same variable letter d inside BOTH the EMP tuple template and the DEPT tuple template — sharing that symbol automatically enforces equality across tables just like a natural join, matching Query-By-Example visual grids cleanly."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Remember: **Count Columns Strictly** in DRC Templates!",
+          "sub_points": [
+            "If EMP has 4 columns, every EMP template needs 4 variables!",
+            "Bind every unused variable under exists (∃)!",
+            "Free variable on left of '|' must NOT be bound under exists"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Watch out for the easiest typo inside DRC exam answers: dropping an unused column! If EMP has four attributes — id, name, salary, and dept — your membership check must list all four positions inside angle brackets, even if you only output name. Quantify the three unused variables id, sal, and d with there-exists, leaving strictly the output variable n free on the left of the vertical bar."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S9-S10",
+      "title": "Unsafe Queries & The Calculus Safety Rule",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "UNSAFE VS SAFE CALCULUS QUERIES",
+        "left_title": "Unsafe Query (INFINITE!)",
+        "right_title": "Safe Query (FINITE Active Domain)",
+        "rows": [
+          {
+            "left": "{ t | NOT (t in EMP) }",
+            "right": "{ t | t in STUDENT AND t.Dept = 'CSE' }"
+          },
+          {
+            "left": "Includes every non-EMP thing ever!",
+            "right": "Every output value lies in DB domain"
+          },
+          {
+            "left": "Cannot finish executing in finite time",
+            "right": "Always returns a finite tuple set"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Danger of Logic: **Unsafe Expressions Return Infinite Rows!**",
+          "sub_points": [
+            "Consider set of ( t | NOT (t in EMP) ) — what tuples satisfy this?",
+            "Every arbitrary string, number, and fictional record NOT in EMP!",
+            "Result set is INFINITE — crashes any real database server!"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the subtle catch that makes examiners smile when you mention it inside Q4: pure first-order logic lets you write dangerous infinite queries! Take the innocent-looking TRC expression: the set of all tuples t such that t is NOT in EMP. Think about how many tuples in the universe are NOT in EMP — infinitely many! No computer on Earth could ever print that answer."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Official **Safety Rule**: Active Domain Guarantee",
+          "sub_points": [
+            "Active domain dom(P) = finite set of values appearing in DB or formula",
+            "A TRC/DRC query is SAFE iff guaranteed finite from active domain",
+            "Always anchor negation inside a positive range (e.g., t in EMP AND ...)"
+          ],
+          "equation": "Safe Query  <=>  Result subset of finite dom(P)",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Define safety cleanly in one crisp line straight from our mastery notes: a calculus expression is SAFE if and only if it is guaranteed to return a finite number of tuples whose values come strictly from the query's active domain — the finite pool of constants already stored inside the database relations or written literally in the formula. Whenever you write negation, always anchor it to a positive table membership like t belongs to STUDENT AND NOT enrolled."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Side-by-Side: **TRC vs DRC** (Direct Q4 Core Table)",
+          "sub_points": [
+            "TRC: variables = whole tuples; uses dot notation t.Salary",
+            "DRC: variables = scalar domain values; uses positional <id, n, sal, d>",
+            "SQL aligns with TRC; QBE aligns with DRC"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Compare TRC and DRC directly whenever Q4 asks for both: TRC uses tuple variables referencing whole rows and accesses columns by name with dot notation, echoing SQL. DRC uses domain variables referencing atomic column values placed strictly in positional angle-bracket templates, echoing Query-By-Example. Both share the exact same non-procedural nature, logical quantifiers, and safety rule."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S10",
+      "title": "RA vs Calculus & Codd's Relational Completeness",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "RELATIONAL ALGEBRA VS RELATIONAL CALCULUS",
+        "left_title": "Relational Algebra (RA)",
+        "right_title": "Relational Calculus (TRC / DRC)",
+        "rows": [
+          {
+            "left": "Procedural (specifies HOW)",
+            "right": "Non-procedural / declarative (WHAT)"
+          },
+          {
+            "left": "Set operators (sigma, pi, join, -)",
+            "right": "Predicate logic (exists, forall)"
+          },
+          {
+            "left": "Explicit step-by-step order",
+            "right": "Query optimizer picks execution order"
+          },
+          {
+            "left": "Basis for execution plans",
+            "right": "Basis for SQL WHERE / EXISTS / QBE"
+          },
+          {
+            "left": "Power: IDENTICAL to safe TRC/DRC",
+            "right": "Same! (Codd's Completeness)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "How **Procedural RA** and **Declarative Calculus** Differ",
+          "sub_points": [
+            "RA = recipe of operators executed in explicit order",
+            "Calculus = logical specification with NO execution order",
+            "Optimizer bridges SQL/Calculus -> fastest RA operator tree"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Lock down the full five-row comparison table between Relational Algebra and Relational Calculus — a textbook favorite across university papers! Algebra is procedural, operator-driven, and prescribes an explicit order of evaluation, making it the internal language of query execution plans. Calculus is non-procedural and declarative, logic-driven, and omits execution order completely, letting the database optimizer choose indexes and join orders automatically."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Codd's Relational Completeness Theorem**",
+          "sub_points": [
+            "Basic RA  ≡  Safe TRC  ≡  Safe DRC (exact same expressive power!)",
+            "Every query written in one can be translated to the other two",
+            "Any language matching this power is 'relationally complete'"
+          ],
+          "equation": "Expressive Power:   Basic RA   ===   Safe TRC   ===   Safe DRC",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Now deliver the grand mathematical punchline: Codd's Relational Completeness Theorem! Despite looking completely different on paper — Greek set operators versus first-order quantifiers — Basic Relational Algebra, Safe Tuple Relational Calculus, and Safe Domain Relational Calculus have the exact same expressive power. Any query expressible in one can be compiled faithfully into the other two. That exact benchmark is what defines a language like SQL as 'relationally complete'."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "What **NONE** of the 3 Basic Languages Can Do Alone",
+          "sub_points": [
+            "Basic RA / TRC / DRC cannot compute SUM, AVG, or COUNT",
+            "Cannot compute transitive closure (recursive paths/ancestors)",
+            "Modern SQL adds GROUP BY aggregates & WITH RECURSIVE CTEs"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "And remember one subtle boundary that earns instant respect in vivas: basic relationally complete languages still cannot compute numeric aggregations like SUM or AVG, nor recursive transitive closure such as finding every indirect flight path or every ancestor in a family tree. That is why practical engines extend the core with gamma grouping, SQL GROUP BY aggregates, and recursive CTEs."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q4 · 8M & Q7 · 1M)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U2 · EP04)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Answer",
+        "rows": [
+          {
+            "left": "Q7 (2025 · 1M): Domain var language",
+            "right": "Domain Relational Calculus (DRC)"
+          },
+          {
+            "left": "Q4 (2025 · 8M): TRC & DRC w/ ex.",
+            "right": "Syntax + quantifiers + safety + table"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q7 (2025 · 1M)** + Equivalence",
+          "sub_points": [
+            "Q7: Variables range over attribute domains (not tuples) -> ?",
+            "Bonus: Are Basic RA, Safe TRC & Safe DRC equal in power?",
+            "Pause 2 seconds!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause for a sharp two-second check! Q7 from 2025 asks: which language uses variables that range over attribute domains rather than entire tuples? And bonus: which theorem states that Basic RA, Safe TRC, and Safe DRC share identical expressive power? Lock both answers."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **DRC** & **Codd's Relational Completeness**",
+          "sub_points": [
+            "Q7 -> Domain Relational Calculus (DRC)",
+            "Bonus -> Codd's Relational Completeness (safe queries only!)",
+            "Unsafe queries like NOT(t in EMP) can return infinite rows!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Exact match! Q7 is Domain Relational Calculus — DRC — and the equivalence benchmark is Codd's Relational Completeness Theorem, strictly requiring safe TRC and safe DRC expressions so results stay finite."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "8M",
+          "text": "**Q4 (2025 · 8M)** Clean 4-Part Answer Template",
+          "sub_points": [
+            "1. Contrast declarative Calculus vs procedural Algebra (2 lines)",
+            "2. TRC: syntax, quantifiers, EMP salary > 50k example",
+            "3. DRC: positional template + exact same EMP example",
+            "4. Safety rule + 3-row TRC vs DRC comparison table!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Write Q4 from 2025 effortlessly using four neat blocks: open with declarative versus procedural contrast; explain TRC with syntax, existential and universal quantifiers, and the EMP salary over fifty thousand example; explain DRC showing positional angle-bracket variables on the exact same EMP query; and finish with the safety rule plus a sharp three-row comparison table referencing Codd's completeness."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — TRC, DRC & Codd's Completeness",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Relational Calculus is a non-procedural (declarative) logic language specifying WHAT to retrieve — TRC uses tuple variables; DRC uses domain variables.",
+        "core_formula": "Codd's Completeness:  Basic RA  ==  Safe TRC  ==  Safe DRC",
+        "mini_flow": [
+          "TRC (Tuple Var)",
+          "DRC (Domain Var)",
+          "Safety Rule",
+          "Codd Completeness"
+        ],
+        "top_exam_trap": "Only SAFE calculus expressions (finite active-domain results) match Relational Algebra. Always bind unused DRC columns under exists!"
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 2 · EP04 Cheat Sheet**!",
+          "sub_points": [
+            "TRC: tuple var t, dot notation  |  DRC: domain vars, positional",
+            "Safety: guaranteed finite result from active domain",
+            "Codd: Basic RA == Safe TRC == Safe DRC"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Grab a screenshot of this cheat sheet locking down TRC, DRC, safety, and Codd's Relational Completeness in one clean frame. Keep both EMP examples side by side and you can answer Q4 and Q7 on autopilot."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 5 of 5** — University RA Case Study (Q8 · 8M!)",
+          "sub_points": [
+            "Solve all 4 exact queries from Q8 (2025 · 8M) step by step!",
+            "John Smith W99 · CS textbooks · BC Publishing · Unenrolled",
+            "Final Unit 2 exam traps & complete mastery recap"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 5 of 5 — our big Unit 2 finale — we solve every single one of the four University schema Relational Algebra queries from Q8 2025 eight marks step by step, review the top Unit 2 exam traps, and wrap up the entire Relational Model and Algebra unit cleanly. See you in the final lecture!"
+        }
+      ]
+    }
+  ]
+}

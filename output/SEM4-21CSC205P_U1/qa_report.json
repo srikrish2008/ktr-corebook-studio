@@ -1,0 +1,242 @@
+{
+  "unit": "SEM4-21CSC205P_U1",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 7219,
+  "est_duration_min": 52.31,
+  "session_coverage": {
+    "S1": {
+      "title": "File Processing System vs DBMS",
+      "covered_by": [
+        "EP01",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "atomicity",
+        "file processing",
+        "isolation",
+        "redundancy"
+      ]
+    },
+    "S2": {
+      "title": "Basic Terminologies & Metadata",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "data dictionary",
+        "instance",
+        "metadata",
+        "schema"
+      ]
+    },
+    "S3": {
+      "title": "Database Users & DBA Role",
+      "covered_by": [
+        "EP01"
+      ],
+      "matched_keywords": [
+        "DBA",
+        "application programmers",
+        "naive users",
+        "sophisticated users"
+      ]
+    },
+    "S4": {
+      "title": "3-Schema Architecture & Data Independence",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "ANSI/SPARC",
+        "data independence",
+        "logical schema",
+        "physical schema"
+      ]
+    },
+    "S5": {
+      "title": "DBMS System Components",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Buffer manager",
+        "File manager",
+        "Query Processor",
+        "Storage Manager"
+      ]
+    },
+    "S6": {
+      "title": "Traditional Data Models",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Hierarchical",
+        "Network",
+        "Relational",
+        "tree"
+      ]
+    },
+    "S7": {
+      "title": "Modern Data Models (OO & NoSQL)",
+      "covered_by": [
+        "EP02",
+        "EP03"
+      ],
+      "matched_keywords": [
+        "Graph",
+        "Key-Value",
+        "NoSQL",
+        "Object-Oriented"
+      ]
+    },
+    "S8": {
+      "title": "ER Basics & Chen Notation",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Chen",
+        "identifying relationship",
+        "strong entity",
+        "weak entity"
+      ]
+    },
+    "S9": {
+      "title": "Attributes, Cardinalities & Participation",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "cardinality",
+        "composite",
+        "derived",
+        "multivalued",
+        "total participation"
+      ]
+    },
+    "S10": {
+      "title": "EER Specialization & Generalization",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "disjoint",
+        "generalization",
+        "inheritance",
+        "overlapping",
+        "specialization"
+      ]
+    },
+    "S11": {
+      "title": "University & Banking ER Case Studies",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "ACCOUNT",
+        "CURRENT",
+        "SAVINGS",
+        "SECTION",
+        "UNIVERSITY"
+      ]
+    },
+    "S12": {
+      "title": "Bus Ticketing, Reality Shows & Unit 1 Recap",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Passenger",
+        "Producer",
+        "Television",
+        "rating",
+        "regno"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1517,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 10.99,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1518,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 11.0,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1409,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 10.21,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1434,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 10.39,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1341,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.72,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

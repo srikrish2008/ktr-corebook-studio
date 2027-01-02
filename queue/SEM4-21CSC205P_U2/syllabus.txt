@@ -1,0 +1,12 @@
+S1 (L): Relational Model Terminologies — Relation, Tuple, Attribute, Domain, Degree (Arity), and Cardinality
+S2 (L): Keys Hierarchy & Integrity Constraints — Super key, Candidate key, Primary key, Alternate key, Foreign key, Entity Integrity, and Referential Integrity
+S3 (L): ER-to-Relational Mapping Rules (Entities & Attributes) — Strong entity, Weak entity, Composite attribute flattening, and Multivalued attribute (separate table)
+S4 (L): ER-to-Relational Mapping Rules (Relationships & EER) — 1:1, 1:N (FK on N-side), M:N (junction table), and Specialization/Generalization mapping
+S5 (L): Design Issues & Pitfalls in Poorly Designed Relational Databases — Redundancy, Insertion anomaly, Update anomaly, Deletion anomaly, and Normalization fix
+S6 (L): Relational Algebra Basics & Unary Fundamental Operators — Closure property, Selection (sigma), Projection (pi), and Rename (rho)
+S7 (L): Binary Fundamental Relational Algebra Operators — Union, Set Difference, Cartesian Product, and Union Compatibility
+S8 (L): Derived & Extended Relational Algebra Operators — Intersection, Theta Join, Natural Join, Division ('for ALL'), Outer Joins (Left/Right/Full), and Grouping/Aggregation (gamma)
+S9 (L): Tuple Relational Calculus (TRC) — Declarative notation, tuple variables, existential and universal quantifiers, examples, and safety
+S10 (L): Domain Relational Calculus (DRC) & Equivalence — Domain variables, examples, safe queries, Relational Algebra vs Calculus, and Codd's Relational Completeness
+S11 (L): Case Study: University Schema Relational Algebra Queries (STUDENT, COURSE, ENROLL, BOOK_ADOPTION, TEXTBOOK)
+S12 (L): Unit 2 Exam Traps, Operator Reference & Complete Recap

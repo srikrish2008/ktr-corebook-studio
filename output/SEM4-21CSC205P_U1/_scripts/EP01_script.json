@@ -1,0 +1,564 @@
+{
+  "ep_num": 1,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 1 OF 5",
+  "title": "File Systems vs DBMS, Terminologies & Users",
+  "subtitle": "21CSC205P Unit 1 (S1-S3) · R2021 · 7 File Drawbacks, Metadata, Schema vs Instance & DBA",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Why Flat File Processing Systems Break at Scale",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "FROM ISOLATED FILES TO CENTRALIZED DBMS",
+        "nodes": [
+          {
+            "label": "Flat Files",
+            "sublabel": "COBOL / C silos",
+            "color": "amber"
+          },
+          {
+            "label": "Growth Pain",
+            "sublabel": "Dupes, crashes, locks",
+            "color": "red"
+          },
+          {
+            "label": "DBMS Engine",
+            "sublabel": "SQL, ACID, security",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "scale",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "replace",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **21CSC205P Unit 1**: DBMS Foundations",
+          "sub_points": [
+            "R2021 · SEM4 · Syllabus S1, S2 & S3",
+            "Covers Q4, Q9, Q12 & Q17 (guaranteed 1M definitions)"
+          ],
+          "equation": "File Processing -> Centralized DBMS",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 1, Database Management Systems, video 1 of 5, Regulation R2021. Imagine running an entire university using separate text files stored in office folders: one file in the admissions wing, one in the hostel office, and another in exams. The moment a single student updates a phone number, chaos begins. Today we master the seven classic drawbacks of file processing systems, the core database terminologies examiners love to test for one mark, and the four user roles plus the Database Administrator."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Traditional file systems store **flat, isolated files**",
+          "sub_points": [
+            "Early COBOL and C programs read raw OS files directly",
+            "Each department owns its own separate copy of data",
+            "Works for tiny apps, collapses for multi-user enterprises"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Before modern relational databases arrived, organizations relied on traditional file processing systems written in COBOL or C. Every department wrote its own custom program that opened flat operating system files directly. For a single small desk job, flat files look simple and fast. As soon as thousands of students, bank accounts, or customers share the same facts across departments, isolated files produce silent data corruption, duplicated effort, and impossible maintenance headaches that directly motivate adopting a DBMS."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "A **DBMS** manages one integrated, controlled database",
+          "sub_points": [
+            "Centralizes data storage under one unified schema",
+            "Separates application logic from physical file layout",
+            "Delivers querying, integrity, recovery, and concurrency"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "A Database Management System acts as the disciplined software layer sitting between users and raw disk storage. Instead of letting every department invent its own file layout, the DBMS centralizes interrelated records under one shared schema and enforces strict rules automatically. Whenever you withdraw cash at an ATM or register for a semester course online, a DBMS guarantees the update is valid, secure, recoverable after a power cut, and invisible to competing half-finished transactions."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S1",
+      "title": "Drawbacks 1–4: Redundancy, Access, Isolation & Integrity",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FILE SYSTEM VS DBMS (DRAWBACKS 1-4)",
+        "left_title": "File Processing System",
+        "right_title": "DBMS Approach",
+        "rows": [
+          {
+            "left": "Redundancy & inconsistency",
+            "right": "Centralized & normalized"
+          },
+          {
+            "left": "New program per new report",
+            "right": "Declarative SQL queries"
+          },
+          {
+            "left": "Isolated, incompatible formats",
+            "right": "Uniform relational tables"
+          },
+          {
+            "left": "Integrity hard-coded in apps",
+            "right": "PK, FK, CHECK, UNIQUE"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Drawback 1: **Data Redundancy & Inconsistency**",
+          "sub_points": [
+            "Same student address duplicated across three office files",
+            "Updating one file leaves old stale values in the others",
+            "DBMS stores each fact once via normalization"
+          ],
+          "equation": "Redundancy -> Update Mismatch -> Inconsistency",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Start with drawback number one, data redundancy and inconsistency. Redundancy simply means storing the same fact repeatedly in multiple files, which wastes disk space and invites drift. When a student changes residence and only the library file gets updated while the exam file keeps the old address, the database becomes inconsistent — two conflicting answers exist for the exact same truth. A DBMS eliminates uncontrolled duplication by keeping one centralized, normalized copy shared by every authorized department."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Drawbacks 2 & 3: **Access Difficulty & Data Isolation**",
+          "sub_points": [
+            "Difficulty accessing: ad-hoc report needs a brand-new program",
+            "Data isolation: scattered files use incompatible formats",
+            "DBMS uses declarative SQL over uniform tables"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Drawback two is difficulty in accessing data. Suppose the principal suddenly asks for a list of all final-year students living in a specific postal code. In a file system, if nobody previously wrote that exact program, a developer must code, compile, and test a brand-new script. Drawback three is data isolation: records sit scattered across different files with incompatible delimiters or binary encodings, making cross-file reporting painful. With a DBMS, uniform relational tables let you answer brand-new questions immediately using one declarative SQL query."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Drawback 4: **Integrity Problems**",
+          "sub_points": [
+            "Business rules like balance >= 0 live in every app file",
+            "Adding a new rule means rewriting dozens of programs",
+            "DBMS enforces PK, FK, CHECK & UNIQUE declaratively"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Drawback four is integrity problems. Every real-world domain enforces strict rules: an account balance cannot drop below minimum limit, marks must sit between zero and one hundred, and every enrolled course code must exist. In a file system, developers hard-code these checks inside every single application program. Whenever management modifies a rule, programmers must locate and edit dozens of legacy files. In a DBMS, you declare constraints like PRIMARY KEY, FOREIGN KEY, CHECK, and UNIQUE once inside the schema, and the engine enforces them for every caller."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S1",
+      "title": "Drawbacks 5–7: Atomicity, Concurrency & Security",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "FILE SYSTEM VS DBMS (DRAWBACKS 5-7)",
+        "left_title": "File Processing System",
+        "right_title": "DBMS Approach",
+        "rows": [
+          {
+            "left": "Crash leaves partial corrupted write",
+            "right": "ACID all-or-nothing txns"
+          },
+          {
+            "left": "Lost updates from simultaneous edits",
+            "right": "2PL / MVCC concurrency"
+          },
+          {
+            "left": "All-or-nothing OS file permissions",
+            "right": "Fine-grained GRANT / REVOKE"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Drawback 5: **Atomicity of Updates**",
+          "sub_points": [
+            "Bank transfer = Debit A, then Credit B",
+            "Power crash in between loses money permanently in flat files",
+            "DBMS uses ACID transactions (all-or-nothing)"
+          ],
+          "equation": "Commit BOTH steps  OR  Rollback BOTH steps",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Drawback five is atomicity of updates — a favorite viva question. Picture transferring five thousand rupees from Account A to Account B. The software subtracts five thousand from A, and right before adding five thousand to B, the server crashes. Flat files leave Account A lighter and Account B unchanged, destroying money. A DBMS wraps both operations inside an atomic ACID transaction: either both debit and credit commit permanently, or the entire transfer rolls back cleanly as if it never started."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Drawback 6: **Concurrent-Access Anomalies**",
+          "sub_points": [
+            "Two users read balance 1000 and both withdraw 400",
+            "Without locking, final balance wrongly writes 600 instead of 200",
+            "DBMS uses 2PL or MVCC concurrency control"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Drawback six is concurrent-access anomalies. When two ATMs or two ticket clerks edit the same record at the exact same instant, naive file writes overwrite each other — the classic lost update bug. Suppose an account holds one thousand rupees and two concurrent withdrawals of four hundred both read one thousand before either writes back. Both compute six hundred and save six hundred, handing out eight hundred while deducting only four hundred! A DBMS prevents this through disciplined concurrency protocols like Two-Phase Locking and Multi-Version Concurrency Control."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Drawback 7: **Security Problems**",
+          "sub_points": [
+            "OS file flags expose the entire file or nothing at all",
+            "Payroll clerks shouldn't see passwords or exam marks",
+            "DBMS uses fine-grained SQL GRANT and REVOKE"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Drawback seven is security problems. Operating system file permissions are blunt: typically a user either gets read access to the entire file or gets locked out completely. A university payroll clerk needs to view faculty salary columns without seeing medical leave notes, and a student needs read access to their own row without viewing classmates' grades. A DBMS enforces fine-grained row, column, and view-level privileges using SQL GRANT and REVOKE commands, locking down every sensitive field precisely."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S2",
+      "title": "Basic Terminologies: Metadata, Schema & Instance",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "CORE DBMS VOCABULARY (S2)",
+        "left_title": "Term",
+        "right_title": "Meaning & Example",
+        "rows": [
+          {
+            "left": "Database",
+            "right": "Interrelated data (student DB)"
+          },
+          {
+            "left": "Metadata",
+            "right": "'Data about data' (types, PK/FK)"
+          },
+          {
+            "left": "Schema",
+            "right": "Permanent blueprint (changes rarely)"
+          },
+          {
+            "left": "Instance",
+            "right": "Snapshot of rows at one moment"
+          },
+          {
+            "left": "Data Dictionary",
+            "right": "System catalog (INFORMATION_SCHEMA)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Database**, **Metadata** & **Data Dictionary**",
+          "sub_points": [
+            "Database: organized collection of interrelated data",
+            "Metadata: 'data about data' (column names, types, PK/FK rules)",
+            "Data Dictionary: system catalog storing schemas and stats"
+          ],
+          "equation": "Metadata -> stored inside Data Dictionary (System Catalog)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now lock down the five crisp vocabulary terms in session S2. First, a database is simply an organized collection of interrelated data representing some slice of the real world, like a university student system. Second, metadata — a guaranteed one-mark question — means 'data about data': column names, data types, character lengths, primary keys, foreign key links, and access privileges. Third, the DBMS stores all that metadata inside a special internal repository called the Data Dictionary, or system catalog, such as INFORMATION_SCHEMA."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Schema** (Blueprint) vs **Instance** (Snapshot)",
+          "sub_points": [
+            "Schema: overall logical design — changes rarely",
+            "Example schema: STUDENT(RollNo, Name, Dept)",
+            "Instance: actual stored rows at one specific instant (e.g., 5,420 rows)"
+          ],
+          "equation": "Schema = Type declaration   |   Instance = Current variable value",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Next comes the most tested pair in Unit 1: schema versus instance. Think of programming in C or Java. A schema is like declaring a struct or class — STUDENT with RollNo, Name, and Dept. It defines the overall logical structure and changes very rarely, only when requirements evolve. An instance, also called a database state, is the exact snapshot of actual rows stored inside those tables at one particular moment in time — say five thousand four hundred twenty students enrolled today."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "Exam Trap: **Inserting a row** changes Instance, NOT Schema!",
+          "sub_points": [
+            "Adding or deleting students creates a new database instance",
+            "Adding a new column (ALTER TABLE) changes the schema",
+            "Never confuse 'current snapshot' with 'permanent design'"
+          ],
+          "equation": "",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Here is the classic one-mark exam trap. Every time a fresh student registers, a grade updates, or a record gets deleted, the instance changes continuously — second by second. The schema stays completely untouched unless the administrator deliberately alters the table structure by adding a new column or constraint. Lock that contrast into memory: schema is the rare blueprint, instance is the live photograph taken right now. Mixing those two up in a definition question throws away the easiest mark on the paper."
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S3",
+      "title": "Four Types of Database Users & the DBA Role",
+      "diagram": {
+        "diagram_type": "sequence_bar",
+        "title": "FOUR DATABASE USER ROLES (INCREASING TECHNICAL DEPTH)",
+        "segments": [
+          {
+            "label": "Naive Users",
+            "color": "cyan"
+          },
+          {
+            "label": "App Programmers",
+            "color": "amber"
+          },
+          {
+            "label": "Sophisticated",
+            "color": "green"
+          },
+          {
+            "label": "DBA",
+            "color": "red"
+          }
+        ],
+        "result_label": "Forms -> Code -> Ad-hoc SQL -> Governance"
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Naive Users** & **Application Programmers**",
+          "sub_points": [
+            "Naive users: invoke pre-written apps/forms (bank tellers, ATM users)",
+            "Need zero SQL knowledge; click buttons on fixed menus",
+            "Application programmers: write code embedding SQL or APIs"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Session S3 classifies everyone interacting with a database into four clear profiles. First are naive users, also called parametric end users. They never write a line of SQL — they interact solely by invoking pre-written application programs, forms, or kiosks, just like bank tellers, ticket agents, or students withdrawing cash at an ATM. Second are application programmers: the software engineers who actually build those web forms, REST APIs, and mobile screens by embedding SQL queries inside Python, Java, or C code."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Sophisticated Users** & **Database Administrator (DBA)**",
+          "sub_points": [
+            "Sophisticated users: analysts writing ad-hoc SQL directly",
+            "Use query tools or OLAP dashboards without writing full apps",
+            "DBA: central authority governing schema, security, and tuning"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Third are sophisticated users — data analysts, scientists, and engineers who bypass pre-built forms and submit ad-hoc SQL queries directly through interactive query processors or analytics tools to uncover trends. At the top sits the Database Administrator, or DBA. The DBA holds central control over both the data and the software managing it, turning organizational policy into technical rules so thousands of naive, developer, and analyst sessions coexist safely without ever corrupting production records."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Four Core **DBA Responsibilities** (Q9 Favorite!)",
+          "sub_points": [
+            "Schema definition (DDL) and storage/index tuning",
+            "Granting user authorization and security privileges",
+            "Specifying integrity constraints & backup/recovery planning"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Memorize these four textbook DBA duties for MCQ and short-answer questions. One: schema definition — writing DDL statements that establish tables and relationships. Two: storage structure and access-method tuning — choosing indexes, file layouts, and buffer settings for peak query speed. Three: granting authorization — deciding strictly which user may read, insert, update, or delete each table. Four: routine maintenance including integrity constraint checks, periodic backups, disk-space monitoring, and disaster recovery drills whenever hardware fails."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q4, Q9, Q12, Q17)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U1 · EP01)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Keyword",
+        "rows": [
+          {
+            "left": "Q4 (2025 · 1M): Data at a moment",
+            "right": "Instance (database state)"
+          },
+          {
+            "left": "Q17 (2024 · 1M): Data about data",
+            "right": "Metadata (in Data Dictionary)"
+          },
+          {
+            "left": "Q12 (2024 · 1M): Pre-written apps",
+            "right": "Naive users"
+          },
+          {
+            "left": "Q9 (2025 · 1M): DBA tasks",
+            "right": "Schema, auth, tuning, backup"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q4 (2025)** & **Q17 (2024)**",
+          "sub_points": [
+            "Q4: Information stored in a DB at a particular moment is?",
+            "Q17: What is 'data about data' called in a DBMS?",
+            "Lock both one-word answers before the reveal!"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Time for a quick Pause and Predict check on two real R2021 one-mark questions from our verified PYQ bank. First, Q4 from 2025 asks: the collection of information stored in a database at a particular moment is called what? Second, Q17 from 2024 asks: what is 'data about data' called in a DBMS? Pause for two seconds and say both exact words aloud."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **Instance** (Q4) & **Metadata** (Q17)",
+          "sub_points": [
+            "Q4 -> Instance (never write 'Schema', which is the blueprint!)",
+            "Q17 -> Metadata (stored inside the Data Dictionary)",
+            "Write exact bold term to grab instant full marks"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Great! Q4 is Instance — also known as the database state — representing the exact snapshot of rows right now, not the permanent schema. And Q17 is Metadata, stored inside the system catalog or Data Dictionary so the DBMS knows every column type, key, and constraint before touching disk pages."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "1M",
+          "text": "**Q12 (2024): Naive Users** & **Q9 (2025): DBA Tasks**",
+          "sub_points": [
+            "Q12: Invoking already-written apps/forms -> Naive users",
+            "Q9: Schema, authorization, storage tuning, backup/recovery",
+            "Bonus 8M tip: list all 7 file-system drawbacks in a table!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Now check Q12 from 2024: users who interact with a database by invoking already-written application programs are Naive Users — not application programmers, who write those programs. And Q9 from 2025 asks for DBA tasks: schema definition, granting authorization, storage and index tuning, integrity constraint specification, and backup and recovery. In an eight-mark comparison of file processing versus DBMS, draw a clean two-column table covering all seven drawbacks for full credit."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — DBMS Intro, Terms & Users",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "DBMS replaces flat isolated files with one centralized, ACID-safe, SQL-queried, schema-controlled database governed by a DBA.",
+        "core_formula": "7 File Drawbacks: Redundancy · Access · Isolation · Integrity · Atomicity · Concurrency · Security",
+        "mini_flow": [
+          "Flat File Limits",
+          "Metadata & Catalog",
+          "Schema vs Instance",
+          "4 Users + DBA"
+        ],
+        "top_exam_trap": "Schema is the rarely changing blueprint; Instance is the live snapshot of rows. Naive users RUN pre-written apps; Application Programmers WRITE them."
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 1 · EP01 Cheat Sheet**!",
+          "sub_points": [
+            "7 drawbacks vs DBMS: Redundancy to Security",
+            "Metadata -> Data Dictionary; Schema vs Instance",
+            "4 Users: Naive, Programmers, Sophisticated, DBA"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Take a clean screenshot of this cheat sheet before moving on. You now have all seven drawbacks of flat file processing systems paired directly against their DBMS cures: redundancy and inconsistency, difficult ad-hoc access, data isolation, hard-coded integrity, missing atomicity, concurrent lost updates, and coarse OS security. You also locked down metadata, data dictionary, schema versus instance, and all four user profiles led by the DBA."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 2 of 5** — 3-Schema & DBMS Components",
+          "sub_points": [
+            "ANSI/SPARC External, Conceptual & Internal levels",
+            "Physical vs Logical Data Independence (Q7 8M + Q13 1M)",
+            "Query Processor vs 4 Storage Manager parts (Q3 trap!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 2 of 5, we jump straight inside the DBMS architecture diagram: the ANSI SPARC three-schema layers, physical versus logical data independence for eight marks, and the exact four components of the Storage Manager so you never fall for the classic Logical Manager MCQ trap. Keep revising smart, and I will see you right in the next lecture."
+        }
+      ]
+    }
+  ]
+}

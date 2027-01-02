@@ -1,0 +1,561 @@
+{
+  "ep_num": 3,
+  "total_episodes": 5,
+  "episode_label": "VIDEO 3 OF 5",
+  "title": "Relational Algebra: 6 Fundamental, Derived & Outer Joins",
+  "subtitle": "21CSC205P Unit 2 (S6-S8) · R2021 · Q2, Q3, Q5 (8M), Q9, Q10 & Division/Gamma",
+  "course_code": "21CSC205P",
+  "regulation": "R2021",
+  "used_model": "direct-author",
+  "models_used": [
+    "direct-author"
+  ],
+  "isolation_warnings": [],
+  "calculations": [],
+  "boards": [
+    {
+      "board_num": 1,
+      "section_tag": "HOOK",
+      "title": "Relational Algebra: The Procedural Engine Under SQL",
+      "diagram": {
+        "diagram_type": "flowchart",
+        "title": "CLOSURE PROPERTY OF RELATIONAL ALGEBRA",
+        "nodes": [
+          {
+            "label": "Input Relation(s)",
+            "sublabel": "1 (unary) or 2 (binary)",
+            "color": "cyan"
+          },
+          {
+            "label": "RA Operator",
+            "sublabel": "Filter, slice, join, diff",
+            "color": "amber"
+          },
+          {
+            "label": "Output Relation",
+            "sublabel": "Feeds straight into next op!",
+            "color": "green"
+          }
+        ],
+        "edges": [
+          {
+            "from_idx": 0,
+            "to_idx": 1,
+            "label": "apply",
+            "color": "amber"
+          },
+          {
+            "from_idx": 1,
+            "to_idx": 2,
+            "label": "returns table",
+            "color": "green"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "HOOK",
+          "text": "Welcome to **Video 3 of 5**: Relational Algebra (RA)",
+          "sub_points": [
+            "21CSC205P Unit 2 · R2021 · Syllabus S6, S7 & S8",
+            "Covers Q2, Q3, Q5 (8M 2025!), Q9 & Q10 (2024)"
+          ],
+          "equation": "RA = Procedural Query Language  (specifies HOW step-by-step)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Welcome to KTR Corebook, 21CSC205P Unit 2, video 3 of 5, Regulation R2021. Every time you submit a SQL query to PostgreSQL or MySQL, the database silently compiles your request into a tree of Relational Algebra operators! Relational Algebra is a procedural query language — directly answering Q2 from 2025 — specifying step by step HOW to transform tables into answers. Today we master all six fundamental operators for eight marks in Q5, plus derived operators, division, outer joins, and gamma aggregation."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "The **Closure Property** Lets You Chain Operators Like Pipes",
+          "sub_points": [
+            "Every RA operator takes 1 or 2 relations as input",
+            "Outputs a brand-new relation (never mutates stored table!)",
+            "So output plugs straight into the next RA operator"
+          ],
+          "equation": "pi_Name( sigma_Dept='CSE'( Student ) )  ->  Clean Nested Pipeline",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Think of Relational Algebra like arithmetic on numbers, except the numbers are tables! Just as adding two integers yields an integer, applying any RA operator to one or two relations always produces a fresh relation. That closure property lets you compose tiny single-purpose steps into deep nested expressions — filter rows first with Selection, then slice desired columns with Projection — without ever modifying the original database table."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Unary** (1 Table) vs **Binary** (2 Tables) Operators",
+          "sub_points": [
+            "3 Unary fundamental ops: Selection (sigma), Projection (pi), Rename (rho)",
+            "3 Binary fundamental ops: Union, Set Difference, Cartesian Product",
+            "All 6 form the minimal complete algebra core (Q5 · 8M!)"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Split the six fundamental operators into two crystal-clear halves: three unary operators that take one table, and three binary operators that take two tables — directly answering Q9 from 2024 as well! Every single other operator in database textbooks, including Intersection, Joins, and Division, can be built purely from these six fundamental primitives."
+        }
+      ]
+    },
+    {
+      "board_num": 2,
+      "section_tag": "S6",
+      "title": "3 Unary Fundamental Operators: Selection, Projection & Rename",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "THREE UNARY FUNDAMENTAL RA OPERATORS (S6)",
+        "left_title": "Operator & Symbol",
+        "right_title": "Action & Example",
+        "rows": [
+          {
+            "left": "Selection  (sigma_p(R))",
+            "right": "Filters ROWS matching predicate p (Q3!)"
+          },
+          {
+            "left": "Projection  (pi_A(R))",
+            "right": "Selects COLUMNS & REMOVES duplicates!"
+          },
+          {
+            "left": "Rename  (rho_X(R))",
+            "right": "Renames relation/attrs (for self-joins)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Selection (sigma)**: Horizontal **Row Filter** (Q3 · 2025)",
+          "sub_points": [
+            "Notation: sigma_predicate(R) — keeps ONLY rows where p is TRUE",
+            "Supports =, !=, <, <=, >, >= plus AND, OR, NOT",
+            "Example: sigma_(Dept='CSE' AND GPA>8.5)(Student)"
+          ],
+          "equation": "SQL analogy:  SELECT * FROM R WHERE p",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "First unary operator: Selection, written with the lowercase Greek letter sigma — directly answering Q3 from 2025! Selection is a horizontal filter: it keeps every column intact and returns only the rows satisfying a Boolean condition. For example, sigma with subscript Dept equals CSE applied to Student pulls out every Computer Science student row while keeping RollNo, Name, Dept, and GPA unchanged. Think of sigma as SQL's WHERE clause."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Projection (pi)**: Vertical **Column Slice** + Dedup!",
+          "sub_points": [
+            "Notation: pi_(A1, A2)(R) — keeps ONLY listed columns",
+            "Automatically eliminates DUPLICATE tuples (pure set semantics!)",
+            "Example: pi_Dept(Student) lists each unique department ONCE"
+          ],
+          "equation": "SQL analogy:  SELECT DISTINCT A1, A2 FROM R",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Second unary operator: Projection, written with the lowercase Greek letter pi. Projection is a vertical slicer: it keeps all rows conceptually, discards unmentioned columns, and automatically deletes duplicate rows because relations are pure mathematical sets! So pi_Dept(Student) does not print 'CSE' five hundred times — it prints 'CSE' exactly once, matching SQL's SELECT DISTINCT rather than plain SELECT."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**Rename (rho)**: Gives a Table or Column a Fresh Name",
+          "sub_points": [
+            "Notation: rho_X(R) or rho_(X(A1, A2))(R)",
+            "Essential for SELF-JOINS (comparing two rows in same table!)",
+            "Trap check: sigma = rows, pi = cols, rho = rename — NEVER mix!"
+          ],
+          "equation": "Self-join example:  EMP  x  rho_M(EMP)  (find employee's manager)",
+          "accent": "red",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Third unary operator: Rename, written with the lowercase Greek letter rho. Rename leaves all rows and data untouched — it simply assigns a temporary alias name to a relation or its attributes. Why is that critical? Whenever you compare an employee's salary to their manager's salary inside the SAME Employee table, you rename a second copy to M so you can distinguish E.ManagerID from M.EmpID without column collision! Never swap the three Greek letters: sigma filters rows, pi picks columns, and rho renames."
+        }
+      ]
+    },
+    {
+      "board_num": 3,
+      "section_tag": "S7",
+      "title": "3 Binary Fundamental Operators & Union Compatibility",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "THREE BINARY FUNDAMENTAL RA OPERATORS (S7)",
+        "left_title": "Operator & Symbol",
+        "right_title": "Output & Compatibility Rule",
+        "rows": [
+          {
+            "left": "Union  (R U S)",
+            "right": "Rows in R OR S (deduped) · union-compatible"
+          },
+          {
+            "left": "Set Difference  (R - S)",
+            "right": "Rows in R NOT in S · union-compatible"
+          },
+          {
+            "left": "Cartesian Product  (R x S)",
+            "right": "Every row pair (r, s) · NO compat. needed"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Union (R U S)** & **Set Difference (R - S)**",
+          "sub_points": [
+            "Union: tuples appearing in R, in S, or in BOTH (duplicates dropped)",
+            "Set Difference: tuples appearing in R that do NOT appear in S",
+            "Note: R - S != S - R (order MATTERS in Set Difference!)"
+          ],
+          "equation": "Ex:  pi_Ssn(STUDENT)  -  pi_Ssn(ENROLL)  =  Unenrolled students!",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Now come the three binary fundamental operators, directly covering Q5 and Q9! First, Union combines tuples belonging to either R or S — or both — removing duplicates. Example: customers holding a loan UNION customers holding an account. Second, Set Difference R minus S returns tuples strictly in R that are absent from S — like students who exist in STUDENT minus students appearing in ENROLL, instantaneously spotting unenrolled students! Remember Set Difference is NOT symmetric: R minus S gives a completely different answer than S minus R."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "TRAP",
+          "text": "**Union Compatibility**: Required for **Union & Difference!**",
+          "sub_points": [
+            "Condition 1: SAME Degree (exact same number of columns)",
+            "Condition 2: Compatible Domains (matching data types position-by-position)",
+            "Student(Name, RollNo) U Course(Cname, Ccode) is INVALID!"
+          ],
+          "equation": "deg(R) == deg(S)   AND   dom(R[i]) compatible with dom(S[i])",
+          "accent": "red",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Stop and memorize the Union Compatibility trap! You cannot take the Union or Set Difference of two arbitrary tables. Both R and S must have the exact same degree — same column count — and corresponding columns left to right must share compatible domains. Trying to union a 4-column Student table with a 3-column Course table is illegal; you must project compatible columns like Name first."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Cartesian Product (R x S)**: Every Possible Row Pair",
+          "sub_points": [
+            "Combines EVERY tuple of R with EVERY tuple of S (no compat. needed!)",
+            "Result Degree = d_R + d_S  |  Result Cardinality = |R| * |S|",
+            "Rarely useful alone — almost always wrapped in sigma (Join!)"
+          ],
+          "equation": "If |R| = 10, |S| = 5  ->  |R x S| = 50 rows",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Third binary operator: Cartesian Product, R cross S. Unlike Union and Set Difference, Cartesian Product requires NO union compatibility! It pairs every single tuple of R with every single tuple of S. Its degree is the sum of both degrees, and its row count is the product of both row counts — ten rows times five rows equals fifty pairs! Alone, cross product produces mostly meaningless pairings, so we almost always wrap it inside a Selection condition to build Joins."
+        }
+      ]
+    },
+    {
+      "board_num": 4,
+      "section_tag": "S8",
+      "title": "Derived Operators: Intersection, Joins & Division (Q10!)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "DERIVED RA OPERATORS (EXPRESSIBLE VIA 6 FUNDAMENTAL)",
+        "left_title": "Derived Operator",
+        "right_title": "Equivalent Fundamental Formula",
+        "rows": [
+          {
+            "left": "Intersection (R n S) [Q10]",
+            "right": "R - (R - S)  (rows in BOTH R and S)"
+          },
+          {
+            "left": "Theta Join (R |><|_theta S)",
+            "right": "sigma_theta(R x S)"
+          },
+          {
+            "left": "Natural Join (R |><| S)",
+            "right": "Match identical col names, drop dup col"
+          },
+          {
+            "left": "Division (R / S) ['for ALL']",
+            "right": "pi_{R-S}(R) - pi_{R-S}((pi_{R-S}(R) x S) - R)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Intersection (R n S)**: Rows in **BOTH** Tables (Q10!)",
+          "sub_points": [
+            "Defined cleanly via difference: R n S = R - (R - S)",
+            "Requires union compatibility just like Union & Difference",
+            "Q10 (2024 · 1M): customers with BOTH loan AND account!"
+          ],
+          "equation": "R intersect S  =  R - (R - S)",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Derived operators add zero new mathematical power — they are convenient shortcuts built out of our six fundamental primitives! First is Intersection, returning tuples present in BOTH R and S. You prove it is derived using one neat identity: R intersect S equals R minus (R minus S)! That directly nails Q10 from 2024: finding customers who hold BOTH a loan AND an account is classic Set Intersection."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Theta Join** vs **Equijoin** vs **Natural Join**",
+          "sub_points": [
+            "Theta Join: sigma_theta(R x S) using any test (<, >, !=, =)",
+            "Equijoin: Theta join restricted strictly to equality (=)",
+            "Natural Join: auto-equates same-named columns & drops duplicate col!"
+          ],
+          "equation": "R NaturalJoin S  =  pi_unique( sigma_{R.id = S.id}( R x S ) )",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Next is the join family. Theta Join is simply a Cartesian Product filtered by any Boolean condition theta, such as Salary greater than MinPay. Restrict theta strictly to equality and you get an Equijoin. Go one step cleaner and you get the superstar Natural Join: it automatically matches columns sharing the exact same name in both tables, keeps only rows where they match, and drops the redundant duplicate column — turning complex multi-table lookups into crisp single-symbol expressions!"
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Division (R / S)**: Instant Cue = **'FOR ALL'**!",
+          "sub_points": [
+            "Query cue: 'Students enrolled in ALL courses offered by CSE'",
+            "Formula finds every r in R-S paired with EVERY tuple in S",
+            "Shortcut: keep R(Student, Course) / S(Course)"
+          ],
+          "equation": "R / S  =  pi_{R-S}(R)  -  pi_{R-S}( (pi_{R-S}(R) x S) - R )",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Spot the magic phrase for Division in any university exam: whenever a question says 'ALL' — like students who enrolled in ALL courses offered by CSE, or suppliers who supply ALL red parts — immediately reach for Division, R divided by S! Notice the clever subtraction logic inside its fundamental formula: take all candidate students, cross with all required CSE courses to form the ideal matrix, subtract actual enrollments to expose any missing pairs, project out those disqualified students, and subtract them from all candidates. Only the perfectionists remain!"
+        }
+      ]
+    },
+    {
+      "board_num": 5,
+      "section_tag": "S8",
+      "title": "Extended RA: Outer Joins & Grouping / Aggregation (gamma)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "OUTER JOINS & EXTENDED AGGREGATION (S8)",
+        "left_title": "Extended Operator",
+        "right_title": "What Happens to Unmatched Rows / Groups",
+        "rows": [
+          {
+            "left": "Left Outer Join",
+            "right": "Keeps ALL rows of R; pads S with NULL"
+          },
+          {
+            "left": "Right Outer Join",
+            "right": "Keeps ALL rows of S; pads R with NULL"
+          },
+          {
+            "left": "Full Outer Join",
+            "right": "Keeps ALL rows of R AND S; pads NULL"
+          },
+          {
+            "left": "Grouping & Agg (gamma)",
+            "right": "_{Dept} gamma_{AVG(Salary)}(Employee)"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "Problem With Natural Join: **Unmatched Rows Disappear!**",
+          "sub_points": [
+            "An employee with DeptID = NULL drops silently from E |><| D",
+            "Outer Joins rescue unmatched tuples by padding NULL values",
+            "Direct bridge to SQL LEFT, RIGHT & FULL OUTER JOIN"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Standard Natural Join throws away any row lacking a partner in the other table. If you join Employee and Department to display a company directory, a brand-new hire not yet assigned a department vanishes silently! Extended Relational Algebra solves that with three Outer Joins that rescue unmatched tuples by padding missing columns with NULLs."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "CORE",
+          "text": "**Left**, **Right** & **Full Outer Joins** Compared",
+          "sub_points": [
+            "Left Outer Join: ALL rows of left table R kept (S padded NULL)",
+            "Right Outer Join: ALL rows of right table S kept (R padded NULL)",
+            "Full Outer Join: ALL rows from BOTH R and S preserved"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Reading all three is effortless: Left Outer Join preserves every row from the left relation R, filling unmatched S fields with NULL. Right Outer Join preserves every row from the right relation S — like keeping empty departments with zero employees — filling unmatched R fields with NULL. Full Outer Join keeps every single row from both sides, padding whichever partner is absent with NULL."
+        },
+        {
+          "beat_num": 3,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "**Gamma (gamma)**: Grouping & Aggregate Functions in RA",
+          "sub_points": [
+            "Notation: (group_cols) gamma_(agg_func(col))(R)",
+            "Aggregates: SUM, AVG, COUNT, MIN, MAX",
+            "Example: (Dept) gamma_(AVG(Salary))(Employee) -> SQL GROUP BY"
+          ],
+          "equation": "SQL analogy:  SELECT Dept, AVG(Salary) FROM Employee GROUP BY Dept",
+          "accent": "green",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "Basic Relational Algebra cannot compute averages or totals across groups — so Extended RA adds the Greek letter gamma for grouping and aggregation! Put the grouping attribute to the left of gamma and the aggregate function — SUM, AVG, COUNT, MIN, or MAX — to the right. For example, subscript Dept gamma AVG of Salary applied to Employee groups employees by department and computes each department's average salary, acting as the exact mathematical backbone of SQL's GROUP BY."
+        }
+      ]
+    },
+    {
+      "board_num": 6,
+      "section_tag": "EXAM",
+      "title": "University Exam Walkthrough (Q2, Q3, Q5, Q9, Q10)",
+      "diagram": {
+        "diagram_type": "comparison",
+        "title": "REAL R2021 PYQ QUICK MATRIX (U2 · EP03)",
+        "left_title": "Question (Year · Marks)",
+        "right_title": "Exact Scoring Answer",
+        "rows": [
+          {
+            "left": "Q2 (2025 · 1M): RA is ___ language",
+            "right": "Procedural"
+          },
+          {
+            "left": "Q3 (2025 · 1M): Selection symbol",
+            "right": "Sigma (Greek letter)"
+          },
+          {
+            "left": "Q9 (2024 · 1M): ALL binary RA ops",
+            "right": "Cartesian product, Union, Set diff."
+          },
+          {
+            "left": "Q10 (2024 · 1M): BOTH loan & acct",
+            "right": "Intersection"
+          },
+          {
+            "left": "Q5 (2025 · 8M): 6 fundamental ops",
+            "right": "sigma, pi, U, -, x, rho + examples"
+          }
+        ]
+      },
+      "is_cheat_sheet": false,
+      "cheat_sheet": null,
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "question",
+          "tag": "1M",
+          "text": "Pause & Predict — **Q2, Q3 (2025)** & **Q9, Q10 (2024)**",
+          "sub_points": [
+            "Q2: RA is a ___ query language? | Q3: Symbol for Selection?",
+            "Q9: Are x, U, and - ALL binary RA operators?",
+            "Q10: Customers with BOTH loan AND account -> which op?"
+          ],
+          "equation": "",
+          "accent": "amber",
+          "diagram_stage": 0,
+          "pause_after_sec": 2.0,
+          "narration": "Pause and sweep four rapid-fire R2021 one-mark questions straight from our PYQ bank! Q2: Relational algebra is a blank query language? Q3: which symbol denotes Selection? Q9: Cartesian product, Union, and Set difference — are they all binary? Q10: which operation finds customers with BOTH a loan AND an account? Pause two seconds."
+        },
+        {
+          "beat_num": 2,
+          "kind": "result",
+          "tag": "1M",
+          "text": "Answers: **Procedural**, **Sigma**, **Yes (Binary)**, **Intersection**",
+          "sub_points": [
+            "Q2 -> Procedural | Q3 -> Sigma (pi=cols, rho=rename)",
+            "Q9 -> Cartesian product, Union, Set difference (all take 2 tables)",
+            "Q10 -> Intersection (R n S = R - (R - S))"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 1,
+          "pause_after_sec": 0.0,
+          "narration": "Four for four! Q2 is Procedural, Q3 is Sigma, Q9 confirms Cartesian product, Union, and Set difference are all binary operators, and Q10 is Intersection — written either directly or via R minus (R minus S)."
+        },
+        {
+          "beat_num": 3,
+          "kind": "result",
+          "tag": "8M",
+          "text": "**Q5 (2025 · 8M)** Full-Marks Checklist (6 Fundamental Ops)",
+          "sub_points": [
+            "Split neatly into 3 Unary (sigma, pi, rho) & 3 Binary (U, -, x)",
+            "For EACH: Symbol + Arity + 1-line meaning + tiny Student/Course ex.",
+            "Mention Union Compatibility for U/- and Closure Property!"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 2,
+          "pause_after_sec": 0.0,
+          "narration": "For Q5 from 2025 — explain the six fundamental operations of Relational Algebra with notation and examples for eight marks — open with the two-line definition stating RA is procedural and closed, then list Selection, Projection, Rename, Union, Set Difference, and Cartesian Product cleanly with symbol, arity, purpose, and one tiny Student or Course example each. Add one bold box flagging Union Compatibility on Union and Set Difference and you lock all eight marks effortlessly."
+        }
+      ]
+    },
+    {
+      "board_num": 7,
+      "section_tag": "RECAP",
+      "title": "1-Page Cheat Sheet — Relational Algebra Operators",
+      "diagram": null,
+      "is_cheat_sheet": true,
+      "cheat_sheet": {
+        "core_definition": "Relational Algebra is a procedural query language closed over relations: every operator inputs 1 or 2 tables and outputs a new relation.",
+        "core_formula": "6 Fundamental: sigma (rows), pi (cols), rho (rename), U, -, x   |   Intersection = R-(R-S)",
+        "mini_flow": [
+          "3 Unary (sigma, pi, rho)",
+          "3 Binary (U, -, x)",
+          "Derived (n, Join, /)",
+          "Outer & gamma Agg"
+        ],
+        "top_exam_trap": "Union and Set Difference require Union Compatibility (same degree + compatible column domains). Division (/) signals 'for ALL' queries!"
+      },
+      "beats": [
+        {
+          "beat_num": 1,
+          "kind": "line",
+          "tag": "KEY",
+          "text": "Screenshot your **Unit 2 · EP03 Cheat Sheet**!",
+          "sub_points": [
+            "3 Unary: sigma (rows), pi (cols, dedup), rho (rename)",
+            "3 Binary: U, -, x  |  Derived: n, Theta/Natural Join, Division (/)",
+            "Extended: Left/Right/Full Outer Join + gamma grouping/agg"
+          ],
+          "equation": "",
+          "accent": "cyan",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "Screenshot this operator map before moving on. Every single symbol you need for Q2, Q3, Q5, Q8, Q9, and Q10 sits right here: three unary primitives, three binary primitives, derived intersection, joins, and division for 'for ALL' queries, plus outer joins and gamma aggregation."
+        },
+        {
+          "beat_num": 2,
+          "kind": "line",
+          "tag": "NEXT",
+          "text": "Next Up: **Video 4 of 5** — TRC, DRC & Codd's Completeness",
+          "sub_points": [
+            "Tuple Relational Calculus (non-procedural, tuple variables)",
+            "Domain Relational Calculus (domain variables, safety rule)",
+            "RA vs Calculus comparison & Q4 (2025 · 8M) blueprint!"
+          ],
+          "equation": "",
+          "accent": "green",
+          "diagram_stage": 0,
+          "pause_after_sec": 0.0,
+          "narration": "In video 4 of 5, we flip from procedural HOW to declarative WHAT! You will master Tuple Relational Calculus, Domain Relational Calculus, query safety, and Codd's famous Relational Completeness theorem to nail Q4 for eight marks and Q7 for one mark. See you right in the next lecture."
+        }
+      ]
+    }
+  ]
+}

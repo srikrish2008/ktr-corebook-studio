@@ -1,0 +1,248 @@
+{
+  "unit": "SEM4-21CSC205P_U2",
+  "mode": "strict",
+  "status": "PASS",
+  "episode_count": 5,
+  "expected_count": 5,
+  "total_words": 6793,
+  "est_duration_min": 49.22,
+  "session_coverage": {
+    "S1": {
+      "title": "Relational Model Terminologies",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "attribute",
+        "cardinality",
+        "degree",
+        "domain",
+        "tuple"
+      ]
+    },
+    "S2": {
+      "title": "Keys Hierarchy & Integrity Constraints",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Candidate key",
+        "Entity Integrity",
+        "Foreign key",
+        "Primary key",
+        "Referential Integrity",
+        "Super key"
+      ]
+    },
+    "S3": {
+      "title": "ER-to-Table: Strong, Weak & Multivalued",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "2 tables",
+        "Strong entity",
+        "Weak entity",
+        "multivalued"
+      ]
+    },
+    "S4": {
+      "title": "ER-to-Table: 1:1, 1:N, M:N & EER",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "1:1",
+        "1:N",
+        "M:N",
+        "N-side",
+        "junction table"
+      ]
+    },
+    "S5": {
+      "title": "Relational Design Pitfalls & Anomalies",
+      "covered_by": [
+        "EP01",
+        "EP02",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Deletion anomaly",
+        "Insertion anomaly",
+        "Normalization",
+        "Update anomaly"
+      ]
+    },
+    "S6": {
+      "title": "RA Fundamental Unary Operators",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Projection",
+        "Rename",
+        "Selection",
+        "procedural"
+      ]
+    },
+    "S7": {
+      "title": "RA Fundamental Binary Operators",
+      "covered_by": [
+        "EP02",
+        "EP03",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Cartesian Product",
+        "Set Difference",
+        "Union",
+        "union-compatible"
+      ]
+    },
+    "S8": {
+      "title": "Derived RA, Outer Joins & Aggregation",
+      "covered_by": [
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Division",
+        "Intersection",
+        "Natural Join",
+        "Outer Join",
+        "gamma"
+      ]
+    },
+    "S9": {
+      "title": "Tuple Relational Calculus (TRC)",
+      "covered_by": [
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "TRC",
+        "Tuple Relational Calculus",
+        "quantifier",
+        "tuple variable"
+      ]
+    },
+    "S10": {
+      "title": "Domain Relational Calculus & Completeness",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Codd",
+        "DRC",
+        "Domain Relational Calculus",
+        "domain variable"
+      ]
+    },
+    "S11": {
+      "title": "University Schema RA Case Study",
+      "covered_by": [
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "BC Publishing",
+        "BOOK_ADOPTION",
+        "John Smith",
+        "W99"
+      ]
+    },
+    "S12": {
+      "title": "Unit 2 Exam Traps & Recap",
+      "covered_by": [
+        "EP01",
+        "EP03",
+        "EP04",
+        "EP05"
+      ],
+      "matched_keywords": [
+        "Codd",
+        "recap",
+        "trap",
+        "union compatibility"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "episode": "EP01",
+      "ep_num": 1,
+      "status": "PASS",
+      "word_count": 1465,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 10.62,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP02",
+      "ep_num": 2,
+      "status": "PASS",
+      "word_count": 1360,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.86,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP03",
+      "ep_num": 3,
+      "status": "PASS",
+      "word_count": 1335,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.67,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP04",
+      "ep_num": 4,
+      "status": "PASS",
+      "word_count": 1294,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.38,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "episode": "EP05",
+      "ep_num": 5,
+      "status": "PASS",
+      "word_count": 1339,
+      "board_count": 7,
+      "beat_count": 20,
+      "est_duration_min": 9.7,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
